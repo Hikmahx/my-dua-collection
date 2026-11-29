@@ -1,7 +1,8 @@
-import { data, type KindredGroup, type ShareTarget } from '@/data'
+import { data, type KindredGroup, type Share, type ShareTarget } from '@/data'
 import { useSenderId } from '@/hooks/use-kindred'
 import { buildShares, createLookupLimiter, findUserByCode, type CodeLookup, type SentShares } from '@/lib/kindred'
-import { kindredAdded, sharesSent } from '@/redux/reducers/kindredSlice'
+import { respondToShare as applyResponse } from '@/lib/share-rules'
+import { kindredAdded, kindredGroupsUpdated, kindredRemoved, shareUpdated, sharesSent } from '@/redux/reducers/kindredSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
@@ -32,6 +33,17 @@ export function useKindredActions() {
       /** "Save as kindred?" answered yes. */
       addKindred: (kindredId: string, groups: KindredGroup[] = []) =>
         dispatch(kindredAdded({ userId: senderId, kindredId, groups, createdAt: new Date().toISOString() })),
+
+      /** Manage kindred: changes the groups of someone who is already kindred. */
+      updateKindredGroups: (kindredId: string, groups: KindredGroup[]) =>
+        dispatch(kindredGroupsUpdated({ userId: senderId, kindredId, groups })),
+
+      /** Manage kindred: takes someone out of the kindred. */
+      removeKindred: (kindredId: string) => dispatch(kindredRemoved({ userId: senderId, kindredId })),
+
+      /** The recipient answers a share (Shared with you). Once the answer is saved the share is not pending any more. */
+      respondToShare: (share: Share, status: 'accepted' | 'declined') =>
+        dispatch(shareUpdated(applyResponse(share, status, new Date().toISOString()))),
 
       /** Sends the dua or collection: one pending share per person. */
       sendShares: (target: { type: ShareTarget; id: string }, recipientIds: string[]): SentShares => {

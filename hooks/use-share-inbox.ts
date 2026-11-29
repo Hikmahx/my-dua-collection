@@ -1,0 +1,37 @@
+import { data, type Share } from '@/data'
+import { useSenderId } from '@/hooks/use-kindred'
+import { findUser, getInbox, getSentShares, resolveSharedItem } from '@/lib/shares'
+import type { RootState } from '@/redux/store'
+import { useMemo } from 'react'
+import { useSelector } from 'react-redux'
+
+/**
+ * The shares of the signed-in user (or the sample user, see `useSenderId`): the ones waiting for an answer,
+ * the ones they sent, and a way to read the dua or collection a share points to and the person behind it.
+ */
+export function useShareInbox() {
+  const userId = useSenderId()
+  const shares = useSelector((state: RootState) => state.kindred.shares)
+  const duas = useSelector((state: RootState) => state.duas.items)
+  const userCollections = useSelector((state: RootState) => state.collections.items)
+
+  return useMemo(
+    () => ({
+      userId,
+      inbox: getInbox(shares, userId),
+      sent: getSentShares(shares, userId),
+      resolve: (share: Share) => resolveSharedItem(share, duas, userCollections),
+      userOf: (id: string) => findUser(data.users, id),
+    }),
+    [shares, duas, userCollections, userId],
+  )
+}
+
+/** How many shares are waiting for an answer: the badge on the inbox button. */
+export function usePendingShareCount(): number {
+  const userId = useSenderId()
+  return useSelector(
+    (state: RootState) =>
+      state.kindred.shares.filter((share) => share.recipientId === userId && share.status === 'pending').length,
+  )
+}
