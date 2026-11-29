@@ -126,7 +126,7 @@ export default function HomeScreen() {
       >
         <View style={{ width: contentWidth }}>
           {/* Header */}
-          <View style={tw`flex-row items-center justify-between min-h-[30px] mb-[30px]`}>
+          <View style={tw`flex-row items-center justify-between min-h-[30px] mb-[22px] pt-[8px]`}>
             <Text style={tw`font-nunito-extrabold text-[21px] ${textColor}`}>
               {t('tabs.home')}
             </Text>
