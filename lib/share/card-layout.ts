@@ -10,6 +10,8 @@ export interface CardContent {
   translation?: string
   /** e.g. 'Al-Anbiya · 21:87' (see formatSourceLine). */
   reference?: string
+  /** A collection's card lists its duas here, one line each, instead of showing an Arabic text. */
+  items?: string[]
 }
 
 export function getCardContent(
@@ -51,3 +53,18 @@ export const cardMinHeight = (width: number) => Math.round(width * CARD_MIN_HEIG
 
 /** Everything on the card is designed at CARD_BASE_WIDTH; this turns a design size into px for the real width. */
 export const cardUnit = (width: number) => (size: number) => (size * width) / CARD_BASE_WIDTH
+
+/** The most duas a collection card lists; the rest are counted in a last line ("+3 more"). */
+export const COLLECTION_CARD_MAX_ITEMS = 8
+
+/** What the card of a collection shows: its name, the titles of its duas, and how many there are. */
+export function getCollectionCardContent(
+  name: string,
+  duaTitles: string[],
+  countLabel: string,
+  moreLabel: (count: number) => string,
+): CardContent {
+  const shown = duaTitles.slice(0, COLLECTION_CARD_MAX_ITEMS)
+  const rest = duaTitles.length - shown.length
+  return { title: name, arabic: '', items: rest > 0 ? [...shown, moreLabel(rest)] : shown, reference: countLabel }
+}

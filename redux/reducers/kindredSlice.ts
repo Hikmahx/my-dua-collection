@@ -1,4 +1,4 @@
-import { data, type Share, type UserKindred } from '@/data'
+import { data, type KindredGroup, type Share, type UserKindred } from '@/data'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 export interface KindredState {
@@ -25,6 +25,17 @@ const kindredSlice = createSlice({
       if (existing) existing.groups = groups
       else state.kindred.push(action.payload)
     },
+    /** The groups of someone who is already kindred were changed (Manage kindred). */
+    kindredGroupsUpdated(state, action: PayloadAction<{ userId: string; kindredId: string; groups: KindredGroup[] }>) {
+      const { userId, kindredId, groups } = action.payload
+      const row = state.kindred.find((item) => item.userId === userId && item.kindredId === kindredId)
+      if (row) row.groups = [...new Set(groups)]
+    },
+    /** Takes someone out of the kindred. Shares already sent or received are not touched: they use ids. */
+    kindredRemoved(state, action: PayloadAction<{ userId: string; kindredId: string }>) {
+      const { userId, kindredId } = action.payload
+      state.kindred = state.kindred.filter((row) => !(row.userId === userId && row.kindredId === kindredId))
+    },
     sharesSent(state, action: PayloadAction<Share[]>) {
       state.shares.push(...action.payload)
     },
@@ -42,6 +53,8 @@ const kindredSlice = createSlice({
 
 export const {
   kindredAdded,
+  kindredGroupsUpdated,
+  kindredRemoved,
   sharesSent,
   shareUpdated,
   hydrateKindred,

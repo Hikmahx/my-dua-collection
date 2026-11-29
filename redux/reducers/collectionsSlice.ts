@@ -87,6 +87,15 @@ const collectionsSlice = createSlice({
       const { duaId, collectionIds, newCollections = [] } = action.payload
       applyDuaMembership(state, duaId, collectionIds, newCollections, true)
     },
+    /**
+     * A shared collection the user accepted: their own copy, with its own id. Use the `receiveSharedCollection`
+     * thunk, which adds the duas that had to be copied first. A collection with no duas is ignored.
+     */
+    collectionReceived(state, action: PayloadAction<UserCollection>) {
+      if (action.payload.duaIds.length === 0) return
+      if (state.items.some((collection) => collection.id === action.payload.id)) return
+      state.items.push(action.payload)
+    },
     /** Deletes the collection and its order. The duas themselves stay in the library. */
     removeCollection(state, action: PayloadAction<string>) {
       state.items = state.items.filter((c) => c.id !== action.payload)
@@ -120,6 +129,6 @@ const collectionsSlice = createSlice({
   },
 })
 
-export const { setCollections, updateCollection, setDuaCollections, removeCollection } =
+export const { setCollections, updateCollection, setDuaCollections, collectionReceived, removeCollection } =
   collectionsSlice.actions
 export default collectionsSlice.reducer

@@ -29,3 +29,14 @@ export function buildShareCaption(dua: Dua): string {
   const lead = [dua.title, source].filter(Boolean).join(' · ')
   return truncateText([lead, '— ' + SHARE_APP_NAME, SHARE_APP_URL].filter(Boolean).join(' '))
 }
+
+/** A collection as plain text, for "Copy text": its name, then its duas as a numbered list. */
+export function buildCollectionShareText(name: string, duaTitles: string[]): string {
+  const list = duaTitles.map((title, index) => `${index + 1}. ${title}`).join('\n')
+  return [name, list, ['— ' + SHARE_APP_NAME, SHARE_APP_URL].filter(Boolean).join('\n')].filter(Boolean).join('\n\n')
+}
+
+/** The short line sent along with a collection's picture. */
+export function buildCollectionShareCaption(name: string, countLabel: string): string {
+  return truncateText([[name, countLabel].join(' · '), '— ' + SHARE_APP_NAME, SHARE_APP_URL].filter(Boolean).join(' '))
+}

@@ -1,6 +1,7 @@
-import { COLLECTION_DEFS } from '@/constants/collections'
-import { setDuaCollections } from '@/redux/reducers/collectionsSlice'
+import { COLLECTION_DEFS, type UserCollection } from '@/constants/collections'
+import { collectionReceived, setDuaCollections } from '@/redux/reducers/collectionsSlice'
 import {
+  addDua,
   addDuasToCollections,
   addDuaWithCollections,
   type Dua,
@@ -59,5 +60,19 @@ export const saveExistingDuasToCollections =
     const existing = ownCollectionIds(state, collectionIds)
     if (duas.length === 0 || existing.length + newCollections.length === 0) return false
     dispatch(addDuasToCollections({ duaIds: duas, collectionIds: existing, newCollections }))
+    return true
+  }
+
+/**
+ * Puts a shared collection the user accepted into their library: first the duas that had to be copied (the
+ * ones that are not built in), then the collection that lists them. Returns false (and changes nothing) when
+ * the collection has no duas, because a collection cannot exist without one.
+ */
+export const receiveSharedCollection =
+  (collection: UserCollection, copies: Dua[]): AppThunk<boolean> =>
+  (dispatch) => {
+    if (collection.duaIds.length === 0) return false
+    for (const copy of copies) dispatch(addDua(copy))
+    dispatch(collectionReceived(collection))
     return true
   }
