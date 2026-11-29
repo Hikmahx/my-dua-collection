@@ -9,9 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hikmahx.myduacollection"
     },
     "android": {
+      "package": "com.hikmahx.myduacollection",
       "adaptiveIcon": {
         "backgroundColor": "#00242F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
