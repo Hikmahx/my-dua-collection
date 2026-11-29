@@ -84,7 +84,7 @@ export function ChatScreen() {
           ListHeaderComponent={
             messages.length > 0 ? (
               <Text style={[tw`font-nunito text-[12px] text-center`, { color: c.muted }]}>{t('chat.today')}</Text>
-            ) : undefined
+            ) : null
           }
           ListEmptyComponent={
             <View style={tw`flex-1 items-center justify-center px-[24px]`}>
@@ -94,7 +94,7 @@ export function ChatScreen() {
               </Text>
             </View>
           }
-          ListFooterComponent={sending ? <TypingBubble /> : undefined}
+          ListFooterComponent={sending ? <TypingBubble /> : null}
         />
       </ExploreBackdrop>
 

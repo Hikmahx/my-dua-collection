@@ -99,7 +99,7 @@ export function KindredGrid({ picker }: { picker: SharePicker }) {
           ) : (
             <EmptyMessage title={t('share.noKindred')} body={t('share.noKindredHint')} />
           )
-        ) : undefined
+        ) : null
       }
       renderItem={({ item }) =>
         item.kind === 'code' ? (

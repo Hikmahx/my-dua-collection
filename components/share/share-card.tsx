@@ -7,7 +7,7 @@ import { withAlpha } from '@/constants/theme-colors'
 import { cardMinHeight, cardUnit, getCardTextScale, type CardContent } from '@/lib/share/card-layout'
 import tw from '@/lib/tailwind'
 import { useState, type RefObject } from 'react'
-import { Text, View, type ViewInstance } from 'react-native'
+import { Text, View } from 'react-native'
 import Svg, { Polygon } from 'react-native-svg'
 
 interface ShareCardProps {
@@ -18,7 +18,7 @@ interface ShareCardProps {
   /** Corner radius in design px (the card is drawn at 360 wide). 0 for the picture that is saved, a few for the preview. */
   radius?: number
   /** For taking the picture (see lib/share/capture-card.ts). */
-  viewRef?: RefObject<ViewInstance | null>
+  viewRef?: RefObject<View | null>
   onSize?: (size: { width: number; height: number }) => void
 }
 

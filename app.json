@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "myduacollection",
     "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.hikmahx.myduacollection"

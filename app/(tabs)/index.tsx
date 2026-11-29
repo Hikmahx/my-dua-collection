@@ -15,7 +15,7 @@ import { RootState } from '@/redux/store'
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { Pressable, ScrollView, Text, useWindowDimensions, View, type ViewInstance } from 'react-native'
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useDispatch, useSelector } from 'react-redux'
 
@@ -46,7 +46,7 @@ export default function HomeScreen() {
   const { collections, userCollections } = useCollections()
 
   // Filter / settings dropdown (opens under the header icon)
-  const filterButtonRef = useRef<ViewInstance>(null)
+  const filterButtonRef = useRef<View>(null)
   const [menuAnchor, setMenuAnchor] = useState<FilterMenuAnchor | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
 
