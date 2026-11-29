@@ -22,7 +22,7 @@ import { buildShareCaption, buildShareText } from '@/lib/share/share-text'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo, useRef, useState } from 'react'
-import type { View } from 'react-native'
+import type { ViewInstance } from 'react-native'
 import { useSelector } from 'react-redux'
 
 /** What an action reports: shown as a toast. */
@@ -44,7 +44,7 @@ export function useShareCard(dua: Dua) {
   const [themeId, setThemeId] = useState<CardThemeId>(DEFAULT_CARD_THEME)
   const [options, setOptions] = useState<CardOptions>(DEFAULT_CARD_OPTIONS)
   const [busy, setBusy] = useState<string | null>(null)
-  const cardRef = useRef<View | null>(null)
+  const cardRef = useRef<ViewInstance | null>(null)
   const sizeRef = useRef<CardSize>({ width: 0, height: 0 })
 
   const content = useMemo(

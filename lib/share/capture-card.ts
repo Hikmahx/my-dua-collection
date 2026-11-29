@@ -2,7 +2,7 @@ import { CARD_EXPORT_WIDTH } from '@/constants/share-config'
 import * as MediaLibrary from 'expo-media-library'
 import * as Sharing from 'expo-sharing'
 import type { RefObject } from 'react'
-import type { View } from 'react-native'
+import type { ViewInstance } from 'react-native'
 import { captureRef } from 'react-native-view-shot'
 
 export interface CardSize {
@@ -14,7 +14,7 @@ export interface CardSize {
  * Takes a picture of the card and returns the file's uri (a temporary PNG). The card on screen is
  * only a few hundred px wide, so the picture is scaled up to CARD_EXPORT_WIDTH (1080px) for sharp text.
  */
-export async function captureCard(ref: RefObject<View | null>, size: CardSize): Promise<string> {
+export async function captureCard(ref: RefObject<ViewInstance | null>, size: CardSize): Promise<string> {
   if (!ref.current || size.width <= 0) throw new Error('The card is not ready yet')
   const scale = CARD_EXPORT_WIDTH / size.width
   return captureRef(ref, {

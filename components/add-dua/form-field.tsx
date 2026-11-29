@@ -3,7 +3,7 @@ import { useArabicFont } from '@/hooks/use-arabic-font'
 import { useT } from '@/hooks/use-t'
 import tw from '@/lib/tailwind'
 import type { ReactNode, Ref } from 'react'
-import { Text, TextInput, View, type TextInputProps } from 'react-native'
+import { Text, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native'
 
 /**
  * A label above a form control, with the space below that every field of the add-dua form has. `autofilled` adds an
@@ -42,7 +42,7 @@ interface FormInputProps extends TextInputProps {
   /** Arabic text: right to left, in the Arabic font chosen in Settings. */
   arabic?: boolean
   /** To focus the box from code. */
-  inputRef?: Ref<TextInput>
+  inputRef?: Ref<TextInputInstance>
 }
 
 /** A text box in the look of the add-dua form. */

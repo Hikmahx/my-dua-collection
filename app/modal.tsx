@@ -43,6 +43,7 @@ import {
   ScrollView,
   Text,
   TextInput,
+  type TextInputInstance,
   View,
 } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
@@ -89,7 +90,7 @@ export default function AddDuaModal() {
   const [autofilled, setAutofilled] = useState<ReadonlySet<AutofillField>>(new Set())
   // The source and reference that came from the image or the AI stay locked until the user confirms a change
   const [sourceLocked, setSourceLocked] = useState(false)
-  const referenceInput = useRef<TextInput>(null)
+  const referenceInput = useRef<TextInputInstance>(null)
   // What was asked on the AI screen (kept so "Back" from the filled-in form finds it again)
   const [aiPrompt, setAiPrompt] = useState('')
   const [selectedMethod, setSelectedMethod] = useState<

@@ -1,6 +1,7 @@
 import { useT } from '@/hooks/use-t'
 import { Tabs } from 'expo-router'
 import React from 'react'
+import type { ColorValue } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { HapticTab } from '@/components/haptic-tab'
@@ -13,6 +14,9 @@ import ExploreIcon from '@/components/icons/explore-icon'
 import FavoriteIcon from '@/components/icons/favorite-icon'
 import SettingsIcon from '@/components/icons/settings-icon'
 import TasbihIcon from '@/components/icons/tasbih-icon'
+
+/** Tab bar colors come from the theme as plain strings; the strict React Native types also allow null. */
+const asString = (color: ColorValue | undefined) => (typeof color === 'string' ? color : undefined)
 
 export default function TabLayout() {
   const colorScheme = useColorScheme()
@@ -48,7 +52,7 @@ export default function TabLayout() {
             <MaterialCommunityIcons
               name={focused ? 'home' : 'home-outline'}
               size={size ?? 28}
-              color={color}
+              color={asString(color)}
             />
           ),
         }}
@@ -60,7 +64,7 @@ export default function TabLayout() {
           title: t('tabs.explore'),
           tabBarHideOnKeyboard: true, // the Ask DuaAI chat has a text box at the bottom
           tabBarIcon: ({ focused, color, size }) => (
-            <ExploreIcon color={color} size={size ?? 20} />
+            <ExploreIcon color={asString(color)} size={size ?? 20} />
           ),
         }}
       />
@@ -70,7 +74,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.tasbih'),
           tabBarIcon: ({ focused, color, size }) => (
-            <TasbihIcon color={color} size={size ?? 20} />
+            <TasbihIcon color={asString(color)} size={size ?? 20} />
           ),
         }}
       />
@@ -80,7 +84,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.favorites'),
           tabBarIcon: ({ focused, color, size }) => (
-            <FavoriteIcon color={color} size={size ?? 20} filled={focused} />
+            <FavoriteIcon color={asString(color)} size={size ?? 20} filled={focused} />
           ),
         }}
       />
@@ -90,7 +94,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.settings'),
           tabBarIcon: ({ focused, color, size }) => (
-            <SettingsIcon color={color} size={size ?? 20} />
+            <SettingsIcon color={asString(color)} size={size ?? 20} />
           ),
         }}
       />

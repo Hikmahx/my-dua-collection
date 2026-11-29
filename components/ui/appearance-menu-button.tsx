@@ -8,7 +8,7 @@ import { setTheme } from '@/redux/reducers/settingsSlice'
 import type { RootState } from '@/redux/store'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useCallback, useRef, useState } from 'react'
-import { Pressable, View } from 'react-native'
+import { Pressable, View, type ViewInstance } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
 
 interface AppearanceMenuButtonProps {
@@ -34,7 +34,7 @@ export function AppearanceMenuButton({
   const t = useT()
   const theme = useSelector((state: RootState) => state.settings.theme)
 
-  const buttonRef = useRef<View>(null)
+  const buttonRef = useRef<ViewInstance>(null)
   const [anchor, setAnchor] = useState<FilterMenuAnchor | null>(null)
   const [open, setOpen] = useState(false)
 

@@ -24,8 +24,8 @@ import {
   type ProfileDraft,
 } from '@/lib/profile-utils'
 import tw from '@/lib/tailwind'
-import { useNavigation, useRouter } from 'expo-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { usePreventRemove, useRouter } from 'expo-router'
+import { useMemo, useRef, useState } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -45,7 +45,6 @@ export default function ProfileScreen() {
 function ProfileEditor({ profile }: { profile: Profile }) {
   const c = useSettingsColors()
   const router = useRouter()
-  const navigation = useNavigation()
   const insets = useSafeAreaInsets()
   const actions = useUserActions()
   const t = useT()
@@ -60,18 +59,12 @@ function ProfileEditor({ profile }: { profile: Profile }) {
   const change = (patch: Partial<ProfileDraft>) => setDraft((current) => ({ ...current, ...patch }))
 
   // Leaving with unsaved changes (back arrow, swipe or the Android back button) asks first
-  const pendingLeave = useRef<Parameters<typeof navigation.dispatch>[0] | null>(null)
-  const allowLeave = useRef(false)
-  useEffect(
-    () =>
-      navigation.addListener('beforeRemove', (event) => {
-        if (allowLeave.current || !changed) return
-        event.preventDefault()
-        pendingLeave.current = event.data.action
-        setConfirm('discard')
-      }),
-    [navigation, changed],
-  )
+  const [leaving, setLeaving] = useState(false)
+  const continueLeaving = useRef<(() => void) | null>(null)
+  const disablePrevention = usePreventRemove(changed && !leaving, ({ repeat }) => {
+    continueLeaving.current = repeat
+    setConfirm('discard')
+  })
 
   const save = () => {
     if (!changed || hasErrors(errors)) return
@@ -81,15 +74,19 @@ function ProfileEditor({ profile }: { profile: Profile }) {
       email: emailEditable ? draft.email.trim() : undefined,
       avatar: draft.avatar,
     })
-    allowLeave.current = true
+    setLeaving(true)
+    disablePrevention()
     router.back()
   }
 
   const discard = () => {
-    allowLeave.current = true
+    setLeaving(true)
     setConfirm(null)
-    if (pendingLeave.current) navigation.dispatch(pendingLeave.current)
-    else router.back()
+    if (continueLeaving.current) continueLeaving.current()
+    else {
+      disablePrevention()
+      router.back()
+    }
   }
 
   return (
