@@ -18,6 +18,8 @@ interface SharePickerStepProps {
   /** False when sending to kindred needs a sign-in the user has not done (REQUIRE_SIGN_IN_TO_SHARE). */
   canSendToKindred: boolean
   onOpenCard: () => void
+  /** The Sign in button of the signed-out message (only shown when REQUIRE_SIGN_IN_TO_SHARE is on). */
+  onSignIn: () => void
   /** Called right after a share is sent, so the sheet closes at once. */
   onSent: () => void
 }
@@ -27,7 +29,7 @@ interface SharePickerStepProps {
  * fixed at the top, your kindred (or groups) scrolling in the middle, and fixed at the bottom either
  * the row of apps and actions (scrolls sideways) or, once someone is picked, the Send button.
  */
-export function SharePickerStep({ picker, card, canSendToKindred, onOpenCard, onSent }: SharePickerStepProps) {
+export function SharePickerStep({ picker, card, canSendToKindred, onOpenCard, onSignIn, onSent }: SharePickerStepProps) {
   const c = useShareColors()
   const t = useT()
   const inCodeMode = picker.mode === 'code'
@@ -84,6 +86,7 @@ export function SharePickerStep({ picker, card, canSendToKindred, onOpenCard, on
         {!canSendToKindred ? (
           <View style={tw`px-[28px] pt-[28px] items-center`}>
             <Text style={[tw`font-nunito text-[14px] leading-[20px] text-center`, { color: c.muted }]}>{t('share.signInRequired')}</Text>
+            <GoldButton label={t('personal.signIn')} onPress={onSignIn} style={tw`self-stretch mt-[18px]`} />
           </View>
         ) : inCodeMode ? (
           <CodeFlow picker={picker} />

@@ -43,7 +43,7 @@ function OrnamentDivider({ color, u }: { color: string; u: (size: number) => num
 }
 
 /**
- * The picture a dua is shared as: title, the Arabic, transliteration and translation, the source,
+ * The picture a dua is shared as (a collection's picture lists its duas instead of the Arabic): title, the Arabic, transliteration and translation, the source,
  * and the app's watermark at the bottom. It is at least 4:5 and grows taller for a long dua (whose
  * text is also set a little smaller). The same component draws the preview and the saved picture.
  */
@@ -99,9 +99,27 @@ export function ShareCard({ content, theme, width, radius = 0, viewRef, onSize }
         </View>
 
         <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: u(22) }}>
-          <ArabicText size={u(28) * scale} color={theme.arabic} style={{ textAlign: 'center' }}>
-            {content.arabic}
-          </ArabicText>
+          {content.items?.length ? (
+            // a collection: the titles of its duas
+            <View style={{ alignSelf: 'stretch' }}>
+              {content.items.map((item, index) => (
+                <Text
+                  key={index}
+                  numberOfLines={1}
+                  style={[
+                    tw`font-nunito-semibold text-center`,
+                    { color: theme.translation, fontSize: u(15), lineHeight: u(15) * 1.75 },
+                  ]}
+                >
+                  {item}
+                </Text>
+              ))}
+            </View>
+          ) : (
+            <ArabicText size={u(28) * scale} color={theme.arabic} style={{ textAlign: 'center' }}>
+              {content.arabic}
+            </ArabicText>
+          )}
 
           {content.transliteration ? (
             <Text
