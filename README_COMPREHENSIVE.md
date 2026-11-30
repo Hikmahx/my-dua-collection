@@ -769,7 +769,9 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 | Search field | Filters your kindred by name or email. In "Add by code" it takes the user code instead. |
 | Groups icon (right of the search) | Switches the middle between **kindred** and **groups**. Tapping a group picks it (a tick) and so everyone in it; tap again to let them go. A group is picked by itself: picking Friends does not mark Classmates, even when someone is in both. Tapping a person in the kindred view takes them out of a picked group, or adds them on their own. |
 | Middle grid | Three columns, scrolls up and down. First cell is **Add by code**; below it your kindred A-Z (people found by code and not saved show with "One-off"). Tap to pick. |
-| Bottom row | Scrolls sideways: **WhatsApp, Instagram, Facebook, X, Telegram, Messenger**, **Save image**, **Copy text**, **Card** and **More**. Once someone is picked, the row is replaced by **Send to 1 group**, **Send to 3 people** or **Send to 2 groups and 1 person**. |
+| Bottom row | Scrolls sideways: **Save image**, **Copy text**, **Card**, then **WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Once someone is picked, the row is replaced by **Send to 1 group**, **Send to 3 people** or **Send to 2 groups and 1 person**. |
+
+**Who can be sent to kindred.** Only what the user made (or received and kept): a dua that is not built in (`canShareDuaWithKindred`) and a collection the user made (`isEditableCollection`). A built-in dua and a pre-made collection are in every copy of the app, so their sheet has no search, groups, kindred or message: it is just the bottom row, so they can still be shared as a picture, as text and to the apps (the collection PDF export is unchanged).
 
 **Share Options** (the bottom row)
 

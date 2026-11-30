@@ -1,4 +1,5 @@
 import { ShareSheet } from '@/components/share/share-sheet'
+import { canShareDuaWithKindred } from '@/lib/shares'
 import type { CardSource } from '@/hooks/use-share-card'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import { useMemo } from 'react'
@@ -19,6 +20,7 @@ export function ShareDuaSheet({ visible, dua, onClose }: ShareDuaSheetProps) {
       onClose={onClose}
       source={source}
       target={{ type: 'dua', id: dua.id }}
+      kindredAllowed={canShareDuaWithKindred(dua)}
       available={{
         showTransliteration: !!dua.transliteration?.trim(),
         showTranslation: Object.values(dua.translations).some((text) => text.trim().length > 0),

@@ -95,6 +95,7 @@ export default function CollectionScreen() {
         visible={shareOpen}
         collectionId={id}
         collectionName={getName(id)}
+        kindredAllowed={editable}
         duas={duas}
         onClose={() => setShareOpen(false)}
       />

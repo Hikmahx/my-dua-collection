@@ -24,15 +24,18 @@ interface ShareActionsRowProps {
 }
 
 /**
- * The row at the bottom of the share sheet that scrolls sideways: the apps the card picture can go to
- * (WhatsApp, Instagram, Facebook, X, Telegram, Messenger), then Save image, Copy text, Card (the
- * editor) and More (the system share sheet, which lists every other app).
+ * The row at the bottom of the share sheet that scrolls sideways: Save image, Copy text and Card (the
+ * editor) first, then the apps the card picture can go to (WhatsApp, Instagram, Facebook, X, Telegram,
+ * Messenger), then More (the system share sheet, which lists every other app).
  */
 export function ShareActionsRow({ card, onOpenCard }: ShareActionsRowProps) {
   const c = useShareColors()
   const t = useT()
 
   const tiles: ActionTile[] = [
+    { id: 'save', label: t('share.action.save'), icon: 'download-outline', onPress: card.saveImage },
+    { id: 'copy', label: t('share.action.copy'), icon: 'copy-outline', onPress: card.copyText },
+    { id: 'card', label: t('share.action.card'), icon: 'color-palette-outline', onPress: onOpenCard },
     ...SOCIAL_TARGETS.map((target) => ({
       id: target.id,
       label: target.label,
@@ -40,9 +43,6 @@ export function ShareActionsRow({ card, onOpenCard }: ShareActionsRowProps) {
       color: target.color,
       onPress: () => card.shareToApp(target),
     })),
-    { id: 'save', label: t('share.action.save'), icon: 'download-outline', onPress: card.saveImage },
-    { id: 'copy', label: t('share.action.copy'), icon: 'copy-outline', onPress: card.copyText },
-    { id: 'card', label: t('share.action.card'), icon: 'color-palette-outline', onPress: onOpenCard },
     { id: 'more', label: t('share.action.more'), icon: 'ellipsis-horizontal', onPress: card.shareWithSystemSheet },
   ]
 

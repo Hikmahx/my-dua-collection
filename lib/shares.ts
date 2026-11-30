@@ -98,3 +98,10 @@ export const buildReceivedDua = (dua: Dua, senderId: string): Dua => ({
   ...buildSharedDuaCopy(dua, senderId, createDuaId()),
   isFavorite: false,
 })
+
+/**
+ * Only duas the user made (or received and kept) can be sent to kindred. A built-in dua is in every copy of the
+ * app already, so sending it would add nothing. It can still be shared outside the app (picture, text, socials).
+ * For a collection the same rule is `isEditableCollection`: pre-made collections cannot be sent to kindred.
+ */
+export const canShareDuaWithKindred = (dua: Dua): boolean => dua.origin !== 'builtin'

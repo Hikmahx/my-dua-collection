@@ -156,7 +156,7 @@ Users can currently:
 
 ### Share
 
-- The share icon on a dua opens a sheet like Instagram's: search with a **groups** icon at the top, your kindred in a scrolling grid, and a row at the bottom that scrolls sideways with **WhatsApp, Instagram, Facebook, X, Telegram, Messenger, Save image, Copy text, Card** and **More**.
+- The share icon on a dua opens a sheet like Instagram's: search with a **groups** icon at the top, your kindred in a scrolling grid, and a row at the bottom that scrolls sideways with **Save image, Copy text, Card, WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Only duas and collections you made can be sent to kindred: for a built-in dua or a pre-made collection the sheet is just the row (picture, text and apps), with no kindred part.
 - Pick people (or a whole group) and tap **Send**: each gets a pending share. Not in your list yet? **Add by code**: type their user code (`bg 7k3m` works), confirm who it is, and choose **Save as kindred?** (Yes keeps them, No is a one-off share).
 - The **card** is a picture at least 4:5, in three styles (Emerald, Night, Cream), with the Arabic in your chosen font, the app's watermark, and switches for transliteration, translation and source. The **Card** button shows a preview.
 - A whole **collection** can be shared too: **Share collection** in the menu of the Collection screen opens the same sheet, and its card lists the duas in it.

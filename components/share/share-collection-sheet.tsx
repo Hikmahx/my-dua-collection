@@ -9,6 +9,8 @@ interface ShareCollectionSheetProps {
   collectionName: string
   /** The duas of the collection, as the Collection screen lists them. */
   duas: Dua[]
+  /** Only collections the user made can be sent to kindred (`isEditableCollection`). */
+  kindredAllowed: boolean
   onClose: () => void
 }
 
@@ -16,7 +18,7 @@ interface ShareCollectionSheetProps {
  * The Share sheet of the Collection screen: the same sheet as a dua's, sending the whole collection to kindred
  * (each gets a pending share) or sharing its card, which lists the duas in it.
  */
-export function ShareCollectionSheet({ visible, collectionId, collectionName, duas, onClose }: ShareCollectionSheetProps) {
+export function ShareCollectionSheet({ visible, collectionId, collectionName, duas, kindredAllowed, onClose }: ShareCollectionSheetProps) {
   const source = useMemo<CardSource>(() => ({ kind: 'collection', name: collectionName, duas }), [collectionName, duas])
 
   return (
@@ -25,6 +27,7 @@ export function ShareCollectionSheet({ visible, collectionId, collectionName, du
       onClose={onClose}
       source={source}
       target={{ type: 'collection', id: collectionId }}
+      kindredAllowed={kindredAllowed}
       available={{ showTransliteration: false, showTranslation: false, showReference: false }}
     />
   )
