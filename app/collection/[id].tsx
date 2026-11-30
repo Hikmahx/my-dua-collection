@@ -1,6 +1,8 @@
 import { useT } from '@/hooks/use-t'
 import { DuaListScreen } from '@/components/dua-list/dua-list-screen'
 import { ExportCollectionModal } from '@/components/export/export-collection-modal'
+import { ShareCollectionSheet } from '@/components/share/share-collection-sheet'
+import { AFTER_MODAL_CLOSE_MS } from '@/constants/ui'
 import { useCollections } from '@/hooks/use-collections'
 import {
   getDuasInCollection,
@@ -26,9 +28,11 @@ export default function CollectionScreen() {
   )
   const editable = isEditableCollection(find(id))
   const [exportOpen, setExportOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
 
-  // Add opens the "Choose how you'd like to add your dua" sheet Edit is only for collections the user made
-  const menuActions: FilterMenuOption[] = editable
+  // Add opens the "Choose how you'd like to add your dua" sheet Edit is only for collections the user made.
+  // Share works for every collection that has a duas (pre-made or the user's own); its sheet opens once the dropdown has closed.
+  const ownActions: FilterMenuOption[] = editable
     ? [
         {
           id: 'add',
@@ -46,6 +50,18 @@ export default function CollectionScreen() {
         },
       ]
     : []
+  const shareAction: FilterMenuOption[] =
+    duas.length > 0
+      ? [
+          {
+            id: 'share',
+            label: t('collection.share'),
+            icon: 'share-variant-outline',
+            onSelect: () => setTimeout(() => setShareOpen(true), AFTER_MODAL_CLOSE_MS),
+          },
+        ]
+      : []
+  const menuActions = [...ownActions, ...shareAction]
 
   // Export sits under Appearance and works for every collection, pre-made or the user's own. The dialog opens once
   // the dropdown has finished closing (two native modals cannot overlap on iOS).
@@ -74,6 +90,13 @@ export default function CollectionScreen() {
         emptyMessage={t('collection.empty')}
         menuActions={menuActions}
         footerSections={footerSections}
+      />
+      <ShareCollectionSheet
+        visible={shareOpen}
+        collectionId={id}
+        collectionName={getName(id)}
+        duas={duas}
+        onClose={() => setShareOpen(false)}
       />
       <ExportCollectionModal
         visible={exportOpen}

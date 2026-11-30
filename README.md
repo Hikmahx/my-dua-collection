@@ -48,6 +48,7 @@ Users can currently:
 - See the favorite duas together with the collections each one belongs to.
 - Add a dua by hand (title, Arabic, translation, collections, and an optional source and reference) and keep it on the device.
 - Share a dua: send it to your **kindred** (the people you share with, in groups like Family, Friends, Mosque and Classmates) or to someone by their user code, or turn it into a beautiful card (Arabic, transliteration, translation, source and the app's watermark) to save as an image, copy as text, or send to WhatsApp, Instagram, Facebook, X, Telegram, Messenger and more.
+- Receive shares: the **Shared with you** inbox (in **Settings > Sharing**) lists the duas and collections sent to you, with **Accept** and **Decline**. Accepting copies the item into your library after a duplicate check. Manage your **kindred** (change groups, remove, add by code) and see what you **sent** and how it was answered.
 - Reminders: a daily dua at the time you choose and special reminders for Ramadan (the countdown, "Ramadan Mubarak" and the last ten nights), Eid, Dhul Hijjah, Arafah, Ashura, the Islamic new year, Mawlid and Isra and Mi'raj, with a notification centre that keeps what was sent.
 - Count dhikr with the Tasbih: a progress ring, targets of 33, 100 or any custom number, sound and vibration feedback, and a shake when the target is reached.
 - Read the full dua being counted and switch to another one, from 10 presets or a search across every dua.
@@ -158,8 +159,19 @@ Users can currently:
 - The share icon on a dua opens a sheet like Instagram's: search with a **groups** icon at the top, your kindred in a scrolling grid, and a row at the bottom that scrolls sideways with **WhatsApp, Instagram, Facebook, X, Telegram, Messenger, Save image, Copy text, Card** and **More**.
 - Pick people (or a whole group) and tap **Send**: each gets a pending share. Not in your list yet? **Add by code**: type their user code (`bg 7k3m` works), confirm who it is, and choose **Save as kindred?** (Yes keeps them, No is a one-off share).
 - The **card** is a picture at least 4:5, in three styles (Emerald, Night, Cream), with the Arabic in your chosen font, the app's watermark, and switches for transliteration, translation and source. The **Card** button shows a preview.
-- Everything uses dummy people from `data/` until the backend exists. Receiving a share (accept or decline) is the next piece.
+- A whole **collection** can be shared too: **Share collection** in the menu of the Collection screen opens the same sheet, and its card lists the duas in it.
+- Everything uses dummy people from `data/` until the backend exists.
 - Needs a development build for the direct share to each app and for saving to photos on Android; in Expo Go the apps open the system share sheet instead. See [Share Features](README_COMPREHENSIVE.md#share-features).
+
+---
+
+### Receive shares and kindred
+
+- **Shared with you** opens from **Settings > Sharing** (right after Notifications; its subtitle says how many are waiting).
+- Each pending share shows who sent it, a preview and **Accept** / **Decline**. Decline changes nothing in your library. Accepting a **dua** asks for a collection (one of yours, or a new one) and checks whether that collection already holds a dua with the same source and reference (choose another collection, or add it anyway). Accepting a **collection** checks its name; on a duplicate you pick another name (`Morning (2)` is suggested) and keep both.
+- **Manage kindred** (Settings > Sharing, or the people icon in the inbox): your kindred A to Z with their groups. Tap one to change their groups or remove them; the **+** adds someone by their user code.
+- **Sent shares** lists what you sent, grouped as Pending, Accepted and Declined.
+- Everything reads and writes the `kindred` slice (saved on the device), so it works with the dummy data in `data/`. Try it as the sample user: two shares are waiting (the collection `Dhikr` from Maryam, and the dua `Upon Waking` from Omar). See [Receiving shares](README_COMPREHENSIVE.md#receiving-shares-and-managing-kindred).
 
 ---
 
@@ -200,7 +212,7 @@ Users can currently:
 - **Icons** — SVG files are the source of truth, and the React Native components are generated from them with a script, so the same icons work as collection covers, Explore topics and a future icon picker.
 - **Arabic text** — one `ArabicText` component, because Amiri's diacritics are clipped unless the line height is generous.
 - **Splash** — a plain native splash, then an animated splash drawn from an SVG imported as a component.
-- **Sharing** — one sheet (`components/share/`) with the state in two hooks (`useSharePicker`, `useShareCard`). The card is drawn once off screen at a fixed width and photographed with `react-native-view-shot`; kindred and shares are a Redux slice (`kindred`, saved on the device) that every change goes through `useKindredActions`, so the backend replaces it in one place.
+- **Sharing** — one sheet for a dua and for a collection (`components/share/share-sheet.tsx`) with the state in two hooks (`useSharePicker`, `useShareCard`). The screens that receive shares and manage kindred are in `app/` (`shared-with-you`, `kindred`, `sent-shares`) with their parts in `components/shares/`, and the rules for them in `lib/shares.ts`. The card is drawn once off screen at a fixed width and photographed with `react-native-view-shot`; kindred and shares are a Redux slice (`kindred`, saved on the device) that every change goes through `useKindredActions`, so the backend replaces it in one place.
 - **Reminders** — local notifications from `expo-notifications`. `lib/reminders/build-reminders.ts` (pure, tested) works out what to send, `useReminderScheduling` schedules it in a rolling window and again whenever the app opens or a setting changes, `NotificationPermissionProvider` asks for permission with an explanation first, and the `notifications` slice keeps the notification centre on the device.
 - **Islamic calendar** — `lib/islamic-season.ts` works out Ramadan, Dhul Hijjah, Eid, other special days (Islamic new year, Ashura, Mawlid, Isra and Mi'raj), the last 10 nights of Ramadan and the days until the next season from the phone's Umm al-Qura calendar (no API), with a ±1 day adjustment in Settings for communities that follow their own moon sighting. Screens and reminders read it through `useIslamicSeason()`.
 - **Toasts** — `useToast()` shows the phone's own toast on Android and an in-app banner on iOS (`ToastProvider` in the root layout; every Modal holds a `ToastHost` because a native Modal covers the rest of the app). Alerts stay for confirmations and errors.
@@ -268,7 +280,7 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [x] PDF export of a collection (still to check on a real iOS and Android device, see [PDF export](README_COMPREHENSIVE.md#pdf-export)) -->
 <!-- - [x] Share cards and the share sheet (kindred, groups, Add by code, apps, save image, copy text); still to check on real devices -->
 <!-- - [x] Toasts (success messages for add dua, collections, PDF export and the share sheet); still to check on real devices -->
-- [ ] Receive shares (pending shares, accept or decline) and manage kindred
+<!-- - [x] Receive shares (pending shares, accept or decline), manage kindred, sent shares and sharing a whole collection; still to check on real devices -->
 - [ ] Backend and cloud sync
 
 The full list is in [README_COMPREHENSIVE.md](README_COMPREHENSIVE.md#to-do).

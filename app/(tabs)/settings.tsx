@@ -6,6 +6,7 @@ import { HijriSettings } from '@/components/settings/sections/hijri-settings'
 import { LanguageSettings } from '@/components/settings/sections/language-settings'
 import { NotificationSettings } from '@/components/settings/sections/notification-settings'
 import { PersonalSettings } from '@/components/settings/sections/personal-settings'
+import { SharingSettings } from '@/components/settings/sections/sharing-settings'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { APP_NAME } from '@/constants/settings-config'
 import { useProfile } from '@/hooks/use-profile'
@@ -50,6 +51,7 @@ export default function SettingsScreen() {
         <View style={tw`pt-6`}>
           <PersonalSettings />
           <NotificationSettings />
+          <SharingSettings />
           <AppearanceSettings />
           <LanguageSettings />
           <HijriSettings />

@@ -142,7 +142,7 @@ In the mock data, `targetId` points to built-in duas and collections, because th
   - A shared collection gets a new `id`, `isUserCreated: true` and `sharedBy`, and its duas are copied with it.
   - If the item was itself shared to the sender, `sharedBy` is the person who sent it on (the direct sender).
   - A copy is its own item: later edits by either person do not reach the other.
-- **Duplicate checks, on accept** (in code in `lib/share-rules.ts`; no screen uses them yet):
+- **Duplicate checks, on accept** (in code in `lib/share-rules.ts`; the Shared with you screen uses them):
   - A **collection** is a duplicate if the recipient already has one with the same name. The comparison ignores case and extra spaces.
   - A **dua** is a duplicate if the recipient's chosen collection already holds a dua with the same `source` and the same `reference`.
 
@@ -163,9 +163,16 @@ Example of a copy (not in `dua.json`):
 }
 ```
 
+### What the app does on a duplicate (decided in the UI)
+
+- **Collection:** the user is asked for another name (a free one like `Morning (2)` is suggested) and both collections are kept. Cancelling adds nothing and the share stays `pending`. Pre-made collections count as existing names.
+- **Dua:** the user can choose another collection or add it anyway.
+- Declining never changes the library. Accepting sets `status: "accepted"` and `respondedAt` only once the copy is in the library.
+- A collection copy lists built-in duas by id and copies the others (new id, `origin: "shared"`, `sharedBy` the direct sender); see `buildReceivedCollection` in `lib/shares.ts`.
+
 ### Still to decide
 
-- What happens on a duplicate: for a collection (merge into the existing one, skip, or keep both) and for a dua (skip it, or pick another collection). The checks above only find duplicates.
+- Whether a duplicate collection should offer to merge into the existing one. Today it only offers to keep both under a new name.
 - Duas without `source` and `reference` cannot be matched by the dua check. A fallback would be to compare the Arabic text.
 - A pre-made collection lists its duas through the duas' `collection`, but a collection the user made lists its own `duaIds`, so it can hold built-in duas too. When a shared collection is copied, its `duaIds` must point at duas the recipient has: a built-in dua is the same on every device, but an added dua has to be copied with the collection.
 

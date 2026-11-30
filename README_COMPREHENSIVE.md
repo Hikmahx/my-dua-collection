@@ -38,6 +38,7 @@ A comprehensive Islamic dua management application designed to help Muslims orga
   - [Month Mode](#month-mode)
   - [Toasts](#toasts)
   - [Share Features](#share-features)
+    - [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred)
 - [Technical Stack](#technical-stack)
   - [Built with](#built-with)
   - [Planned integrations](#planned-integrations)
@@ -102,7 +103,7 @@ Users should be able to:
   - Generate beautiful dua cards with Arabic text, translation, transliteration, and app watermark. Done: see [Share Features](#share-features)
   - Share to social media and messaging apps (WhatsApp, Instagram, Facebook, X, Telegram, Messenger, and any other app through the system share sheet)
   - Save the card as an image or copy the text
-  - Share with your **kindred** (people you share duas with, in groups such as Family, Friends, Mosque and Classmates), or with someone by their user code
+  - Share with your **kindred** (people you share duas with, in groups such as Family, Friends, Mosque and Classmates), or with someone by their user code. Done, including receiving (accept or decline), Manage kindred, Sent shares and sharing a whole collection: see [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred)
   - Print entire collections (from the share sheet that opens after a PDF export)
   - Download collections in PDF format with source and background for each dua (with customizable options). Done: see [PDF export](#pdf-export)
 
@@ -811,15 +812,37 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 #### Flow: shares
 
 - **Sending.** The sender opens a dua and taps Share. They pick kindred in the grid, a group, or someone by code. Each person gets one share with `status: "pending"` (`buildShares` in `lib/kindred.ts`; someone who already has the same item waiting from the sender is skipped, and the sheet says so).
-- **Receiving.** The recipient sees pending shares and can accept or decline. A declined share changes nothing. **No screen for this yet:** it is the next piece of work (see the to do list).
-- **On accept** (the rules are in code in `lib/share-rules.ts`):
+- **Receiving.** The recipient sees pending shares in **Shared with you** and can accept or decline. A declined share changes nothing. See [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred).
+- **On accept** (the rules are in code in `lib/share-rules.ts`, used by the inbox screen):
   - Collection: its name is compared with the recipient's collections, ignoring case and extra spaces (`hasDuplicateCollection`).
   - Dua: the recipient picks a collection, and the app checks whether it already holds a dua with the same `source` and `reference` (`findDuplicateDua`).
   - If there's no duplicate, the item is copied into their library as if they made it: the copy gets a new id and `sharedBy` set to the sender; a dua copy also gets `origin: "shared"`; a collection copy gets `isUserCreated: true`, and its duas come with it (`buildSharedDuaCopy`, `buildSharedCollectionCopy`).
   - The share becomes `accepted` and gets a `respondedAt` date (`respondToShare`).
 - **After.** The copy is the recipient's own. Edits by either person don't reach the other, and if it was shared onward, `sharedBy` is the person who sent it on.
 
-**Files.** `components/share/` has the sheet (`share-dua-sheet.tsx`, with the two screens `share-picker-step.tsx` and `share-card-step.tsx`), the grid, the Add by code steps (`code-flow.tsx`), the bottom row (`share-actions-row.tsx`) and the card (`share-card.tsx`, `share-card-background.tsx`). The state is in two hooks: `useSharePicker` (who is picked, the code flow) and `useShareCard` (the card and its actions). Every change to kindred and shares goes through `useKindredActions` (like `useUserActions`), so a backend replaces it in one place. The `kindred` Redux slice holds the `kindred` and `shares` tables and is saved as `kindred:v1`. `lib/kindred.ts` has the pure rules (they are tested), `lib/share/` has taking the picture, saving, the apps and the shared text, and `constants/share-config.ts` / `share-theme.ts` the settings and colors.
+**Files.** `components/share/` has the sheet (`share-sheet.tsx`, used by `share-dua-sheet.tsx` and `share-collection-sheet.tsx`, with the two screens `share-picker-step.tsx` and `share-card-step.tsx`), the grid, the Add by code steps (`code-flow.tsx`), the bottom row (`share-actions-row.tsx`) and the card (`share-card.tsx`, `share-card-background.tsx`). The state is in two hooks: `useSharePicker` (who is picked, the code flow) and `useShareCard` (the card and its actions). Every change to kindred and shares goes through `useKindredActions` (like `useUserActions`), so a backend replaces it in one place. The `kindred` Redux slice holds the `kindred` and `shares` tables and is saved as `kindred:v1`. `lib/kindred.ts` has the pure rules (they are tested), `lib/share/` has taking the picture, saving, the apps and the shared text, and `constants/share-config.ts` / `share-theme.ts` the settings and colors.
+
+#### Receiving shares and managing kindred
+
+Three screens, all reading and writing the `kindred` slice (so they work with the dummy data and survive a restart):
+
+| Screen | Route | What it does |
+|---|---|---|
+| Shared with you | `app/shared-with-you.tsx` | The pending shares for the user, newest first. Each card has the sender (avatar, name and last initial), what was sent (a dua shows title, Arabic, translation and source; a collection shows its icon, name and size), and **Accept** / **Decline**. A share whose item can no longer be found can only be declined. |
+| Manage kindred | `app/kindred.tsx` | The kindred A to Z with their groups. Tapping one opens a sheet to change groups (saved with **Save**) or **Remove from kindred**. The **+** opens **Add by code** (same lookup and 10-a-minute limit as the share sheet, then groups, then **Save as kindred**; someone already kindred is not added twice). Removing a kindred does not touch shares. |
+| Sent shares | `app/sent-shares.tsx` | Everything the user sent, in sections Pending, Accepted and Declined, with who and when. |
+
+**Where they open from.** **Settings > Sharing** (all three, right after Notifications; the inbox row's subtitle counts the pending shares, `usePendingShareCount`), and icons in the inbox header for Manage kindred and Sent shares. If `REQUIRE_SIGN_IN_TO_SHARE` is `true` and nobody is signed in, the three screens (and the share sheet) show a message with a **Sign in** button instead.
+
+**Accepting a dua.** The sheet lists the user's collections (pre-made ones are read only, so they are not listed) and **New collection**. After a collection is chosen the duplicate check runs (`findDuplicateDua`: same `source` and `reference` already in that collection). On a duplicate the user can **Choose another** or **Add anyway**. The copy has a new id, `origin: "shared"` and `sharedBy` set to the sender, goes into the chosen collection in one step (`createDuaInCollections`), and the share becomes `accepted`.
+
+**Accepting a collection.** The name check (`hasDuplicateCollection`) includes the pre-made collections. With a free name the collection is added at once. On a duplicate a dialog asks for another name, starting from a free suggestion (`Morning (2)`, from `suggestCollectionName`), so both are kept; **Cancel** adds nothing and the share stays pending. The copy has a new id, `isUserCreated: true` and `sharedBy`. Its duas come with it: a built-in dua is the same on every device, so the collection just lists its id; any other dua is copied (new id, `origin: "shared"`, `sharedBy`). This is `buildReceivedCollection` in `lib/shares.ts` and the `receiveSharedCollection` thunk.
+
+**Sharing a collection.** **Share collection** in the menu of the Collection screen opens the same sheet as a dua (`ShareCollectionSheet`). Sending creates one pending share per person with `type: "collection"`. The card lists the duas (up to 8, then "+N more") instead of an Arabic text, and Copy text gives the name with a numbered list.
+
+**Files.** Screens: `app/shared-with-you.tsx`, `app/kindred.tsx`, `app/sent-shares.tsx`. Parts: `components/shares/` (`share-request-card`, `shared-item-preview`, `accept-dua-sheet`, `kindred-row`, `edit-kindred-sheet`, `add-kindred-sheet`, `sent-share-row`, `sign-in-notice`) and `components/settings/sections/sharing-settings.tsx`. Hooks: `useShareInbox` / `usePendingShareCount` (what is waiting, what was sent, and reading a share's item), `useAcceptCollection` (the collection accept flow), and `useKindredActions`, which now also has `updateKindredGroups`, `removeKindred` and `respondToShare`. Rules: `lib/shares.ts` (inbox, sent list, `resolveSharedItem`, the copies, the name suggestion) on top of `lib/share-rules.ts`. State: the `kindred` slice has `kindredGroupsUpdated` and `kindredRemoved`, and the collections slice has `collectionReceived`.
+
+**Trying it with the dummy data.** As the sample user (Ibrahim Yusuf) two shares are waiting: the collection `Dhikr` from Maryam (the name is taken by the pre-made `Dhikr`, so it shows the rename dialog) and the dua `Upon Waking` from Omar (to see the duplicate check, first save that dua in one of your own collections, then accept it into the same one). Sent shares has four: Pending (`Morning` to Fatima), Accepted (a dua to Maryam, `Morning` to Omar) and Declined (a dua to Bilal). While there is only dummy data, an item a share points to is looked up in `dua.json` and `collection.json` (`resolveSharedItem`); with the backend the share carries the sender's item.
 
 **Native modules.** The share sheet adds `react-native-view-shot` (takes the picture), `expo-media-library` (saves it), `react-native-share` (sends it straight to an app) and `expo-build-properties` (needed by react-native-share's config plugin). Their settings are in `app.json` (the photo permission texts, and the apps the share plugin may open). After pulling this change run `npm install` and rebuild a development build (`npx expo prebuild` then `npx expo run:android` / `run:ios`). In Expo Go the app still works, but the apps in the bottom row open the system share sheet instead, and on Android saving to photos is limited.
 

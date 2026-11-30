@@ -152,6 +152,9 @@ function AppShell() {
             <Stack.Screen name='profile' options={{ headerShown: false }} />
             <Stack.Screen name='notification-preferences' options={{ headerShown: false }} />
             <Stack.Screen name='notifications' options={{ headerShown: false }} />
+            <Stack.Screen name='shared-with-you' options={{ headerShown: false }} />
+            <Stack.Screen name='sent-shares' options={{ headerShown: false }} />
+            <Stack.Screen name='kindred' options={{ headerShown: false }} />
             <Stack.Screen
               name='modal'
               options={{
