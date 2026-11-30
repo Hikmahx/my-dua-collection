@@ -112,6 +112,12 @@ Users can currently:
 - Header with a back arrow, the collection name, a count such as "11 duas", a search icon and a filter icon.
 - One numbered row per dua with its title and source line.
 - **Export as PDF** (an **Export** section at the bottom of the same menu, under Appearance) opens a dialog where you choose what goes in the PDF: cover page, translation, transliteration, source, notes and "Times to recite", and whether every dua gets its own page. The PDF is made on the device (no backend), named after the collection in lowercase with hyphens (`quranic-duas.pdf`), and opened in the share sheet to save, send or print (Android also has **Save to device**, which saves into a folder you pick). On web it opens the browser's print dialog, where **Save as PDF** saves it. See [PDF export](README_COMPREHENSIVE.md#pdf-export).
+- **Edit collection** (in the same menu, only for collections you made; pre-made ones are read only) opens a bottom sheet with five choices:
+  - **Reorder duas**: shows a grip on every row; press and hold it, drag the row to a new place, then tap **Done**. Each move is saved right away.
+  - **Add duas**: opens the add-dua sheet, and the new dua goes into this collection.
+  - **Select duas**: tick the duas you want out of this collection, then tap **Remove N duas**. It asks "Are you sure?" first. The duas stay in the dua library and in your other collections. If you tick every dua, the collection is deleted too (a collection cannot be empty).
+  - **Rename collection**: change the name (it cannot be empty or already used).
+  - **Delete collection**: asks first, then deletes the collection and returns to Home. The duas stay in the dua library.
 - **Search** opens under the header and finds duas by title, transliteration, Arabic, translation, or surah and hadith name. It ignores Arabic diacritics, apostrophes and hyphens, so "ali imran" finds "Ali 'Imran".
 - **Filter** (the filter icon menu) has one section for what is found in this collection: Filter (with Surah and Hadith groups) when there are both, or just Surah or Hadith when there is only one. Pick one, and tap it again to clear it. The section has a maximum height and scrolls when the list is long. A gold dot shows a filter is on.
 

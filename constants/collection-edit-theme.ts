@@ -2,8 +2,8 @@ import { Colors } from '@/constants/theme'
 import { themeColors as p } from '@/constants/theme-colors'
 
 /**
- * Colors of the Edit collection screen and its delete dialog, sampled from the designs. The
- * header and body come from the shared screen colors.
+ * Colors of the Edit collection sheet, its dialogs (delete, remove, rename) and the select bar, sampled from the
+ * designs. The header and body come from the shared screen colors.
  */
 export const collectionEditTheme = {
   dark: {
@@ -33,6 +33,16 @@ export const collectionEditTheme = {
       keepText: '#F3F3F3',
     },
     icon: p.lightGrayishText,
+    sheet: {
+      background: '#083541',
+      handle: '#28515A',
+      divider: '#28515A',
+      title: '#F3F3F3',
+      text: '#F3F3F3',
+      muted: '#A2B5B8',
+      iconBg: '#164A53',
+      icon: '#D9BC76',
+    },
   },
   light: {
     header: Colors.light.headerSurface,
@@ -61,5 +71,15 @@ export const collectionEditTheme = {
       keepText: p.darkEmerald,
     },
     icon: p.darkText,
+    sheet: {
+      background: '#FFFFFF',
+      handle: '#DCE6E2',
+      divider: '#E4EBE8',
+      title: '#203E43',
+      text: '#202322',
+      muted: '#626C67',
+      iconBg: '#E7F1ED',
+      icon: p.darkEmerald,
+    },
   },
 } as const

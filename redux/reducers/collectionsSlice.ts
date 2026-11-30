@@ -56,19 +56,34 @@ const collectionsSlice = createSlice({
     setCollections(state, action: PayloadAction<UserCollection[]>) {
       state.items = action.payload
     },
+    /** Renames one of the user's collections (Edit collection > Rename collection). A blank name is ignored. */
+    renameCollection(state, action: PayloadAction<{ id: string; name: string }>) {
+      const collection = state.items.find((c) => c.id === action.payload.id)
+      const name = action.payload.name.trim()
+      if (!collection || !name) return
+      collection.name = name
+    },
     /**
-     * Saves the Edit collection screen: the new name and the duas that are left, in order. A
-     * collection left with no duas is deleted (it cannot exist without one).
+     * A new order for the duas of one of the user's collections (Edit collection > Reorder duas). `duaIds` is
+     * the whole list in its new order; an empty list is ignored (use `removeCollection` to delete).
      */
-    updateCollection(state, action: PayloadAction<{ id: string; name: string; duaIds: string[] }>) {
+    reorderCollection(state, action: PayloadAction<{ id: string; duaIds: string[] }>) {
+      const collection = state.items.find((c) => c.id === action.payload.id)
+      if (!collection || action.payload.duaIds.length === 0) return
+      collection.duaIds = action.payload.duaIds
+    },
+    /**
+     * Takes these duas out of one collection (Edit collection > Select duas). They stay in the dua library and in
+     * their other collections. A collection left with no duas is deleted: it cannot exist without one.
+     */
+    removeDuasFromCollection(state, action: PayloadAction<{ id: string; duaIds: string[] }>) {
       const collection = state.items.find((c) => c.id === action.payload.id)
       if (!collection) return
-      if (action.payload.duaIds.length === 0) {
+      const removed = new Set(action.payload.duaIds)
+      collection.duaIds = collection.duaIds.filter((duaId) => !removed.has(duaId))
+      if (collection.duaIds.length === 0) {
         state.items = state.items.filter((c) => c.id !== action.payload.id)
-        return
       }
-      collection.name = action.payload.name
-      collection.duaIds = action.payload.duaIds
     },
     /**
      * The "Save to collection" sheet: puts the dua in exactly these collections of the user's
@@ -129,6 +144,13 @@ const collectionsSlice = createSlice({
   },
 })
 
-export const { setCollections, updateCollection, setDuaCollections, collectionReceived, removeCollection } =
-  collectionsSlice.actions
+export const {
+  setCollections,
+  renameCollection,
+  reorderCollection,
+  removeDuasFromCollection,
+  setDuaCollections,
+  collectionReceived,
+  removeCollection,
+} = collectionsSlice.actions
 export default collectionsSlice.reducer

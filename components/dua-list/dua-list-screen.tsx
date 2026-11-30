@@ -1,4 +1,5 @@
 import { useT } from '@/hooks/use-t'
+import { SelectCircle } from '@/components/collection-edit/select-circle'
 import ExploreIcon from '@/components/icons/explore-icon'
 import { DuaListRow } from '@/components/dua-list/dua-list-row'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
@@ -16,8 +17,17 @@ import type { FilterMenuOption, FilterMenuSection } from '@/lib/types'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import { Feather } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { FlatList, Pressable, Text, View } from 'react-native'
+
+/** Select mode: tapping a row ticks it instead of opening the dua (the collection screen's "Select duas"). */
+export interface DuaListSelectMode {
+  active: boolean
+  selectedIds: string[]
+  onToggle: (id: string) => void
+  /** The "Cancel" at the top right. */
+  onCancel: () => void
+}
 
 interface DuaListScreenProps {
   title: string
@@ -40,6 +50,17 @@ interface DuaListScreenProps {
    * `duas` must already be in the order to show.
    */
   onReorder?: (ids: string[]) => void
+  /**
+   * Lets the parent decide when reordering starts and ends (the collection screen starts it from its Edit sheet).
+   * When `reordering` is given, the dropdown has no "Reorder" of its own, and "Done" calls `onReorderingChange(false)`.
+   * Leave both out to keep the Favorites behaviour, where the dropdown's "Reorder" starts it.
+   */
+  reordering?: boolean
+  onReorderingChange?: (reordering: boolean) => void
+  /** Makes the list selectable while `active` (see `DuaListSelectMode`). Search and the filters are put aside, like when reordering. */
+  selectMode?: DuaListSelectMode
+  /** Fixed under the list, e.g. the button that acts on the selection. */
+  footer?: ReactNode
 }
 
 const ItemSeparator = () => <View style={{ height: DUA_ROW_GAP }} />
@@ -48,7 +69,8 @@ const ItemSeparator = () => <View style={{ height: DUA_ROW_GAP }} />
  * A screen listing duas: header (back arrow, title, "N duas", search and the filter menu with
  * the Surah / Hadith filters), optional search box, and the numbered rows. Search also finds
  * duas by surah and hadith name. Used for a collection's duas and for Favorites. While reordering,
- * the rows get a grip, and search and the filters are put aside so the whole list can be arranged.
+ * the rows get a grip, and search and the filters are put aside so the whole list can be arranged. Selecting works
+ * the same way: the rows get a tick circle and the whole list is shown.
  */
 export function DuaListScreen({
   title,
@@ -60,12 +82,23 @@ export function DuaListScreen({
   menuActions,
   footerSections,
   onReorder,
+  reordering: reorderingProp,
+  onReorderingChange,
+  selectMode,
+  footer,
 }: DuaListScreenProps) {
   const c = useDuaListColors()
   const router = useRouter()
   const t = useT()
   const [searchOpen, setSearchOpen] = useState(false)
-  const [reordering, setReordering] = useState(false)
+  const [ownReordering, setOwnReordering] = useState(false)
+  // the parent can drive reordering (`reordering` given); otherwise this screen does
+  const reordering = reorderingProp ?? ownReordering
+  const setReordering = (value: boolean) => {
+    setOwnReordering(value)
+    onReorderingChange?.(value)
+  }
+  const selecting = !!selectMode?.active
   const { filter, filtered, sections } = useSourceFilter(duas)
   const { query, setQuery, results, isSearching } = useSearch(filtered, duaSourceSearchFields)
 
@@ -74,6 +107,14 @@ export function DuaListScreen({
     setSearchOpen(!searchOpen)
   }
 
+  // entering select mode puts search aside, so the whole list can be ticked
+  useEffect(() => {
+    if (selecting) {
+      setQuery('')
+      setSearchOpen(false)
+    }
+  }, [selecting, setQuery])
+
   const startReordering = () => {
     setQuery('')
     setSearchOpen(false)
@@ -81,21 +122,35 @@ export function DuaListScreen({
   }
 
   // "Reorder" sits above the filters in the dropdown; with fewer than two duas there is nothing to arrange
-  const reorderAction: FilterMenuOption | null = onReorder
+  const reorderAction: FilterMenuOption | null = onReorder && reorderingProp === undefined
     ? { id: 'reorder', label: t('list.reorder'), icon: 'swap-vertical', onSelect: startReordering }
     : null
   const actions: FilterMenuOption[] = [...(menuActions ?? []), ...(reorderAction ? [reorderAction] : [])]
-  const count = reordering ? duas.length : filtered.length
+  const count = reordering || selecting ? duas.length : filtered.length
+  const selectedCount = selectMode?.selectedIds.length ?? 0
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <ScreenHeader
         title={title}
-        subtitle={`${t('list.duaCount', { count })}${reordering ? ` · ${t('list.reordering')}` : filter ? ` · ${filter.name}` : ''}`}
+        subtitle={
+          selecting
+            ? t('list.selectedCount', { count: selectedCount })
+            : `${t('list.duaCount', { count })}${reordering ? ` · ${t('list.reordering')}` : filter ? ` · ${filter.name}` : ''}`
+        }
         bottomPadding={7}
         left={onBack && <BackButton onPress={onBack} color={c.icon} />}
         right={
-          reordering ? (
+          selecting ? (
+            <Pressable
+              onPress={selectMode?.onCancel}
+              hitSlop={12}
+              accessibilityRole='button'
+              accessibilityLabel={t('common.cancel')}
+            >
+              <Text style={[tw`font-nunito-semibold text-[13px]`, { color: c.accent }]}>{t('common.cancel')}</Text>
+            </Pressable>
+          ) : reordering ? (
             <Pressable
               onPress={() => setReordering(false)}
               hitSlop={12}
@@ -132,7 +187,34 @@ export function DuaListScreen({
         }
       />
 
-      {reordering ? (
+      {selecting ? (
+        <>
+          <Text style={[tw`font-nunito text-[11px] leading-[14px] mx-[16px] mt-[12px]`, { color: c.muted }]}>
+            {t('list.selectHint')}
+          </Text>
+          <FlatList
+            data={duas}
+            extraData={selectMode?.selectedIds}
+            keyExtractor={(dua) => dua.id}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={ItemSeparator}
+            contentContainerStyle={tw`px-[16px] pt-[12px] pb-[24px]`}
+            renderItem={({ item, index }) => (
+              <DuaListRow
+                dua={item}
+                index={index}
+                onPress={() => selectMode?.onToggle(item.id)}
+                // the row's right padding is pulled in for the reorder grip, so give it back here
+                trailing={
+                  <View style={tw`pr-[10px]`}>
+                    <SelectCircle selected={selectMode?.selectedIds.includes(item.id) ?? false} />
+                  </View>
+                }
+              />
+            )}
+          />
+        </>
+      ) : reordering ? (
         <>
           <Text style={[tw`font-nunito text-[11px] leading-[14px] mx-[16px] mt-[12px]`, { color: c.muted }]}>
             {t('list.reorderHint')}
@@ -193,6 +275,7 @@ export function DuaListScreen({
           />
         </>
       )}
+      {footer}
     </View>
   )
 }
