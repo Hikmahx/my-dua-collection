@@ -1,7 +1,8 @@
+import { DialogCard } from '@/components/collection-edit/dialog-card'
 import { PillButton } from '@/components/ui/pill-button'
 import { useCollectionEditColors } from '@/hooks/use-collection-edit-colors'
 import tw from '@/lib/tailwind'
-import { Modal, Pressable, Text, useWindowDimensions, View } from 'react-native'
+import { Text } from 'react-native'
 
 interface DestructiveDialogProps {
   visible: boolean
@@ -23,41 +24,22 @@ interface DestructiveDialogProps {
  */
 export function DestructiveDialog({ visible, title, body, confirmLabel, keepLabel, onConfirm, onKeep }: DestructiveDialogProps) {
   const c = useCollectionEditColors().dialog
-  const { width } = useWindowDimensions()
 
   return (
-    <Modal visible={visible} transparent animationType='fade' statusBarTranslucent onRequestClose={onKeep}>
-      <Pressable style={[tw`flex-1 items-center justify-center`, { backgroundColor: c.backdrop }]} onPress={onKeep}>
-        <View
-          // swallow touches so tapping the card itself doesn't dismiss it
-          onStartShouldSetResponder={() => true}
-          accessibilityViewIsModal
-          style={[
-            tw`rounded-[24px] border px-[20px] pt-[24px] pb-[26px]`,
-            { width: Math.min(width - 32, 400), backgroundColor: c.card, borderColor: c.border },
-          ]}
-        >
-          <Text numberOfLines={2} style={[tw`font-nunito-extrabold text-[20px] leading-[28px]`, { color: c.title }]}>
-            {title}
-          </Text>
-          <Text style={[tw`font-nunito text-[14px] leading-[20px] mt-[12px]`, { color: c.body }]}>{body}</Text>
+    <DialogCard visible={visible} onClose={onKeep}>
+      <Text numberOfLines={2} style={[tw`font-nunito-extrabold text-[20px] leading-[28px]`, { color: c.title }]}>
+        {title}
+      </Text>
+      <Text style={[tw`font-nunito text-[14px] leading-[20px] mt-[12px]`, { color: c.body }]}>{body}</Text>
 
-          <PillButton
-            label={confirmLabel}
-            onPress={onConfirm}
-            backgroundColor={c.destructiveBg}
-            textColor={c.destructiveText}
-            style={tw`mt-[40px]`}
-          />
-          <PillButton
-            label={keepLabel}
-            onPress={onKeep}
-            backgroundColor={c.keepBg}
-            textColor={c.keepText}
-            style={tw`mt-[12px]`}
-          />
-        </View>
-      </Pressable>
-    </Modal>
+      <PillButton
+        label={confirmLabel}
+        onPress={onConfirm}
+        backgroundColor={c.destructiveBg}
+        textColor={c.destructiveText}
+        style={tw`mt-[40px]`}
+      />
+      <PillButton label={keepLabel} onPress={onKeep} backgroundColor={c.keepBg} textColor={c.keepText} style={tw`mt-[12px]`} />
+    </DialogCard>
   )
 }

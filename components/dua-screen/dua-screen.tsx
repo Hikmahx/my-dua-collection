@@ -10,6 +10,7 @@ import { ScreenHeader } from '@/components/ui/screen-header'
 import { useCollections } from '@/hooks/use-collections'
 import { useDuaPager } from '@/hooks/use-dua-pager'
 import { useDuaScreenColors } from '@/hooks/use-dua-screen-colors'
+import { getUserCollectionIdsOfDua } from '@/lib/collection-utils'
 import { toggleFavorite, type Dua } from '@/redux/reducers/duasSlice'
 import { Feather } from '@expo/vector-icons'
 import { useState } from 'react'
@@ -46,7 +47,7 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [saveSheetOpen, setSaveSheetOpen] = useState(false)
   const { userCollections } = useCollections()
-  const isSaved = userCollections.some((collection) => collection.duaIds.includes(dua.id))
+  const isSaved = getUserCollectionIdsOfDua(dua.id, userCollections).length > 0
 
   return (
     <View style={{ flex: 1, backgroundColor: c.body }}>

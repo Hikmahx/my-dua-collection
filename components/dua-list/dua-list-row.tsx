@@ -18,6 +18,8 @@ interface DuaListRowProps {
   onPress?: () => void
   /** Shown at the right end of the row (the grip, while the list is being reordered). */
   trailing?: ReactNode
+  /** Select mode: the row is a tick box (screen readers hear "checked" or "not checked"); pass whether it is ticked. */
+  selected?: boolean
   /** Exactly one row tall, whatever is inside (a reorder list needs rows of one height). */
   fixedHeight?: boolean
 }
@@ -29,6 +31,7 @@ export function DuaListRow({
   showCollections = false,
   onPress,
   trailing,
+  selected,
   fixedHeight = false,
 }: DuaListRowProps) {
   const c = useDuaListColors()
@@ -78,7 +81,8 @@ export function DuaListRow({
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole='button'
+      accessibilityRole={selected === undefined ? 'button' : 'checkbox'}
+      accessibilityState={selected === undefined ? undefined : { checked: selected }}
       accessibilityLabel={dua.title}
       style={({ pressed }) => [
         ...rowStyle,

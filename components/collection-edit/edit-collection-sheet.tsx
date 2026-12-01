@@ -4,7 +4,7 @@ import { useT } from '@/hooks/use-t'
 import tw from '@/lib/tailwind'
 import type { FilterMenuIconName } from '@/lib/types'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, ScrollView, Text, View } from 'react-native'
 
 interface EditCollectionSheetProps {
   visible: boolean
@@ -13,9 +13,12 @@ interface EditCollectionSheetProps {
   canReorder: boolean
   /** Selecting needs at least one dua. */
   canSelect: boolean
+  /** Editing needs at least one dua the user added (pre-made duas are read only). */
+  canEditDua: boolean
   onReorder: () => void
   onAdd: () => void
   onSelect: () => void
+  onEditDua: () => void
   onRename: () => void
   onDelete: () => void
 }
@@ -64,7 +67,7 @@ function SheetRow({ icon, label, hint, onPress, disabled = false, destructive = 
 }
 
 /**
- * The bottom sheet behind "Edit collection" in the Collection screen's menu: Reorder duas, Add duas, Select duas (to
+ * The bottom sheet behind "Edit collection" in the Collection screen's menu: Reorder duas, Add duas, Edit a dua, Select duas (to
  * remove them), Rename collection and Delete collection. It only says which one was picked; the Collection screen
  * does the work. Only collections the user made get this sheet.
  */
@@ -73,9 +76,11 @@ export function EditCollectionSheet({
   onClose,
   canReorder,
   canSelect,
+  canEditDua,
   onReorder,
   onAdd,
   onSelect,
+  onEditDua,
   onRename,
   onDelete,
 }: EditCollectionSheetProps) {
@@ -84,7 +89,7 @@ export function EditCollectionSheet({
 
   return (
     <BottomSheet visible={visible} onClose={onClose} backgroundColor={c.sheet.background} handleColor={c.sheet.handle}>
-      <View style={tw`px-[20px] pt-[6px]`}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={tw`px-[20px] pt-[6px] pb-[8px]`}>
         <Text style={[tw`font-nunito-bold text-[18px] mb-[6px]`, { color: c.sheet.title }]}>{t('editSheet.title')}</Text>
 
         <SheetRow
@@ -95,6 +100,13 @@ export function EditCollectionSheet({
           disabled={!canReorder}
         />
         <SheetRow icon='plus' label={t('editSheet.add')} hint={t('editSheet.addHint')} onPress={onAdd} />
+        <SheetRow
+          icon='text-box-edit-outline'
+          label={t('editSheet.editDua')}
+          hint={t('editSheet.editDuaHint')}
+          onPress={onEditDua}
+          disabled={!canEditDua}
+        />
         <SheetRow
           icon='checkbox-multiple-marked-outline'
           label={t('editSheet.select')}
@@ -118,7 +130,7 @@ export function EditCollectionSheet({
             destructive
           />
         </View>
-      </View>
+      </ScrollView>
     </BottomSheet>
   )
 }

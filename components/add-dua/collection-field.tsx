@@ -1,10 +1,11 @@
 import { FormField } from '@/components/add-dua/form-field'
+import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import type { CollectionChoice } from '@/hooks/use-collection-choice'
 import { useT } from '@/hooks/use-t'
 import tw from '@/lib/tailwind'
 import { Feather } from '@expo/vector-icons'
-import { Pressable, Text, TextInput, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 
 /**
  * Collection = the user's own collections as pills (a dua can belong to several). "+" makes a new
@@ -60,43 +61,28 @@ export function CollectionField({ choice, last = false }: { choice: CollectionCh
 
       {/* Turns into an input after tapping "+" */}
       {newCollection.creating && (
-        <View style={tw`mt-3`}>
-          <View style={tw`flex-row items-center gap-2`}>
-            <TextInput
-              autoFocus
-              placeholder={t('newCollection.placeholder')}
-              placeholderTextColor={c.placeholder}
-              value={newCollection.name}
-              onChangeText={newCollection.changeName}
-              maxLength={newCollection.maxLength}
-              returnKeyType='done'
-              onSubmitEditing={newCollection.submit}
-              style={tw`flex-1 p-3 rounded-lg border ${c.border} ${c.inputBg} ${c.text}`}
-            />
-            <Pressable
-              onPress={newCollection.submit}
-              hitSlop={8}
-              accessibilityRole='button'
-              accessibilityLabel={t('newCollection.add')}
-              style={({ pressed }) => [
-                tw`w-[44px] h-[44px] rounded-lg bg-dark-emerald items-center justify-center`,
-                { opacity: pressed ? 0.8 : 1 },
-              ]}
-            >
-              <Feather name='check' size={20} color='#F3F3F3' />
-            </Pressable>
-            <Pressable
-              onPress={newCollection.close}
-              hitSlop={8}
-              accessibilityRole='button'
-              accessibilityLabel={t('newCollection.cancel')}
-              style={tw`w-[44px] h-[44px] items-center justify-center`}
-            >
-              <Feather name='x' size={20} color={c.icon} />
-            </Pressable>
-          </View>
-          {newCollection.error && <Text style={tw`text-xs mt-2 text-red-500`}>{newCollection.error}</Text>}
-        </View>
+        <NewCollectionInput
+          input={newCollection}
+          placeholder={t('newCollection.placeholder')}
+          placeholderTextColor={c.placeholder}
+          containerStyle={tw`mt-3`}
+          rowStyle={tw`flex-row items-center gap-2`}
+          inputStyle={tw`flex-1 p-3 rounded-lg border ${c.border} ${c.inputBg} ${c.text}`}
+          errorStyle={tw`text-xs mt-2 text-red-500`}
+          submit={{
+            label: t('newCollection.add'),
+            icon: <Feather name='check' size={20} color='#F3F3F3' />,
+            style: ({ pressed }) => [
+              tw`w-[44px] h-[44px] rounded-lg bg-dark-emerald items-center justify-center`,
+              { opacity: pressed ? 0.8 : 1 },
+            ],
+          }}
+          cancel={{
+            label: t('newCollection.cancel'),
+            icon: <Feather name='x' size={20} color={c.icon} />,
+            style: tw`w-[44px] h-[44px] items-center justify-center`,
+          }}
+        />
       )}
     </FormField>
   )

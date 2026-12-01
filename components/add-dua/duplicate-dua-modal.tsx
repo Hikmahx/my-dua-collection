@@ -10,7 +10,9 @@ import { Text, View } from 'react-native'
 interface DuplicateDuaModalProps {
   /** The dua that already exists. The modal is open while this is set. */
   dua: Dua | undefined
-  /** "Select it": use the existing dua instead. */
+  /** The form is editing a dua (not adding one): the wording asks whether to save the change anyway. */
+  editing?: boolean
+  /** "Select it" (adding) or "Keep editing" (editing). */
   onSelectExisting: () => void
   /** "No, add it": go on and add the new dua anyway. */
   onAddAnyway: () => void
@@ -18,8 +20,8 @@ interface DuplicateDuaModalProps {
   onDismiss: () => void
 }
 
-/** Tells the user the dua they are adding already exists (title, start of the Arabic, source) and offers to select it instead. */
-export function DuplicateDuaModal({ dua, onSelectExisting, onAddAnyway, onDismiss }: DuplicateDuaModalProps) {
+/** Tells the user the dua they are adding (or editing into) already exists (title, start of the Arabic, source) and offers to select it instead. */
+export function DuplicateDuaModal({ dua, editing = false, onSelectExisting, onAddAnyway, onDismiss }: DuplicateDuaModalProps) {
   const c = useTasbihColors()
   const t = useT()
   const source = dua ? formatSourceLine(dua) : undefined
@@ -28,9 +30,9 @@ export function DuplicateDuaModal({ dua, onSelectExisting, onAddAnyway, onDismis
     <ConfirmModal
       visible={!!dua}
       title={t('duplicateDua.title')}
-      message={t('duplicateDua.message')}
-      confirmLabel={t('duplicateDua.select')}
-      cancelLabel={t('duplicateDua.addAnyway')}
+      message={t(editing ? 'duplicateDua.messageEdit' : 'duplicateDua.message')}
+      confirmLabel={t(editing ? 'duplicateDua.keepEditing' : 'duplicateDua.select')}
+      cancelLabel={t(editing ? 'duplicateDua.saveAnyway' : 'duplicateDua.addAnyway')}
       onConfirm={onSelectExisting}
       onCancel={onAddAnyway}
       onDismiss={onDismiss}

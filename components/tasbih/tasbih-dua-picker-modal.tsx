@@ -1,15 +1,10 @@
-import { useT } from '@/hooks/use-t'
-import { TasbihDuaLines } from '@/components/tasbih/tasbih-dua-lines'
-import { PickRow } from '@/components/ui/pick-row'
+import { DuaPickList } from '@/components/ui/dua-pick-list'
 import { PickerSheet } from '@/components/ui/picker-sheet'
-import { useTasbihColors } from '@/hooks/use-tasbih-colors'
-import { useSearch } from '@/hooks/use-search'
-import { duaSearchFields } from '@/lib/dua-utils'
+import { useDuaPickerSearch } from '@/hooks/use-dua-picker-search'
+import { useT } from '@/hooks/use-t'
 import { duaToTasbihItem, getPresetItems, type TasbihItem } from '@/lib/tasbih-utils'
-import tw from '@/lib/tailwind'
 import type { RootState } from '@/redux/store'
-import { useEffect, useMemo } from 'react'
-import { FlatList, Text } from 'react-native'
+import { useMemo } from 'react'
 import { useSelector } from 'react-redux'
 
 interface TasbihDuaPickerModalProps {
@@ -29,15 +24,10 @@ export function TasbihDuaPickerModal({
   onSelect,
   onClose,
 }: TasbihDuaPickerModalProps) {
-  const c = useTasbihColors()
   const duas = useSelector((s: RootState) => s.duas.items)
   const language = useSelector((s: RootState) => s.settings.translationLanguage)
   const t = useT()
-  const { query, setQuery, results, isSearching } = useSearch(duas, duaSearchFields)
-
-  useEffect(() => {
-    if (!visible) setQuery('')
-  }, [visible, setQuery])
+  const { query, setQuery, results, isSearching } = useDuaPickerSearch(duas, visible)
 
   // Empty search box: the preset duas. Typing: every dua in the app, whatever its collection.
   const items = useMemo(
@@ -55,22 +45,7 @@ export function TasbihDuaPickerModal({
       onClose={onClose}
       search={{ value: query, onChangeText: setQuery, placeholder: t('tasbih.searchDuas') }}
     >
-      <FlatList
-        data={items}
-        keyExtractor={(item) => item.id}
-        keyboardShouldPersistTaps='handled'
-        contentContainerStyle={tw`px-[16px] pb-[24px]`}
-        ListEmptyComponent={
-          <Text style={[tw`font-nunito text-[14px] text-center mt-[24px]`, { color: c.translation }]}>
-            {t('tasbih.noDuas')}
-          </Text>
-        }
-        renderItem={({ item }) => (
-          <PickRow selected={item.id === selectedId} onPress={() => onSelect(item)}>
-            <TasbihDuaLines item={item} />
-          </PickRow>
-        )}
-      />
+      <DuaPickList items={items} selectedId={selectedId} onSelect={onSelect} emptyMessage={t('tasbih.noDuas')} />
     </PickerSheet>
   )
 }

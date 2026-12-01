@@ -1,20 +1,20 @@
 import { CollectionIcon } from '@/components/icons/collection-icons'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
+import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
 import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
-import { useCollections } from '@/hooks/use-collections'
-import { useNewCollectionInput } from '@/hooks/use-new-collection-input'
+import { useCollectionChoice } from '@/hooks/use-collection-choice'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import { createCollectionId } from '@/lib/collection-utils'
+import { getCollectionsLeftEmpty, getUserCollectionIdsOfDua, isInPremadeCollection } from '@/lib/collection-utils'
 import tw from '@/lib/tailwind'
-import type { Dua, NewCollectionDraft } from '@/redux/reducers/duasSlice'
+import type { Dua } from '@/redux/reducers/duasSlice'
 import type { AppDispatch } from '@/redux/store'
-import { isInPremadeCollection, saveDuaCollections } from '@/redux/thunks'
+import { saveDuaCollections } from '@/redux/thunks'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
-import { useCallback, useEffect, useState } from 'react'
-import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native'
+import { useEffect } from 'react'
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { useDispatch } from 'react-redux'
 
 interface SaveToCollectionSheetProps {
@@ -39,73 +39,33 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
   const toast = useToast()
   const c = useSettingsColors()
   const dispatch = useDispatch<AppDispatch>()
-  const { userCollections } = useCollections()
-
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
-  const [drafts, setDrafts] = useState<NewCollectionDraft[]>([])
+  // The same choice (ticks, new collections, the "+" input) as the add-dua form
+  const choice = useCollectionChoice()
+  const { userCollections, pendingCollections, selectedIds, toggle, newCollection, reset } = choice
 
   // Start from what is saved each time the sheet opens (or the dua changes)
   useEffect(() => {
-    if (!visible) return
-    setSelectedIds(userCollections.filter((collection) => collection.duaIds.includes(dua.id)).map((collection) => collection.id))
-    setDrafts([])
+    if (visible) reset(getUserCollectionIdsOfDua(dua.id, userCollections))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the sheet opens, not on every collection change
   }, [visible, dua.id])
 
-  const newCollection = useNewCollectionInput(
-    (name) => {
-      const created = { id: createCollectionId(), name }
-      setDrafts((current) => [...current, created])
-      setSelectedIds((current) => [...current, created.id])
-    },
-    drafts.map((draft) => draft.name),
-  )
-
-  // Leaving the sheet forgets a half-typed name
-  const close = useCallback(() => {
-    newCollection.close()
-    onClose()
-  }, [newCollection, onClose])
-
-  const toggle = (id: string) =>
-    setSelectedIds((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
+  const showNeedOne = () => Alert.alert(t('saveToCollection.needOneTitle'), t('saveToCollection.needOneBody'))
 
   const save = () => {
-    let chosen = selectedIds
-    let created = drafts
-    // A name typed but not confirmed with the tick still counts
-    if (newCollection.creating && newCollection.name.trim()) {
-      const typed = newCollection.check()
-      if (!typed) return
-      const extra = { id: createCollectionId(), name: typed }
-      created = [...created, extra]
-      chosen = [...chosen, extra.id]
-    }
-
-    const newCollections = created.filter((draft) => chosen.includes(draft.id))
-    const existingIds = chosen.filter((id) => !newCollections.some((draft) => draft.id === id))
+    const chosen = choice.resolve()
+    if (!chosen) return
 
     // A dua the user added has to stay in at least one collection: say so now, before asking to
     // delete a collection that this would leave empty
-    if (existingIds.length + newCollections.length === 0 && !isInPremadeCollection(dua)) {
-      Alert.alert(t('saveToCollection.needOneTitle'), t('saveToCollection.needOneBody'))
-      return
-    }
+    if (chosen.isEmpty && !isInPremadeCollection(dua)) return showNeedOne()
 
     // Collections that hold only this dua and were unticked would be left empty, so they go
-    const emptied = userCollections.filter(
-      (collection) =>
-        !existingIds.includes(collection.id) && collection.duaIds.length === 1 && collection.duaIds[0] === dua.id,
-    )
+    const emptied = getCollectionsLeftEmpty(dua.id, chosen.existingIds, userCollections)
 
     const apply = () => {
-      const saved = dispatch(saveDuaCollections(dua, existingIds, newCollections))
-      if (!saved) {
-        Alert.alert(t('saveToCollection.needOneTitle'), t('saveToCollection.needOneBody'))
-        return
-      }
+      if (!dispatch(saveDuaCollections(dua, chosen.existingIds, chosen.newCollections))) return showNeedOne()
       toast.success(t('toast.collectionsUpdated'))
-      close()
+      onClose()
     }
 
     if (emptied.length === 0) return apply()
@@ -126,7 +86,7 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
       iconKey: collection.iconKey,
       subtitle: t('collection.duaCount', { count: collection.duaIds.length }),
     })),
-    ...drafts.map((draft) => ({
+    ...pendingCollections.map((draft) => ({
       id: draft.id,
       name: draft.name,
       iconKey: NEW_COLLECTION_ICON_KEY,
@@ -135,7 +95,7 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
   ]
 
   return (
-    <BottomSheet visible={visible} onClose={close} backgroundColor={c.body} handleColor={c.muted}>
+    <BottomSheet visible={visible} onClose={onClose} backgroundColor={c.body} handleColor={c.muted}>
       <Text style={[tw`font-nunito-extrabold text-[16px] px-6 pt-2`, { color: c.title }]}>{t('saveToCollection.title')}</Text>
       <Text numberOfLines={1} style={[tw`font-nunito text-[12px] px-6 mt-[3px]`, { color: c.muted }]}>
         {dua.title}
@@ -149,34 +109,28 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
       >
         {/* New collection: first row, like TikTok. It turns into an input when tapped */}
         {newCollection.creating ? (
-          <View style={tw`mb-3`}>
-            <View style={tw`flex-row items-center`}>
-              <TextInput
-                autoFocus
-                value={newCollection.name}
-                onChangeText={newCollection.changeName}
-                maxLength={newCollection.maxLength}
-                placeholder={t('newCollection.placeholder')}
-                placeholderTextColor={c.muted}
-                returnKeyType='done'
-                onSubmitEditing={newCollection.submit}
-                accessibilityLabel={t('newCollection.placeholder')}
-                style={[
-                  tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`,
-                  { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title },
-                ]}
-              />
-              <Pressable onPress={newCollection.submit} hitSlop={8} accessibilityRole='button' accessibilityLabel={t('newCollection.create')} style={tw`ml-[10px]`}>
-                <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />
-              </Pressable>
-              <Pressable onPress={newCollection.close} hitSlop={8} accessibilityRole='button' accessibilityLabel={t('newCollection.cancel')} style={tw`ml-[8px]`}>
-                <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />
-              </Pressable>
-            </View>
-            {!!newCollection.error && (
-              <Text style={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}>{newCollection.error}</Text>
-            )}
-          </View>
+          <NewCollectionInput
+            input={newCollection}
+            placeholder={t('newCollection.placeholder')}
+            placeholderTextColor={c.muted}
+            containerStyle={tw`mb-3`}
+            rowStyle={tw`flex-row items-center`}
+            inputStyle={[
+              tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`,
+              { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title },
+            ]}
+            errorStyle={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}
+            submit={{
+              label: t('newCollection.create'),
+              icon: <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />,
+              style: tw`ml-[10px]`,
+            }}
+            cancel={{
+              label: t('newCollection.cancel'),
+              icon: <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />,
+              style: tw`ml-[8px]`,
+            }}
+          />
         ) : (
           <Pressable
             onPress={newCollection.open}

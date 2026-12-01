@@ -204,6 +204,7 @@ export function DuaListScreen({
                 dua={item}
                 index={index}
                 onPress={() => selectMode?.onToggle(item.id)}
+                selected={selectMode?.selectedIds.includes(item.id) ?? false}
                 // the row's right padding is pulled in for the reorder grip, so give it back here
                 trailing={
                   <View style={tw`pr-[10px]`}>
@@ -269,7 +270,7 @@ export function DuaListScreen({
             )}
             ListEmptyComponent={
               <Text style={[tw`font-nunito text-[14px] text-center mt-[32px]`, { color: c.muted }]}>
-                {isSearching ? 'No duas found' : emptyMessage}
+                {isSearching ? t('list.noDuasFound') : emptyMessage}
               </Text>
             }
           />

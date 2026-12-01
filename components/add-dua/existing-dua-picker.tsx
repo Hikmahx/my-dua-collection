@@ -1,6 +1,5 @@
 import { FormField } from '@/components/add-dua/form-field'
-import { TasbihDuaLines } from '@/components/tasbih/tasbih-dua-lines'
-import { PickRow } from '@/components/ui/pick-row'
+import { DuaPickRow } from '@/components/ui/dua-pick-row'
 import { SearchField } from '@/components/ui/search-field'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useSearch } from '@/hooks/use-search'
@@ -39,9 +38,12 @@ export function ExistingDuaPicker({ selectedIds, onToggle }: ExistingDuaPickerPr
 
       <ScrollView nestedScrollEnabled keyboardShouldPersistTaps='handled' style={{ maxHeight: 300 }}>
         {visible.map((dua) => (
-          <PickRow key={dua.id} selected={selectedIds.includes(dua.id)} onPress={() => onToggle(dua.id)}>
-            <TasbihDuaLines item={duaToTasbihItem(dua, language)} />
-          </PickRow>
+          <DuaPickRow
+            key={dua.id}
+            item={duaToTasbihItem(dua, language)}
+            selected={selectedIds.includes(dua.id)}
+            onPress={() => onToggle(dua.id)}
+          />
         ))}
         {visible.length === 0 && <Text style={tw`text-sm text-center py-4 ${c.muted}`}>{t('tasbih.noDuas')}</Text>}
         {results.length > visible.length && (
