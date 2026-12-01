@@ -17,7 +17,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useEffect, useState } from 'react'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import 'react-native-reanimated'
-import { Provider, useDispatch, useSelector } from 'react-redux'
+import { Provider, useDispatch } from 'react-redux'
 import { ToastHost } from '@/components/ui/toast-host'
 import { ToastProvider } from '@/components/ui/toast-provider'
 
@@ -26,6 +26,7 @@ import { ARABIC_FONT_ASSETS } from '@/constants/arabic-fonts'
 import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useCollectionsPersistence } from '@/hooks/use-collections-persistence'
+import { useDuasPersistence } from '@/hooks/use-duas-persistence'
 import { useKindredPersistence } from '@/hooks/use-kindred-persistence'
 import { useNotificationRouting } from '@/hooks/use-notification-routing'
 import { useNotificationsPersistence } from '@/hooks/use-notifications-persistence'
@@ -34,9 +35,8 @@ import { NotificationPermissionProvider } from '@/components/notifications/notif
 import { useSettingsPersistence } from '@/hooks/use-settings-persistence'
 import { useUserPersistence } from '@/hooks/use-user-persistence'
 import { useTasbihPersistence } from '@/hooks/use-tasbih-persistence'
-import { loadCachedDuas, saveCachedDuas } from '@/lib/duas-storage'
-import { setDuas, setFavoriteOrder } from '@/redux/reducers/duasSlice'
-import store, { RootState } from '@/redux/store'
+import store, { type AppDispatch } from '@/redux/store'
+import { cleanUpCollections } from '@/redux/thunks'
 
 SplashScreen.preventAutoHideAsync()
 
@@ -60,12 +60,9 @@ export default function RootLayout() {
 }
 
 function AppShell() {
-  const dispatch = useDispatch()
-  const duas = useSelector((state: RootState) => state.duas.items)
-  const favoriteOrder = useSelector((state: RootState) => state.duas.favoriteOrder)
+  const dispatch = useDispatch<AppDispatch>()
   const colorScheme = useColorScheme()
   const isDark = colorScheme === 'dark'
-  const [duasReady, setDuasReady] = useState(false)
   const [splashDone, setSplashDone] = useState(false)
 
   // Load fonts once for the whole app (tab bar labels need them too)
@@ -84,25 +81,7 @@ function AppShell() {
 
   // 2) Restore the cached duas (falls back to data/dua.json on first launch),
   //    then save every later change (add, remove, favorite, ...).
-  useEffect(() => {
-    let active = true
-    loadCachedDuas().then((cached) => {
-      if (!active) return
-      if (cached) {
-        dispatch(setDuas(cached.duas))
-        dispatch(setFavoriteOrder(cached.favoriteOrder))
-      }
-      setDuasReady(true)
-    })
-    return () => {
-      active = false
-    }
-  }, [dispatch])
-
-  useEffect(() => {
-    if (!duasReady) return
-    saveCachedDuas(duas, favoriteOrder)
-  }, [duas, favoriteOrder, duasReady])
+  const duasReady = useDuasPersistence()
 
   // 3) Restore / save the Tasbih counter (count, target, selected dua, sound, vibration)
   const tasbihReady = useTasbihPersistence()
@@ -115,6 +94,11 @@ function AppShell() {
 
   // 6) Restore / save the notification centre and what is scheduled
   const notificationsReady = useNotificationsPersistence()
+
+  // Duas and collections are saved separately: once both are loaded, collections forget dua ids that no longer exist
+  useEffect(() => {
+    if (duasReady && collectionsReady) dispatch(cleanUpCollections())
+  }, [duasReady, collectionsReady, dispatch])
 
   const ready =
     fontsLoaded && settingsReady && duasReady && tasbihReady && collectionsReady && kindredReady && notificationsReady

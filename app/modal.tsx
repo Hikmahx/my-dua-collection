@@ -9,19 +9,17 @@ import { Dropdown } from '@/components/ui/dropdown'
 import { ToastHost } from '@/components/ui/toast-host'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useCollectionChoice, type ChosenCollections } from '@/hooks/use-collection-choice'
+import { useDuaForm } from '@/hooks/use-dua-form'
 import { useDuplicateDuaGuard } from '@/hooks/use-duplicate-dua-guard'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import {
-  createDuaId,
-  isValidReference,
-  REFERENCE_PLACEHOLDERS,
-  SOURCE_LABELS,
-} from '@/lib/dua-utils'
+import { createDuaId, REFERENCE_PLACEHOLDERS, SOURCE_LABELS } from '@/lib/dua-utils'
 import type { DraftOrigin, DuaDraft } from '@/lib/dua-draft'
+import { normalizeArabicForComparison } from '@/lib/dua-duplicates'
+import { toggleInList } from '@/lib/list'
 import { plainTextToInfo } from '@/lib/rich-text'
 import tw from '@/lib/tailwind'
-import type { Dua, DuaSource } from '@/redux/reducers/duasSlice'
+import { isBuiltInDuaId, updateDua, type Dua, type DuaSource } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 import { createDuaInCollections, saveExistingDuasToCollections } from '@/redux/thunks'
 import { BerkshireSwash_400Regular } from '@expo-google-fonts/berkshire-swash'
@@ -31,7 +29,7 @@ import {
 } from '@expo-google-fonts/nunito-sans'
 import { useFonts } from 'expo-font'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
@@ -42,7 +40,6 @@ import {
   Pressable,
   ScrollView,
   Text,
-  TextInput,
   View,
 } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
@@ -52,9 +49,6 @@ const { height: SCREEN_HEIGHT } = Dimensions.get('window')
 /** Manual form: a dua that is not in the app yet, or duas that already are. */
 type DuaMode = 'new' | 'existing'
 
-/** The fields of the form that an image scan or the AI can fill in. */
-type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'translation' | 'source' | 'reference' | 'notes'
-
 export default function AddDuaModal() {
   const c = useAddDuaColors()
   const router = useRouter()
@@ -62,9 +56,15 @@ export default function AddDuaModal() {
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const t = useT()
   const toast = useToast()
-  // Opened from a collection's "Add dua": the dua goes into that collection
-  const { collection } = useLocalSearchParams<{ collection?: string }>()
-  const collections = useCollectionChoice(collection)
+  // Opened from a collection's "Add duas": the dua goes into that collection. Opened with `edit` (a dua id, from a
+  // collection's "Edit a dua"): the same form edits that dua instead, without the add choices
+  const { collection, edit } = useLocalSearchParams<{ collection?: string; edit?: string }>()
+  const collections = useCollectionChoice(collection ? [collection] : [])
+  // Only a dua the user added can be edited: pre-made duas are read only
+  const editing = useSelector((state: RootState) => {
+    const dua = edit ? state.duas.items.find((item) => item.id === edit) : undefined
+    return dua && !isBuiltInDuaId(dua.id) ? dua : undefined
+  })
 
   const [fontsLoaded] = useFonts({
     BerkshireSwash_400Regular,
@@ -72,167 +72,100 @@ export default function AddDuaModal() {
     NunitoSans_700Bold,
   })
 
+  // "New": the form fields (and the image / AI autofill and source lock that go with them)
+  const form = useDuaForm(editing, language)
+  const {
+    title,
+    setTitle,
+    arabicText,
+    setArabicText,
+    transliteration,
+    setTransliteration,
+    translation,
+    setTranslation,
+    source,
+    reference,
+    setReference,
+    notes,
+    setNotes,
+    initialNotes,
+    draftOrigin,
+    autofilled,
+    sourceLocked,
+    referenceInput,
+    aiPrompt,
+    setAiPrompt,
+    editField,
+    confirmSourceChange,
+    toggleSource,
+  } = form
+
   const [duaMode, setDuaMode] = useState<DuaMode>('new')
   // "Existing": the ids of the duas picked from the list
   const [existingDuaIds, setExistingDuaIds] = useState<string[]>([])
-  // "New": the form fields
-  const [title, setTitle] = useState('')
-  const [arabicText, setArabicText] = useState('')
-  const [transliteration, setTransliteration] = useState('')
-  const [translation, setTranslation] = useState('')
-  const [source, setSource] = useState<DuaSource | null>(null)
-  const [reference, setReference] = useState('')
-  const [notes, setNotes] = useState('')
-  // Image and AI fill in this same form (like an autofill) and are saved as a dua with that origin
-  const [draftOrigin, setDraftOrigin] = useState<DraftOrigin | null>(null)
-  // The fields that still hold what the image or the AI put there. A field leaves the set once the user edits it
-  const [autofilled, setAutofilled] = useState<ReadonlySet<AutofillField>>(new Set())
-  // The source and reference that came from the image or the AI stay locked until the user confirms a change
-  const [sourceLocked, setSourceLocked] = useState(false)
-  const referenceInput = useRef<TextInput>(null)
-  // What was asked on the AI screen (kept so "Back" from the filled-in form finds it again)
-  const [aiPrompt, setAiPrompt] = useState('')
   const [selectedMethod, setSelectedMethod] = useState<
     'upload' | 'ai' | 'manual' | null
-  >(null)
+  >(edit ? 'manual' : null)
 
-const sheetHeight = useRef(new Animated.Value(SCREEN_HEIGHT * 0.5)).current
+  // asked to edit a dua that is not there (deleted) or cannot be edited: nothing to show
+  useEffect(() => {
+    if (edit && !editing) router.back()
+  }, [edit, editing, router])
 
-useEffect(() => {
-  const fraction =
-    selectedMethod === 'manual'
-      ? duaMode === 'existing'
-        ? 0.86
-        : 0.8
-      : selectedMethod === 'ai'
-        ? 0.72
-        : selectedMethod === 'upload'
-          ? 0.62
-          : 0.4
-  Animated.timing(sheetHeight, {
-    toValue: SCREEN_HEIGHT * fraction,
-    duration: 300,
-    easing: Easing.out(Easing.ease),
-    useNativeDriver: false,
-  }).start()
-}, [duaMode, selectedMethod, sheetHeight])
+  const sheetHeight = useRef(new Animated.Value(SCREEN_HEIGHT * 0.5)).current
 
-  const toggleExistingDua = useCallback((id: string) => {
-    setExistingDuaIds((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
-  }, [])
+  useEffect(() => {
+    const fraction =
+      selectedMethod === 'manual'
+        ? duaMode === 'existing'
+          ? 0.86
+          : 0.8
+        : selectedMethod === 'ai'
+          ? 0.72
+          : selectedMethod === 'upload'
+            ? 0.62
+            : 0.4
+    Animated.timing(sheetHeight, {
+      toValue: SCREEN_HEIGHT * fraction,
+      duration: 300,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: false,
+    }).start()
+  }, [duaMode, selectedMethod, sheetHeight])
+
+  const toggleExistingDua = (id: string) => setExistingDuaIds((current) => toggleInList(current, id))
 
   // The user chose the dua that already exists instead of adding a copy: switch to "Existing" with
   // it selected. The collections they picked stay as they are (they are shared by both forms)
-  const duplicateGuard = useDuplicateDuaGuard((existing) => {
-    setDuaMode('existing')
-    setExistingDuaIds((current) => (current.includes(existing.id) ? current : [...current, existing.id]))
-  })
+  const duplicateGuard = useDuplicateDuaGuard(
+    (existing) => {
+      setDuaMode('existing')
+      setExistingDuaIds((current) => (current.includes(existing.id) ? current : [...current, existing.id]))
+    },
+    // editing: the dua being edited is not compared with itself, and the dialog asks to keep editing or save anyway
+    { ignoreId: editing?.id, editing: !!editing },
+  )
 
-  /** The user changed a field: it no longer holds what the image or the AI put there. */
-  const clearAutofill = useCallback((...fields: AutofillField[]) => {
-    setAutofilled((current) => {
-      if (!fields.some((field) => current.has(field))) return current
-      const next = new Set(current)
-      fields.forEach((field) => next.delete(field))
-      return next
-    })
-  }, [])
-
-  /** The user types in a field: set it, and it is no longer "auto-filled". */
-  const editField = (field: AutofillField, setter: (value: string) => void) => (value: string) => {
-    setter(value)
-    clearAutofill(field)
-  }
-
-  /** Fills the form with what the image scan or the AI returned. Both end up in this same form to be checked and edited. */
+  /** Fills the form with what the image scan or the AI returned, and shows it (both end up in the manual form). */
   const applyDraft = (draft: DuaDraft, origin: DraftOrigin) => {
-    setTitle(draft.title)
-    setArabicText(draft.arabicText)
-    setTransliteration(draft.transliteration ?? '')
-    setTranslation(draft.translation)
-    setSource(draft.source ?? null)
-    setReference(draft.reference ?? '')
-    setNotes(draft.notes ?? '')
-
-    const filled = new Set<AutofillField>()
-    if (draft.title) filled.add('title')
-    filled.add('arabicText')
-    if (draft.transliteration) filled.add('transliteration')
-    if (draft.translation) filled.add('translation')
-    if (draft.source) filled.add('source')
-    if (draft.reference) filled.add('reference')
-    if (draft.notes) filled.add('notes')
-
-    setAutofilled(filled)
-    setSourceLocked(!!draft.source)
-    setDraftOrigin(origin)
+    form.applyDraft(draft, origin)
     setDuaMode('new')
     setSelectedMethod('manual')
   }
 
-  /** Empties the form and forgets where it came from (leaving the image or AI screen for the method list). */
-  const resetForm = () => {
-    setTitle('')
-    setArabicText('')
-    setTransliteration('')
-    setTranslation('')
-    setSource(null)
-    setReference('')
-    setNotes('')
-    setAiPrompt('')
-    setDraftOrigin(null)
-    setAutofilled(new Set())
-    setSourceLocked(false)
-  }
-
   // Back: from a filled-in form to the image or AI screen it came from, otherwise to the list of methods
   const goBack = () => {
+    if (editing) {
+      router.back()
+      return
+    }
     if (selectedMethod === 'manual' && draftOrigin) {
       setSelectedMethod(draftOrigin === 'image' ? 'upload' : 'ai')
       return
     }
-    if (draftOrigin) resetForm()
+    if (draftOrigin) form.resetForm()
     setSelectedMethod(null)
   }
-
-  /**
-   * The source and reference of an image or AI dua are locked: changing them asks "are you sure?" once, and after
-   * "Yes" they are the user's own. (A source check on the backend is planned, see the README's To do.)
-   */
-  const confirmSourceChange = (change: () => void) => {
-    if (!sourceLocked) {
-      change()
-      return
-    }
-    Alert.alert(
-      t('addDua.sourceLock.title'),
-      t(draftOrigin === 'ai' ? 'addDua.sourceLock.aiBody' : 'addDua.sourceLock.imageBody'),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('addDua.sourceLock.change'),
-          style: 'destructive',
-          onPress: () => {
-            setSourceLocked(false)
-            clearAutofill('source', 'reference')
-            change()
-          },
-        },
-      ],
-    )
-  }
-
-  // Tap the selected source again to clear it (and its reference)
-  const toggleSource = useCallback(
-    (value: DuaSource) =>
-      confirmSourceChange(() => {
-        setSource((current) => (current === value ? null : value))
-        setReference('')
-        clearAutofill('source', 'reference')
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sourceLocked, draftOrigin, clearAutofill, t],
-  )
 
   /** The collections to save into, or null (with a message shown) when the form cannot be saved yet. */
   const requireCollections = (): ChosenCollections | null => {
@@ -246,14 +179,19 @@ useEffect(() => {
     return chosen
   }
 
-  /** Shows the result of a save: a message and close the form, or an error and stay. */
+  /** A save went through: say so and close the form. */
+  const closeWithToast = (successBody: string) => {
+    toast.success(successBody)
+    router.back()
+  }
+
+  /** Shows the result of an add: a message and close the form, or an error and stay. */
   const finishSave = (saved: boolean, successBody: string) => {
     if (!saved) {
       Alert.alert(t('addDua.saveFailedTitle'), t('addDua.saveFailedBody'))
       return
     }
-    toast.success(successBody)
-    router.back()
+    closeWithToast(successBody)
   }
 
   // The dua and its new collections are saved in one step: either both exist afterwards or neither
@@ -281,18 +219,7 @@ useEffect(() => {
   }
 
   const handleAddNewDua = () => {
-    if (!title.trim() || !arabicText.trim() || !translation.trim()) {
-      Alert.alert(t('addDua.missingTitle'), t('addDua.missingBody'))
-      return
-    }
-
-    if (source && reference.trim() && !isValidReference(source, reference)) {
-      Alert.alert(
-        t('addDua.invalidRefTitle'),
-        t('addDua.invalidRefBody', { format: REFERENCE_PLACEHOLDERS[source] }),
-      )
-      return
-    }
+    if (!form.validate(!!translation.trim())) return
 
     const chosen = requireCollections()
     if (!chosen) return
@@ -300,6 +227,40 @@ useEffect(() => {
     // Last step before saving: is it already in the app? (Image and AI do the same once their
     // Arabic text is extracted or generated: duplicateGuard.checkBeforeSave(text, save))
     duplicateGuard.checkBeforeSave(arabicText, () => saveNewDua(chosen))
+  }
+
+  /** Saves the changes to the dua being edited. It changes everywhere the dua is (every collection, Favorites). */
+  const handleEditDua = () => {
+    if (!editing) return
+    // the translation of the language chosen in Settings; the other languages are left as they are
+    const translations = { ...editing.translations }
+    if (translation.trim()) translations[language] = translation.trim()
+    else delete translations[language]
+
+    if (!form.validate(Object.values(translations).some(Boolean))) return
+
+    const updated: Dua = {
+      ...editing, // keeps the id, where it came from, Favorites and everything the form does not show
+      title: title.trim(),
+      arabicText: arabicText.trim(),
+      transliteration: transliteration.trim() || undefined,
+      translations,
+      source: source ?? undefined,
+      reference: source && reference.trim() ? reference.trim() : undefined,
+      // the note is only rewritten when it was changed, so formatting the form cannot show is not lost
+      info: notes === initialNotes ? editing.info : notes.trim() ? plainTextToInfo(notes) : undefined,
+    }
+    const save = () => {
+      dispatch(updateDua(updated))
+      closeWithToast(t('toast.duaUpdated'))
+    }
+
+    // Changing the Arabic into (nearly) another dua's Arabic gets the same warning as adding one. Editing other
+    // fields does not, so a dua that was already close to another is not questioned every time it is edited
+    const arabicChanged =
+      normalizeArabicForComparison(arabicText) !== normalizeArabicForComparison(editing.arabicText)
+    if (arabicChanged) duplicateGuard.checkBeforeSave(arabicText, save)
+    else save()
   }
 
   const handleAddExistingDuas = () => {
@@ -310,10 +271,13 @@ useEffect(() => {
     const chosen = requireCollections()
     if (!chosen) return
 
-    finishSave(
-      dispatch(saveExistingDuasToCollections(existingDuaIds, chosen.existingIds, chosen.newCollections)),
-      t('addDua.existingSuccessBody', { count: existingDuaIds.length }),
-    )
+    // how many duas really joined a collection: the ones that were in all of them already do not count
+    const added = dispatch(saveExistingDuasToCollections(existingDuaIds, chosen.existingIds, chosen.newCollections))
+    if (added === 0) {
+      Alert.alert(t('addDua.nothingNewTitle'), t('addDua.nothingNewBody'))
+      return
+    }
+    closeWithToast(t('addDua.existingSuccessBody', { count: added }))
   }
 
   if (!fontsLoaded) {
@@ -418,17 +382,21 @@ useEffect(() => {
               />
             ) : (
               <>
-                <View style={tw`mb-5`}>
-                  <Dropdown
-                    label={t('addDua.modeLabel')}
-                    value={duaMode}
-                    onChange={setDuaMode}
-                    options={[
-                      { value: 'existing', label: t('addDua.modeExisting') },
-                      { value: 'new', label: t('addDua.modeNew') },
-                    ]}
-                  />
-                </View>
+                {editing ? (
+                  <Text style={tw`text-lg font-bold ${c.text} mb-4`}>{t('editDua.title')}</Text>
+                ) : (
+                  <View style={tw`mb-5`}>
+                    <Dropdown
+                      label={t('addDua.modeLabel')}
+                      value={duaMode}
+                      onChange={setDuaMode}
+                      options={[
+                        { value: 'existing', label: t('addDua.modeExisting') },
+                        { value: 'new', label: t('addDua.modeNew') },
+                      ]}
+                    />
+                  </View>
+                )}
 
                 {duaMode === 'existing' ? (
                   <ExistingDuaPicker selectedIds={existingDuaIds} onToggle={toggleExistingDua} />
@@ -478,7 +446,8 @@ useEffect(() => {
                   </>
                 )}
 
-                <CollectionField choice={collections} last={duaMode === 'existing'} />
+                {/* A dua being edited stays in the collections it is in (the Save to collection sheet changes those) */}
+                {!editing && <CollectionField choice={collections} last={duaMode === 'existing'} />}
 
                 {duaMode === 'new' && (
                   <>
@@ -549,14 +518,14 @@ useEffect(() => {
                   </Pressable>
 
                   <Pressable
-                    onPress={duaMode === 'existing' ? handleAddExistingDuas : handleAddNewDua}
+                    onPress={editing ? handleEditDua : duaMode === 'existing' ? handleAddExistingDuas : handleAddNewDua}
                     style={({ pressed }) => [
                       tw`flex-1 px-4 py-3 rounded-lg bg-dark-emerald`,
                       { opacity: pressed ? 0.8 : 1 },
                     ]}
                   >
                     <Text style={tw`text-center font-semibold text-light-grayish-text`}>
-                      {duaMode === 'existing' ? t('addDua.submitExisting') : t('addDua.submit')}
+                      {editing ? t('editDua.submit') : duaMode === 'existing' ? t('addDua.submitExisting') : t('addDua.submit')}
                     </Text>
                   </Pressable>
                 </View>

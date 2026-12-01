@@ -1,5 +1,7 @@
 import { DeleteCollectionDialog } from '@/components/collection-edit/delete-collection-dialog'
 import { EditCollectionSheet } from '@/components/collection-edit/edit-collection-sheet'
+import { EditDuaPicker } from '@/components/collection-edit/edit-dua-picker'
+import { PermanentDeleteDialog } from '@/components/collection-edit/permanent-delete-dialog'
 import { RemoveDuasDialog } from '@/components/collection-edit/remove-duas-dialog'
 import { RenameCollectionDialog } from '@/components/collection-edit/rename-collection-dialog'
 import { SelectActionBar } from '@/components/collection-edit/select-action-bar'
@@ -10,38 +12,43 @@ import { AFTER_MODAL_CLOSE_MS } from '@/constants/ui'
 import { useCollections } from '@/hooks/use-collections'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import {
-  getDuasInCollection,
-  isEditableCollection,
-} from '@/lib/collection-utils'
+import { getDuasInCollection, getOnlyHereDuaIds, isEditableCollection, previewDuaDeletion } from '@/lib/collection-utils'
+import { toggleInList } from '@/lib/list'
 import type { FilterMenuOption, FilterMenuSection } from '@/lib/types'
-import {
-  removeCollection,
-  removeDuasFromCollection,
-  renameCollection,
-  reorderCollection,
-} from '@/redux/reducers/collectionsSlice'
-import type { RootState } from '@/redux/store'
+import { removeDuasFromCollection, renameCollection, reorderCollection } from '@/redux/reducers/collectionsSlice'
+import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
+import type { AppDispatch, RootState } from '@/redux/store'
+import { deleteUserCollection, deleteUserDuas, takeDuasOutOfCollection } from '@/redux/thunks'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Alert } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
 
 /** The duas of one collection (opened from a collection card on Home). */
 export default function CollectionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
   const toast = useToast()
   const t = useT()
   const allDuas = useSelector((state: RootState) => state.duas.items)
   const { userCollections, getName, find } = useCollections()
 
-  const duas = useMemo(
+  const liveDuas = useMemo(
     () => getDuasInCollection(id, allDuas, userCollections),
     [allDuas, id, userCollections],
   )
-  const editable = isEditableCollection(find(id))
-  const name = getName(id)
+  const liveCollection = find(id)
+  const live = { name: getName(id), duas: liveDuas, editable: isEditableCollection(liveCollection) }
+  // A collection that was just deleted (or emptied) is gone from the store while this screen is still sliding away:
+  // keep showing what it had, instead of an empty list titled with the collection's raw id
+  const lastSeen = useRef(live)
+  useEffect(() => {
+    if (liveCollection) lastSeen.current = live
+  })
+  const { name, duas, editable } = liveCollection ? live : lastSeen.current
+  // the duas of this collection that can be edited: the ones the user added (pre-made duas are read only)
+  const editableDuas = useMemo(() => duas.filter((dua) => !isBuiltInDuaId(dua.id)), [duas])
   const [exportOpen, setExportOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
 
@@ -51,13 +58,18 @@ export default function CollectionScreen() {
   const [selecting, setSelecting] = useState(false)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [confirmingRemove, setConfirmingRemove] = useState(false)
+  const [confirmingPurge, setConfirmingPurge] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [pickingDua, setPickingDua] = useState(false)
   const [renaming, setRenaming] = useState(false)
+
+  /** A Modal (or another screen) cannot open while the menu or sheet that opened it is still closing. */
+  const later = (action: () => void) => setTimeout(action, AFTER_MODAL_CLOSE_MS)
 
   /** The sheet is a Modal, and a second Modal (or another screen) cannot open while it is still closing. */
   const afterSheet = (action: () => void) => {
     setEditOpen(false)
-    setTimeout(action, AFTER_MODAL_CLOSE_MS)
+    later(action)
   }
 
   const startReordering = () => {
@@ -79,36 +91,82 @@ export default function CollectionScreen() {
     setSelectedIds([])
   }
 
-  const toggleSelected = (duaId: string) =>
-    setSelectedIds((current) => (current.includes(duaId) ? current.filter((item) => item !== duaId) : [...current, duaId]))
+  const toggleSelected = (duaId: string) => setSelectedIds((current) => toggleInList(current, duaId))
 
   // Every dua ticked: removing them deletes the collection too (a collection cannot exist without a dua)
   const removesAll = duas.length > 0 && selectedIds.length >= duas.length
 
+  // Only duas the user added can be deleted for good; pre-made ones can only leave this collection
+  const deletableIds = selectedIds.filter((duaId) => !isBuiltInDuaId(duaId))
+  const premadeIds = selectedIds.filter(isBuiltInDuaId)
+  const deletion = previewDuaDeletion(deletableIds, id, userCollections)
+
+  /**
+   * A dua the user added must stay in at least one collection. True (after telling the user) when some of these duas
+   * are in no other collection than this one, so taking them out of it or deleting it is refused.
+   */
+  const blockedByOnlyHere = (duaIds: string[]) => {
+    const stuck = getOnlyHereDuaIds(duaIds, id, allDuas, userCollections)
+    if (stuck.length === 0) return false
+    Alert.alert(t('removeDuas.onlyHereTitle'), t('removeDuas.onlyHereBody', { count: stuck.length }))
+    return true
+  }
+
+  /** "Remove from collection": asks first, unless a dua the user added would be left in no collection. */
+  const askRemove = () => {
+    if (!blockedByOnlyHere(selectedIds)) setConfirmingRemove(true)
+  }
+
+  /** "Delete collection": asks first, unless a dua the user added would be left in no collection. */
+  const askDelete = () => {
+    if (!blockedByOnlyHere(duas.map((dua) => dua.id))) setConfirmingDelete(true)
+  }
+
+  /** The collection is gone: say so and go back to Home (this screen is for a collection that no longer exists). */
+  const leaveDeletedCollection = () => {
+    toast.success(t('toast.collectionDeleted'))
+    router.dismissTo('/')
+  }
+
+  /** "Permanently remove": deletes the duas the user added everywhere; the pre-made ones just leave this collection. */
+  const deleteSelected = () => {
+    setConfirmingPurge(false)
+    if (premadeIds.length > 0) dispatch(removeDuasFromCollection({ id, duaIds: premadeIds }))
+    const deleted = dispatch(deleteUserDuas(deletableIds))
+    toast.success(t('toast.duasDeleted', { count: deleted }))
+    // every dua is gone from it, so the collection is too (a collection cannot be empty): back to Home
+    if (removesAll) router.dismissTo('/')
+    else stopSelecting()
+  }
+
+  const editDua = (dua: Dua) => {
+    setPickingDua(false)
+    later(() => router.push({ pathname: '/modal', params: { edit: dua.id } }))
+  }
+
   const removeSelected = () => {
     const count = selectedIds.length
     setConfirmingRemove(false)
+    // the rule that a dua you added stays in a collection is enforced by the thunk too (askRemove already told the user)
+    if (!dispatch(takeDuasOutOfCollection(id, selectedIds))) return
+    // taking out every dua deletes the collection (a collection cannot be empty)
     if (removesAll) {
-      dispatch(removeCollection(id))
-      toast.success(t('toast.collectionDeleted'))
-      // back to Home: this screen is for a collection that is now gone
-      router.dismissTo('/')
+      leaveDeletedCollection()
       return
     }
-    dispatch(removeDuasFromCollection({ id, duaIds: selectedIds }))
     toast.success(t('toast.duasRemoved', { count }))
     stopSelecting()
   }
 
   const deleteCollection = () => {
     setConfirmingDelete(false)
-    dispatch(removeCollection(id))
-    toast.success(t('toast.collectionDeleted'))
-    router.dismissTo('/')
+    // the rule that a dua you added stays in a collection is enforced by the thunk too (askDelete already told the user)
+    if (dispatch(deleteUserCollection(id))) leaveDeletedCollection()
   }
 
   const rename = (newName: string) => {
     setRenaming(false)
+    if (newName === name) return
     dispatch(renameCollection({ id, name: newName }))
     toast.success(t('toast.collectionRenamed'))
   }
@@ -121,7 +179,7 @@ export default function CollectionScreen() {
           id: 'edit',
           label: t('collection.edit'),
           icon: 'pencil-outline',
-          onSelect: () => setTimeout(() => setEditOpen(true), AFTER_MODAL_CLOSE_MS),
+          onSelect: () => later(() => setEditOpen(true)),
         },
       ]
     : []
@@ -132,7 +190,7 @@ export default function CollectionScreen() {
             id: 'share',
             label: t('collection.share'),
             icon: 'share-variant-outline',
-            onSelect: () => setTimeout(() => setShareOpen(true), AFTER_MODAL_CLOSE_MS),
+            onSelect: () => later(() => setShareOpen(true)),
           },
         ]
       : []
@@ -149,7 +207,7 @@ export default function CollectionScreen() {
           id: 'export-pdf',
           label: t('export.menuPdf'),
           icon: 'file-export-outline',
-          onSelect: () => setTimeout(() => setExportOpen(true), 350),
+          onSelect: () => later(() => setExportOpen(true)),
         },
       ],
     },
@@ -173,7 +231,16 @@ export default function CollectionScreen() {
             ? { active: selecting, selectedIds, onToggle: toggleSelected, onCancel: stopSelecting }
             : undefined
         }
-        footer={selecting ? <SelectActionBar count={selectedIds.length} onRemove={() => setConfirmingRemove(true)} /> : undefined}
+        footer={
+          selecting ? (
+            <SelectActionBar
+              count={selectedIds.length}
+              deletableCount={deletableIds.length}
+              onRemove={askRemove}
+              onDelete={() => setConfirmingPurge(true)}
+            />
+          ) : undefined
+        }
       />
 
       {editable && (
@@ -183,11 +250,13 @@ export default function CollectionScreen() {
             onClose={() => setEditOpen(false)}
             canReorder={duas.length > 1}
             canSelect={duas.length > 0}
+            canEditDua={editableDuas.length > 0}
             onReorder={startReordering}
             onAdd={addDuas}
             onSelect={startSelecting}
+            onEditDua={() => afterSheet(() => setPickingDua(true))}
             onRename={() => afterSheet(() => setRenaming(true))}
-            onDelete={() => afterSheet(() => setConfirmingDelete(true))}
+            onDelete={() => afterSheet(askDelete)}
           />
           <RemoveDuasDialog
             visible={confirmingRemove}
@@ -196,6 +265,23 @@ export default function CollectionScreen() {
             removesAll={removesAll}
             onRemove={removeSelected}
             onKeep={() => setConfirmingRemove(false)}
+          />
+          <PermanentDeleteDialog
+            visible={confirmingPurge}
+            collectionName={name}
+            deleteCount={deletableIds.length}
+            premadeCount={premadeIds.length}
+            otherCollectionCount={deletion.otherCollections.length}
+            emptiedCollectionNames={deletion.emptiedCollections.map((collection) => collection.name)}
+            deletesThisCollection={removesAll}
+            onConfirm={deleteSelected}
+            onCancel={() => setConfirmingPurge(false)}
+          />
+          <EditDuaPicker
+            visible={pickingDua}
+            duas={editableDuas}
+            onSelect={editDua}
+            onClose={() => setPickingDua(false)}
           />
           <DeleteCollectionDialog
             visible={confirmingDelete}

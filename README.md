@@ -112,10 +112,14 @@ Users can currently:
 - Header with a back arrow, the collection name, a count such as "11 duas", a search icon and a filter icon.
 - One numbered row per dua with its title and source line.
 - **Export as PDF** (an **Export** section at the bottom of the same menu, under Appearance) opens a dialog where you choose what goes in the PDF: cover page, translation, transliteration, source, notes and "Times to recite", and whether every dua gets its own page. The PDF is made on the device (no backend), named after the collection in lowercase with hyphens (`quranic-duas.pdf`), and opened in the share sheet to save, send or print (Android also has **Save to device**, which saves into a folder you pick). On web it opens the browser's print dialog, where **Save as PDF** saves it. See [PDF export](README_COMPREHENSIVE.md#pdf-export).
-- **Edit collection** (in the same menu, only for collections you made; pre-made ones are read only) opens a bottom sheet with five choices:
+- **Edit collection** (in the same menu, only for collections you made; pre-made ones are read only) opens a bottom sheet with six choices:
   - **Reorder duas**: shows a grip on every row; press and hold it, drag the row to a new place, then tap **Done**. Each move is saved right away.
   - **Add duas**: opens the add-dua sheet, and the new dua goes into this collection.
-  - **Select duas**: tick the duas you want out of this collection, then tap **Remove N duas**. It asks "Are you sure?" first. The duas stay in the dua library and in your other collections. If you tick every dua, the collection is deleted too (a collection cannot be empty).
+  - **Edit a dua**: pick one of the duas you added to this collection (pre-made duas are read only) and change it in the same form used to add duas. The change shows in every collection the dua is in. People you already shared it with keep their own copy.
+  - **Select duas**: tick the duas you want out of this collection. Two buttons appear under the list:
+    - **Remove N duas from collection** takes them out of this collection only (asks "Are you sure?" first). A dua you added must stay in at least one collection, so if one is only here you are asked to add it to another collection first, or to remove it permanently.
+    - **Permanently remove N duas everywhere** (shown only when you ticked duas you added) deletes them from the app, Favorites and every collection. It lists what will happen (other collections affected, collections that would be left empty and deleted, pre-made duas that only leave this collection) and asks you to type **yes** before the red button works. Pre-made duas are never deleted. People you already shared with keep their own copies.
+    If you tick every dua, the collection is deleted too (a collection cannot be empty).
   - **Rename collection**: change the name (it cannot be empty or already used).
   - **Delete collection**: asks first, then deletes the collection and returns to Home. The duas stay in the dua library.
 - **Search** opens under the header and finds duas by title, transliteration, Arabic, translation, or surah and hadith name. It ignores Arabic diacritics, apostrophes and hyphens, so "ali imran" finds "Ali 'Imran".

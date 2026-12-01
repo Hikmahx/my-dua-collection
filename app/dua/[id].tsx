@@ -1,6 +1,7 @@
 import { DuaScreen } from '@/components/dua-screen/dua-screen'
 import { FAVORITES_LIST_ID } from '@/constants/dua-config'
 import { useCollections } from '@/hooks/use-collections'
+import { useT } from '@/hooks/use-t'
 import { getListDuas } from '@/lib/dua-utils'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
@@ -16,6 +17,7 @@ import { useSelector } from 'react-redux'
 export default function DuaRoute() {
   const { id, list, ids: idsParam } = useLocalSearchParams<{ id: string; list?: string; ids?: string }>()
   const router = useRouter()
+  const t = useT()
   const { getName, userCollections } = useCollections()
   const allDuas = useSelector((state: RootState) => state.duas.items)
   const favoriteOrder = useSelector((state: RootState) => state.duas.favoriteOrder)
@@ -36,7 +38,7 @@ export default function DuaRoute() {
 
   return (
     <DuaScreen
-      title={list === FAVORITES_LIST_ID ? 'Favorites' : getName(list ?? '')}
+      title={list === FAVORITES_LIST_ID ? t('tabs.favorites') : getName(list ?? '')}
       duas={duas}
       initialIndex={initialIndex}
       onBack={() => router.back()}

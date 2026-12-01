@@ -7,9 +7,10 @@ import { TabSelector } from '@/components/ui/tab-selector'
 import { useCollections } from '@/hooks/use-collections'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { useColorScheme } from '@/hooks/use-color-scheme'
-import { formatReference, getTranslation, isBuiltin } from '@/lib/dua-utils'
+import { formatReference, getTranslation } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
 import type { FilterMenuAnchor, FilterMenuSection } from '@/lib/types'
+import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import { setTheme } from '@/redux/reducers/settingsSlice'
 import { RootState } from '@/redux/store'
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'
@@ -94,8 +95,8 @@ export default function HomeScreen() {
       return {
         ...col,
         count: inCollection.length,
-        hasUserCreated: !!col.isUserCreated || inCollection.some((d) => !isBuiltin(d)),
-        allPreMade: !col.isUserCreated && inCollection.every(isBuiltin),
+        hasUserCreated: !!col.isUserCreated || inCollection.some((d) => !isBuiltInDuaId(d.id)),
+        allPreMade: !col.isUserCreated && inCollection.every((d) => isBuiltInDuaId(d.id)),
       }
     })
   }, [collections, userCollections, duas])
