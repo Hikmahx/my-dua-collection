@@ -1,6 +1,6 @@
 import { SURAH_NAMES } from '@/constants/surah-names'
 import type { UserCollection } from '@/constants/collections'
-import { DEFAULT_DUA_REPEAT, FAVORITES_LIST_ID } from '@/constants/dua-config'
+import { DEFAULT_DUA_REPEAT, FAVORITES_LIST_ID, MAX_DUA_TAG_LENGTH, MAX_DUA_TAGS } from '@/constants/dua-config'
 import { normalizeForSearch } from '@/lib/search'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { getFavoriteDuas, normalizeFavoriteOrder } from '@/lib/favorites'
@@ -108,12 +108,39 @@ export function listSourceNames(duas: Dua[]): { surahs: string[]; hadiths: strin
   }
 }
 
-/** The text of a dua that search looks at (use with useSearch). */
+/** A tag as it is saved: no leading '#', one space between words, lowercase, at most MAX_DUA_TAG_LENGTH characters. */
+export function cleanTag(raw: string): string {
+  return raw.replace(/^#+/, '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, MAX_DUA_TAG_LENGTH).trim()
+}
+
+/**
+ * Adds what was typed to the tags. A comma or a new line splits it into several. Empty tags and tags already
+ * there (ignoring capitals, apostrophes and hyphens) are skipped, and nothing is added past MAX_DUA_TAGS.
+ */
+export function addTags(current: string[], raw: string): string[] {
+  const next = [...current]
+  for (const part of raw.split(/[,\u060C\n]/)) {
+    const tag = cleanTag(part)
+    if (!tag || next.length >= MAX_DUA_TAGS) continue
+    if (next.some((other) => normalizeForSearch(other) === normalizeForSearch(tag))) continue
+    next.push(tag)
+  }
+  return next
+}
+
+/** Tags from something the backend sent: anything that is not a list of text is dropped, the rest is cleaned. */
+export function parseTags(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return raw.reduce<string[]>((tags, item) => (typeof item === 'string' ? addTags(tags, item) : tags), [])
+}
+
+/** The text of a dua that search looks at (use with useSearch). Tags are what let "forgiveness" find a dua titled "Dua of Yunus". */
 export const duaSearchFields = (dua: Dua) => [
   dua.title,
   dua.transliteration,
   dua.arabicText,
   ...Object.values(dua.translations),
+  ...(Array.isArray(dua.tags) ? dua.tags : []),
 ]
 
 /**

@@ -1,5 +1,6 @@
 import { useT } from '@/hooks/use-t'
 import type { DraftOrigin, DuaDraft } from '@/lib/dua-draft'
+import { MIN_DUA_TAGS } from '@/constants/dua-config'
 import { isValidReference, REFERENCE_PLACEHOLDERS } from '@/lib/dua-utils'
 import { infoToPlainText } from '@/lib/rich-text'
 import type { Dua, DuaSource } from '@/redux/reducers/duasSlice'
@@ -7,7 +8,7 @@ import { useRef, useState } from 'react'
 import { Alert, type TextInput } from 'react-native'
 
 /** The fields of the form that an image scan or the AI can fill in. */
-export type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'translation' | 'source' | 'reference' | 'notes'
+export type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'translation' | 'source' | 'reference' | 'notes' | 'tags'
 
 /**
  * The fields of the "Add dua" / "Edit dua" form, and what goes with them: the fields an image scan or the AI filled
@@ -25,6 +26,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
   const [source, setSource] = useState<DuaSource | null>(editing?.source ?? null)
   const [reference, setReference] = useState(editing?.reference ?? '')
   const [notes, setNotes] = useState(initialNotes)
+  const [tags, setTags] = useState<string[]>(editing?.tags ?? [])
   // Image and AI fill in this same form (like an autofill) and are saved as a dua with that origin
   const [draftOrigin, setDraftOrigin] = useState<DraftOrigin | null>(null)
   // The fields that still hold what the image or the AI put there. A field leaves the set once the user edits it
@@ -51,6 +53,12 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     clearAutofill(field)
   }
 
+  /** The user changed the tags: they no longer hold what the image or the AI suggested. */
+  const changeTags = (next: string[]) => {
+    setTags(next)
+    clearAutofill('tags')
+  }
+
   /** Fills the form with what the image scan or the AI returned. Both end up in this same form to be checked and edited. */
   const applyDraft = (draft: DuaDraft, origin: DraftOrigin) => {
     setTitle(draft.title)
@@ -60,6 +68,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     setSource(draft.source ?? null)
     setReference(draft.reference ?? '')
     setNotes(draft.notes ?? '')
+    setTags(draft.tags ?? [])
 
     const filled = new Set<AutofillField>(['arabicText'])
     if (draft.title) filled.add('title')
@@ -68,6 +77,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     if (draft.source) filled.add('source')
     if (draft.reference) filled.add('reference')
     if (draft.notes) filled.add('notes')
+    if (draft.tags?.length) filled.add('tags')
 
     setAutofilled(filled)
     setSourceLocked(!!draft.source)
@@ -83,6 +93,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     setSource(null)
     setReference('')
     setNotes('')
+    setTags([])
     setAiPrompt('')
     setDraftOrigin(null)
     setAutofilled(new Set())
@@ -133,11 +144,15 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
 
   /**
    * The checks before saving, for adding and editing alike: a title, the Arabic and a translation (`hasTranslation`),
-   * then the reference. False (with a message shown) when the form cannot be saved yet.
+   * at least one tag, then the reference. False (with a message shown) when the form cannot be saved yet.
    */
   const validate = (hasTranslation: boolean) => {
     if (!title.trim() || !arabicText.trim() || !hasTranslation) {
       Alert.alert(t('addDua.missingTitle'), t('addDua.missingBody'))
+      return false
+    }
+    if (tags.length < MIN_DUA_TAGS) {
+      Alert.alert(t('addDua.tagsMissingTitle'), t('addDua.tagsMissingBody'))
       return false
     }
     return referenceIsValid()
@@ -158,6 +173,8 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     notes,
     setNotes,
     initialNotes,
+    tags,
+    changeTags,
     draftOrigin,
     autofilled,
     sourceLocked,

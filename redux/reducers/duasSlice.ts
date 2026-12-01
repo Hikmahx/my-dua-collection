@@ -15,6 +15,8 @@ export interface Dua {
   source?: DuaSource
   reference?: string // '21:87' or '11:39-42'
   info?: string // HTML from the rich editor
+  /** 1 to 5 lowercase words people search by, e.g. ['forgiveness', 'istighfar']. Missing only on duas saved before tags existed. */
+  tags?: string[]
   repeat?: number // how many times the dua is recited; the Dua screen's counter counts down from it
   // audioUrl?: string // reserved for audio recitations (nothing plays it yet)
   origin: DuaOrigin

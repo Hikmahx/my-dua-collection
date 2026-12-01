@@ -1,4 +1,4 @@
-import { isValidReference } from '@/lib/dua-utils'
+import { isValidReference, parseTags } from '@/lib/dua-utils'
 import type { DuaSource } from '@/redux/reducers/duasSlice'
 import { Platform } from 'react-native'
 
@@ -19,6 +19,8 @@ export interface DuaDraft {
   reference?: string
   /** Background or context; saved as the dua's notes. */
   notes?: string
+  /** Up to 5 words to search by (the form asks for at least 1 before saving). */
+  tags?: string[]
 }
 
 export type DraftErrorCode = 'no-text' | 'failed'
@@ -59,6 +61,7 @@ export function parseDraft(raw: unknown, language: string): DuaDraft {
   >
   const source: DuaSource | undefined = data.source === 'quran' || data.source === 'hadith' ? data.source : undefined
   const reference = text(data.reference)
+  const tags = parseTags(data.tags)
 
   return {
     title: text(data.title),
@@ -68,6 +71,7 @@ export function parseDraft(raw: unknown, language: string): DuaDraft {
     ...(source && { source }),
     ...(source && reference && isValidReference(source, reference) && { reference }),
     ...(text(data.notes) && { notes: text(data.notes) }),
+    ...(tags.length > 0 && { tags }),
   }
 }
 
@@ -86,7 +90,7 @@ async function postToBackend(path: string, body: FormData | string, isJson: bool
  * as a draft. The picture is already shrunk (see lib/pick-dua-image.ts).
  *
  * Backend contract: POST {API_URL}/api/duas/scan, multipart with `image` and `language`. Answers
- * `{ arabicText, title?, transliteration?, translation?, source?, reference?, notes? }`.
+ * `{ arabicText, title?, transliteration?, translation?, source?, reference?, notes?, tags? }` (`tags`: up to 5 short lowercase words).
  * PLACEHOLDER without EXPO_PUBLIC_API_URL: waits a moment and returns a sample dua.
  */
 export async function scanDuaImage(imageUri: string, language: string): Promise<DuaDraft> {
@@ -99,6 +103,7 @@ export async function scanDuaImage(imageUri: string, language: string): Promise<
       translation: 'My Lord, increase me in knowledge.',
       source: 'quran',
       reference: '20:114',
+      tags: ['knowledge', 'learning', 'study'],
     }
   }
 
@@ -132,6 +137,7 @@ export async function generateDua(prompt: string, language: string): Promise<Dua
       translation: 'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',
       source: 'quran',
       reference: '2:201',
+      tags: ['dunya', 'hereafter', 'protection'],
     }
   }
 

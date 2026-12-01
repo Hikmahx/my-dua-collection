@@ -3,6 +3,7 @@ import { AutofillBanner } from '@/components/add-dua/autofill-banner'
 import { CollectionField } from '@/components/add-dua/collection-field'
 import { ExistingDuaPicker } from '@/components/add-dua/existing-dua-picker'
 import { FormField, FormInput } from '@/components/add-dua/form-field'
+import { TagsInput } from '@/components/add-dua/tags-input'
 import { ImageDuaStep } from '@/components/add-dua/image-dua-step'
 import { AddDuaOptionRow } from '@/components/ui/add-dua-option-row'
 import { Dropdown } from '@/components/ui/dropdown'
@@ -90,6 +91,8 @@ export default function AddDuaModal() {
     notes,
     setNotes,
     initialNotes,
+    tags,
+    changeTags,
     draftOrigin,
     autofilled,
     sourceLocked,
@@ -207,6 +210,7 @@ export default function AddDuaModal() {
       translations: { [language]: translation.trim() },
       // The user's collections list their duas themselves (`duaIds`); `collection` is for pre-made ones
       collection: [],
+      tags,
       origin: draftOrigin ?? 'manual',
       isFavorite: false,
       ...(source && { source }),
@@ -246,6 +250,7 @@ export default function AddDuaModal() {
       arabicText: arabicText.trim(),
       transliteration: transliteration.trim() || undefined,
       translations,
+      tags,
       source: source ?? undefined,
       reference: source && reference.trim() ? reference.trim() : undefined,
       // the note is only rewritten when it was changed, so formatting the form cannot show is not lost
@@ -454,6 +459,11 @@ export default function AddDuaModal() {
 
                 {duaMode === 'new' && (
                   <>
+                    {/* Tags (1 to 5): the words people search by, e.g. forgiveness, istighfar */}
+                    <FormField label={t('addDua.tagsLabel')} autofilled={autofilled.has('tags')}>
+                      <TagsInput tags={tags} onChange={changeTags} />
+                    </FormField>
+
                     {/* Source (optional) */}
                     <FormField label={t('addDua.source')} autofilled={autofilled.has('source')}>
                       <View style={tw`flex-row flex-wrap gap-2`}>

@@ -381,7 +381,7 @@ The "+" button on the home screen opens a modal with **three methods**:
 - Choose between the camera (its own viewfinder) and the photo library (`expo-image-picker`; the camera asks for permission the first time, the library needs none). The picture is shrunk to 1600 px wide and saved as a JPEG before it is sent (`lib/pick-dua-image.ts`)
 - A progress overlay on the picture ("Reading the text...") while the text is read, with a **Cancel**. If nothing can be read, the user can **Try again** or pick **Another picture**
 - The result is a **draft** that fills in the manual form (see "Image and AI fill in the manual form" below), where the user reviews it: editable Arabic text, the translation if one was found, collections (multi-select), notes, and the Add Dua button
-- The scan is `scanDuaImage` in `lib/dua-draft.ts`. Without `EXPO_PUBLIC_API_URL` it is a **placeholder** that returns a sample dua; with it, it posts the picture to the backend (OCR runs there, so the Google Vision key never ships in the app). Backend contract: `POST /api/duas/scan` (multipart: `image`, `language`) answering `{ arabicText, title?, transliteration?, translation?, source?, reference?, notes? }`
+- The scan is `scanDuaImage` in `lib/dua-draft.ts`. Without `EXPO_PUBLIC_API_URL` it is a **placeholder** that returns a sample dua; with it, it posts the picture to the backend (OCR runs there, so the Google Vision key never ships in the app). Backend contract: `POST /api/duas/scan` (multipart: `image`, `language`) answering `{ arabicText, title?, transliteration?, translation?, source?, reference?, notes?, tags? }` (`tags` is up to 5 short lowercase words)
 
 #### 2. Manual Entry
 **Form Fields:**
@@ -390,12 +390,12 @@ The "+" button on the home screen opens a modal with **three methods**:
 - **Transliteration** (optional text input; left out of the dua when empty)
 - **Translation** (multiple language options via dropdown)
 - **Source** (select Quran or Hadith) and **Reference** (text input; the placeholder changes with the selected source, e.g. `11:38` for Quran, `Qudsi 234` for Hadith)
-- **Tags** (comma-separated or tag selector)
+- **Tags** (required, 1 to 5): the words people search by, such as `forgiveness` or `istighfar`, so a dua titled "Dua of Yunus" is still found when someone searches for forgiveness. Type a tag and press return or type a comma to add it; tap a chip to remove it. Tags are saved lowercase (no `#`, at most 24 characters, no duplicates). Saving with no tag shows an **Add a tag** message (`components/add-dua/tags-input.tsx`, checked in `useDuaForm`)
 - **Collection** (required, multi-select): shows only the collections the user made. The pre-made collections are read only and are not listed, and there is no default "General". A **"+" pill** at the end turns into a name field; confirming it adds and ticks a new collection. That collection is only *pending* until **Add Dua** succeeds: Cancel, closing the sheet, a validation error or a failed save creates nothing. Saving needs at least one ticked collection
 - Save button
 
 **Existing or New:** the form starts with a dropdown (`components/ui/dropdown.tsx`, the Tasbih-style sheet) with two options:
-- **New** (the default) shows the form above: title, Arabic, transliteration, translation, collection, source and reference
+- **New** (the default) shows the form above: title, Arabic, transliteration, translation, tags, collection, source and reference
 - **Existing** shows only a searchable list of every dua in the app (pre-made and the user's own, `components/add-dua/existing-dua-picker.tsx`), where one or more can be ticked, and the Collection field. Saving puts the ticked duas in the chosen collections (`saveExistingDuasToCollections`, which returns `{ ok: true, added }` with how many duas joined a collection they were not in yet, or `{ ok: false, reason }`). Duas already in every chosen collection are skipped: the toast counts only the ones that really joined, and when none did (`nothingNew`) an **Already in your collection** message is shown and nothing is saved. A new collection name that cannot be used (`empty` or `taken`, which the form normally blocks first) shows that name message instead, and any other failure (`invalid`) shows the generic save-failed message. Both forms share the same Collection field and state (`useCollectionChoice`), so switching keeps the collections already picked. A collection typed with "+" is still only created when the duas are saved
 
 **Duplicate check:** before a new dua is saved, its Arabic text is compared with every dua in the app, pre-made and the user's own (`findSimilarDua` in `lib/dua-duplicates.ts`). The title is not looked at. The comparison ignores diacritics, Quranic signs, tatweel, spaces and punctuation, treats the spelling variants of alef, ya, ha, waw and hamza alike, and also catches near-matches: 85% alike or more (one or two letters off), or a piece of a longer dua. If one is found, a modal shows its title, the start of its Arabic and its source, and asks whether the user would rather select it:
@@ -413,7 +413,7 @@ The check is `useDuplicateDuaGuard` (`hooks/use-duplicate-dua-guard.tsx`), share
 - The AI call is `generateDua` in `lib/dua-draft.ts`: a **placeholder** without `EXPO_PUBLIC_API_URL`, otherwise `POST /api/duas/generate` with `{ prompt, language }`, answering the same shape as the scan
 
 #### Image and AI fill in the manual form
-Both methods end in the **same form as Manual**, filled in like an autofill (`applyDraft` in `app/modal.tsx`), so the title, Arabic, transliteration, translation, source, reference, notes, collections, validation, duplicate check and save are all the same code:
+Both methods end in the **same form as Manual**, filled in like an autofill (`applyDraft` in `app/modal.tsx`), so the title, Arabic, transliteration, translation, source, reference, notes, tags, collections, validation, duplicate check and save are all the same code:
 - A banner at the top says the form was filled in from a picture, or written by the AI, and to check every field
 - Every filled field has an **Auto-filled** tag; the tag leaves a field as soon as the user edits it
 - The saved dua gets `origin: 'image'` or `origin: 'ai'`
@@ -439,7 +439,7 @@ Both methods end in the **same form as Manual**, filled in like an autofill (`ap
 
 2. **Metadata:**
    - Collection(s) it belongs to (can be multiple)
-   - Tags for categorization
+   - Tags (1 to 5) for search and categorization
    - Source and reference (see [Dua Data Model](#dua-data-model))
 
 3. **Interactive Elements:**
@@ -479,6 +479,7 @@ export interface Dua {
   source?: DuaSource
   reference?: string // '21:87' or '11:39-42'
   info?: string // HTML from the rich editor
+  tags?: string[] // 1 to 5 lowercase words people search by, e.g. ['forgiveness', 'istighfar']
   origin: DuaOrigin
   sharedBy?: string | null // id of the user who shared it; missing when the user made it
   isFavorite: boolean
@@ -494,6 +495,7 @@ export interface Dua {
 - **Collection:** an array, since a dua can belong to several collections. Each id is a collection id (see `constants/collections.ts`). It names the *pre-made* collections a built-in dua is in. A dua the user adds keeps `collection` empty: the collections it is in are the user's collections that list it in their `duaIds` (`getCollectionIdsOfDua` in `lib/collection-utils.ts` gives both kinds together).
 - **Repeat:** `repeat` is how many times the dua is recited (the counter on the Dua screen counts down from it and moves to the next dua at 0), for example 33 for SubhanAllah after prayer. Every dua in `dua.json` has one. A dua without it, such as one the user added, counts once (`DEFAULT_DUA_REPEAT` in `constants/dua-config.ts`).
 - **Info:** rich text (bold, bullet points, titles) about the dua, stored as HTML. It must be sanitized before rendering.
+- **Tags:** 1 to 5 short lowercase words (`MIN_DUA_TAGS`, `MAX_DUA_TAGS` and `MAX_DUA_TAG_LENGTH` in `constants/dua-config.ts`) that describe what a dua is for, so search can find it by meaning when the title does not say it. Every dua in `dua.json` has them. The form requires at least one, and the type keeps `tags` optional only because duas saved before tags existed have none (such a dua is found by its other text, and asks for a tag the next time it is edited). `addTags`, `cleanTag` and `parseTags` in `lib/dua-utils.ts` clean what is typed or what the backend sends, and `duaSearchFields` includes the tags, so every dua search (collections, Favorites, Tasbih picker, the existing-dua picker) matches them. Tags are separate from `collection`: a collection is where a dua is kept, a tag is what it is for
 - **Origin:** where the dua came from: `builtin` (ships with the app), `manual` (typed by the user), `ai`, `image` (scanned), or `shared` (from another user: the copy also has `sharedBy`, the sender's user id, which is missing on duas the user made). This replaces `isUserCreated`; edit and delete actions apply to anything other than `builtin`.
 - **Pre-made duas are read only:** a dua that ships with the app (its id is in `dua.json`, see `isBuiltInDuaId` in `redux/reducers/duasSlice.ts`) can be favorited and put in the user's collections, but never edited or deleted. This is enforced in the data layer: `updateDua` and `removeDua` ignore it (and the collections slice leaves its collections alone), so it holds whichever screen sends the action. The Edit collection sheet offers **Edit a dua** (it only lists duas the user added) and **Permanently remove** (it only counts the ones the user added); any other edit or delete button must also be hidden for pre-made duas (`isBuiltin` in `lib/dua-utils.ts`).
 - **Favorites:** `isFavorite` on each dua in memory, so screens just read `dua.isFavorite`. It is not part of `dua.json`: built-in duas load with `isFavorite: false`, and the saved list of favorite ids (`favoriteIds`, see Data source) is applied on top when the app starts.
@@ -942,7 +944,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
 - [ ] Authentication and user management (email required for cloud sync)
 <!-- - [x] Bottom navigation setup (5 screens)
 - [x] Dark/light mode with a saved preference
-- [x] Dua data model (source, reference, translations, collection, info, origin) loaded from `data/dua.json`
+- [x] Dua data model (source, reference, translations, collection, info, tags, origin) loaded from `data/dua.json`
 - [x] Reusable collection icon library (see [Icon Library](#icon-library))
 - [x] Splash screen
 - [x] Dhikr collection (18 dhikr duas in `data/dua.json`)
@@ -1021,10 +1023,10 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Fixed position at top-left
   - [ ] AI icon indicator
 - [ ] **Search Functionality:**
-  <!-- - [x] Search all duas by title, transliteration, Arabic and translation (Tasbih dua picker, Collection screen, Bookmark screen)
+  <!-- - [x] Search all duas by title, transliteration, Arabic, translation and tags (Tasbih dua picker, Collection screen, Bookmark screen)
   - [x] Search by surah and hadith name (Collection and Bookmark screens) -->
   - [ ] Universal search on Explore screen
-  - [ ] Search by Arabic text, meaning, tags
+  - [ ] Search by Arabic text, meaning (tags are searched already, see the Dua Data Model)
   - [ ] Filter and browse options
 
 ### Enhanced Features

@@ -44,9 +44,9 @@ Users can currently:
 - Browse the pre-made collections (Quranic Duas, Morning, Evening, Tahajjud, The Power of..., After Prayer and Dhikr) on the Home screen, filter them with the All, My Collections and Pre-made tabs, and read a featured dua.
 - Open a collection to see its duas in a numbered list, each with its source (for example `Al-Baqarah · 2:201`).
 - Filter a collection, or the favorites, by one surah or hadith name.
-- Search duas by title, transliteration, Arabic (without needing the diacritics), translation, or surah and hadith name.
+- Search duas by title, transliteration, Arabic (without needing the diacritics), translation, tag (such as "forgiveness" or "istighfar"), or surah and hadith name.
 - See the favorite duas together with the collections each one belongs to.
-- Add a dua by hand (title, Arabic, translation, collections, and an optional source and reference) and keep it on the device.
+- Add a dua by hand (title, Arabic, translation, 1 to 5 tags, collections, and an optional source and reference) and keep it on the device.
 - Share a dua: send it to your **kindred** (the people you share with, in groups like Family, Friends, Mosque and Classmates) or to someone by their user code, or turn it into a beautiful card (Arabic, transliteration, translation, source and the app's watermark) to save as an image, copy as text, or send to WhatsApp, Instagram, Facebook, X, Telegram, Messenger and more.
 - Receive shares: the **Shared with you** inbox (in **Settings > Sharing**) lists the duas and collections sent to you, with **Accept** and **Decline**. Accepting copies the item into your library after a duplicate check. Manage your **kindred** (change groups, remove, add by code) and see what you **sent** and how it was answered.
 - Reminders: a daily dua at the time you choose and special reminders for Ramadan (the countdown, "Ramadan Mubarak" and the last ten nights), Eid, Dhul Hijjah, Arafah, Ashura, the Islamic new year, Mawlid and Isra and Mi'raj, with a notification centre that keeps what was sent.
@@ -97,7 +97,7 @@ Users can currently:
 </p>
 
 - The "+" button offers three ways to add a dua: Upload Image, AI generated Dua and Manual. **Upload Image** (camera or gallery) and **AI generated Dua** have their screens and fill in the Manual form like an autofill, with an "Auto-filled" tag on each field and an "Are you sure?" before the source they filled in is changed. The text reading and the AI itself need the backend, so until `EXPO_PUBLIC_API_URL` is set they return a sample dua. See [Adding Duas](README_COMPREHENSIVE.md#adding-duas).
-- The form takes a title, the Arabic text, a translation, the collections it belongs to (yours only, at least one), and an optional source and reference.
+- The form takes a title, the Arabic text, a translation, 1 to 5 tags (the words people search by, such as `forgiveness`), the collections it belongs to (yours only, at least one), and an optional source and reference.
 - The reference is checked: Quran references look like `21:87` or `11:39-42` and the surah number must be 114 or less.
 - Saved duas are stored on the device and the collection counts update straight away.
 
