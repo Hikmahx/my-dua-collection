@@ -13,6 +13,7 @@ import { useDuaForm } from '@/hooks/use-dua-form'
 import { useDuplicateDuaGuard } from '@/hooks/use-duplicate-dua-guard'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
+import { COLLECTION_NAME_ERROR_KEYS } from '@/lib/collection-utils'
 import { createDuaId, REFERENCE_PLACEHOLDERS, SOURCE_LABELS } from '@/lib/dua-utils'
 import type { DraftOrigin, DuaDraft } from '@/lib/dua-draft'
 import { normalizeArabicForComparison } from '@/lib/dua-duplicates'
@@ -271,13 +272,15 @@ export default function AddDuaModal() {
     const chosen = requireCollections()
     if (!chosen) return
 
-    // how many duas really joined a collection: the ones that were in all of them already do not count
-    const added = dispatch(saveExistingDuasToCollections(existingDuaIds, chosen.existingIds, chosen.newCollections))
-    if (added === 0) {
-      Alert.alert(t('addDua.nothingNewTitle'), t('addDua.nothingNewBody'))
+    // `added` counts the duas that really joined a collection: the ones that were in all of them already do not count
+    const result = dispatch(saveExistingDuasToCollections(existingDuaIds, chosen.existingIds, chosen.newCollections))
+    if (!result.ok) {
+      if (result.reason === 'nothingNew') Alert.alert(t('addDua.nothingNewTitle'), t('addDua.nothingNewBody'))
+      else if (result.reason === 'invalid') Alert.alert(t('addDua.saveFailedTitle'), t('addDua.saveFailedBody'))
+      else Alert.alert(t('addDua.saveFailedTitle'), t(COLLECTION_NAME_ERROR_KEYS[result.reason]))
       return
     }
-    closeWithToast(t('addDua.existingSuccessBody', { count: added }))
+    closeWithToast(t('addDua.existingSuccessBody', { count: result.added }))
   }
 
   if (!fontsLoaded) {
