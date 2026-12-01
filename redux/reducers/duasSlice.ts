@@ -84,6 +84,12 @@ const syncFavoriteOrder = (state: DuasState) => {
   state.favoriteOrder = normalizeFavoriteOrder(state.items, state.favoriteOrder)
 }
 
+/** Adds a dua to the list and keeps `favoriteOrder` matching. */
+const pushDua = (state: DuasState, dua: Dua) => {
+  state.items.push(dua)
+  syncFavoriteOrder(state)
+}
+
 const duasSlice = createSlice({
   name: 'duas',
   initialState,
@@ -93,8 +99,7 @@ const duasSlice = createSlice({
       syncFavoriteOrder(state)
     },
     addDua(state, action: PayloadAction<Dua>) {
-      state.items.push(action.payload)
-      syncFavoriteOrder(state)
+      pushDua(state, action.payload)
     },
     /** Deletes a dua the user added. Pre-made duas are read only, so this ignores them. */
     removeDua(state, action: PayloadAction<string>) {
@@ -124,8 +129,7 @@ const duasSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(addDuaWithCollections, (state, action) => {
-      state.items.push(action.payload.dua)
-      syncFavoriteOrder(state)
+      pushDua(state, action.payload.dua)
     })
   },
 })

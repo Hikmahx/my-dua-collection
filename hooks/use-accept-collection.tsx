@@ -6,8 +6,12 @@ import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import { createCollectionId, getAllCollections } from '@/lib/collection-utils'
-import { hasDuplicateCollection } from '@/lib/share-rules'
+import {
+  COLLECTION_NAME_ERROR_KEYS,
+  createCollectionId,
+  isCollectionNameTaken,
+  validateCollectionName,
+} from '@/lib/collection-utils'
 import { buildReceivedCollection, suggestCollectionName, type SharedCollectionItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import type { AppDispatch } from '@/redux/store'
@@ -25,7 +29,7 @@ interface Pending {
 
 /**
  * Accepting a shared collection, with the name check (the recipient already has a collection with that name, case
- * and extra spaces ignored, see `hasDuplicateCollection`). With a free name it is added at once. On a duplicate
+ * and extra spaces ignored, see `isCollectionNameTaken`). With a free name it is added at once. On a duplicate
  * the dialog (`modal`: render it once in the screen) asks for another name, starting from a free suggestion like
  * "Morning (2)", so both collections are kept; cancelling adds nothing and the share stays pending. The duas
  * that are not built in are copied with it, and the share only becomes "accepted" once the collection is in.
@@ -39,8 +43,6 @@ export function useAcceptCollection(): { accept: (share: Share, item: SharedColl
   const { userCollections } = useCollections()
   const [pending, setPending] = useState<Pending | null>(null)
 
-  const existing = getAllCollections(userCollections)
-
   const add = (share: Share, item: SharedCollectionItem, name: string) => {
     const { collection, copies } = buildReceivedCollection(item, share.senderId, createCollectionId(), name)
     if (!dispatch(receiveSharedCollection(collection, copies))) {
@@ -53,16 +55,15 @@ export function useAcceptCollection(): { accept: (share: Share, item: SharedColl
   }
 
   const accept = (share: Share, item: SharedCollectionItem) => {
-    if (!hasDuplicateCollection(item.name, existing)) add(share, item, item.name)
-    else setPending({ share, item, name: suggestCollectionName(item.name, existing, MAX_COLLECTION_NAME_LENGTH), error: null })
+    if (!isCollectionNameTaken(item.name, userCollections)) add(share, item, item.name)
+    else setPending({ share, item, name: suggestCollectionName(item.name, userCollections, MAX_COLLECTION_NAME_LENGTH), error: null })
   }
 
   const confirm = () => {
     if (!pending) return
-    const name = pending.name.trim().replace(/\s+/g, ' ')
-    if (!name) return setPending({ ...pending, error: t('newCollection.enterName') })
-    if (hasDuplicateCollection(name, existing)) return setPending({ ...pending, error: t('newCollection.nameTaken') })
-    if (add(pending.share, pending.item, name)) setPending(null)
+    const result = validateCollectionName(pending.name, userCollections)
+    if (result.error) return setPending({ ...pending, error: t(COLLECTION_NAME_ERROR_KEYS[result.error]) })
+    if (add(pending.share, pending.item, result.name)) setPending(null)
   }
 
   const modal = (

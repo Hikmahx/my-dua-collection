@@ -1,19 +1,24 @@
-import { COLLECTION_DEFS, type UserCollection } from '@/constants/collections'
-import { collectionReceived, setDuaCollections } from '@/redux/reducers/collectionsSlice'
+import type { UserCollection } from '@/constants/collections'
+import { getOnlyHereDuaIds, isCollectionNameTaken, isInPremadeCollection } from '@/lib/collection-utils'
+import {
+  collectionReceived,
+  pruneMissingDuas,
+  removeCollection,
+  removeDuasFromCollection,
+  setDuaCollections,
+} from '@/redux/reducers/collectionsSlice'
 import {
   addDua,
   addDuasToCollections,
   addDuaWithCollections,
+  isBuiltInDuaId,
+  removeDua,
   type Dua,
   type NewCollectionDraft,
 } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 
 type AppThunk<Result> = (dispatch: AppDispatch, getState: () => RootState) => Result
-
-/** True when the dua is in one of the pre-made collections, so it needs none of the user's. */
-export const isInPremadeCollection = (dua: Pick<Dua, 'collection'>) =>
-  dua.collection.some((id) => COLLECTION_DEFS.some((collection) => collection.id === id))
 
 /** The chosen ids that are collections the user really has. Anything else (a pre-made id) is dropped. */
 const ownCollectionIds = (state: RootState, ids: string[]) =>
@@ -50,29 +55,87 @@ export const saveDuaCollections =
 /**
  * Adds duas that already exist (pre-made or the user's own) to the user's collections, existing or
  * new (a new collection is created with these duas). Ids that are not a real dua are dropped.
- * Returns false (and changes nothing) when no dua or no collection is left.
+ * Returns how many duas joined a collection they were not in yet. 0 means nothing changed: no dua or no
+ * collection was left, or every dua was in the chosen collections already.
  */
 export const saveExistingDuasToCollections =
-  (duaIds: string[], collectionIds: string[], newCollections: NewCollectionDraft[]): AppThunk<boolean> =>
+  (duaIds: string[], collectionIds: string[], newCollections: NewCollectionDraft[]): AppThunk<number> =>
   (dispatch, getState) => {
     const state = getState()
     const duas = duaIds.filter((id) => state.duas.items.some((dua) => dua.id === id))
     const existing = ownCollectionIds(state, collectionIds)
-    if (duas.length === 0 || existing.length + newCollections.length === 0) return false
+    if (duas.length === 0 || existing.length + newCollections.length === 0) return 0
+    // A new collection takes every dua; an existing one only counts for a dua it does not list yet
+    const joinsSomething = (duaId: string) =>
+      newCollections.length > 0 ||
+      existing.some((id) => !state.collections.items.find((collection) => collection.id === id)?.duaIds.includes(duaId))
+    const added = duas.filter(joinsSomething).length
+    if (added === 0) return 0
     dispatch(addDuasToCollections({ duaIds: duas, collectionIds: existing, newCollections }))
-    return true
+    return added
   }
 
 /**
  * Puts a shared collection the user accepted into their library: first the duas that had to be copied (the
  * ones that are not built in), then the collection that lists them. Returns false (and changes nothing) when
- * the collection has no duas, because a collection cannot exist without one.
+ * the collection has no duas (a collection cannot exist without one), or when the user already has a collection
+ * with its name (see `isCollectionNameTaken`).
  */
 export const receiveSharedCollection =
   (collection: UserCollection, copies: Dua[]): AppThunk<boolean> =>
-  (dispatch) => {
+  (dispatch, getState) => {
     if (collection.duaIds.length === 0) return false
+    if (isCollectionNameTaken(collection.name, getState().collections.items)) return false
     for (const copy of copies) dispatch(addDua(copy))
     dispatch(collectionReceived(collection))
     return true
   }
+
+/**
+ * Deletes duas the user added, for good: from the library, from Favorites and from every collection (a collection
+ * left with no dua goes too). Pre-made duas and ids that are not a dua are skipped. Returns how many were deleted.
+ * Duas already shared with other people are not touched: what they accepted is their own copy.
+ */
+export const deleteUserDuas =
+  (duaIds: string[]): AppThunk<number> =>
+  (dispatch, getState) => {
+    const existing = new Set(getState().duas.items.map((dua) => dua.id))
+    const ids = duaIds.filter((id) => existing.has(id) && !isBuiltInDuaId(id))
+    ids.forEach((id) => dispatch(removeDua(id)))
+    return ids.length
+  }
+
+/**
+ * Deletes one of the user's collections (the duas stay in the app). A dua the user added has to stay in at least one
+ * collection, so if one of them is in no other, nothing is changed and this returns false (it can be added to another
+ * collection or deleted for good first, see `deleteUserDuas`). Returns false too when there is no such collection.
+ */
+export const deleteUserCollection =
+  (collectionId: string): AppThunk<boolean> =>
+  (dispatch, getState) => {
+    const state = getState()
+    const collection = state.collections.items.find((item) => item.id === collectionId)
+    if (!collection) return false
+    if (getOnlyHereDuaIds(collection.duaIds, collectionId, state.duas.items, state.collections.items).length > 0) return false
+    dispatch(removeCollection(collectionId))
+    return true
+  }
+
+/**
+ * Takes duas out of one of the user's collections (they stay in the library). A dua the user added has to stay in at
+ * least one collection, so if one of these is in no other, nothing is changed and this returns false (it can be
+ * deleted for good instead, see `deleteUserDuas`). A collection left with no dua is deleted.
+ */
+export const takeDuasOutOfCollection =
+  (collectionId: string, duaIds: string[]): AppThunk<boolean> =>
+  (dispatch, getState) => {
+    const state = getState()
+    if (getOnlyHereDuaIds(duaIds, collectionId, state.duas.items, state.collections.items).length > 0) return false
+    dispatch(removeDuasFromCollection({ id: collectionId, duaIds }))
+    return true
+  }
+
+/** Run once the duas and the collections are loaded: collections forget dua ids that no dua has any more. */
+export const cleanUpCollections = (): AppThunk<void> => (dispatch, getState) => {
+  dispatch(pruneMissingDuas(getState().duas.items.map((dua) => dua.id)))
+}

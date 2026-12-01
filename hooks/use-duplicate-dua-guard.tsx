@@ -19,7 +19,14 @@ interface PendingSave {
  * Otherwise `modal` asks the user: select the existing dua (`onUseExisting`), or add it anyway
  * (`save` runs). Render `modal` once in the form.
  */
-export function useDuplicateDuaGuard(onUseExisting: (dua: Dua) => void): {
+export function useDuplicateDuaGuard(
+  onUseExisting: (dua: Dua) => void,
+  /**
+   * `editing`: the form is changing a dua that exists, not adding one. The dua being edited (`ignoreId`) is not
+   * compared with itself, the dialog offers "Keep editing" / "Save anyway", and "Keep editing" just closes it.
+   */
+  options: { ignoreId?: string; editing?: boolean } = {},
+): {
   checkBeforeSave: (arabicText: string, save: () => void) => void
   modal: ReactElement
 } {
@@ -28,11 +35,14 @@ export function useDuplicateDuaGuard(onUseExisting: (dua: Dua) => void): {
 
   const checkBeforeSave = useCallback(
     (arabicText: string, save: () => void) => {
-      const existing = findSimilarDua(arabicText, duas)
+      const existing = findSimilarDua(
+        arabicText,
+        options.ignoreId ? duas.filter((dua) => dua.id !== options.ignoreId) : duas,
+      )
       if (existing) setPending({ existing, proceed: save })
       else save()
     },
-    [duas],
+    [duas, options.ignoreId],
   )
 
   const close = () => setPending(null)
@@ -40,8 +50,9 @@ export function useDuplicateDuaGuard(onUseExisting: (dua: Dua) => void): {
   const modal = (
     <DuplicateDuaModal
       dua={pending?.existing}
+      editing={options.editing}
       onSelectExisting={() => {
-        if (pending) onUseExisting(pending.existing)
+        if (pending && !options.editing) onUseExisting(pending.existing)
         close()
       }}
       onAddAnyway={() => {

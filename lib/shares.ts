@@ -1,9 +1,9 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
-import { COLLECTION_DEFS, type UserCollection } from '@/constants/collections'
+import type { UserCollection } from '@/constants/collections'
 import { data, type Share, type ShareStatus, type User } from '@/data'
-import { getDuasInCollection } from '@/lib/collection-utils'
+import { getAllCollections, getDuasInCollection, isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
 import { createDuaId } from '@/lib/dua-utils'
-import { buildSharedCollectionCopy, buildSharedDuaCopy, hasDuplicateCollection } from '@/lib/share-rules'
+import { buildSharedCollectionCopy, buildSharedDuaCopy } from '@/lib/share-rules'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 
 /**
@@ -39,7 +39,7 @@ export function resolveSharedItem(share: Share, duas: Dua[], userCollections: Us
     const dua = pool.find((item) => item.id === share.targetId)
     return dua ? { type: 'dua', dua } : null
   }
-  const definition = [...COLLECTION_DEFS, ...userCollections].find((collection) => collection.id === share.targetId)
+  const definition = getAllCollections(userCollections).find((collection) => collection.id === share.targetId)
   if (!definition) return null
   const list = getDuasInCollection(definition.id, pool, userCollections)
   return list.length > 0 ? { type: 'collection', id: definition.id, name: definition.name, iconKey: definition.iconKey, duas: list } : null
@@ -64,12 +64,12 @@ export const findUser = (users: readonly User[], id: string): User | undefined =
  * A name for a shared collection that is free: "Morning" becomes "Morning (2)", then "(3)", and so on. The
  * suggestion for the name check, kept within `maxLength`.
  */
-export function suggestCollectionName(name: string, existing: readonly { name: string }[], maxLength: number): string {
-  const base = name.trim().replace(/\s+/g, ' ')
+export function suggestCollectionName(name: string, userCollections: UserCollection[], maxLength: number): string {
+  const base = normalizeCollectionName(name)
   for (let n = 2; n < 100; n += 1) {
     const suffix = ` (${n})`
     const candidate = `${base.slice(0, Math.max(1, maxLength - suffix.length)).trimEnd()}${suffix}`
-    if (!hasDuplicateCollection(candidate, existing)) return candidate
+    if (!isCollectionNameTaken(candidate, userCollections)) return candidate
   }
   return base
 }

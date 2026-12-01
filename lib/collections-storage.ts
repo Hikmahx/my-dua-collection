@@ -1,4 +1,5 @@
-import { COLLECTION_DEFS, type UserCollection } from '@/constants/collections'
+import { COLLECTION_DEFS, NEW_COLLECTION_ICON_KEY, type UserCollection } from '@/constants/collections'
+import { normalizeCollectionName } from '@/lib/collection-utils'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const COLLECTIONS_KEY = 'collections:v1'
@@ -18,7 +19,7 @@ export function sanitizeCollections(value: unknown): UserCollection[] | null {
     if (!item || typeof item !== 'object') continue
     const { id, name, iconKey, duaIds, sharedBy } = item as Record<string, unknown>
     if (typeof id !== 'string' || !id || taken.has(id)) continue
-    if (typeof name !== 'string' || !name.trim()) continue
+    if (typeof name !== 'string' || !normalizeCollectionName(name)) continue
     const ownDuaIds = Array.isArray(duaIds)
       ? [...new Set(duaIds.filter((duaId): duaId is string => typeof duaId === 'string'))]
       : []
@@ -26,8 +27,8 @@ export function sanitizeCollections(value: unknown): UserCollection[] | null {
     taken.add(id)
     result.push({
       id,
-      name: name.trim(),
-      iconKey: (typeof iconKey === 'string' && iconKey ? iconKey : 'journal') as UserCollection['iconKey'],
+      name: normalizeCollectionName(name),
+      iconKey: (typeof iconKey === 'string' && iconKey ? iconKey : NEW_COLLECTION_ICON_KEY) as UserCollection['iconKey'],
       isUserCreated: true,
       duaIds: ownDuaIds,
       ...(typeof sharedBy === 'string' && sharedBy ? { sharedBy } : {}),

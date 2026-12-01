@@ -8,12 +8,6 @@ import type { Dua, DuaContent } from '@/redux/reducers/duasSlice'
  * follow the same rules.
  */
 
-const normalizeName = (name: string) => name.trim().replace(/\s+/g, ' ').toLowerCase()
-
-/** A shared collection is a duplicate when the recipient has one with the same name (case and extra spaces ignored). */
-export const hasDuplicateCollection = (name: string, collections: readonly { name: string }[]) =>
-  collections.some((collection) => normalizeName(collection.name) === normalizeName(name))
-
 /**
  * A shared dua is a duplicate when the collection the recipient chose already holds a dua with the
  * same source and the same reference. A dua with no source or reference cannot be matched

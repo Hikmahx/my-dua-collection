@@ -1,4 +1,5 @@
 import { NEW_COLLECTION_ICON_KEY, type UserCollection } from '@/constants/collections'
+import { isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
 import {
   addDuasToCollections,
   addDuaWithCollections,
@@ -14,6 +15,11 @@ interface CollectionsState {
 }
 
 const initialState: CollectionsState = { items: [] }
+
+/** A collection cannot exist without a dua: whatever was left with none is deleted. */
+function dropEmptyCollections(state: CollectionsState) {
+  state.items = state.items.filter((collection) => collection.duaIds.length > 0)
+}
 
 /**
  * Makes `duaId` belong to exactly `collectionIds` among the user's collections (plus the new ones,
@@ -40,13 +46,13 @@ function applyDuaMembership(
     if (state.items.some((collection) => collection.id === id)) continue
     state.items.push({
       id,
-      name: name.trim(),
+      name: normalizeCollectionName(name),
       iconKey: NEW_COLLECTION_ICON_KEY,
       isUserCreated: true,
       duaIds: [duaId],
     })
   }
-  state.items = state.items.filter((collection) => collection.duaIds.length > 0)
+  dropEmptyCollections(state)
 }
 
 const collectionsSlice = createSlice({
@@ -56,11 +62,15 @@ const collectionsSlice = createSlice({
     setCollections(state, action: PayloadAction<UserCollection[]>) {
       state.items = action.payload
     },
-    /** Renames one of the user's collections (Edit collection > Rename collection). A blank name is ignored. */
+    /**
+     * Renames one of the user's collections (Edit collection > Rename collection). A blank name, or one that another
+     * collection (pre-made or the user's) already has, is ignored. Its own name in other capitals is fine.
+     */
     renameCollection(state, action: PayloadAction<{ id: string; name: string }>) {
       const collection = state.items.find((c) => c.id === action.payload.id)
-      const name = action.payload.name.trim()
+      const name = normalizeCollectionName(action.payload.name)
       if (!collection || !name) return
+      if (isCollectionNameTaken(name, state.items.filter((c) => c.id !== collection.id))) return
       collection.name = name
     },
     /**
@@ -81,9 +91,18 @@ const collectionsSlice = createSlice({
       if (!collection) return
       const removed = new Set(action.payload.duaIds)
       collection.duaIds = collection.duaIds.filter((duaId) => !removed.has(duaId))
-      if (collection.duaIds.length === 0) {
-        state.items = state.items.filter((c) => c.id !== action.payload.id)
+      dropEmptyCollections(state)
+    },
+    /**
+     * Forgets dua ids that no dua has any more (an interrupted save can leave them behind: duas and collections are
+     * saved separately). The payload is the id of every dua there is. A collection left with no dua is deleted.
+     */
+    pruneMissingDuas(state, action: PayloadAction<string[]>) {
+      const existing = new Set(action.payload)
+      for (const collection of state.items) {
+        collection.duaIds = collection.duaIds.filter((duaId) => existing.has(duaId))
       }
+      dropEmptyCollections(state)
     },
     /**
      * The "Save to collection" sheet: puts the dua in exactly these collections of the user's
@@ -139,7 +158,7 @@ const collectionsSlice = createSlice({
       for (const collection of state.items) {
         collection.duaIds = collection.duaIds.filter((id) => id !== action.payload)
       }
-      state.items = state.items.filter((collection) => collection.duaIds.length > 0)
+      dropEmptyCollections(state)
     })
   },
 })
@@ -149,6 +168,7 @@ export const {
   renameCollection,
   reorderCollection,
   removeDuasFromCollection,
+  pruneMissingDuas,
   setDuaCollections,
   collectionReceived,
   removeCollection,

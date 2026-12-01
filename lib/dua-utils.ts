@@ -4,7 +4,8 @@ import { DEFAULT_DUA_REPEAT, FAVORITES_LIST_ID } from '@/constants/dua-config'
 import { normalizeForSearch } from '@/lib/search'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { getFavoriteDuas, normalizeFavoriteOrder } from '@/lib/favorites'
-import { isBuiltInDuaId, type Dua, type DuaContent, type DuaSource } from '@/redux/reducers/duasSlice'
+import { createId } from '@/lib/id'
+import type { Dua, DuaContent, DuaSource } from '@/redux/reducers/duasSlice'
 
 export const SOURCE_LABELS: Record<DuaSource, string> = {
   quran: 'Quran',
@@ -151,12 +152,8 @@ export function duaShareText(dua: Dua, language: string): string {
     .join('\n\n')
 }
 
-/** A pre-made dua (read only). Same rule the slices use to ignore edits and deletes: see `isBuiltInDuaId`. */
-export const isBuiltin = (dua: Pick<Dua, 'id'>) => isBuiltInDuaId(dua.id)
-
-/** A new id for a dua the user adds. The random part keeps two duas made in the same millisecond apart. */
-export const createDuaId = () =>
-  `dua-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+/** A new id for a dua the user adds. */
+export const createDuaId = () => createId('dua')
 
 /**
  * What is saved on the device: only what the user changed. The built-in duas always come from

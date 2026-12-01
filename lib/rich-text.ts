@@ -108,3 +108,13 @@ export function plainTextToInfo(text: string): string {
     .map((line) => `<p>${line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`)
     .join('')
 }
+
+/**
+ * A dua's `info` as plain text, one line per paragraph, to show it in the note field of the form. Bold, italics and
+ * bullets are dropped, so the form only saves it back (as plain paragraphs) when the user changed the note.
+ */
+export function infoToPlainText(info: string): string {
+  return parseRichText(info)
+    .map((block) => block.runs.map((run) => run.text).join(''))
+    .join('\n')
+}

@@ -1,13 +1,13 @@
 import { MAX_COLLECTION_NAME_LENGTH } from '@/constants/collections'
 import { useCollections } from '@/hooks/use-collections'
 import { useT } from '@/hooks/use-t'
-import { isCollectionNameTaken } from '@/lib/collection-utils'
+import { COLLECTION_NAME_ERROR_KEYS, validateCollectionName } from '@/lib/collection-utils'
 import { useCallback, useState } from 'react'
 
 /**
  * The "new collection name" field shared by the add-dua form ("+" pill) and the "Save to
  * collection" sheet ("New collection"): whether it is open, the typed name, and its checks (not empty, not
- * the name of one of the user's collections, case ignored). `onCreate` gets the valid, trimmed
+ * the name of one of the collections, case and extra spaces ignored). `onCreate` gets the valid, cleaned-up
  * name. `pendingNames` are names that are taken too, though they do not exist yet. `check` runs the
  * same checks without creating anything (for a form that is saved while the field is still open).
  */
@@ -31,18 +31,14 @@ export function useNewCollectionInput(onCreate: (name: string) => void, pendingN
     setError(null)
   }, [])
 
-  /** The typed name, trimmed, when it is valid. Otherwise shows what is wrong under the field and returns null. */
+  /** The typed name, cleaned up, when it is valid. Otherwise shows what is wrong under the field and returns null. */
   const check = useCallback((): string | null => {
-    const trimmed = name.trim()
-    if (!trimmed) {
-      setError(t('newCollection.enterName'))
+    const result = validateCollectionName(name, userCollections, pendingNames)
+    if (result.error) {
+      setError(t(COLLECTION_NAME_ERROR_KEYS[result.error]))
       return null
     }
-    if (isCollectionNameTaken(trimmed, userCollections, pendingNames)) {
-      setError(t('newCollection.nameTaken'))
-      return null
-    }
-    return trimmed
+    return result.name
   }, [name, userCollections, pendingNames, t])
 
   const submit = useCallback(() => {
