@@ -1,5 +1,10 @@
 import type { UserCollection } from '@/constants/collections'
-import { getOnlyHereDuaIds, isCollectionNameTaken, isInPremadeCollection } from '@/lib/collection-utils'
+import {
+  getOnlyHereDuaIds,
+  isCollectionNameTaken,
+  isInPremadeCollection,
+  validateCollectionName,
+} from '@/lib/collection-utils'
 import {
   collectionReceived,
   pruneMissingDuas,
@@ -25,15 +30,29 @@ const ownCollectionIds = (state: RootState, ids: string[]) =>
   ids.filter((id) => state.collections.items.some((collection) => collection.id === id))
 
 /**
+ * True when every new collection has a name that can be used: not empty, not the name of another collection (pre-made
+ * or the user's), and not the same as another new one in this save (see `validateCollectionName`). The forms check
+ * this as the user types; this keeps the rule true whichever screen sends the save.
+ */
+const newCollectionNamesAreValid = (state: RootState, drafts: NewCollectionDraft[]) =>
+  drafts.every(
+    (draft, index) =>
+      !validateCollectionName(draft.name, state.collections.items, drafts.slice(0, index).map((other) => other.name))
+        .error,
+  )
+
+/**
  * Adds a new dua the user made. It must go into at least one of the user's collections (existing
- * or new); otherwise nothing is saved and this returns false. The dua and its new collections are
- * saved in one step, so nothing is left half-made.
+ * or new); otherwise nothing is saved and this returns false, and the same when a new collection's name cannot
+ * be used. The dua and its new collections are saved in one step, so nothing is left half-made.
  */
 export const createDuaInCollections =
   (dua: Dua, collectionIds: string[], newCollections: NewCollectionDraft[]): AppThunk<boolean> =>
   (dispatch, getState) => {
-    const existing = ownCollectionIds(getState(), collectionIds)
+    const state = getState()
+    const existing = ownCollectionIds(state, collectionIds)
     if (existing.length + newCollections.length === 0) return false
+    if (!newCollectionNamesAreValid(state, newCollections)) return false
     dispatch(addDuaWithCollections({ dua, collectionIds: existing, newCollections }))
     return true
   }
@@ -41,13 +60,16 @@ export const createDuaInCollections =
 /**
  * Sets which of the user's collections a dua is in (the "Save to collection" sheet). A dua the
  * user added has to stay in at least one; a built-in dua can leave them all because it is in a
- * pre-made collection. Returns false (and changes nothing) when that rule would be broken.
+ * pre-made collection. Returns false (and changes nothing) when that rule would be broken, or when a new
+ * collection's name cannot be used.
  */
 export const saveDuaCollections =
   (dua: Dua, collectionIds: string[], newCollections: NewCollectionDraft[]): AppThunk<boolean> =>
   (dispatch, getState) => {
-    const existing = ownCollectionIds(getState(), collectionIds)
+    const state = getState()
+    const existing = ownCollectionIds(state, collectionIds)
     if (existing.length + newCollections.length === 0 && !isInPremadeCollection(dua)) return false
+    if (!newCollectionNamesAreValid(state, newCollections)) return false
     dispatch(setDuaCollections({ duaId: dua.id, collectionIds: existing, newCollections }))
     return true
   }
@@ -56,7 +78,7 @@ export const saveDuaCollections =
  * Adds duas that already exist (pre-made or the user's own) to the user's collections, existing or
  * new (a new collection is created with these duas). Ids that are not a real dua are dropped.
  * Returns how many duas joined a collection they were not in yet. 0 means nothing changed: no dua or no
- * collection was left, or every dua was in the chosen collections already.
+ * collection was left, every dua was in the chosen collections already, or a new collection's name cannot be used.
  */
 export const saveExistingDuasToCollections =
   (duaIds: string[], collectionIds: string[], newCollections: NewCollectionDraft[]): AppThunk<number> =>
@@ -65,6 +87,7 @@ export const saveExistingDuasToCollections =
     const duas = duaIds.filter((id) => state.duas.items.some((dua) => dua.id === id))
     const existing = ownCollectionIds(state, collectionIds)
     if (duas.length === 0 || existing.length + newCollections.length === 0) return 0
+    if (!newCollectionNamesAreValid(state, newCollections)) return 0
     // A new collection takes every dua; an existing one only counts for a dua it does not list yet
     const joinsSomething = (duaId: string) =>
       newCollections.length > 0 ||

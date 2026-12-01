@@ -20,7 +20,7 @@ interface EditDuaPickerProps {
 export function EditDuaPicker({ visible, duas, onSelect, onClose }: EditDuaPickerProps) {
   const t = useT()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
-  const { query, setQuery, results } = useDuaPickerSearch(duas, visible)
+  const { query, setQuery, results, isSearching } = useDuaPickerSearch(duas, visible)
 
   const items = useMemo(() => results.map((dua) => duaToTasbihItem(dua, language)), [results, language])
 
@@ -37,7 +37,7 @@ export function EditDuaPicker({ visible, duas, onSelect, onClose }: EditDuaPicke
           const dua = results.find((candidate) => candidate.id === item.id)
           if (dua) onSelect(dua)
         }}
-        emptyMessage={t('editDuaPicker.empty')}
+        emptyMessage={isSearching ? t('list.noDuasFound') : t('editDuaPicker.empty')}
       />
     </PickerSheet>
   )

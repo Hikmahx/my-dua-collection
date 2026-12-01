@@ -2,6 +2,7 @@ import { CollectionIcon } from '@/components/icons/collection-icons'
 import { SharedItemPreview } from '@/components/shares/shared-item-preview'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { ConfirmModal } from '@/components/ui/confirm-modal'
+import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
 import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
 import type { Share } from '@/data'
@@ -20,7 +21,7 @@ import type { AppDispatch, RootState } from '@/redux/store'
 import { createDuaInCollections } from '@/redux/thunks'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useEffect, useRef, useState } from 'react'
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native'
+import { Pressable, ScrollView, Text, View } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
 
 export interface AcceptingDua {
@@ -126,29 +127,25 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
         )}
 
         {newCollection.creating ? (
-          <View style={tw`mb-3`}>
-            <View style={tw`flex-row items-center`}>
-              <TextInput
-                autoFocus
-                value={newCollection.name}
-                onChangeText={newCollection.changeName}
-                maxLength={newCollection.maxLength}
-                placeholder={t('newCollection.placeholder')}
-                placeholderTextColor={c.muted}
-                returnKeyType='done'
-                onSubmitEditing={newCollection.submit}
-                accessibilityLabel={t('newCollection.placeholder')}
-                style={[tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`, { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title }]}
-              />
-              <Pressable onPress={newCollection.submit} hitSlop={8} accessibilityRole='button' accessibilityLabel={t('newCollection.create')} style={tw`ml-[10px]`}>
-                <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />
-              </Pressable>
-              <Pressable onPress={newCollection.close} hitSlop={8} accessibilityRole='button' accessibilityLabel={t('newCollection.cancel')} style={tw`ml-[8px]`}>
-                <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />
-              </Pressable>
-            </View>
-            {!!newCollection.error && <Text style={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}>{newCollection.error}</Text>}
-          </View>
+          <NewCollectionInput
+            input={newCollection}
+            placeholder={t('newCollection.placeholder')}
+            placeholderTextColor={c.muted}
+            containerStyle={tw`mb-3`}
+            rowStyle={tw`flex-row items-center`}
+            inputStyle={[tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`, { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title }]}
+            errorStyle={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}
+            submit={{
+              label: t('newCollection.create'),
+              icon: <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />,
+              style: tw`ml-[10px]`,
+            }}
+            cancel={{
+              label: t('newCollection.cancel'),
+              icon: <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />,
+              style: tw`ml-[8px]`,
+            }}
+          />
         ) : (
           <Pressable
             onPress={newCollection.open}
