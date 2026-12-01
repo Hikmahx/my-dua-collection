@@ -975,14 +975,14 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] Add a dua to one or more collections from the Dua screen's **Save to collection** sheet (the + in the bottom bar) -->
   - [ ] Collection description
   <!-- - [x] Sort duas within collections -->
-  - [ ] Edit/delete collections
+  <!-- - [ ] Edit/delete collections -->
 - [ ] **Dua Detail View:**
-  - [ ] Arabic text display
+  <!-- - [ ] Arabic text display -->
   - [ ] Translation (toggle on/off)
   - [ ] Transliteration (toggle on/off)
-  - [ ] Collections indicator
-  - [ ] Bookmark icon
-  - [ ] Share button
+  <!-- - [ ] Collections indicator -->
+  <!-- - [ ] Bookmark icon -->
+  <!-- - [ ] Share button -->
   - [ ] Open it from the Collection and Bookmark lists
 <!-- - [ ] **Tasbih Counter:** -->
   <!-- - [x] Simple counter screen -->
@@ -992,9 +992,9 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] Bookmark screen with all saved duas, the collections each one is in, search, and the surah / hadith filter -->
   <!-- - [ ] Save/unsave duas -->
   <!-- - [x] Remove a bookmark from the list -->
-- [ ] **Profile Screen:**
+<!-- - [ ] **Profile Screen:** -->
   <!-- - [x] Basic settings (appearance, language) -->
-  - [ ] Today's Islamic date
+  <!-- - [ ] Today's Islamic date -->
 <!-- - [x] Local caching for offline access -->
 - [ ] Cloud sync for collections
 
@@ -1045,7 +1045,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Hadith/Quran references
   - [ ] Scholarly commentary
   - [ ] Benefits and virtues
-- [x] **Share Card Generator:** (built; still to check on real iOS and Android devices, see [Share Features](#share-features))
+<!-- - [x] **Share Card Generator:** (built; still to check on real iOS and Android devices, see [Share Features](#share-features))
   - [x] Beautiful card design (three styles, off-screen capture at 1080 px)
   - [x] Include Arabic, translation, transliteration (and source)
   - [x] App watermark
@@ -1053,7 +1053,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [x] Share to social media (WhatsApp, Instagram, Facebook, X, Telegram, Messenger, and any app through More)
   - [x] Copy text to clipboard
   - [ ] Check the picture and the direct share to each app on real devices (the card is drawn off screen, and iOS and Android differ)
-  - [ ] Share a whole collection (the same sheet, with a collection card)
+  - [ ] Share a whole collection (the same sheet, with a collection card) -->
 <!-- - [x] **PDF Export:**
   - [x] Export entire collections (pre-made and the user's own)
   - [x] Customizable content (cover page, translation, transliteration, source, notes, times to recite, one dua per page)
@@ -1077,16 +1077,10 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] Daily dua reminders (a different dua each day, tapping opens it) -->
   <!-- - [x] Special reminders: Ramadan countdown (100, 50, 30, 7, 1 days), "Ramadan Mubarak", the last 10 nights, Eid, Dhul Hijjah, Arafah and Ashura countdowns, Islamic new year, Mawlid, Isra and Mi'raj; one toggle, at most one a day, a rolling window under iOS's 64 limit, scheduled again when a setting or the Hijri adjustment changes -->
   <!-- - [x] Notification centre (bell with a badge on Home, a list kept on the device, tapping a reminder opens its dua) -->
-  - [ ] Tapping a share notification opens the share inbox
   - [ ] Ramadan-specific reminders (pre-Iftar, suhoor, Taraweeh, Zakat al-Fitr): need prayer times
   - [ ] Daily reminder: choose a collection, or random
   - [ ] Choose which special days to be reminded about (today it is one toggle)
   - [ ] Push notification integration (backend)
-- [ ] **Additional Tools:**
-  - [ ] 99 Names of Allah reference
-  - [ ] Plain tasbih counter on Explore
-  - [ ] My Dua List/Notes (personal notepad)
-  - [ ] Habits and Life tracker
 - [ ] **Multi-Language Support:**
   - [ ] Translation API integration
   - [ ] Multiple language preferences
@@ -1098,16 +1092,14 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Background sync
 
 ### Future Considerations
-- [ ] Memorization quiz mode
-- [ ] Community features (share collections publicly)
+<!-- - [ ] Community features (share collections publicly) -->
 - [ ] Offline audio downloads
 - [ ] Widget support (daily dua on home screen)
-- [ ] Apple Watch / Wear OS companion app
-- [ ] Family sharing features
-- [x] Share duas with kindred: the share sheet (kindred grid, groups, Add by code, "Save as kindred?" the first time a person found by code is not kindred yet), sending creates pending shares (dummy data; see [Flow: shares](#flow-shares))
-- [ ] Receive shares: a screen for pending shares with accept and decline, the duplicate checks and the copy (the rules are already in `lib/share-rules.ts`)
-- [ ] Manage kindred: see and edit your kindred and their groups, remove someone
-- [x] Toasts: `useToast()`, native on Android and an in-app banner on iOS; success-only alerts replaced, share sheet messages moved to toasts (see [Toasts](#toasts))
+<!-- - [ ] Family sharing features -->
+<!-- - [x] Share duas with kindred: the share sheet (kindred grid, groups, Add by code, "Save as kindred?" the first time a person found by code is not kindred yet), sending creates pending shares (dummy data; see [Flow: shares](#flow-shares)) -->
+<!-- - [ ] Receive shares: a screen for pending shares with accept and decline, the duplicate checks and the copy (the rules are already in `lib/share-rules.ts`) -->
+<!-- - [ ] Manage kindred: see and edit your kindred and their groups, remove someone -->
+<!-- - [x] Toasts: `useToast()`, native on Android and an in-app banner on iOS; success-only alerts replaced, share sheet messages moved to toasts (see [Toasts](#toasts)) -->
 - [ ] Check toasts on a real iPhone and Android phone (the banner inside a Modal and after a modal screen closes)
 - [ ] Backend for kindred, user-code lookup and shares (the lookup limit, `shares` and `user_kindred` tables)
 - [ ] Prayer time integration (optional)

@@ -274,13 +274,12 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 
 ## To Do
 
-- [ ] Dua detail view (open a dua from the Collection and Bookmark lists)
-- [ ] Bookmark button to save and unsave duas
-- [ ] Create, edit and delete collections, and sort duas
-- [ ] Collections list view and reorganizing collections
-- [ ] Settings screen
+<!-- - [ ] Dua detail view (open a dua from the Collection and Bookmark lists) -->
+<!-- - [ ] Bookmark button to save and unsave duas -->
+<!-- - [ ] Create, edit and delete collections, and sort duas -->
+<!-- - [ ] Settings screen -->
 - [ ] Explore topic screens and a universal search
-- [ ] AI chat assistant
+<!-- - [ ] AI chat assistant -->
 <!-- - [x] Image upload and AI generated dua screens (the text reading, the AI and the source check need the backend) -->
 - [ ] Backend for OCR, AI generation and source verification
 - [ ] Audio recitations (the Dua screen's audio button was replaced by **Save to collection**; the audio button comes back when recitations exist)
