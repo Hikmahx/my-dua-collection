@@ -4,6 +4,9 @@ import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
 import { Pressable, Text, View } from 'react-native'
 
+/** The card is at least this tall (the Home grid's reorder mode lays the cards out at exactly this height). */
+export const COLLECTION_CARD_HEIGHT = 90
+
 export interface CollectionCardProps {
   title: string
   count: number
@@ -38,7 +41,8 @@ export function CollectionCard({
       <Pressable
         onPress={onPress}
         style={({ pressed }) => [
-          tw`rounded-2xl overflow-hidden min-h-[90px] pt-[14px] pb-2 px-[10px]`,
+          tw`rounded-2xl overflow-hidden pt-[14px] pb-2 px-[10px]`,
+          { minHeight: COLLECTION_CARD_HEIGHT },
           { opacity: pressed ? 0.7 : 1 },
         ]}
       >

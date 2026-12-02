@@ -1,3 +1,4 @@
+import { normalizeOrder } from '@/lib/list'
 import type { Dua } from '@/redux/reducers/duasSlice'
 
 /**
@@ -5,26 +6,11 @@ import type { Dua } from '@/redux/reducers/duasSlice'
  * ids in it that are no longer favorites (or appear twice) are dropped, and favorites missing from
  * it (just favorited, or never ordered) go at the end in the order of `duas`.
  */
-export function normalizeFavoriteOrder(duas: Dua[], order: string[]): string[] {
-  const favorites = new Set<string>()
-  for (const dua of duas) if (dua.isFavorite) favorites.add(dua.id)
-
-  const result: string[] = []
-  const seen = new Set<string>()
-  for (const id of order) {
-    if (favorites.has(id) && !seen.has(id)) {
-      seen.add(id)
-      result.push(id)
-    }
-  }
-  for (const dua of duas) {
-    if (dua.isFavorite && !seen.has(dua.id)) {
-      seen.add(dua.id)
-      result.push(dua.id)
-    }
-  }
-  return result
-}
+export const normalizeFavoriteOrder = (duas: Dua[], order: string[]): string[] =>
+  normalizeOrder(
+    duas.filter((dua) => dua.isFavorite).map((dua) => dua.id),
+    order,
+  )
 
 /** The favorite duas in the user's order (what the Favorites screen lists and the Dua screen swipes through). */
 export function getFavoriteDuas(duas: Dua[], order: string[]): Dua[] {

@@ -16,6 +16,7 @@ export const en = {
   'home.preMadeTab': 'Pre-made',
   'home.duaCollection': 'Dua Collection',
   'home.noCollections': 'No collections found',
+  'home.reorderHint': 'Press and hold a collection, then drag it to a new place',
   'explore.searchTopics': 'Search topics',
   'explore.noTopics': 'No topics found',
   'explore.noResults': 'Nothing found',

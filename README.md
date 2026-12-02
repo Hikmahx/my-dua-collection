@@ -84,10 +84,11 @@ Users can currently:
 - Featured dua banner with the Arabic, translation and Quran reference.
 - Tabs: All, My Collections and Pre-made.
 - Collections grid (2 columns on phones, 3 or 4 on larger screens) with an icon and the dua count on every card.
+- **Reorder** (in the filter icon's dropdown, under **Manage**): arrange the collections your way. The tabs go away so every collection is shown; press and hold any card, drag it to a new place, then tap **Done**. The grid scrolls by itself near the top and bottom of the screen, and each move is saved right away (the order is kept on the device). A collection pinned for a special occasion stays first and cannot be moved or pushed down.
 - Tapping a collection opens it.
 - A "+" button opens the add-dua modal. A new dua must go into at least one of *your* collections (pre-made ones are read only and are never listed, and there is no default "General"); a "+" pill at the end of the collection pills turns into a name field to create a new collection. A new collection is only made together with the dua: cancelling or a failed save creates nothing. Transliteration is optional.
 - On a dua's screen, the **+** in the bottom bar opens a **Save to collection** sheet: tick one or more of your collections, or tap **New collection**, then **Done**. Nothing changes until Done, and a collection that would be left with no duas is deleted (after asking), because a collection cannot exist without a dua.
-- The filter icon opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search screen](#search)) and the **Appearance** section (Dark or Light) beneath it.
+- The filter icon opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search screen](#search)), a **Manage** section (**Reorder**) and the **Appearance** section (Dark or Light) beneath them.
 
 ### Search
 

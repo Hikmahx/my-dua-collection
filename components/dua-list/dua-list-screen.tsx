@@ -9,6 +9,7 @@ import { ScreenHeader } from '@/components/ui/screen-header'
 import { SearchField } from '@/components/ui/search-field'
 import { DUA_ROW_GAP } from '@/constants/dua-config'
 import { useDuaListColors } from '@/hooks/use-dua-list-colors'
+import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
 import { useSearch } from '@/hooks/use-search'
 import { useSourceFilter } from '@/hooks/use-source-filter'
 import { duaSourceSearchFields } from '@/lib/dua-utils'
@@ -122,9 +123,8 @@ export function DuaListScreen({
   }
 
   // "Reorder" sits above the filters in the dropdown; with fewer than two duas there is nothing to arrange
-  const reorderAction: FilterMenuOption | null = onReorder && reorderingProp === undefined
-    ? { id: 'reorder', label: t('list.reorder'), icon: 'swap-vertical', onSelect: startReordering }
-    : null
+  const reorderOption = useReorderMenuOption(startReordering)
+  const reorderAction: FilterMenuOption | null = onReorder && reorderingProp === undefined ? reorderOption : null
   const actions: FilterMenuOption[] = [...(menuActions ?? []), ...(reorderAction ? [reorderAction] : [])]
   const count = reordering || selecting ? duas.length : filtered.length
   const selectedCount = selectMode?.selectedIds.length ?? 0

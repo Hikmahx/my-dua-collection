@@ -3,6 +3,7 @@ import { normalizeCollectionName } from '@/lib/collection-utils'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const COLLECTIONS_KEY = 'collections:v1'
+const COLLECTION_ORDER_KEY = 'collection-order:v1' // string[]: the ids of every collection, in the order shown on Home
 
 /**
  * Turns what was saved into valid collections, dropping what is not usable: no id or name, an id
@@ -52,5 +53,24 @@ export async function saveCollections(collections: UserCollection[]) {
     await AsyncStorage.setItem(COLLECTIONS_KEY, JSON.stringify(collections))
   } catch {
     // not critical – the collections still live in memory for this session
+  }
+}
+
+/** The saved order of the collections on Home (ids), or null if none was saved. Anything that is not a list of ids is ignored. */
+export async function loadCollectionOrder(): Promise<string[] | null> {
+  try {
+    const raw = await AsyncStorage.getItem(COLLECTION_ORDER_KEY)
+    const value: unknown = raw ? JSON.parse(raw) : null
+    return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : null
+  } catch {
+    return null
+  }
+}
+
+export async function saveCollectionOrder(order: string[]) {
+  try {
+    await AsyncStorage.setItem(COLLECTION_ORDER_KEY, JSON.stringify(order))
+  } catch {
+    // not critical – the order still holds for this session
   }
 }

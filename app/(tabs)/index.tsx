@@ -1,32 +1,47 @@
 import { useT } from '@/hooks/use-t'
 import { NotificationBell } from '@/components/notifications/notification-bell'
-import { CollectionCard } from '@/components/ui/collection-card'
+import { CollectionCard, COLLECTION_CARD_HEIGHT } from '@/components/ui/collection-card'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
 import { FeaturedDuaBanner } from '@/components/ui/featured-dua-banner'
+import { ReorderableGrid } from '@/components/ui/reorderable-grid'
 import { TabSelector } from '@/components/ui/tab-selector'
+import type { CollectionDef } from '@/constants/collections'
+import { themeColors } from '@/constants/theme-colors'
 import { useCollections } from '@/hooks/use-collections'
+import { reorderScrollViewProps, useReorderScroll } from '@/hooks/use-drag-reorder'
+import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
 import { useSearchMenuSection } from '@/hooks/use-search-menu-section'
-import { getDuasInCollection } from '@/lib/collection-utils'
+import { getDuasInCollection, orderCollections } from '@/lib/collection-utils'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { formatReference, getTranslation } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
+import type { FilterMenuSection } from '@/lib/types'
+import { setCollectionOrder } from '@/redux/reducers/collectionsSlice'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import { RootState } from '@/redux/store'
 import { Feather } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useCallback, useMemo, useState } from 'react'
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native'
+import { Pressable, Text, useWindowDimensions, View } from 'react-native'
+import Animated from 'react-native-reanimated'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 const SIDE_MARGIN = 30
 const GRID_GAP = 10
 const FEATURED_DUA_ID = '1'
 
+/**
+ * Collections pinned to the first place on Home (the special occasion's: Ramadan, Dhul Hijjah...). A pinned collection
+ * always comes first, and while reordering it cannot be dragged and nothing can be dropped before it.
+ */
+const PINNED_COLLECTION_IDS: readonly string[] = []
+
 export default function HomeScreen() {
   const colorScheme = useColorScheme()
   const isDark = colorScheme === 'dark'
   const router = useRouter()
+  const dispatch = useDispatch()
   const t = useT()
   const { width } = useWindowDimensions()
 
@@ -37,12 +52,17 @@ export default function HomeScreen() {
   const cardWidth = Math.floor((contentWidth - GRID_GAP * (columns - 1)) / columns)
 
   const [activeTab, setActiveTab] = useState('all')
+  const [reordering, setReordering] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const scroll = useReorderScroll()
 
   const duas = useSelector((state: RootState) => state.duas.items)
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const featuredDua = duas.find((d) => d.id === FEATURED_DUA_ID)
-  const { collections, userCollections } = useCollections()
+  const { collections, order, userCollections } = useCollections()
   const searchSection = useSearchMenuSection()
+  const reorderOption = useReorderMenuOption(() => setReordering(true))
+  const manageSection: FilterMenuSection = { id: 'manage', title: t('list.manage'), options: [reorderOption] }
 
   const tabs = [
     { label: t('home.allTab'), id: 'all' },
@@ -52,7 +72,7 @@ export default function HomeScreen() {
 
   // Build collection list with counts; filter by tab
   const collectionsWithCounts = useMemo(() => {
-    return collections.map((col) => {
+    return orderCollections(collections, order, PINNED_COLLECTION_IDS).map((col) => {
       const inCollection = getDuasInCollection(col.id, duas, userCollections)
       return {
         ...col,
@@ -61,29 +81,36 @@ export default function HomeScreen() {
         allPreMade: !col.isUserCreated && inCollection.every((d) => isBuiltInDuaId(d.id)),
       }
     })
-  }, [collections, userCollections, duas])
+  }, [collections, order, userCollections, duas])
 
-  const filteredCollections = useCallback(() => {
-    if (activeTab === 'all') return collectionsWithCounts
-    if (activeTab === 'my-collections')
-      return collectionsWithCounts.filter((c) => c.hasUserCreated)
-    if (activeTab === 'pre-made')
-      return collectionsWithCounts.filter((c) => c.allPreMade && c.count > 0)
+  // Reordering arranges every collection, so it ignores the tabs
+  const visibleCollections = useMemo(() => {
+    if (reordering || activeTab === 'all') return collectionsWithCounts
+    if (activeTab === 'my-collections') return collectionsWithCounts.filter((c) => c.hasUserCreated)
+    if (activeTab === 'pre-made') return collectionsWithCounts.filter((c) => c.allPreMade && c.count > 0)
     return collectionsWithCounts
-  }, [activeTab, collectionsWithCounts])
+  }, [reordering, activeTab, collectionsWithCounts])
+
+  const pinnedCount = collectionsWithCounts.filter((c) => PINNED_COLLECTION_IDS.includes(c.id)).length
 
   const handleAddDua = useCallback(() => {
     router.push('/modal')
   }, [router])
 
   const textColor = isDark ? 'text-white' : 'text-dark-text'
+  const mutedColor = isDark ? 'text-light-grayish-text-muted' : 'text-dark-grayish-text'
+
+  const renderCard = (col: CollectionDef & { count: number }, onPress?: () => void) => (
+    <CollectionCard title={col.name} count={col.count} iconKey={col.iconKey} onPress={onPress} />
+  )
 
   return (
     <SafeAreaView
       edges={['top']}
       style={tw`flex-1 ${isDark ? 'bg-deep-bg' : 'bg-light-bg'}`}
     >
-      <ScrollView
+      <Animated.ScrollView
+        {...reorderScrollViewProps(scroll, dragging)}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 120, alignItems: 'center' }}
       >
@@ -93,12 +120,23 @@ export default function HomeScreen() {
             <Text style={tw`font-nunito-extrabold text-[21px] ${textColor}`}>
               {t('tabs.home')}
             </Text>
-            <View style={tw`flex-row items-center`}>
-              <View style={tw`mr-[20px]`}>
-                <NotificationBell color={isDark ? '#FFFFFF' : '#11181C'} />
+            {reordering ? (
+              <Pressable
+                onPress={() => setReordering(false)}
+                hitSlop={12}
+                accessibilityRole='button'
+                accessibilityLabel={t('list.doneReordering')}
+              >
+                <Text style={[tw`font-nunito-semibold text-[13px]`, { color: themeColors.brightGold }]}>{t('common.done')}</Text>
+              </Pressable>
+            ) : (
+              <View style={tw`flex-row items-center`}>
+                <View style={tw`mr-[20px]`}>
+                  <NotificationBell color={isDark ? '#FFFFFF' : '#11181C'} />
+                </View>
+                <AppearanceMenuButton extraSections={[searchSection, manageSection]} />
               </View>
-              <AppearanceMenuButton extraSections={[searchSection]} />
-            </View>
+            )}
           </View>
 
           {/* Featured banner */}
@@ -112,46 +150,56 @@ export default function HomeScreen() {
           )}
 
           {/* Dua Collection section */}
-          <View style={tw`flex-row items-center justify-between mt-[34px] mb-[30px]`}>
+          <View style={tw`flex-row items-center justify-between mt-[34px] ${reordering ? 'mb-[8px]' : 'mb-[30px]'}`}>
             <Text style={tw`font-nunito text-[14px] ${textColor}`}>
               {t('home.duaCollection')}
             </Text>
-            <TabSelector
-              tabs={tabs}
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-            />
+            {reordering ? null : <TabSelector tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />}
           </View>
 
-          {/* Collections grid (2 columns, 10pt gap) */}
-          <View style={[tw`flex-row flex-wrap`, { gap: GRID_GAP }]}>
-            {filteredCollections().length > 0 ? (
-              filteredCollections().map((col) => (
-                <View key={col.id} style={{ width: cardWidth }}>
-                  <CollectionCard
-                    title={col.name}
-                    count={col.count}
-                    iconKey={col.iconKey}
-                    onPress={() =>
-                      router.push({ pathname: '/collection/[id]', params: { id: col.id } })
-                    }
-                  />
+          {reordering ? (
+            <>
+              <Text style={tw`font-nunito text-[11px] leading-[14px] mb-[22px] ${mutedColor}`}>
+                {t('home.reorderHint')}
+              </Text>
+              {/* Collections grid while reordering: any collection can be dragged, except the pinned ones */}
+              <ReorderableGrid
+                items={visibleCollections}
+                columns={columns}
+                itemWidth={cardWidth}
+                itemHeight={COLLECTION_CARD_HEIGHT}
+                gap={GRID_GAP}
+                lockedCount={pinnedCount}
+                scroll={scroll}
+                onDraggingChange={setDragging}
+                onReorder={(ids) => dispatch(setCollectionOrder(ids))}
+                getLabel={(col) => col.name}
+                renderItem={(col) => renderCard(col)}
+              />
+            </>
+          ) : (
+            /* Collections grid (2 columns, 10pt gap) */
+            <View style={[tw`flex-row flex-wrap`, { gap: GRID_GAP }]}>
+              {visibleCollections.length > 0 ? (
+                visibleCollections.map((col) => (
+                  <View key={col.id} style={{ width: cardWidth }}>
+                    {renderCard(col, () =>
+                      router.push({ pathname: '/collection/[id]', params: { id: col.id } }),
+                    )}
+                  </View>
+                ))
+              ) : (
+                <View style={tw`w-full py-8`}>
+                  <Text style={tw`text-center font-nunito ${mutedColor}`}>{t('home.noCollections')}</Text>
                 </View>
-              ))
-            ) : (
-              <View style={tw`w-full py-8`}>
-                <Text
-                  style={tw`text-center font-nunito ${isDark ? 'text-light-grayish-text-muted' : 'text-dark-grayish-text'}`}
-                >
-                  {t('home.noCollections')}
-                </Text>
-              </View>
-            )}
-          </View>
+              )}
+            </View>
+          )}
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* Floating Add Button */}
+      {!reordering && (
       <View style={tw`absolute right-[28px] bottom-[24px]`}>
         <Pressable
           onPress={handleAddDua}
@@ -170,6 +218,7 @@ export default function HomeScreen() {
           <Feather name='plus' size={26} color='#F3F3F3' />
         </Pressable>
       </View>
+      )}
     </SafeAreaView>
   )
 }

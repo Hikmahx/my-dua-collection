@@ -1,5 +1,6 @@
 import { COLLECTION_DEFS, type CollectionDef, type UserCollection } from '@/constants/collections'
 import { createId } from '@/lib/id'
+import { normalizeOrder } from '@/lib/list'
 import type { TranslationKey } from '@/locales'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 
@@ -8,6 +9,28 @@ export const getAllCollections = (userCollections: CollectionDef[]): CollectionD
   ...COLLECTION_DEFS,
   ...userCollections,
 ]
+
+/**
+ * The collections in the order the user arranged them on Home. `order` is the saved order of ids: collections missing
+ * from it (new, or never arranged) go at the end, and ids of collections that are gone are dropped. Collections in
+ * `pinnedIds` (the special occasion's) come first, in that order, wherever `order` puts them: they cannot be moved.
+ */
+export function orderCollections<T extends CollectionDef>(
+  collections: T[],
+  order: string[],
+  pinnedIds: readonly string[] = [],
+): T[] {
+  const byId = new Map(collections.map((collection) => [collection.id, collection]))
+  const pinned = pinnedIds.filter((id) => byId.has(id))
+  const ids = normalizeOrder(
+    collections.map((collection) => collection.id),
+    [...pinned, ...order],
+  )
+  return ids.flatMap((id) => {
+    const collection = byId.get(id)
+    return collection ? [collection] : []
+  })
+}
 
 /** Only collections the user made can be edited or deleted. */
 export const isEditableCollection = (collection?: CollectionDef): collection is UserCollection =>

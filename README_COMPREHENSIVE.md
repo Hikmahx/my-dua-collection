@@ -160,7 +160,7 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
 
 **Layout Components:**
 - **Top Bar:**
-  - Filter icon (top right): opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search Screen](#search-screen)) and the **Appearance** section (Dark / Light) beneath it. The menu is the shared `AppearanceMenuButton`; the Search section is `useSearchMenuSection` (`hooks/use-search-menu-section.ts`), passed as `extraSections`, and the screen opens once the dropdown has closed (`AFTER_MODAL_CLOSE_MS`)
+  - Filter icon (top right): opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search Screen](#search-screen)), a **Manage** section (**Reorder**, see below) and the **Appearance** section (Dark / Light) beneath them. The menu is the shared `AppearanceMenuButton`; the Search section is `useSearchMenuSection` (`hooks/use-search-menu-section.ts`), passed as `extraSections` together with the Manage section, and the screen opens once the dropdown has closed (`AFTER_MODAL_CLOSE_MS`). The **Reorder** option is `useReorderMenuOption` (`hooks/use-reorder-menu-option.ts`), the same one the Favorites menu uses
   - Grid/List view toggle
 
 - **Tabs/Filters:**
@@ -170,19 +170,22 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
 
 - **Priority Collection Card (Top-Left):**
   - AI-powered collection for special occasions (Ramadan, Dhul Hijjah, etc.)
-  - Always remains at top-left position
+  - Always remains at top-left position, also while reordering: it cannot be dragged and no collection can be dropped before it (`PINNED_COLLECTION_IDS` in `app/(tabs)/index.tsx`, `lockedCount` of `ReorderableGrid`, and `orderCollections` always puts it first). No collection is pinned yet: the special occasion screens will fill that list
   - Shows AI icon to indicate priority status
   - User can reorganize other collections but this stays fixed
 
 - **Collections Grid/List:**
   - User-created collections
   - Pre-made collections (Quranic Duas, Morning Adhkar, Evening Adhkar, Ramadan Duas, Travel, Sleep, Food & Drink, etc.)
-  - Reorganizable via drag and drop
+  - Reorganizable via drag and drop (**Reorder**, below)
   - Each collection shows:
     - Collection name and cover
     - Tiny number badge showing dua count
     - Preview of included duas
   - Tapping a collection opens the [Collection Screen](#collection-screen)
+
+- **Reorder collections:** tapping **Reorder** in the filter menu puts the grid in reorder mode. The bell and filter icons are replaced by **Done**, the tabs and the "+" button are hidden, and every collection is shown (reordering ignores the tabs, like the dua lists put search aside). A hint says "Press and hold a collection, then drag it to a new place". The whole card is the handle: press and hold it, then drag it to another place (the cards in between slide aside, and a card dropped between two cells takes the nearest one). The page scrolls by itself when a card is held near the top or bottom, and screen readers get "Move up" and "Move down" actions on every card. Tapping a card does nothing while reordering. Each drop is saved right away (`setCollectionOrder`), and **Done** goes back to the normal grid. This is the shared `ReorderableGrid` (`components/ui/reorderable-grid.tsx`)
+  - **How the order is stored:** `order` in `collectionsSlice` is the ids of every collection (pre-made and the user's) in order. It is saved on the device as `collection-order:v1` (`lib/collections-storage.ts`, `useCollectionsPersistence`), next to `collections:v1`, which is unchanged, so nothing needs converting. It is read with `orderCollections` (`lib/collection-utils.ts`): collections missing from it (new ones, never-arranged ones) go last, ids of deleted collections are ignored, and pinned collections come first. `normalizeOrder` (`lib/list.ts`) does the tidying, and the favorites' order uses it too. Creating, deleting or receiving a collection therefore needs no change to the order. The order is only about Home: the collection pickers and the add-dua pills keep listing the pre-made collections first
 
 - **Fixed "+" Button:**
   - Always visible on home screen
@@ -243,7 +246,7 @@ Opened by tapping a collection card on Home (route `app/collection/[id].tsx`, wh
   - <!-- Print entire collection button: available from the share sheet after Export as PDF -->
   - Tapping a row opens the dua (see [Dua Features](#dua-features))
 
-The list is built from shared parts (`DuaListScreen`, `DuaListRow` in `components/dua-list/`, `ScreenHeader`, and the `useSourceFilter` hook), which the [Bookmark Screen](#bookmark-screen) uses too. Dragging rows into a new order is the shared `ReorderableList` (`components/ui/reorderable-list.tsx`), used by Favorites and by the Collection screen's **Reorder duas**; the math is in `lib/reorder.ts`. A collection the user made shows its duas in the order they chose (see below).
+The list is built from shared parts (`DuaListScreen`, `DuaListRow` in `components/dua-list/`, `ScreenHeader`, and the `useSourceFilter` hook), which the [Bookmark Screen](#bookmark-screen) uses too. Dragging rows into a new order is the shared `ReorderableList` (`components/ui/reorderable-list.tsx`), used by Favorites and by the Collection screen's **Reorder duas**. The Home grid uses `ReorderableGrid` (`components/ui/reorderable-grid.tsx`) for the same thing. Both are thin: the drag itself is the `useDragReorder` hook (`hooks/use-drag-reorder.ts`: what is held, where the others go, scrolling near the edges, "Move up / down" for screen readers, locked first items) and each item is a `SortableItem` (`components/ui/sortable-item.tsx`: where it sits, sliding and lifting). A list is a grid with one column. The math is in `lib/reorder.ts` (`GridLayout`, `slotX`, `slotY`, `indexFromPoint`, `moveTo`). A collection the user made shows its duas in the order they chose (see below).
 
 ### Edit Collection Sheet
 
@@ -975,6 +978,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [x] Light and dark themed cells and background pattern
 - [ ] **Home Screen:**
   - [x] Collections grid view (2, 3 or 4 columns by screen width)
+  - [x] Reorder collections by dragging (Reorder in the filter menu), saved on the device
   - [ ] Collections list view
   - [x] Filter tabs (My Collections, Pre-made, All)
   - [x] Open a collection by tapping its card

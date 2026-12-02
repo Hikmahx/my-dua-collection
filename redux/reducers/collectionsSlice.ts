@@ -1,5 +1,6 @@
 import { NEW_COLLECTION_ICON_KEY, type UserCollection } from '@/constants/collections'
-import { isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
+import { getAllCollections, isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
+import { normalizeOrder } from '@/lib/list'
 import {
   addDuasToCollections,
   addDuaWithCollections,
@@ -12,9 +13,14 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 interface CollectionsState {
   /** Only the collections the user made. The pre-made ones come from data/collection.json. */
   items: UserCollection[]
+  /**
+   * Ids of the collections (pre-made and the user's) in the order the user arranged them on Home. Collections that are
+   * not in it (new ones, or never arranged) go last when it is read: see `orderCollections`.
+   */
+  order: string[]
 }
 
-const initialState: CollectionsState = { items: [] }
+const initialState: CollectionsState = { items: [], order: [] }
 
 /** A collection cannot exist without a dua: whatever was left with none is deleted. */
 function dropEmptyCollections(state: CollectionsState) {
@@ -61,6 +67,16 @@ const collectionsSlice = createSlice({
   reducers: {
     setCollections(state, action: PayloadAction<UserCollection[]>) {
       state.items = action.payload
+    },
+    /**
+     * The user arranged the collections on Home: `ids` is the new order. Ids of collections that do not exist are
+     * dropped and the ones left out go last.
+     */
+    setCollectionOrder(state, action: PayloadAction<string[]>) {
+      state.order = normalizeOrder(
+        getAllCollections(state.items).map((collection) => collection.id),
+        action.payload,
+      )
     },
     /**
      * Renames one of the user's collections (Edit collection > Rename collection). A blank name, or one that another
@@ -165,6 +181,7 @@ const collectionsSlice = createSlice({
 
 export const {
   setCollections,
+  setCollectionOrder,
   renameCollection,
   reorderCollection,
   removeDuasFromCollection,
