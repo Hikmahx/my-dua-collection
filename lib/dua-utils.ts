@@ -87,25 +87,39 @@ export function getHadithName(dua: Pick<Dua, 'source' | 'reference'>): string | 
 
 export type SourceFilter = { kind: 'surah' | 'hadith'; name: string }
 
+/** The surah or the hadith collection a dua is from, when its reference says. This is the one place that decides which. */
+export function getDuaSource(dua: Pick<Dua, 'source' | 'reference'>): SourceFilter | undefined {
+  const surah = getSurahName(dua)
+  if (surah) return { kind: 'surah', name: surah }
+  const hadith = getHadithName(dua)
+  return hadith ? { kind: 'hadith', name: hadith } : undefined
+}
+
+/** Identifies a source for matching and de-duplication; ignores capitals, apostrophes and hyphens like search does. */
+export const sourceKey = (source: SourceFilter): string => `${source.kind}:${normalizeForSearch(source.name)}`
+
+/** Surahs first, in Quran order, then hadith collections A-Z. */
+export function compareSources(a: SourceFilter, b: SourceFilter): number {
+  if (a.kind !== b.kind) return a.kind === 'surah' ? -1 : 1
+  return a.kind === 'surah' ? SURAH_NAMES.indexOf(a.name) - SURAH_NAMES.indexOf(b.name) : a.name.localeCompare(b.name)
+}
+
 /** True when the dua is from the filtered surah or hadith collection. */
 export function matchesSourceFilter(dua: Dua, filter: SourceFilter): boolean {
-  const name = filter.kind === 'surah' ? getSurahName(dua) : getHadithName(dua)
-  return !!name && normalizeForSearch(name) === normalizeForSearch(filter.name)
+  const source = getDuaSource(dua)
+  return !!source && sourceKey(source) === sourceKey(filter)
 }
 
 /** The surahs (in Quran order) and hadith collections (A-Z) found in a list of duas. */
 export function listSourceNames(duas: Dua[]): { surahs: string[]; hadiths: string[] } {
-  const surahNumbers = new Set<number>()
-  const hadiths = new Map<string, string>() // normalised name -> name as written first
+  const found = new Map<string, SourceFilter>() // keeps the name as written first
   for (const dua of duas) {
-    if (getSurahName(dua)) surahNumbers.add(parseInt(dua.reference!, 10))
-    const hadith = getHadithName(dua)
-    if (hadith && !hadiths.has(normalizeForSearch(hadith))) hadiths.set(normalizeForSearch(hadith), hadith)
+    const source = getDuaSource(dua)
+    if (source && !found.has(sourceKey(source))) found.set(sourceKey(source), source)
   }
-  return {
-    surahs: [...surahNumbers].sort((a, b) => a - b).map((n) => SURAH_NAMES[n - 1]),
-    hadiths: [...hadiths.values()].sort((a, b) => a.localeCompare(b)),
-  }
+  const sorted = [...found.values()].sort(compareSources)
+  const namesOf = (kind: SourceFilter['kind']) => sorted.filter((source) => source.kind === kind).map((source) => source.name)
+  return { surahs: namesOf('surah'), hadiths: namesOf('hadith') }
 }
 
 /** A tag as it is saved: no leading '#', one space between words, lowercase, at most MAX_DUA_TAG_LENGTH characters. */

@@ -15,3 +15,6 @@ export const FAVORITES_LIST_ID = 'favorites'
 export const MIN_DUA_TAGS = 1
 export const MAX_DUA_TAGS = 5
 export const MAX_DUA_TAG_LENGTH = 24
+
+/** The `list` passed to the Dua screen when it is opened from the search screen (its `ids` are the results). */
+export const SEARCH_LIST_ID = 'search'

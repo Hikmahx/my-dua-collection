@@ -1,24 +1,23 @@
 import { useT } from '@/hooks/use-t'
 import { NotificationBell } from '@/components/notifications/notification-bell'
 import { CollectionCard } from '@/components/ui/collection-card'
+import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
 import { FeaturedDuaBanner } from '@/components/ui/featured-dua-banner'
-import { FilterMenu } from '@/components/ui/filter-menu'
 import { TabSelector } from '@/components/ui/tab-selector'
 import { useCollections } from '@/hooks/use-collections'
+import { useSearchMenuSection } from '@/hooks/use-search-menu-section'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { formatReference, getTranslation } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
-import type { FilterMenuAnchor, FilterMenuSection } from '@/lib/types'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
-import { setTheme } from '@/redux/reducers/settingsSlice'
 import { RootState } from '@/redux/store'
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'
+import { Feather } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 
 const SIDE_MARGIN = 30
 const GRID_GAP = 10
@@ -39,48 +38,11 @@ export default function HomeScreen() {
 
   const [activeTab, setActiveTab] = useState('all')
 
-  const dispatch = useDispatch()
   const duas = useSelector((state: RootState) => state.duas.items)
-  const theme = useSelector((state: RootState) => state.settings.theme)
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const featuredDua = duas.find((d) => d.id === FEATURED_DUA_ID)
   const { collections, userCollections } = useCollections()
-
-  // Filter / settings dropdown (opens under the header icon)
-  const filterButtonRef = useRef<View>(null)
-  const [menuAnchor, setMenuAnchor] = useState<FilterMenuAnchor | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const openMenu = useCallback(() => {
-    filterButtonRef.current?.measureInWindow((x, y, width, height) => {
-      setMenuAnchor({ x, y, width, height })
-      setMenuOpen(true)
-    })
-  }, [])
-
-  // Add new sections here as more options arrive (sort, filter by type, ...)
-  const menuSections: FilterMenuSection[] = [
-    {
-      id: 'appearance',
-      title: t('appearance.title'),
-      options: [
-        {
-          id: 'dark',
-          label: t('appearance.dark'),
-          icon: 'weather-night',
-          selected: theme === 'dark',
-          onSelect: () => dispatch(setTheme('dark')),
-        },
-        {
-          id: 'light',
-          label: t('appearance.light'),
-          icon: 'white-balance-sunny',
-          selected: theme === 'light',
-          onSelect: () => dispatch(setTheme('light')),
-        },
-      ],
-    },
-  ]
+  const searchSection = useSearchMenuSection()
 
   const tabs = [
     { label: t('home.allTab'), id: 'all' },
@@ -135,18 +97,7 @@ export default function HomeScreen() {
               <View style={tw`mr-[20px]`}>
                 <NotificationBell color={isDark ? '#FFFFFF' : '#11181C'} />
               </View>
-              <Pressable
-                ref={filterButtonRef}
-                hitSlop={12}
-                style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-                onPress={openMenu}
-              >
-                <MaterialCommunityIcons
-                  name='tune-variant'
-                  size={26}
-                  color={isDark ? '#FFFFFF' : '#11181C'}
-                />
-              </Pressable>
+              <AppearanceMenuButton extraSections={[searchSection]} />
             </View>
           </View>
 
@@ -199,13 +150,6 @@ export default function HomeScreen() {
           </View>
         </View>
       </ScrollView>
-
-      <FilterMenu
-        visible={menuOpen}
-        anchor={menuAnchor}
-        sections={menuSections}
-        onClose={() => setMenuOpen(false)}
-      />
 
       {/* Floating Add Button */}
       <View style={tw`absolute right-[28px] bottom-[24px]`}>

@@ -45,6 +45,7 @@ Users can currently:
 - Open a collection to see its duas in a numbered list, each with its source (for example `Al-Baqarah · 2:201`).
 - Filter a collection, or the favorites, by one surah or hadith name.
 - Search duas by title, transliteration, Arabic (without needing the diacritics), translation, tag (such as "forgiveness" or "istighfar"), or surah and hadith name.
+- Search **all** duas from one screen (Home filter icon > **Search all duas**) and narrow the results with dropdown filters for collection, tag, source (surah or hadith) and origin (built-in, added by you, written by AI, from a picture, shared with you).
 - See the favorite duas together with the collections each one belongs to.
 - Add a dua by hand (title, Arabic, translation, 1 to 5 tags, collections, and an optional source and reference) and keep it on the device.
 - Share a dua: send it to your **kindred** (the people you share with, in groups like Family, Friends, Mosque and Classmates) or to someone by their user code, or turn it into a beautiful card (Arabic, transliteration, translation, source and the app's watermark) to save as an image, copy as text, or send to WhatsApp, Instagram, Facebook, X, Telegram, Messenger and more.
@@ -86,7 +87,15 @@ Users can currently:
 - Tapping a collection opens it.
 - A "+" button opens the add-dua modal. A new dua must go into at least one of *your* collections (pre-made ones are read only and are never listed, and there is no default "General"); a "+" pill at the end of the collection pills turns into a name field to create a new collection. A new collection is only made together with the dua: cancelling or a failed save creates nothing. Transliteration is optional.
 - On a dua's screen, the **+** in the bottom bar opens a **Save to collection** sheet: tick one or more of your collections, or tap **New collection**, then **Done**. Nothing changes until Done, and a collection that would be left with no duas is deleted (after asking), because a collection cannot exist without a dua.
-- The filter icon opens the Appearance menu (Dark or Light).
+- The filter icon opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search screen](#search)) and the **Appearance** section (Dark or Light) beneath it.
+
+### Search
+
+- Opened from **Search all duas** in the Home filter menu. It looks through every dua: built-in, added by you, written by AI, from a picture and shared with you.
+- One search box finds duas by title, transliteration, Arabic, translation, tag, or surah and hadith name.
+- Under it, four dropdown filters: **Collection**, **Tag**, **Source** (surahs in Quran order, then hadith collections) and **Origin**. Each opens a sheet where you can tick several values, with the number of duas next to each; long lists get their own search box. A filter with ticks shows how many (for example "Tag · 2"), and **Clear all** resets them.
+- Within one filter any ticked value matches; across filters a dua must match every filter that has something ticked. The text search works on what is left.
+- Tapping a result opens the dua, and you can swipe to the next result.
 
 ---
 
@@ -215,9 +224,9 @@ Users can currently:
 
 - **Data** — the duas live in `data/dua.json` (33 duas, including 18 dhikr) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas:v2`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
 - **State** — Redux Toolkit slices for duas, settings and the Tasbih, persisted with AsyncStorage (the Tasbih saves are debounced so fast tapping does not hammer storage).
-- **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection and `modal` for adding a dua.
+- **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection, `search` for searching all duas and `modal` for adding a dua.
 - **Shared parts** — one `ScreenHeader`, one `SearchField`, and one list screen (`DuaListScreen`) that both the Collection and Bookmark screens use.
-- **Search and filter** — a single `useSearch` hook for every search box, and `useSourceFilter` for the surah and hadith filter (one menu section with a maximum height: Filter, Surah or Hadith).
+- **Search and filter** — a single `useSearch` hook for every search box, and `useSourceFilter` for the surah and hadith filter (one menu section with a maximum height: Filter, Surah or Hadith). The Search screen adds `useDuaSearchFilters` (state) over `lib/dua-search.ts` (pure: one definition per filter), and the Home menu's Search section comes from `useSearchMenuSection`.
 - **Theming** — Tailwind classes (twrnc) with a shared color palette mirrored in code, and a theme file per screen for the colors that classes cannot reach (SVG and icon props).
 - **Icons** — SVG files are the source of truth, and the React Native components are generated from them with a script, so the same icons work as collection covers, Explore topics and a future icon picker.
 - **Arabic text** — one `ArabicText` component, because Amiri's diacritics are clipped unless the line height is generous.

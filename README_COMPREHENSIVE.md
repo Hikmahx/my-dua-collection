@@ -15,6 +15,7 @@ A comprehensive Islamic dua management application designed to help Muslims orga
   - [Navigation](#navigation)
 - [Detailed Screen Breakdown](#detailed-screen-breakdown)
   - [Home Screen](#home-screen)
+  - [Search Screen](#search-screen)
   - [Collection Screen](#collection-screen)
   - [Explore Screen](#explore-screen)
   - [Tasbih Screen](#tasbih-screen)
@@ -140,7 +141,7 @@ The app consists of **5 main screens** accessible via bottom navigation:
 4. **Bookmark** - All saved/favorited duas (the Favorites tab)
 5. **Settings** - Settings, notifications, and personal content
 
-Opened from these screens (no bottom bar): the **Collection** screen, from a collection card on Home, and the add-dua modal, from the "+" button on Home or from **Add duas** in the Collection screen's [Edit collection sheet](#edit-collection-sheet).
+Opened from these screens (no bottom bar): the **Search** screen, from **Search all duas** in the Home filter menu, the **Collection** screen, from a collection card on Home, and the add-dua modal, from the "+" button on Home or from **Add duas** in the Collection screen's [Edit collection sheet](#edit-collection-sheet).
 
 ### Navigation
 
@@ -159,7 +160,7 @@ Opened from these screens (no bottom bar): the **Collection** screen, from a col
 
 **Layout Components:**
 - **Top Bar:**
-  - Filter icon (top right) for browsing collections
+  - Filter icon (top right): opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search Screen](#search-screen)) and the **Appearance** section (Dark / Light) beneath it. The menu is the shared `AppearanceMenuButton`; the Search section is `useSearchMenuSection` (`hooks/use-search-menu-section.ts`), passed as `extraSections`, and the screen opens once the dropdown has closed (`AFTER_MODAL_CLOSE_MS`)
   - Grid/List view toggle
 
 - **Tabs/Filters:**
@@ -189,6 +190,24 @@ Opened from these screens (no bottom bar): the **Collection** screen, from a col
     1. Image Upload
     2. Manual Entry
     3. AI Assistant
+
+### Search Screen
+
+Opened from **Search all duas** in the Home filter menu (route `app/search.tsx`, screen `components/search/search-screen.tsx`). It opens over the tabs, so there is no bottom bar.
+
+- **Header:** back arrow, "Search duas" and a count such as "33 duas" that follows the results
+- **Search box:** focused on open. It matches the title, transliteration, Arabic, every translation, the tags and the surah and hadith names (`duaSourceSearchFields`, see [Search](#search))
+- **Filters:** a row of chips under the box, one per dropdown: **Collection**, **Tag**, **Source** and **Origin** (a chip is left out when no dua has a value for it). Tapping a chip opens a bottom sheet (`MultiSelectSheet`, the Tasbih picker's look) where several values can be ticked, with how many duas have each. Lists of 8 or more options get a search box. **Clear** unticks that filter and **Done** closes the sheet. A chip with ticks lights up and shows how many ("Tag · 2"), and **Clear all** at the end of the row resets every filter
+- **What each filter lists:**
+  - **Collection:** the pre-made collections and the user's own, from A to Z
+  - **Tag:** the most used first
+  - **Source:** a **Surah** group (in Quran order) and a **Hadith** group (A to Z), taken from the reference with the same helpers as the Collection screen's filter (`getDuaSource`, `compareSources` in `lib/dua-utils.ts`)
+  - **Origin:** Built-in, Added by me, Written by AI, From a picture, Shared with me. A dua that ships with the app counts as Built-in whatever its stored `origin` says (dua `4` ships as `manual`)
+- **How they combine:** within one filter any ticked value is enough; across filters a dua must match every filter that has something ticked; then the text search runs on what is left. The options come from all duas, so they do not shrink while filtering. A ticked value that no dua has any more (for example the last dua with that tag was deleted) is dropped
+- **Results:** the shared `DuaListRow` with the collection pills. Tapping one opens the Dua screen with `list = 'search'` (`SEARCH_LIST_ID` in `constants/dua-config.ts`) and the ids of the results, so the user swipes through them, and the title reads "Search duas"
+- **Empty states:** "No duas yet" when there are no duas, "No duas found" when the text or the filters match nothing
+
+**Code:** `lib/dua-search.ts` is pure and has one `FACETS` entry per filter (what a dua has for it, how an option is named, how the options are ordered), plus `buildFacetOptions` and `filterDuas`. To add a filter, add its key to `FacetKey`, one `FACETS` entry and a `search.facet.<key>` text; `FACET_KEYS`, the empty selection and the chips follow from that. `useDuaSearchFilters` (`hooks/use-dua-search-filters.ts`) holds what is ticked and returns the filtered duas and one `facet` per chip. The text search is the usual `useSearch`, run on the filtered duas.
 
 ### Collection Screen
 
@@ -292,7 +311,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 - Browse by collection
 
 **Current implementation (built):**
-- Header with the "Explore" title and a filter icon that opens the same Appearance menu as Home (Dark / Light)
+- Header with the "Explore" title and a filter icon that opens the Appearance menu (Dark / Light); Home's menu has the same Appearance section with a Search section above it
 - Search bar with a clear button. It filters the topics by name and shows "No topics found" when nothing matches (it sits on a full-width band in light mode)
 - 3x3 topics grid (defined in `constants/explore-topics.ts`, in reading order): Ask DuaAI, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life. Ask DuaAI is a tile for now instead of the top call-to-action
 - The grid takes all the remaining height between the search bar and the bottom tab bar. Each row is at least 130 tall (the screen scrolls on short devices), and the grid always shows at least 3 rows, even while searching, so the grid lines and background still fill the screen
@@ -565,7 +584,8 @@ Every search box in the app uses the same code, so they all behave the same way.
 - **Dua fields:** `duaSearchFields` in `lib/dua-utils.ts` gives the title, transliteration, Arabic and every translation of a dua. `duaSourceSearchFields` adds the surah name and the hadith name on top of that
 - **Input:** `SearchField` (`components/ui/search-field.tsx`) is the rounded search bar with the clear button
 - **Used by:** the Tasbih "Choose a dua" picker (it shows the 10 preset duas while the box is empty, and uses `duaSearchFields`, so it does not search surah or hadith names), the Collection and Bookmark screens (`duaSourceSearchFields`), and the Explore topics (`[topic.label]`)
-- **Filter by surah or hadith** (Collection and Bookmark screens): `useSourceFilter(duas)` in `hooks/use-source-filter.ts` returns the filtered duas and one menu section: "Filter" with Surah and Hadith groups when there are both, or just "Surah" or "Hadith" when there is only one (none when there is neither). It is capped by `FILTER_MAX_HEIGHT`, so it scrolls on its own. The helpers behind it are in `lib/dua-utils.ts`: `getSurahName`, `getHadithName`, `listSourceNames` and `matchesSourceFilter`. The filter runs first, then the search runs on what is left
+- **Filter by surah or hadith** (Collection and Bookmark screens): `useSourceFilter(duas)` in `hooks/use-source-filter.ts` returns the filtered duas and one menu section: "Filter" with Surah and Hadith groups when there are both, or just "Surah" or "Hadith" when there is only one (none when there is neither). It is capped by `FILTER_MAX_HEIGHT`, so it scrolls on its own. The helpers behind it are in `lib/dua-utils.ts`: `getSurahName`, `getHadithName`, `getDuaSource` (the one place that says whether a dua is from a surah or a hadith collection), `sourceKey`, `compareSources` (surahs in Quran order, then hadith A-Z), `listSourceNames` and `matchesSourceFilter`. The Search screen's **Source** filter uses the same helpers, so both screens group, match and order sources the same way. The filter runs first, then the search runs on what is left
+- **Search all duas** (Home > filter icon > Search all duas): the [Search Screen](#search-screen) adds dropdown filters (collection, tag, source, origin) in front of the same `useSearch`, using `duaSourceSearchFields`. The filter logic is `lib/dua-search.ts` and `useDuaSearchFilters`
 - **To add search to a new list:** call `useSearch(items, getFields)`, render a `SearchField` bound to `query` and `setQuery`, and show `results`
 
 ### PDF Export
@@ -607,7 +627,7 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 
 - File names are lowercase with hyphens (`explore-card.tsx`, `theme-colors.ts`). Redux reducer files stay camelCase (`duasSlice.ts`). Route files in `app/` follow Expo Router
 - `components/ui/` holds reusable UI, `components/icons/` holds icons, `constants/` holds static data and theme values, `lib/` holds helpers and storage, `hooks/` holds hooks, `data/` holds the app's data (`data.json` is the entry point; see Data folder)
-- Components used by one feature live in a folder named after it: `components/tasbih/`, `components/share/` (the share sheet and the share card), `components/notifications/` (the permission sheet, time picker, bell and rows) and `lib/reminders/` (what is scheduled and when) and `components/dua-list/` (shared by the Collection and Bookmark screens)
+- Components used by one feature live in a folder named after it: `components/tasbih/`, `components/share/` (the share sheet and the share card), `components/notifications/` (the permission sheet, time picker, bell and rows) and `lib/reminders/` (what is scheduled and when) and `components/dua-list/` (shared by the Collection and Bookmark screens) and `components/search/` (the Search screen, its filter chips and the multi-select sheet)
 - Screens stay thin: shared pieces (cards, filter menu, tab selector, backgrounds, lists) are separate components
 
 ## Key Features

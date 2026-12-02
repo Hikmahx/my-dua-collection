@@ -1,5 +1,5 @@
 import { DuaScreen } from '@/components/dua-screen/dua-screen'
-import { FAVORITES_LIST_ID } from '@/constants/dua-config'
+import { FAVORITES_LIST_ID, SEARCH_LIST_ID } from '@/constants/dua-config'
 import { useCollections } from '@/hooks/use-collections'
 import { useT } from '@/hooks/use-t'
 import { getListDuas } from '@/lib/dua-utils'
@@ -38,7 +38,13 @@ export default function DuaRoute() {
 
   return (
     <DuaScreen
-      title={list === FAVORITES_LIST_ID ? t('tabs.favorites') : getName(list ?? '')}
+      title={
+        list === FAVORITES_LIST_ID
+          ? t('tabs.favorites')
+          : list === SEARCH_LIST_ID
+            ? t('search.title')
+            : getName(list ?? '')
+      }
       duas={duas}
       initialIndex={initialIndex}
       onBack={() => router.back()}
