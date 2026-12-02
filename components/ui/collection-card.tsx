@@ -1,7 +1,9 @@
 import { useT } from '@/hooks/use-t'
 import { CollectionIcon, type CollectionIconKey } from '@/components/icons/collection-icons'
+import { themeColors } from '@/constants/theme-colors'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, Text, View } from 'react-native'
 
 /** The card is at least this tall (the Home grid's reorder mode lays the cards out at exactly this height). */
@@ -11,6 +13,8 @@ export interface CollectionCardProps {
   title: string
   count: number
   iconKey: CollectionIconKey
+  /** The special occasion's collection, fixed in the first place on Home: gold border and a pin. */
+  pinned?: boolean
   onPress?: () => void
 }
 
@@ -19,6 +23,7 @@ export function CollectionCard({
   title,
   count,
   iconKey,
+  pinned = false,
   onPress,
 }: CollectionCardProps) {
   const isDark = useColorScheme() === 'dark'
@@ -36,6 +41,7 @@ export function CollectionCard({
           shadowRadius: 8,
           elevation: isDark ? 0 : 2,
         },
+        pinned && { borderWidth: 1, borderColor: themeColors.brightGold },
       ]}
     >
       <Pressable
@@ -50,7 +56,7 @@ export function CollectionCard({
           numberOfLines={1}
           style={[
             tw`font-berkshire text-[18px] ${isDark ? 'text-white' : 'text-dark-text'}`,
-            { lineHeight: 20 },
+            { lineHeight: 20, paddingRight: pinned ? 20 : 0 },
           ]}
         >
           {title}
@@ -63,6 +69,12 @@ export function CollectionCard({
         >
           {t('collection.duaCount', { count })}
         </Text>
+
+        {pinned && (
+          <View style={tw`absolute right-[9px] top-[12px]`} accessibilityLabel={t('special.pinned')}>
+            <MaterialCommunityIcons name='pin' size={15} color={themeColors.brightGold} />
+          </View>
+        )}
 
         {/* icon box sits ~46pt from the top and 9pt from the right, like the design */}
         <View

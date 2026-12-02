@@ -5,7 +5,7 @@ Everything the app reads as data lives here. Each file is one resource and will 
 - `data.json` is the entry point. `index.ts` loads the files and exports them as `data`. `types.ts` has the types (the `Dua` type is in `redux/reducers/duasSlice.ts` and the collection type is in `constants/collections.ts`).
 - **Required** means the field is always there. **Optional** means it can be missing, and a missing optional field is left out of the object, not set to `""`. The one exception is an API reply, where `null` can stand in for a missing value, and the app treats `null` and missing the same way.
 - Field names are camelCase. Dates are ISO 8601 strings in UTC (`2026-10-25T07:33:00Z`).
-- `dua.json`, `collection.json`, `explore_articles.json` and `names_of_allah.json` are read by the app, and so are `user.json`, `kindred.json` and `shares.json`: the share sheet loads them into the `kindred` slice (saved on the device as `kindred:v1`) and looks people up in `user.json`. `user_favorites.json` is still ready-made data for login and favorites.
+- `dua.json`, `collection.json`, `special.json`, `explore_articles.json` and `names_of_allah.json` are read by the app, and so are `user.json`, `kindred.json` and `shares.json`: the share sheet loads them into the `kindred` slice (saved on the device as `kindred:v1`) and looks people up in `user.json`. `user_favorites.json` is still ready-made data for login and favorites.
 
 ## data.json
 
@@ -15,7 +15,7 @@ The entry point.
 |---|---|---|---|
 | `version` | number | Required | Format version of the data. Raise it when a file changes in a way that breaks older code. |
 | `currentUserId` | string | Required | The sample user's id. The app does not sign this user in at launch (it starts as a guest). Must be an `id` in `user.json`. |
-| `resources` | object | Required | Resource name to file name: `duas`, `collections`, `users`, `userFavorites`, `kindred`, `shares`, `exploreArticles`, `namesOfAllah`. |
+| `resources` | object | Required | Resource name to file name: `duas`, `collections`, `users`, `userFavorites`, `kindred`, `shares`, `exploreArticles`, `namesOfAllah`, `special`. |
 
 JSON files cannot import each other, so a new resource is added in `data.json` and in `index.ts`.
 
@@ -178,6 +178,23 @@ Example of a copy (not in `dua.json`):
 - Whether a duplicate collection should offer to merge into the existing one. Today it only offers to keep both under a new name.
 - Duas without `source` and `reference` cannot be matched by the dua check. A fallback would be to compare the Arabic text.
 - A pre-made collection lists its duas through the duas' `collection`, but a collection the user made lists its own `duaIds`, so it can hold built-in duas too. When a shared collection is copied, its `duaIds` must point at duas the recipient has: a built-in dua is the same on every device, but an added dua has to be copied with the collection.
+
+## special.json
+
+The special occasions (Ramadan, Dhul Hijjah, Ashura, ...). An array of `SpecialOccasion` objects (`data/types.ts`). For the days an occasion is on, Explore shows its block in the middle of the grid and Home pins its collection first; on other days neither shows. Dates are Hijri and follow the Hijri date adjustment in Settings.
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `id` | string | Required | Unique. Readable (`"ramadan"`, `"dhul-hijjah"`). The countdown pop-up route uses it. |
+| `window` | object | Required | `{ month, fromDay, toDay }`: Hijri month (1 = Muharram ... 12 = Dhul Hijjah) and the first and last day, inclusive. |
+| `leadDays` | number | Required | The occasion starts showing this many days before `fromDay`. `0` means only on its own days. |
+| `badge` | `"season"` or `"occasion"` | Required | The label under the Explore block: "This season" or "Special occasion". |
+| `countdown` | object | Optional | `{ occasion, message }`. Only for occasions that get the countdown pop-up. `occasion` is an `IslamicOccasion` that is a target in `lib/reminders/targets.ts` (`"ramadanStart"`, `"dhulHijjahStart"`): its `countdown` days are the days the pop-up shows. `message` is the pop-up's first line. |
+| `replacesTopicId` | string | Optional | The `id` of the regular Explore topic this block takes the place of. Missing: the last topic makes room, so the grid keeps 9 blocks. |
+| `explore` | object | Required | The Explore block: the fields of a topic in `constants/explore-topics.ts` (`id`, `label`, `iconKey`, `kind`, `searchPlaceholder`, ...). `articlesTopic` is the topic whose articles it opens (the `topic` of rows in `explore_articles.json`). |
+| `collection` | object | Required | The Home collection: `id` (unique, never clashes with `collection.json` or the user's ids; use a `special-` prefix), `name`, `iconKey` and `duaIds` (ids in `dua.json`, in the order shown). Not listed in the collection pickers. |
+
+Two occasions on the same day are both pinned on Home, and Explore shows the first one in the file.
 
 ## explore_articles.json and names_of_allah.json
 

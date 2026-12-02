@@ -4,10 +4,12 @@ import { ExploreCardsBackground } from '@/components/ui/explore-cards-background
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { SearchField } from '@/components/ui/search-field'
 import { exploreTheme } from '@/constants/explore-theme'
-import { EXPLORE_TOPICS, type ExploreTopic } from '@/constants/explore-topics'
+import type { ExploreTopic } from '@/constants/explore-topics'
 import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useSearch } from '@/hooks/use-search'
+import { useSpecialOccasions } from '@/hooks/use-special-occasions'
+import { SPECIAL_BADGE_KEYS } from '@/lib/special-occasions'
 import tw from '@/lib/tailwind'
 import { useRouter } from 'expo-router'
 import { ScrollView, Text, View } from 'react-native'
@@ -23,7 +25,9 @@ export default function ExploreScreen() {
   const t = useT()
   const router = useRouter()
   const c = exploreTheme[isDark ? 'dark' : 'light']
-  const { query, setQuery, results: topics } = useSearch(EXPLORE_TOPICS, topicSearchFields)
+  // while a special occasion is on, its block is in the middle of the grid (see lib/special-occasions.ts)
+  const { exploreTopics } = useSpecialOccasions()
+  const { query, setQuery, results: topics } = useSearch(exploreTopics, topicSearchFields)
 
   // Always show at least 3 rows (padded with empty cells) so the grid lines and the
   // background still fill the screen while searching.
@@ -68,6 +72,7 @@ export default function ExploreScreen() {
                     index={i}
                     columns={COLUMNS}
                     isLastRow={r === rows - 1}
+                    badge={topic?.badge ? t(SPECIAL_BADGE_KEYS[topic.badge]) : undefined}
                     onPress={() => {
                       if (!topic) return
                       if (topic.kind === 'chat') router.push('/explore/ask-duaai')

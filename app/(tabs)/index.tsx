@@ -12,6 +12,7 @@ import { useCollections } from '@/hooks/use-collections'
 import { reorderScrollViewProps, useReorderScroll } from '@/hooks/use-drag-reorder'
 import { useManageMenuSection } from '@/hooks/use-manage-menu-section'
 import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
+import { useSpecialOccasions } from '@/hooks/use-special-occasions'
 import { useSearchMenuSection } from '@/hooks/use-search-menu-section'
 import { getDuasInCollection, orderCollections } from '@/lib/collection-utils'
 import { useColorScheme } from '@/hooks/use-color-scheme'
@@ -31,12 +32,6 @@ import { useDispatch, useSelector } from 'react-redux'
 const SIDE_MARGIN = 30
 const GRID_GAP = 10
 const FEATURED_DUA_ID = '1'
-
-/**
- * Collections pinned to the first place on Home (the special occasion's: Ramadan, Dhul Hijjah...). A pinned collection
- * always comes first, and while reordering it cannot be dragged and nothing can be dropped before it.
- */
-const PINNED_COLLECTION_IDS: readonly string[] = []
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme()
@@ -61,6 +56,10 @@ export default function HomeScreen() {
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const featuredDua = duas.find((d) => d.id === FEATURED_DUA_ID)
   const { collections, order, userCollections } = useCollections()
+  // The collections of the special occasions that are on (Ramadan, Dhul Hijjah...) are pinned to the first place: they
+  // always come first, and while reordering they cannot be dragged and nothing can be dropped before them.
+  const { collections: pinned } = useSpecialOccasions()
+  const pinnedIds = useMemo(() => pinned.map((collection) => collection.id), [pinned])
   const searchSection = useSearchMenuSection()
   const reorderOption = useReorderMenuOption(() => setReordering(true))
   const manageSection = useManageMenuSection([reorderOption])
@@ -73,7 +72,7 @@ export default function HomeScreen() {
 
   // Build collection list with counts; filter by tab
   const collectionsWithCounts = useMemo(() => {
-    return orderCollections(collections, order, PINNED_COLLECTION_IDS).map((col) => {
+    return orderCollections([...pinned, ...collections], order, pinnedIds).map((col) => {
       const inCollection = getDuasInCollection(col.id, duas, userCollections)
       return {
         ...col,
@@ -82,7 +81,7 @@ export default function HomeScreen() {
         allPreMade: !col.isUserCreated && inCollection.every((d) => isBuiltInDuaId(d.id)),
       }
     })
-  }, [collections, order, userCollections, duas])
+  }, [pinned, pinnedIds, collections, order, userCollections, duas])
 
   // Reordering arranges every collection, so it ignores the tabs
   const visibleCollections = useMemo(() => {
@@ -92,8 +91,6 @@ export default function HomeScreen() {
     return collectionsWithCounts
   }, [reordering, activeTab, collectionsWithCounts])
 
-  const pinnedCount = collectionsWithCounts.filter((c) => PINNED_COLLECTION_IDS.includes(c.id)).length
-
   const handleAddDua = useCallback(() => {
     router.push('/modal')
   }, [router])
@@ -102,7 +99,13 @@ export default function HomeScreen() {
   const mutedColor = isDark ? 'text-light-grayish-text-muted' : 'text-dark-grayish-text'
 
   const renderCard = (col: CollectionDef & { count: number }, onPress?: () => void) => (
-    <CollectionCard title={col.name} count={col.count} iconKey={col.iconKey} onPress={onPress} />
+    <CollectionCard
+      title={col.name}
+      count={col.count}
+      iconKey={col.iconKey}
+      pinned={pinnedIds.includes(col.id)}
+      onPress={onPress}
+    />
   )
 
   return (
@@ -140,6 +143,7 @@ export default function HomeScreen() {
               arabicText={featuredDua.arabicText}
               translation={getTranslation(featuredDua, language)}
               reference={formatReference(featuredDua)}
+              artIconKey={pinned[0]?.iconKey}
             />
           )}
 
@@ -154,7 +158,7 @@ export default function HomeScreen() {
           {reordering ? (
             <>
               <Text style={tw`font-nunito text-[11px] leading-[14px] mb-[22px] ${mutedColor}`}>
-                {t('home.reorderHint')}
+                {pinned.length > 0 ? t('home.reorderHintPinned', { name: pinned[0].name }) : t('home.reorderHint')}
               </Text>
               {/* Collections grid while reordering: any collection can be dragged, except the pinned ones */}
               <ReorderableGrid
@@ -163,7 +167,7 @@ export default function HomeScreen() {
                 itemWidth={cardWidth}
                 itemHeight={COLLECTION_CARD_HEIGHT}
                 gap={GRID_GAP}
-                lockedCount={pinnedCount}
+                lockedCount={pinnedIds.length}
                 scroll={scroll}
                 onDraggingChange={setDragging}
                 onReorder={(ids) => dispatch(setCollectionOrder(ids))}

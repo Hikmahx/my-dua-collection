@@ -12,6 +12,8 @@ const ART_HEIGHT = 150
 interface BannerBackgroundProps extends SvgProps {
   cardWidth: number
   cardHeight: number
+  /** False when something else takes the mosque's place (the icon of a special occasion). */
+  showMosque?: boolean
 }
 
 /**
@@ -21,7 +23,7 @@ interface BannerBackgroundProps extends SvgProps {
  * The artwork spans the full card width: the mosque keeps its size and stays
  * pinned bottom-right, and the dots are spread across the whole width.
  */
-export function BannerBackground({ cardWidth, cardHeight, ...props }: BannerBackgroundProps) {
+export function BannerBackground({ cardWidth, cardHeight, showMosque = true, ...props }: BannerBackgroundProps) {
   const isDark = useColorScheme() === 'dark'
   const mosqueOpacity = isDark ? 0.22 : 0.4
 
@@ -58,6 +60,7 @@ export function BannerBackground({ cardWidth, cardHeight, ...props }: BannerBack
           <Ellipse opacity="0.2" cx={dotX(113)} cy="16.4377" rx="4" ry="4.10959" fill={brightGold} />
           <Ellipse opacity="0.2" cx={dotX(179)} cy="134.589" rx="4" ry="4.10959" fill={brightGold} />
         </G>
+        {showMosque && (
         <G transform={`translate(${mosqueShift} 0)`}>
           <G clipPath="url(#mosqueClip)">
             <Path
@@ -67,6 +70,7 @@ export function BannerBackground({ cardWidth, cardHeight, ...props }: BannerBack
             />
           </G>
         </G>
+        )}
       </G>
     </Svg>
   )

@@ -1,6 +1,8 @@
 import { useT } from '@/hooks/use-t'
+import { CollectionIcon, type CollectionIconKey } from '@/components/icons/collection-icons'
 import FeaturedBannerHandsIcon from '@/components/icons/featured-banner-hands-icon'
 import { ArabicText } from '@/components/ui/arabic-text'
+import { themeColors } from '@/constants/theme-colors'
 import tw from '@/lib/tailwind'
 import React, { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
@@ -14,6 +16,8 @@ interface FeaturedDuaBannerProps {
   onPress?: () => void
   onMoreInfo?: () => void
   reference?: string
+  /** While a special occasion is on, its icon takes the mosque's place in the artwork. */
+  artIconKey?: CollectionIconKey
 }
 
 const RADIUS = 22
@@ -25,6 +29,7 @@ const FeaturedDuaBanner = ({
   onPress,
   onMoreInfo,
   reference,
+  artIconKey,
 }: FeaturedDuaBannerProps) => {
   // The artwork is sized from the measured card, so it always spans the full width.
   const [size, setSize] = useState({ width: 0, height: 150 })
@@ -60,7 +65,12 @@ const FeaturedDuaBanner = ({
         <BannerGradient style={StyleSheet.absoluteFill} />
         <View pointerEvents='none' style={StyleSheet.absoluteFill}>
           {size.width > 0 && (
-            <BannerBackground cardWidth={size.width} cardHeight={size.height} />
+            <BannerBackground cardWidth={size.width} cardHeight={size.height} showMosque={!artIconKey} />
+          )}
+          {artIconKey && (
+            <View style={[tw`absolute right-[22px] bottom-[18px]`, { opacity: 0.28 }]}>
+              <CollectionIcon name={artIconKey} color={themeColors.brightGold} size={96} />
+            </View>
           )}
         </View>
 

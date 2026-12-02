@@ -2,7 +2,7 @@ import { CollectionIcon, lineIconNativeSize, type LineIconKey } from '@/componen
 import { exploreTheme } from '@/constants/explore-theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 export interface ExploreCardProps {
   label?: string
@@ -11,12 +11,15 @@ export interface ExploreCardProps {
   index: number
   columns: number
   isLastRow: boolean
+  /** The small label of a special occasion's block ("This season"). A card with one is highlighted: gold border. */
+  badge?: string
   onPress?: () => void
 }
 
 /**
  * One cell of the Explore grid. It fills its row (flex: 1), so the grid stretches to the
- * available height. With no label/icon it renders an empty (but styled) cell.
+ * available height. With no label/icon it renders an empty (but styled) cell. A `badge` marks the special
+ * occasion's block: a gold border, a greener icon box and the badge under the label.
  */
 export function ExploreCard({
   label,
@@ -24,6 +27,7 @@ export function ExploreCard({
   index,
   columns,
   isLastRow,
+  badge,
   onPress,
 }: ExploreCardProps) {
   const isDark = useColorScheme() === 'dark'
@@ -48,12 +52,18 @@ export function ExploreCard({
         paddingHorizontal: 8,
       })}
     >
+      {badge ? (
+        <View
+          pointerEvents='none'
+          style={[StyleSheet.absoluteFill, { borderWidth: 1, borderColor: c.specialBorder }]}
+        />
+      ) : null}
       {label && iconKey ? (
         <>
           <View
             style={[
               tw`w-[56px] h-[56px] rounded-[16px] items-center justify-center mb-[10px]`,
-              { backgroundColor: c.iconBox },
+              { backgroundColor: badge ? c.specialIconBox : c.iconBox },
             ]}
           >
             {/* size = the icon's designed size, so every icon looks like it does in Figma */}
@@ -70,6 +80,17 @@ export function ExploreCard({
             >
               {label}
             </Text>
+            {badge ? (
+              <Text
+                numberOfLines={1}
+                style={[
+                  tw`font-nunito text-[9px] text-center mt-[5px]`,
+                  { color: c.specialBadge, letterSpacing: 1, textTransform: 'uppercase' },
+                ]}
+              >
+                {badge}
+              </Text>
+            ) : null}
           </View>
         </>
       ) : null}

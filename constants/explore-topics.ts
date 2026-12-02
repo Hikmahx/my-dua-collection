@@ -1,4 +1,5 @@
 import type { LineIconKey } from '@/components/icons/collection-icons'
+import { data, type SpecialBadge } from '@/data'
 
 /**
  * What opening a topic does:
@@ -18,6 +19,10 @@ export interface ExploreTopic {
   title?: string
   /** Placeholder of the search box on the topic screen. */
   searchPlaceholder?: string
+  /** The topic whose articles it lists, for a special occasion's block (see data/special.json). Default: its own id. */
+  articlesTopic?: string
+  /** Set on the special occasion's block while it is on (see lib/special-occasions.ts): it is shown highlighted with this label. */
+  badge?: SpecialBadge
 }
 
 /** Explore grid, in reading order (3 per row). Alternating cell shades follow this order. */
@@ -65,4 +70,6 @@ export const EXPLORE_TOPICS: ExploreTopic[] = [
   },
 ]
 
-export const getExploreTopic = (id: string | undefined) => EXPLORE_TOPICS.find((topic) => topic.id === id)
+/** A topic by id: one of the regular topics, or the block of a special occasion (which opens like any other topic). */
+export const getExploreTopic = (id: string | undefined) =>
+  [...EXPLORE_TOPICS, ...data.special.map((occasion) => occasion.explore)].find((topic) => topic.id === id)

@@ -1,4 +1,4 @@
-import { COLLECTION_DEFS, type CollectionDef, type UserCollection } from '@/constants/collections'
+import { COLLECTION_DEFS, getSpecialCollection, type CollectionDef, type UserCollection } from '@/constants/collections'
 import { createId } from '@/lib/id'
 import { normalizeOrder } from '@/lib/list'
 import type { TranslationKey } from '@/locales'
@@ -38,13 +38,13 @@ export const isEditableCollection = (collection?: CollectionDef): collection is 
 
 /**
  * The duas of a collection, in the order to show them.
- * - A collection the user made lists its duas itself, in the order they chose (a dua that no longer
- *   exists is skipped).
+ * - A collection the user made, and a special occasion's, list their duas themselves, in the order they chose (a dua
+ *   that no longer exists is skipped).
  * - A pre-made collection holds the duas that name it in their `collection`.
  */
 export function getDuasInCollection(id: string, duas: Dua[], userCollections: UserCollection[]): Dua[] {
-  const own = userCollections.find((collection) => collection.id === id)
-  if (!own) return duas.filter((dua) => dua.collection.includes(id))
+  const own = userCollections.find((collection) => collection.id === id) ?? getSpecialCollection(id)
+  if (!own?.duaIds) return duas.filter((dua) => dua.collection.includes(id))
   const byId = new Map(duas.map((dua) => [dua.id, dua]))
   return own.duaIds.map((duaId) => byId.get(duaId)).filter((dua): dua is Dua => !!dua)
 }

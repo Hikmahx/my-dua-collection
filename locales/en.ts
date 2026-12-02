@@ -17,6 +17,7 @@ export const en = {
   'home.duaCollection': 'Dua Collection',
   'home.noCollections': 'No collections found',
   'home.reorderHint': 'Press and hold a collection, then drag it to a new place',
+  'home.reorderHintPinned': '{name} stays first. Press and hold another collection, then drag it to a new place',
   'explore.searchTopics': 'Search topics',
   'explore.noTopics': 'No topics found',
   'explore.noResults': 'Nothing found',
@@ -509,6 +510,17 @@ export const en = {
   'centre.minutesAgo': '{count} min ago',
   'centre.hoursAgo': '{count} h ago',
   'centre.yesterday': 'Yesterday',
+  // Special occasions (Ramadan, Dhul Hijjah, Ashura...): the Explore block, the pinned collection and the countdown pop-up
+  'special.badge.season': 'This season',
+  'special.badge.occasion': 'Special occasion',
+  'special.pinned': 'Pinned',
+  'special.countdown.title': '{name} is near',
+  'special.countdown.until': ({ days, name }: { days: number; name: string }) =>
+    `${days === 1 ? 'day' : 'days'} until ${name}`,
+  'special.countdown.ready': 'Your {name} collection is ready.',
+  'special.countdown.explore': 'Explore Related Topics',
+  'special.countdown.notNow': 'Not now',
+  'special.countdown.moonNote': 'Dates may vary with local moon sighting.',
   // Reminders (the texts of the notifications)
   'reminder.daily.title': 'Your daily dua',
   'reminder.daily.fallback': 'Open the app to read today’s dua.',

@@ -87,7 +87,12 @@ export function replaceScheduledReminders(specs: readonly ReminderSpec[]): Promi
           title: spec.title,
           body: spec.body,
           sound: 'default',
-          data: { reminderId: spec.id, kind: spec.kind, ...(spec.duaId ? { duaId: spec.duaId } : {}) },
+          data: {
+            reminderId: spec.id,
+            kind: spec.kind,
+            ...(spec.duaId ? { duaId: spec.duaId } : {}),
+            ...(spec.occasion ? { occasion: spec.occasion } : {}),
+          },
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,

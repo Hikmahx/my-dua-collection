@@ -13,6 +13,9 @@ export const exploreTheme = {
     cellA: 'rgba(4, 51, 64, 0.5)',
     cellB: 'rgba(6, 55, 67, 0.7)',
     gridLine: withAlpha(p.darkGrayishBorder, 0.55),
+    specialBorder: p.brightGold, // the special occasion's block: gold border, greener icon box, gold label
+    specialIconBox: withAlpha(p.softEmerald, 0.3),
+    specialBadge: p.brightGold,
     searchBand: 'transparent', // strip behind the search bar
     // topic list + article screens
     backIcon: p.lightGrayishText,
@@ -30,6 +33,9 @@ export const exploreTheme = {
     cellA: withAlpha(p.lightBg, 0.5), // frosts the pattern behind
     cellB: withAlpha(p.lightBg, 0.5),
     gridLine: p.veryLightGrayishBorder,
+    specialBorder: p.brightGold,
+    specialIconBox: p.darkEmerald,
+    specialBadge: p.darkGold,
     searchBand: '#EDEDED',
     backIcon: p.darkText,
     rowTitle: p.darkText,

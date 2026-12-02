@@ -35,6 +35,7 @@ A comprehensive Islamic dua management application designed to help Muslims orga
 - [Key Features](#key-features)
   - [Collections System](#collections-system)
   - [AI Assistant](#ai-assistant)
+  - [Special Occasions](#special-occasions)
   - [Smart Reminders](#smart-reminders)
   - [Month Mode](#month-mode)
   - [Toasts](#toasts)
@@ -169,9 +170,10 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
   - All Collections
 
 - **Priority Collection Card (Top-Left):**
-  - AI-powered collection for special occasions (Ramadan, Dhul Hijjah, etc.)
-  - Always remains at top-left position, also while reordering: it cannot be dragged and no collection can be dropped before it (`PINNED_COLLECTION_IDS` in `app/(tabs)/index.tsx`, `lockedCount` of `ReorderableGrid`, and `orderCollections` always puts it first). No collection is pinned yet: the special occasion screens will fill that list
-  - Shows AI icon to indicate priority status
+  - The collection of a special occasion that is on (Ramadan, Dhul Hijjah, Ashura, ...), see [Special Occasions](#special-occasions). Outside those days no collection is pinned
+  - Always remains at top-left position, also while reordering: it cannot be dragged and no collection can be dropped before it (the ids come from `useSpecialOccasions` and go to `orderCollections` and the `lockedCount` of `ReorderableGrid`)
+  - A gold border and a pin icon (`pinned` on `CollectionCard`) show its priority status. While reordering, the hint says which collection stays first
+  - While a special occasion is on, the featured dua banner shows the occasion's icon instead of the mosque (`artIconKey` on `FeaturedDuaBanner`)
   - User can reorganize other collections but this stays fixed
 
 - **Collections Grid/List:**
@@ -295,9 +297,8 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 - **AI Chat:** "Ask anything here" - prominent call-to-action at top
 - **Search Bar:** Universal search for duas
 
-**Special Occasion Cards:**
-- Ramadan card (when in Ramadan mode)
-- Other Islamic month cards as applicable
+**Special Occasion Cards (built):**
+- While a special occasion is on, its block is the middle cell (5th of 9) with a gold border, a greener icon box and a small label under the name ("This season" or "Special occasion"). It replaces the topic named in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or the last topic when none is named (Ashura pushes out "Habits and Life"), and the other topics shift so there are still 9. Outside those days the grid is unchanged. See [Special Occasions](#special-occasions)
 
 **Features Grid/List:**
 - **My Dua List/Notes:** Personal bullet-point notepad for duas
@@ -321,7 +322,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 - Cells alternate between two shades (checkerboard): `#043340` at 50% and `#063743` at 70% in dark mode. In light mode the cells frost the pattern behind them with white at 50%
 - Pattern background behind the cells: `assets/images/cards-bg-dark.svg` and `assets/images/cards-bg-light.svg`, switched with the theme
 - Each cell shows its icon in a 56x56 rounded box (translucent teal in dark mode, solid emerald `#066653` with the gold icon in light mode) and the topic name in the Berkshire font
-- Every Explore color for both modes lives in `constants/explore-theme.ts`
+- Every Explore color for both modes lives in `constants/explore-theme.ts` (including the special block's border, icon box and label)
 - Tapping a topic opens its screen. Explore is a stack inside the tab (`app/(tabs)/explore/`), so these screens keep the tab bar:
   - **Topic list** (`explore/[topic]`, `components/explore/article-list-screen.tsx`): back arrow, title, a search box and one row per article (title and a one-line preview). Every topic except Ask DuaAI uses it. The Names of Allah rows show the Arabic name on the right; all other rows show a chevron
   - **Article** (`explore/[topic]/[article]`): the title (plus the Arabic name and meaning for a Name of Allah) and the text, drawn with `RichText`
@@ -657,10 +658,10 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
    - Protection & Healing
    - And more...
 
-2. **AI Priority Collection:**
-   - Appears at top-left during special occasions
-   - Marked with AI icon
-   - Dynamically curated for Ramadan, Dhul Hijjah, etc.
+2. **Priority Collection:**
+   - Appears at top-left during special occasions (built, see [Special Occasions](#special-occasions))
+   - Marked with a pin icon and a gold border
+   - Curated for Ramadan, Dhul Hijjah, etc. in `data/special.json`
    - Cannot be moved from top-left position
 
 3. **User-Created Collections:**
@@ -700,6 +701,42 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 - Option to save to collection (multi-select)
 - Sources/references provided
 - "Refine suggestion" button
+
+### Special Occasions
+
+**Built:** Ramadan, Dhul Hijjah, Ashura, Eid al-Fitr, Mawlid, Isra and Mi'raj and the Islamic new year change three things for the days they are on, and nothing at all on any other day.
+
+| Where | What changes |
+|---|---|
+| Explore | The occasion's block is the middle cell, with a gold border and a label (see Explore Screen) |
+| Home | The occasion's collection is pinned first (gold border, pin icon, cannot be moved) and the featured dua banner shows the occasion's icon instead of the mosque |
+| App open and notifications | Ramadan and Dhul Hijjah show a countdown pop-up (below) |
+
+**One file defines an occasion:** `data/special.json` (`SpecialOccasion` in `data/types.ts`, described in `DATA.md`). Adding Eid al-Adha, Laylatul Qadr or any other occasion is one more object in that file, with no code change. Only `ramadan` and `dhul-hijjah` have a `countdown`.
+
+| Field | Meaning |
+|---|---|
+| `window` | The Hijri month and the first and last day it is on (Ramadan: month 9, days 1 to 30) |
+| `leadDays` | It starts showing this many days before the first day (Ramadan 7, Dhul Hijjah 10, the others 0) |
+| `badge` | `season` ("This season") or `occasion` ("Special occasion") |
+| `replacesTopicId` | The regular Explore topic it takes the place of. Without it the last topic makes room |
+| `explore` | The Explore block (same fields as a topic). `articlesTopic` says whose articles it opens |
+| `collection` | The Home collection, with its `duaIds` (special collections list their duas themselves, like the user's) |
+| `countdown` | Only for the pop-up: the reminder target and the first line of text |
+
+**How it works:**
+- `lib/special-occasions.ts` is pure: `getActiveOccasions` says which occasions are on (from the Hijri date and the Hijri date adjustment of Settings), `arrangeExploreTopics` puts the block in the middle cell, and `getDueCountdown` says whether today is a countdown day.
+- `useSpecialOccasions` (`hooks/use-special-occasions.ts`) gives Explore the arranged topics and Home the collections to pin. It updates at midnight.
+- Special collections are not in `collection.json`, so they never show in the collection pickers. They open like any other collection (`getDuasInCollection`, `getCollectionName` and `useCollections().find` know them). They cannot be edited, because only collections the user made can.
+- The Explore block opens like any topic (`getExploreTopic` knows the special blocks). Until an occasion has its own articles it opens the articles of the topic named in `articlesTopic`.
+
+**Countdown pop-up (built):**
+- "Ramadan is near, **7** days until Ramadan", a line of text, "Your Ramadan collection is ready." (only once the collection is there, which can be later than the first countdowns), **Explore Related Topics** (goes to Explore) and **Not now**. It is the route `app/occasion-countdown.tsx`, a transparent modal.
+- It shows on the same days as the countdown notifications: the `countdown` days of the Ramadan (100, 50, 30, 7, 1) and Dhul Hijjah (3, 2, 1) targets in `lib/reminders/targets.ts`. That list is the only one, so changing a notification day changes the pop-up day.
+- **App open:** `useOccasionCountdownPrompt` (mounted in `app/_layout.tsx`) opens it when the app opens on a countdown day, whether or not notifications are on. `settings.lastCountdown` (saved with the settings) remembers the last one shown, so it comes once a day. It stays quiet when a notification opened the app.
+- **Notification tap:** `useNotificationRouting` opens it for a Ramadan or Dhul Hijjah countdown notification (the notification carries its `occasion`). It shows the days left today, which differs from the notification's text when the tap comes late. The other notifications still open their dua or the notification centre.
+
+**Starter data to review:** the dua lists of the special collections, and the articles the blocks open, are placeholders picked from the duas and articles the app already has (for example Ramadan: forgiveness duas, Dhul Hijjah: takbir, tahlil and tahmid). Replace them in `special.json` when the real ones are ready. The Mawlid and Isra and Mi'raj dates are not settled among scholars, so their blocks show on the commonly marked day only.
 
 ### Smart Reminders
 
@@ -753,6 +790,7 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 - A reminder goes into the centre when its time has passed and the app next opens (or at once if the app is open when it arrives), so it is there even if the notification was swiped away.
 - Tapping an item marks it read and, for the daily reminder, opens that dua. **Mark all as read** and **Clear all** are in the header.
 - Notifications about a share wait for the share inbox, which is not built yet.
+- Tapping a Ramadan or Dhul Hijjah countdown notification opens the countdown pop-up instead (see [Special Occasions](#special-occasions)).
 
 ### Month Mode
 
@@ -1043,9 +1081,10 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Islamic Q&A
   - [ ] Save AI suggestions to collections
 - [ ] **AI Priority Collection:**
-  - [ ] Auto-create for Ramadan/Dhul Hijjah
-  - [ ] Fixed position at top-left
-  - [ ] AI icon indicator
+  <!-- - [x] Priority collection for Ramadan/Dhul Hijjah and the other special occasions (data/special.json) -->
+  <!-- - [x] Fixed position at top-left -->
+  <!-- - [x] Pin icon indicator -->
+  - [ ] AI-curated duas (the lists are curated by hand for now)
 - [ ] **Search Functionality:**
   <!-- - [x] Search all duas by title, transliteration, Arabic, translation and tags (Tasbih dua picker, Collection screen, Bookmark screen)
   - [x] Search by surah and hadith name (Collection and Bookmark screens) -->
@@ -1093,8 +1132,9 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] ±1 day Hijri date adjustment in Settings -->
   - [ ] Official start dates from the backend, updated after the moon-sighting announcement
   - [ ] Check the dates and the adjustment on a real iPhone and Android phone (the phone's calendar decides the dates)
-  - [ ] Ramadan countdown
-  - [ ] Special occasion cards on Explore screen
+  <!-- - [x] Ramadan and Dhul Hijjah countdown pop-up (app open and notification tap) -->
+  <!-- - [x] Special occasion cards on Explore screen -->
+  - [ ] Real articles for the special occasion blocks
 - [ ] **Smart Reminders:**
   <!-- - [x] Permission prompt that explains why before asking, and a message when the user says no -->
   <!-- - [x] Notification preferences screen with the daily reminder time picker -->

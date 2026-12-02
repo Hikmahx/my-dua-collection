@@ -159,6 +159,7 @@ function targetCandidates(target: ReminderTarget, { now, settings, t }: BuildInp
         id: `${target.occasion}-countdown-${before}-${dayKey(occasionDay)}`,
         kind: 'countdown',
         fireAt: dayAt(occasionDay, -before, at),
+        occasion: target.occasion,
         ...text,
       },
     })

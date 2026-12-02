@@ -1,10 +1,15 @@
+import { getExploreTopic } from '@/constants/explore-topics'
 import { data, type ExploreArticle } from '@/data'
 import { parseRichText } from '@/lib/rich-text'
 
-/** The articles of a topic, in the order of the data file. The Names of Allah have their own file. */
+/**
+ * The articles of a topic, in the order of the data file. The Names of Allah have their own file. A special
+ * occasion's block lists the articles of the topic it names in `articlesTopic`.
+ */
 export function getArticlesOfTopic(topicId: string): ExploreArticle[] {
-  if (topicId === 'names-of-allah') return data.namesOfAllah
-  return data.exploreArticles.filter((article) => article.topic === topicId)
+  const source = getExploreTopic(topicId)?.articlesTopic ?? topicId
+  if (source === 'names-of-allah') return data.namesOfAllah
+  return data.exploreArticles.filter((article) => article.topic === source)
 }
 
 export function findArticle(topicId: string, articleId: string): ExploreArticle | undefined {
