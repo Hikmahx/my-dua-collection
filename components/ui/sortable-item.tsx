@@ -59,13 +59,18 @@ export function SortableItem({ id, index, layout, width, height, drag, draggable
   const x = useSharedValue(slotX(index, layout))
   const y = useSharedValue(slotY(index, layout))
 
+  /** Slides to the place of the item at `position`. */
+  const slideTo = (position: number) => {
+    'worklet'
+    x.value = withTiming(slotX(position, layoutValue.value), { duration: MOVE_MS })
+    y.value = withTiming(slotY(position, layoutValue.value), { duration: MOVE_MS })
+  }
+
   // another item was dragged past this one: slide to the new place
   useAnimatedReaction(
     () => positions.value[id],
     (position) => {
-      if (position === undefined || activeId.value === id) return
-      x.value = withTiming(slotX(position, layoutValue.value), { duration: MOVE_MS })
-      y.value = withTiming(slotY(position, layoutValue.value), { duration: MOVE_MS })
+      if (position !== undefined && activeId.value !== id) slideTo(position)
     },
   )
   // the layout changed (another number of columns): jump to the new place
@@ -82,11 +87,9 @@ export function SortableItem({ id, index, layout, width, height, drag, draggable
     () => activeId.value === id,
     (isActive, wasActive) => {
       if (wasActive && !isActive) {
-        const position = positions.value[id] ?? 0
         x.value = dragX.value
         y.value = dragY.value
-        x.value = withTiming(slotX(position, layoutValue.value), { duration: MOVE_MS })
-        y.value = withTiming(slotY(position, layoutValue.value), { duration: MOVE_MS })
+        slideTo(positions.value[id] ?? 0)
       }
     },
   )

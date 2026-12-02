@@ -1,6 +1,7 @@
 import { useT } from '@/hooks/use-t'
 import { NotificationBell } from '@/components/notifications/notification-bell'
 import { CollectionCard, COLLECTION_CARD_HEIGHT } from '@/components/ui/collection-card'
+import { DoneButton } from '@/components/ui/done-button'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
 import { FeaturedDuaBanner } from '@/components/ui/featured-dua-banner'
 import { ReorderableGrid } from '@/components/ui/reorderable-grid'
@@ -9,13 +10,13 @@ import type { CollectionDef } from '@/constants/collections'
 import { themeColors } from '@/constants/theme-colors'
 import { useCollections } from '@/hooks/use-collections'
 import { reorderScrollViewProps, useReorderScroll } from '@/hooks/use-drag-reorder'
+import { useManageMenuSection } from '@/hooks/use-manage-menu-section'
 import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
 import { useSearchMenuSection } from '@/hooks/use-search-menu-section'
 import { getDuasInCollection, orderCollections } from '@/lib/collection-utils'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { formatReference, getTranslation } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
-import type { FilterMenuSection } from '@/lib/types'
 import { setCollectionOrder } from '@/redux/reducers/collectionsSlice'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import { RootState } from '@/redux/store'
@@ -62,7 +63,7 @@ export default function HomeScreen() {
   const { collections, order, userCollections } = useCollections()
   const searchSection = useSearchMenuSection()
   const reorderOption = useReorderMenuOption(() => setReordering(true))
-  const manageSection: FilterMenuSection = { id: 'manage', title: t('list.manage'), options: [reorderOption] }
+  const manageSection = useManageMenuSection([reorderOption])
 
   const tabs = [
     { label: t('home.allTab'), id: 'all' },
@@ -121,14 +122,7 @@ export default function HomeScreen() {
               {t('tabs.home')}
             </Text>
             {reordering ? (
-              <Pressable
-                onPress={() => setReordering(false)}
-                hitSlop={12}
-                accessibilityRole='button'
-                accessibilityLabel={t('list.doneReordering')}
-              >
-                <Text style={[tw`font-nunito-semibold text-[13px]`, { color: themeColors.brightGold }]}>{t('common.done')}</Text>
-              </Pressable>
+              <DoneButton onPress={() => setReordering(false)} color={themeColors.brightGold} />
             ) : (
               <View style={tw`flex-row items-center`}>
                 <View style={tw`mr-[20px]`}>

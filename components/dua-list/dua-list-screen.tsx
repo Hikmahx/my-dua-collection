@@ -4,11 +4,13 @@ import ExploreIcon from '@/components/icons/explore-icon'
 import { DuaListRow } from '@/components/dua-list/dua-list-row'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
 import { BackButton } from '@/components/ui/back-button'
+import { DoneButton } from '@/components/ui/done-button'
 import { ReorderableList } from '@/components/ui/reorderable-list'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { SearchField } from '@/components/ui/search-field'
 import { DUA_ROW_GAP } from '@/constants/dua-config'
 import { useDuaListColors } from '@/hooks/use-dua-list-colors'
+import { useManageMenuSection } from '@/hooks/use-manage-menu-section'
 import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
 import { useSearch } from '@/hooks/use-search'
 import { useSourceFilter } from '@/hooks/use-source-filter'
@@ -126,6 +128,7 @@ export function DuaListScreen({
   const reorderOption = useReorderMenuOption(startReordering)
   const reorderAction: FilterMenuOption | null = onReorder && reorderingProp === undefined ? reorderOption : null
   const actions: FilterMenuOption[] = [...(menuActions ?? []), ...(reorderAction ? [reorderAction] : [])]
+  const manageSection = useManageMenuSection(actions)
   const count = reordering || selecting ? duas.length : filtered.length
   const selectedCount = selectMode?.selectedIds.length ?? 0
 
@@ -151,14 +154,7 @@ export function DuaListScreen({
               <Text style={[tw`font-nunito-semibold text-[13px]`, { color: c.accent }]}>{t('common.cancel')}</Text>
             </Pressable>
           ) : reordering ? (
-            <Pressable
-              onPress={() => setReordering(false)}
-              hitSlop={12}
-              accessibilityRole='button'
-              accessibilityLabel={t('list.doneReordering')}
-            >
-              <Text style={[tw`font-nunito-semibold text-[13px]`, { color: c.accent }]}>{t('common.done')}</Text>
-            </Pressable>
+            <DoneButton onPress={() => setReordering(false)} color={c.accent} />
           ) : (
             <View style={tw`flex-row items-center`}>
               <Pressable
@@ -176,7 +172,7 @@ export function DuaListScreen({
               <View style={tw`ml-[18px]`}>
                 <AppearanceMenuButton
                   extraSections={
-                    actions.length > 0 ? [{ id: 'manage', title: t('list.manage'), options: actions }, ...sections] : sections
+                    actions.length > 0 ? [manageSection, ...sections] : sections
                   }
                   trailingSections={footerSections}
                   active={!!filter}
