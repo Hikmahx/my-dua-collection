@@ -20,9 +20,13 @@ export function normalizeForSearch(text: string): string {
     .trim()
 }
 
-/** True when any of the fields contains the query. An empty query matches everything. */
+/**
+ * True when every word of the query is found in the fields. The words need not be in the same field, so
+ * "yunus forgiveness" finds a dua whose title says one and whose tags say the other. An empty query matches everything.
+ */
 export function matchesSearch(query: string, fields: (string | undefined)[]): boolean {
-  const q = normalizeForSearch(query)
-  if (!q) return true
-  return fields.some((field) => !!field && normalizeForSearch(field).includes(q))
+  const words = normalizeForSearch(query).split(' ').filter(Boolean)
+  if (words.length === 0) return true
+  const texts = fields.filter((field): field is string => !!field).map(normalizeForSearch)
+  return words.every((word) => texts.some((text) => text.includes(word)))
 }

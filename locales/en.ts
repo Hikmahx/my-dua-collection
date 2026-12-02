@@ -111,6 +111,7 @@ export const en = {
   'filter.hadith': 'Hadith',
   'filter.title': 'Filter',
   'search.title': 'Search duas',
+  'search.placeholder': 'Search title, Arabic, meaning, tag or notes',
   'search.menuOption': 'Search all duas',
   'search.noDuas': 'No duas yet',
   'search.filterOptions': 'Search',

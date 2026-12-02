@@ -92,7 +92,7 @@ Users can currently:
 ### Search
 
 - Opened from **Search all duas** in the Home filter menu. It looks through every dua: built-in, added by you, written by AI, from a picture and shared with you.
-- One search box finds duas by title, transliteration, Arabic, translation, tag, or surah and hadith name.
+- One search box finds duas by title, transliteration, Arabic, translation, tag, notes, collection name, or surah and hadith name. Every word you type has to match somewhere, so "yunus forgiveness" works even when the two words are in different places.
 - Under it, four dropdown filters: **Collection**, **Tag**, **Source** (surahs in Quran order, then hadith collections) and **Origin**. Each opens a sheet where you can tick several values, with the number of duas next to each; long lists get their own search box. A filter with ticks shows how many (for example "Tag · 2"), and **Clear all** resets them.
 - Within one filter any ticked value matches; across filters a dua must match every filter that has something ticked. The text search works on what is left.
 - Tapping a result opens the dua, and you can swipe to the next result.
