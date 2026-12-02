@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ramadan",
+    "window": { "month": 9, "fromDay": 1, "toDay": 30 },
+    "leadDays": 7,
+    "badge": "season",
+    "countdown": {
+      "occasion": "ramadanStart",
+      "message": "Make space for reflection and dua."
+    },
+    "replacesTopicId": "ramadan-fasting",
+    "explore": {
+      "id": "ramadan",
+      "label": "Ramadan",
+      "iconKey": "crescent-cup",
+      "kind": "articles",
+      "articlesTopic": "ramadan-fasting",
+      "searchPlaceholder": "Search Ramadan"
+    },
+    "collection": {
+      "id": "special-ramadan",
+      "name": "Ramadan",
+      "iconKey": "moon-sparkle",
+      "duaIds": ["15", "14", "1", "7", "dhikr-astaghfirullah", "dhikr-astaghfirullah-azeem", "dhikr-rabbi-ghfir-li"]
+    }
+  },
+  {
+    "id": "dhul-hijjah",
+    "window": { "month": 12, "fromDay": 1, "toDay": 10 },
+    "leadDays": 10,
+    "badge": "season",
+    "countdown": {
+      "occasion": "dhulHijjahStart",
+      "message": "Prepare for the blessed days ahead."
+    },
+    "replacesTopicId": "hajj-umrah",
+    "explore": {
+      "id": "dhul-hijjah",
+      "label": "Dhul Hijjah",
+      "iconKey": "kaaba",
+      "kind": "articles",
+      "articlesTopic": "hajj-umrah",
+      "searchPlaceholder": "Search Dhul Hijjah"
+    },
+    "collection": {
+      "id": "special-dhul-hijjah",
+      "name": "Dhul Hijjah",
+      "iconKey": "kaaba",
+      "duaIds": ["dhikr-allahu-akbar", "dhikr-la-ilaha-illallah", "dhikr-alhamdulillah", "dhikr-four-phrases", "dhikr-subhanallah"]
+    }
+  },
+  {
+    "id": "ashura",
+    "window": { "month": 1, "fromDay": 9, "toDay": 10 },
+    "leadDays": 0,
+    "badge": "occasion",
+    "explore": {
+      "id": "ashura",
+      "label": "Ashura",
+      "iconKey": "crescent-cup",
+      "kind": "articles",
+      "articlesTopic": "ramadan-fasting",
+      "searchPlaceholder": "Search Ashura"
+    },
+    "collection": {
+      "id": "special-ashura",
+      "name": "Ashura",
+      "iconKey": "moon-sparkle",
+      "duaIds": ["14", "dhikr-astaghfirullah-azeem"]
+    }
+  },
+  {
+    "id": "eid-al-fitr",
+    "window": { "month": 10, "fromDay": 1, "toDay": 3 },
+    "leadDays": 0,
+    "badge": "occasion",
+    "explore": {
+      "id": "eid-al-fitr",
+      "label": "Eid al-Fitr",
+      "iconKey": "star-pillars",
+      "kind": "articles",
+      "articlesTopic": "sunnah",
+      "searchPlaceholder": "Search Eid"
+    },
+    "collection": {
+      "id": "special-eid-al-fitr",
+      "name": "Eid al-Fitr",
+      "iconKey": "star-pillars",
+      "duaIds": ["dhikr-allahu-akbar", "dhikr-alhamdulillah", "dhikr-la-ilaha-illallah"]
+    }
+  },
+  {
+    "id": "mawlid",
+    "window": { "month": 3, "fromDay": 12, "toDay": 12 },
+    "leadDays": 0,
+    "badge": "occasion",
+    "explore": {
+      "id": "mawlid",
+      "label": "Mawlid",
+      "iconKey": "heart-check",
+      "kind": "articles",
+      "articlesTopic": "sunnah",
+      "searchPlaceholder": "Search Mawlid"
+    },
+    "collection": {
+      "id": "special-mawlid",
+      "name": "Mawlid",
+      "iconKey": "heart-check",
+      "duaIds": ["dhikr-salawat"]
+    }
+  },
+  {
+    "id": "isra-miraj",
+    "window": { "month": 7, "fromDay": 27, "toDay": 27 },
+    "leadDays": 0,
+    "badge": "occasion",
+    "explore": {
+      "id": "isra-miraj",
+      "label": "Isra and Mi’raj",
+      "iconKey": "moon-sparkle",
+      "kind": "articles",
+      "articlesTopic": "sunnah",
+      "searchPlaceholder": "Search Isra and Mi’raj"
+    },
+    "collection": {
+      "id": "special-isra-miraj",
+      "name": "Isra and Mi’raj",
+      "iconKey": "moon-sparkle",
+      "duaIds": ["5", "dhikr-salawat"]
+    }
+  },
+  {
+    "id": "islamic-new-year",
+    "window": { "month": 1, "fromDay": 1, "toDay": 1 },
+    "leadDays": 0,
+    "badge": "occasion",
+    "explore": {
+      "id": "islamic-new-year",
+      "label": "Islamic New Year",
+      "iconKey": "moon",
+      "kind": "articles",
+      "articlesTopic": "habits-life",
+      "searchPlaceholder": "Search Islamic New Year"
+    },
+    "collection": {
+      "id": "special-islamic-new-year",
+      "name": "Islamic New Year",
+      "iconKey": "moon",
+      "duaIds": ["dhikr-astaghfirullah", "dhikr-alhamdulillah"]
+    }
+  }
+]

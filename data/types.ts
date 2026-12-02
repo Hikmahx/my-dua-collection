@@ -1,4 +1,7 @@
 import type { AvatarConfig } from '@/constants/avatar-config'
+import type { CollectionDef } from '@/constants/collections'
+import type { ExploreTopic } from '@/constants/explore-topics'
+import type { IslamicOccasion } from '@/lib/islamic-season'
 
 /*
  * The shape of every resource in data/. Each one is a table (or collection) on the backend, so when
@@ -97,6 +100,35 @@ export interface ExploreArticle {
   body: string
 }
 
+/** The label under a special occasion's Explore block: a whole season (Ramadan) or a single occasion (Ashura). */
+export type SpecialBadge = 'season' | 'occasion'
+
+/**
+ * A special occasion (special.json): for the days it is on, Explore shows its block in the middle of the grid and Home
+ * pins its collection first. Outside those days neither shows. Both are defined here so the backend can send the same
+ * objects later. The dates are Hijri and follow the Hijri date adjustment in Settings.
+ */
+export interface SpecialOccasion {
+  id: string
+  /** The days it is on: `fromDay` to `toDay` (inclusive) of Hijri month `month` (1 = Muharram ... 12 = Dhul Hijjah). */
+  window: { month: number; fromDay: number; toDay: number }
+  /** It starts showing this many days before `window.fromDay` (0 = only on its own days). */
+  leadDays: number
+  badge: SpecialBadge
+  /**
+   * Only for the occasions that get a countdown pop-up when the app opens (Ramadan, Dhul Hijjah). `occasion` is the
+   * reminder target (lib/reminders/targets.ts) whose countdown days decide on which days the pop-up shows; `message` is its
+   * first line.
+   */
+  countdown?: { occasion: IslamicOccasion; message: string }
+  /** The id of the regular Explore topic this block takes the place of. Without it the last topic makes room instead. */
+  replacesTopicId?: string
+  /** The Explore block (the same fields as a topic in constants/explore-topics.ts). */
+  explore: ExploreTopic
+  /** The Home collection. Special collections list their duas themselves (`duaIds`), like the ones the user makes. */
+  collection: CollectionDef & { duaIds: string[] }
+}
+
 /** What data.json holds: the entry point of the data. */
 export interface DataManifest {
   version: number
@@ -104,7 +136,7 @@ export interface DataManifest {
   currentUserId: string
   /** Resource name -> the file in data/ that holds it. */
   resources: Record<
-    'duas' | 'collections' | 'users' | 'userFavorites' | 'kindred' | 'shares' | 'exploreArticles' | 'namesOfAllah',
+    'duas' | 'collections' | 'users' | 'userFavorites' | 'kindred' | 'shares' | 'exploreArticles' | 'namesOfAllah' | 'special',
     string
   >
 }

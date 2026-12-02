@@ -8,7 +8,7 @@
  */
 import type { DuaContent } from '@/redux/reducers/duasSlice'
 import type { CollectionDef } from '@/constants/collections'
-import type { DataManifest, ExploreArticle, Share, User, UserFavorite, UserKindred } from './types'
+import type { DataManifest, ExploreArticle, Share, SpecialOccasion, User, UserFavorite, UserKindred } from './types'
 
 import manifest from './data.json'
 import collections from './collection.json'
@@ -17,6 +17,7 @@ import exploreArticles from './explore_articles.json'
 import kindred from './kindred.json'
 import namesOfAllah from './names_of_allah.json'
 import shares from './shares.json'
+import special from './special.json'
 import userFavorites from './user_favorites.json'
 import users from './user.json'
 
@@ -36,4 +37,5 @@ export const data = {
   shares: shares as Share[],
   exploreArticles: exploreArticles as ExploreArticle[],
   namesOfAllah: namesOfAllah as ExploreArticle[],
+  special: special as SpecialOccasion[],
 }

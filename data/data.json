@@ -9,6 +9,7 @@
     "kindred": "kindred.json",
     "shares": "shares.json",
     "exploreArticles": "explore_articles.json",
-    "namesOfAllah": "names_of_allah.json"
+    "namesOfAllah": "names_of_allah.json",
+    "special": "special.json"
   }
 }
