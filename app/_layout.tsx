@@ -29,7 +29,7 @@ import { useCollectionsPersistence } from '@/hooks/use-collections-persistence'
 import { useDuasPersistence } from '@/hooks/use-duas-persistence'
 import { useKindredPersistence } from '@/hooks/use-kindred-persistence'
 import { useNotificationRouting } from '@/hooks/use-notification-routing'
-import { useOccasionCountdownPrompt } from '@/hooks/use-occasion-countdown-prompt'
+import { useOccasionPopupPrompt } from '@/hooks/use-occasion-popup-prompt'
 import { useNotificationsPersistence } from '@/hooks/use-notifications-persistence'
 import { useReminderScheduling } from '@/hooks/use-reminder-scheduling'
 import { NotificationPermissionProvider } from '@/components/notifications/notification-permission-provider'
@@ -108,8 +108,8 @@ function AppShell() {
   useReminderScheduling(ready)
   useNotificationRouting(ready)
 
-  // 8) On a countdown day (Ramadan, Dhul Hijjah) show the countdown pop-up when the app opens, with or without notifications
-  useOccasionCountdownPrompt(ready)
+  // 8) On a countdown day (Ramadan, Dhul Hijjah) or the day of an occasion (Eid, Arafah...) show its pop-up when the app opens, with or without notifications
+  useOccasionPopupPrompt(ready)
 
   // The native splash (just a background colour, see app.json) only has to cover font loading.
   // After that, <AppSplash /> takes over until the app is ready, then fades out.
@@ -144,7 +144,7 @@ function AppShell() {
             <Stack.Screen name='sent-shares' options={{ headerShown: false }} />
             <Stack.Screen name='kindred' options={{ headerShown: false }} />
             <Stack.Screen
-              name='occasion-countdown'
+              name='occasion-popup'
               options={{
                 presentation: 'transparentModal',
                 animation: 'fade',

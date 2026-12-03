@@ -12,7 +12,7 @@ export interface ReminderSpec {
   body: string
   /** The dua a daily reminder is about: tapping the notification opens it. */
   duaId?: string
-  /** The occasion a countdown reminder counts down to: tapping it opens the countdown pop-up when the occasion has one. */
+  /** The occasion a countdown or day-of reminder is about: tapping it opens the occasion's pop-up when it has one. */
   occasion?: IslamicOccasion
 }
 

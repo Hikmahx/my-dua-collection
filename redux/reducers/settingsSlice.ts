@@ -25,8 +25,8 @@ export interface SettingsState {
   monthlyReminders: boolean
   /** Days added to the Hijri date to match the user's own moon sighting: -1, 0 or +1 (see lib/islamic-season.ts). */
   hijriAdjustment: HijriAdjustment
-  /** The countdown pop-up that was shown last (see `countdownKey`), so it shows once for each countdown day. */
-  lastCountdown: string | null
+  /** The occasion pop-up that was shown last (see `popupKey`), so each one shows once. */
+  lastPopup: string | null
 }
 
 // Dark mode is the default
@@ -39,9 +39,9 @@ export const initialSettingsState: SettingsState = {
   arabicFont: DEFAULT_ARABIC_FONT,
   dailyReminder: true,
   dailyReminderTime: { ...DEFAULT_DAILY_REMINDER_TIME },
-  monthlyReminders: false,
+  monthlyReminders: true,
   hijriAdjustment: 0,
-  lastCountdown: null,
+  lastPopup: null,
 }
 
 const settingsSlice = createSlice({
@@ -78,8 +78,8 @@ const settingsSlice = createSlice({
     setHijriAdjustment(state, action: PayloadAction<HijriAdjustment>) {
       state.hijriAdjustment = action.payload
     },
-    setLastCountdown(state, action: PayloadAction<string>) {
-      state.lastCountdown = action.payload
+    setLastPopup(state, action: PayloadAction<string>) {
+      state.lastPopup = action.payload
     },
     /** Puts the saved settings back on launch. */
     hydrateSettings(state, action: PayloadAction<Partial<SettingsState>>) {
@@ -99,7 +99,7 @@ export const {
   setDailyReminderTime,
   setMonthlyReminders,
   setHijriAdjustment,
-  setLastCountdown,
+  setLastPopup,
   hydrateSettings,
 } = settingsSlice.actions
 export default settingsSlice.reducer

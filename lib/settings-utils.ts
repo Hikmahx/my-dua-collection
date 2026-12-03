@@ -28,7 +28,7 @@ export function sanitizeSettings(value: unknown): Partial<SettingsState> {
   }
   if (typeof saved.monthlyReminders === 'boolean') result.monthlyReminders = saved.monthlyReminders
   if (isHijriAdjustment(saved.hijriAdjustment)) result.hijriAdjustment = saved.hijriAdjustment
-  if (typeof saved.lastCountdown === 'string') result.lastCountdown = saved.lastCountdown
+  if (typeof saved.lastPopup === 'string') result.lastPopup = saved.lastPopup
 
   if (saved.fontSizes && typeof saved.fontSizes === 'object') {
     const sizes = { ...DEFAULT_FONT_SIZES }
