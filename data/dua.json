@@ -672,5 +672,41 @@
     "origin": "builtin",
     "iconPath": "@/assets/icons/collection/heart-check.svg",
     "repeat": 3
+  },
+  {
+    "id": "eid-greeting",
+    "title": "Eid greeting",
+    "arabicText": "تَقَبَّلَ ٱللَّٰهُ مِنَّا وَمِنكُمْ",
+    "transliteration": "Taqabbalallahu minna wa minkum",
+    "translations": {
+      "en": "May Allah accept from us and from you"
+    },
+    "collection": [],
+    "tags": [
+      "eid",
+      "greeting"
+    ],
+    "origin": "builtin",
+    "iconPath": "@/assets/icons/collection/heart-check.svg",
+    "repeat": 1,
+    "info": "<p>What to say to one another on the day of Eid. It is reported that the Companions of the Prophet ﷺ greeted each other with these words.</p>"
+  },
+  {
+    "id": "eid-takbir",
+    "title": "Takbir of Eid",
+    "arabicText": "ٱللَّٰهُ أَكْبَرُ ٱللَّٰهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا ٱللَّٰهُ، وَٱللَّٰهُ أَكْبَرُ ٱللَّٰهُ أَكْبَرُ، وَلِلَّٰهِ ٱلْحَمْدُ",
+    "transliteration": "Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar, wa lillahil hamd",
+    "translations": {
+      "en": "Allah is the Greatest, Allah is the Greatest. There is no god but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise"
+    },
+    "collection": [],
+    "tags": [
+      "eid",
+      "takbir"
+    ],
+    "origin": "builtin",
+    "iconPath": "@/assets/icons/collection/heart-check.svg",
+    "repeat": 1,
+    "info": "<p>Said aloud on the way to the Eid prayer and on the days of Eid.</p>"
   }
 ]

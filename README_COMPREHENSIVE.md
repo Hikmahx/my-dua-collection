@@ -200,7 +200,7 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
 
 Opened from **Search all duas** in the Home filter menu (route `app/search.tsx`, screen `components/search/search-screen.tsx`). It opens over the tabs, so there is no bottom bar.
 
-- **Header:** back arrow, "Search duas" and a count such as "33 duas" that follows the results
+- **Header:** back arrow, "Search duas" and a count such as "35 duas" that follows the results
 - **Search box:** focused on open. It matches the title, transliteration, Arabic, every translation, the tags, the notes (`info`, as plain text), the names of the collections the dua is in, and the surah and hadith names (`duaSourceSearchFields` plus the notes and collection names, worked out once per dua in the screen; see [Search](#search)). Every word of what is typed must match, in any of those fields
 - **Filters:** a row of chips under the box, one per dropdown: **Collection**, **Tag**, **Source** and **Origin** (a chip is left out when no dua has a value for it). Tapping a chip opens a bottom sheet (`MultiSelectSheet`, the Tasbih picker's look) where several values can be ticked, with how many duas have each. Lists of 8 or more options get a search box. **Clear** unticks that filter and **Done** closes the sheet. A chip with ticks lights up and shows how many ("Tag · 2"), and **Clear all** at the end of the row resets every filter
 - **What each filter lists:**
@@ -298,7 +298,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 - **Search Bar:** Universal search for duas
 
 **Special Occasion Cards (built):**
-- While a special occasion is on, its block is the middle cell (5th of 9) with a gold border, a greener icon box and a small label under the name ("This season" or "Special occasion"). It replaces the topic named in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or the last topic when none is named (Ashura pushes out "Habits and Life"), and the other topics shift so there are still 9. Outside those days the grid is unchanged. See [Special Occasions](#special-occasions)
+- While a special occasion is on, its block is the middle cell (5th of 9), and a second one goes in the cell under it (8th of 9) with a gold border, a greener icon box and a small label under the name ("This season" or "Special occasion"). It replaces the topic named in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or the last topic when none is named (Ashura pushes out "Habits and Life"), and the other topics shift so there are still 9. With two on, "Hijamah" makes room for the second block. Outside those days the grid is unchanged. See [Special Occasions](#special-occasions)
 
 **Features Grid/List:**
 - **My Dua List/Notes:** Personal bullet-point notepad for duas
@@ -530,7 +530,7 @@ export interface Dua {
 - **Settings:** `settingsSlice` holds `translationLanguage` (default `'en'`, called `language` in older saves, which are converted), `appLanguage` (default `'en'`), `arabicFont` and `showTransliteration`.
 - **App language:** all app text goes through `t('key')` (`hooks/use-t.ts`, texts in `locales/en.ts`; `{name}` placeholders, or a function for plurals). A text a language does not have falls back to English. To add a language: create `locales/<code>.ts` with the same keys, register it in `locales/index.ts`, and add its code to `APP_LANGUAGE_CODES` in `constants/languages.ts` (it then appears in the App language sheet). Right-to-left layout is not set up yet. Built-in collection names and Quran/Hadith source names are content, not app text, and are still English.
 - **Shared building blocks:** the "new collection name" field of the add-dua form and of the Save to collection sheet is one hook, `useNewCollectionInput` (open/close, typed name, empty and duplicate checks). The pickers for App language, Translation language and Arabic text style all use `components/settings/option-sheet.tsx` (on `components/ui/bottom-sheet.tsx`). The buttons of the collection dialogs and the select bar (Delete, Remove, Save, Keep) are `components/ui/pill-button.tsx`, and the delete and remove dialogs share `components/collection-edit/destructive-dialog.tsx`. The Tasbih "Choose a dua" picker is built from reusable parts: `components/ui/picker-sheet.tsx` (the bottom sheet with title, close button and optional search), `components/ui/pick-row.tsx` (a choice with a tick) and, on top of those, `components/ui/dropdown.tsx` (a field that opens a short list of options, used for Existing / New in the add-dua form). The add-dua form's own parts are in `components/add-dua/` (`FormField` and `FormInput`, `CollectionField`, the existing-dua list and the duplicate modal), with the state in `useCollectionChoice` and the colors in `useAddDuaColors`.
-- **Data source:** duas load from `data/dua.json` (33 duas: 15 general duas and 18 dhikr in the Dhikr collection). The built-in duas are always read from `dua.json`, so adding or editing them needs no cache reset. The copy saved on the device (`duas:v2` in AsyncStorage, `lib/duas-storage.ts`) is `{ favoriteIds, userDuas }`: the ids of every favorite dua, and the duas the user added (without `isFavorite`). A dua is treated as built-in when its id is in `dua.json`, whatever its `origin` says, so it is never saved twice. Saved data for a built-in id is ignored, so the built-in text always wins. `duas:v1` (the whole array) is converted once on the first launch after the update and then removed.
+- **Data source:** duas load from `data/dua.json` (35 duas: 15 general duas, 18 dhikr in the Dhikr collection and 2 Eid duas that are in no collection of their own). The built-in duas are always read from `dua.json`, so adding or editing them needs no cache reset. The copy saved on the device (`duas:v2` in AsyncStorage, `lib/duas-storage.ts`) is `{ favoriteIds, userDuas }`: the ids of every favorite dua, and the duas the user added (without `isFavorite`). A dua is treated as built-in when its id is in `dua.json`, whatever its `origin` says, so it is never saved twice. Saved data for a built-in id is ignored, so the built-in text always wins. `duas:v1` (the whole array) is converted once on the first launch after the update and then removed.
 
 ### Collection Properties
 
@@ -704,39 +704,49 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 
 ### Special Occasions
 
-**Built:** Ramadan, Dhul Hijjah, Ashura, Eid al-Fitr, Mawlid, Isra and Mi'raj and the Islamic new year change three things for the days they are on, and nothing at all on any other day.
+**Built:** Ramadan, Laylatul Qadr, Eid el-Fitr, Dhul Hijjah, the Day of Arafah, Eid el-Kabir (Eid al-Adha), Ashura, Mawlid, Isra and Mi'raj and the Islamic new year change things for the days they are on, and nothing at all on any other day.
 
 | Where | What changes |
 |---|---|
-| Explore | The occasion's block is the middle cell, with a gold border and a label (see Explore Screen) |
-| Home | The occasion's collection is pinned first (gold border, pin icon, cannot be moved) and the featured dua banner shows the occasion's icon instead of the mosque |
-| App open and notifications | Ramadan and Dhul Hijjah show a countdown pop-up (below) |
+| Explore | The occasion's block is the middle cell, with a gold border and a label (see Explore Screen). With two occasions on, the second is in the bottom-middle cell |
+| Home | One occasion's collection (if it has one) is pinned first (gold border, pin icon, cannot be moved) and the featured dua banner shows the occasion's icon instead of the mosque |
+| App open and notifications | A countdown pop-up (Ramadan, Dhul Hijjah) and a celebration pop-up on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid), see below |
 
-**One file defines an occasion:** `data/special.json` (`SpecialOccasion` in `data/types.ts`, described in `DATA.md`). Adding Eid al-Adha, Laylatul Qadr or any other occasion is one more object in that file, with no code change. Only `ramadan` and `dhul-hijjah` have a `countdown`.
+**When each one is on** (Hijri dates, adjusted in Settings): every occasion shows from **2 days before** its first day until its last day (`leadDays` is 2), except the two Eids, which show only on their own days (`leadDays` is 0). That way never more than two occasions are on at once (checked for the next four years). The countdown days (100 days before Ramadan, 3 days before Dhul Hijjah...) are only the pop-up and the notification: the block and the collection wait until 2 days before.
 
-| Field | Meaning |
-|---|---|
-| `window` | The Hijri month and the first and last day it is on (Ramadan: month 9, days 1 to 30) |
-| `leadDays` | It starts showing this many days before the first day (Ramadan 7, Dhul Hijjah 10, the others 0) |
-| `badge` | `season` ("This season") or `occasion` ("Special occasion") |
-| `replacesTopicId` | The regular Explore topic it takes the place of. Without it the last topic makes room |
-| `explore` | The Explore block (same fields as a topic). `articlesTopic` says whose articles it opens |
-| `collection` | The Home collection, with its `duaIds` (special collections list their duas themselves, like the user's) |
-| `countdown` | Only for the pop-up: the reminder target and the first line of text |
+| Occasion | Its days | Collection |
+|---|---|---|
+| Ramadan | all of Ramadan | Yes |
+| Laylatul Qadr | the last 10 days of Ramadan (21 to 30) | Yes |
+| Eid el-Fitr | 1 to 3 Shawwal | Yes (3 days) |
+| Dhul Hijjah | 1 to 10 Dhul Hijjah | Yes |
+| Day of Arafah | 9 Dhul Hijjah | Yes |
+| Eid el-Kabir | 10 to 12 Dhul Hijjah | Yes (3 days) |
+| Ashura | 9 and 10 Muharram | No (a fast, no dua of its own) |
+| Mawlid, Isra and Mi'raj, Islamic New Year | their day | Yes |
+
+**Overlaps:** at most two occasions are on at once (Dhul Hijjah with Arafah or with Eid el-Kabir, Ramadan with Laylatul Qadr). Explore has room for two blocks and Home for one pinned collection. If more were ever on (a new occasion in `special.json`), it shows the ones whose days it is first, then the ones that start soonest, then the order of `special.json`: on Arafah day that is Arafah and Dhul Hijjah, and Eid el-Kabir takes over the next day. **The pinned collection is the one of the occasion that starts latest** of the two shown: Arafah over Dhul Hijjah, Eid el-Kabir over Dhul Hijjah, Laylatul Qadr over Ramadan (and from 2 days before Arafah, already Arafah's). If that occasion has no collection, the other one's is used.
+
+**One file defines an occasion:** `data/special.json` (`SpecialOccasion` in `data/types.ts`, described in `DATA.md`). Adding another occasion is one more object in that file, with no code change.
+
+**Two occasions at once** (Ramadan with Laylatul Qadr, Dhul Hijjah with Arafah or with Eid el-Kabir): each block takes the topic it replaces, "Hijamah" makes room for the second one, and the topics after it move up. Dhul Hijjah with Arafah gives: Ask DuaAI, Names of Allah, Sunnah / Tahajjud, **Arafah**, Ramadan & other fasting / Tawakkul & Yaqeen, **Dhul Hijjah**, Habits and Life. When both are on their own days, the order in `special.json` decides which one is in the middle: the day comes before the season (Arafah before Dhul Hijjah). Two blocks is the most the grid shows.
 
 **How it works:**
-- `lib/special-occasions.ts` is pure: `getActiveOccasions` says which occasions are on (from the Hijri date and the Hijri date adjustment of Settings), `arrangeExploreTopics` puts the block in the middle cell, and `getDueCountdown` says whether today is a countdown day.
-- `useSpecialOccasions` (`hooks/use-special-occasions.ts`) gives Explore the arranged topics and Home the collections to pin. It updates at midnight.
+- `lib/special-occasions.ts` is pure: `getActiveOccasions` says which occasions are on, `arrangeExploreTopics` puts the blocks in the grid, `getDuePopup` says which pop-up to show today and `getPopupForReminder` which one a tapped notification opens.
+- `useSpecialOccasions` (`hooks/use-special-occasions.ts`) gives Explore the arranged topics and Home the collections to pin and the banner icon. It updates at midnight.
 - Special collections are not in `collection.json`, so they never show in the collection pickers. They open like any other collection (`getDuasInCollection`, `getCollectionName` and `useCollections().find` know them). They cannot be edited, because only collections the user made can.
 - The Explore block opens like any topic (`getExploreTopic` knows the special blocks). Until an occasion has its own articles it opens the articles of the topic named in `articlesTopic`.
+- The two Eid duas (`eid-greeting`, `eid-takbir`) are built-in duas in no collection: they show in the Eid collections and in search.
 
-**Countdown pop-up (built):**
-- "Ramadan is near, **7** days until Ramadan", a line of text, "Your Ramadan collection is ready." (only once the collection is there, which can be later than the first countdowns), **Explore Related Topics** (goes to Explore) and **Not now**. It is the route `app/occasion-countdown.tsx`, a transparent modal.
-- It shows on the same days as the countdown notifications: the `countdown` days of the Ramadan (100, 50, 30, 7, 1) and Dhul Hijjah (3, 2, 1) targets in `lib/reminders/targets.ts`. That list is the only one, so changing a notification day changes the pop-up day.
-- **App open:** `useOccasionCountdownPrompt` (mounted in `app/_layout.tsx`) opens it when the app opens on a countdown day, whether or not notifications are on. `settings.lastCountdown` (saved with the settings) remembers the last one shown, so it comes once a day. It stays quiet when a notification opened the app.
-- **Notification tap:** `useNotificationRouting` opens it for a Ramadan or Dhul Hijjah countdown notification (the notification carries its `occasion`). It shows the days left today, which differs from the notification's text when the tap comes late. The other notifications still open their dua or the notification centre.
+**Pop-ups** (`app/occasion-popup.tsx`, one transparent modal made of `OccasionPopupCard`; a countdown and a celebration are the same card with different texts):
+- **Countdown:** "Ramadan is near, **7** days until Ramadan", a line of text, "Your Ramadan collection is ready." (only once the collection is there, 2 days before), **Explore Related Topics** (goes to Explore) and **Not now**. It shows on the countdown days of the Ramadan (100, 50, 30, 7, 1) and Dhul Hijjah (3, 2, 1) reminders in `lib/reminders/targets.ts`: that list is the only one, so changing a notification day changes the pop-up day.
+- **Celebration, on the day itself:** the same card without the number, saying what that day's notification says ("Ramadan Mubarak!", "Eid Mubarak!", Dhul Hijjah, Arafah), with **Explore Related Topics** and **Close**. An occasion gets one with `celebration` in `special.json` (Ramadan, Dhul Hijjah, Arafah, both Eids today).
+- **App open:** `useOccasionPopupPrompt` (mounted in `app/_layout.tsx`) opens the pop-up when the app opens on such a day, whether or not notifications are on. `settings.lastPopup` (saved with the settings) remembers the last one shown, so each shows once. It stays quiet when a notification opened the app.
+- **Notification tap:** `useNotificationRouting` opens the pop-up for a countdown or day-of notification of these occasions (the notification carries its `occasion`). A countdown shows the days left today, which differs from the notification's text when the tap comes late. The other notifications still open their dua or the notification centre.
 
-**Starter data to review:** the dua lists of the special collections, and the articles the blocks open, are placeholders picked from the duas and articles the app already has (for example Ramadan: forgiveness duas, Dhul Hijjah: takbir, tahlil and tahmid). Replace them in `special.json` when the real ones are ready. The Mawlid and Isra and Mi'raj dates are not settled among scholars, so their blocks show on the commonly marked day only.
+**Notifications:** the special reminders are local notifications, scheduled when the **Special reminders** toggle is on (on by default, like the daily reminder) and the phone allows notifications: Ramadan 100, 50, 30, 7 and 1 day before and on the day, Dhul Hijjah and Arafah 3, 2 and 1 days before, the Eids 3 days before, and so on (see Smart Reminders).
+
+**Starter data to review:** the dua lists of the special collections, the two Eid duas and the articles the blocks open are placeholders picked from what the app already has (for example Ramadan: forgiveness duas, Dhul Hijjah: takbir, tahlil and tahmid). Check the Arabic and wording of the Eid duas, and replace the rest in `special.json` when the real ones are ready. The Mawlid and Isra and Mi'raj dates are not settled among scholars, so their blocks show on the commonly marked day only.
 
 ### Smart Reminders
 
@@ -752,14 +762,14 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 - These need prayer times (see the optional prayer times integration), so they wait for that. The countdown to Ramadan, "Ramadan Mubarak" and the last 10 nights are built (below).
 
 **Special Reminders (built, one toggle in Notifications):**
-- Everything that is not the daily reminder is one toggle, **Special reminders** (saved as `monthlyReminders`, off until the user turns it on). It covers Ramadan, Eid, Dhul Hijjah and the other special days.
+- Everything that is not the daily reminder is one toggle, **Special reminders** (saved as `monthlyReminders`, on by default like the daily reminder; nothing is sent until the user allows notifications). It covers Ramadan, Eid, Dhul Hijjah and the other special days.
 - The list is `REMINDER_TARGETS` in `lib/reminders/targets.ts`; the words are the `reminder.*` texts in `locales/en.ts`.
 
 | Special day | Before | On the day |
 |---|---|---|
 | Ramadan | 100, 50, 30, 7 and 1 days before (morning) | "Ramadan Mubarak!" (morning) |
 | Last 10 nights of Ramadan | | Evening of the 20th ("the last ten nights begin tonight") and the evenings before the odd nights, 23, 25, 27 and 29 ("Laylatul Qadr may be tonight"), because the Hijri day starts at sunset |
-| Eid al-Fitr, Eid al-Adha | 3 days before (morning) | "Eid Mubarak!" (morning) |
+| Eid el-Fitr, Eid el-Kabir | 3 days before (morning) | "Eid Mubarak!" (morning) |
 | Dhul Hijjah (first ten days) | 3, 2 and 1 days before (evening) | morning |
 | Day of Arafah | 3, 2 and 1 days before (evening) | morning |
 | Ashura | 3, 2 and 1 days before (evening) | Tasu'a (9th) and Ashura (10th), morning |
@@ -801,7 +811,7 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 
 **How the app knows (built, no screens yet):**
 
-- `lib/islamic-season.ts` is the one place that works out the Islamic year. `getIslamicSeason(date, adjustment)` returns today's Hijri date, `isRamadan` and `ramadanDay`, `isDhulHijjah` and `dhulHijjahDay`, `isFirstOfRamadan` (the day to say "Ramadan Mubarak"), `isEid` (Eid al-Fitr, 1 Shawwal, or Eid al-Adha, 10 Dhul Hijjah), `occasion` (also the 1st of Dhul Hijjah, the Day of Arafah, the Islamic new year, the 9th and 10th of Muharram as `tasua` and `ashura`, `mawlid` on 12 Rabi' al-Awwal and `israMiraj` on 27 Rajab), `ramadanNight` (the night of Ramadan that starts this evening), `isLastTenNights` and `isLaylatulQadrNight` (the odd nights 21 to 29), `daysUntilRamadan` and `daysUntilDhulHijjah`, the dates they start (`ramadanStartsOn`, `dhulHijjahStartsOn`, local midnight, for scheduling reminders), and `next`: whichever of the two starts first from tomorrow on. During Ramadan `daysUntilRamadan` is next year's, so check `isRamadan` first. These are pure functions, so the reminders and the screens all read the same answer.
+- `lib/islamic-season.ts` is the one place that works out the Islamic year. `getIslamicSeason(date, adjustment)` returns today's Hijri date, `isRamadan` and `ramadanDay`, `isDhulHijjah` and `dhulHijjahDay`, `isFirstOfRamadan` (the day to say "Ramadan Mubarak"), `isEid` (Eid el-Fitr, 1 Shawwal, or Eid el-Kabir, 10 Dhul Hijjah), `occasion` (also the 1st of Dhul Hijjah, the Day of Arafah, the Islamic new year, the 9th and 10th of Muharram as `tasua` and `ashura`, `mawlid` on 12 Rabi' al-Awwal and `israMiraj` on 27 Rajab), `ramadanNight` (the night of Ramadan that starts this evening), `isLastTenNights` and `isLaylatulQadrNight` (the odd nights 21 to 29), `daysUntilRamadan` and `daysUntilDhulHijjah`, the dates they start (`ramadanStartsOn`, `dhulHijjahStartsOn`, local midnight, for scheduling reminders), and `next`: whichever of the two starts first from tomorrow on. During Ramadan `daysUntilRamadan` is next year's, so check `isRamadan` first. These are pure functions, so the reminders and the screens all read the same answer.
 - Screens use the hook `useIslamicSeason()`, which follows the setting below and works the answer out again at midnight (and when the app comes back to the front), so an app left open overnight is never a day behind.
 - **No API is used.** Dates come from `lib/hijri.ts`: the phone's own Umm al-Qura calendar (the official Saudi calendar, worked out by calculation), with a built-in tabular calendar as the fallback. It works offline.
 - **Hijri date adjustment** (Settings, "Islamic calendar"): -1, 0 or +1 day. Many communities, Nigeria included, start Ramadan and Eid from a local moon sighting, which can be a day different from Umm al-Qura. "1 day behind" = months start a day later; "1 day ahead" = a day earlier. The date in Settings, Ramadan, Dhul Hijjah and Eid all follow it, and it is saved on the device (`hijriAdjustment` in `settings:v1`).
@@ -1135,6 +1145,10 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] Ramadan and Dhul Hijjah countdown pop-up (app open and notification tap) -->
   <!-- - [x] Special occasion cards on Explore screen -->
   - [ ] Real articles for the special occasion blocks
+  <!-- - [x] Celebration pop-ups on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid) -->
+  <!-- - [x] Eid el-Kabir and Day of Arafah blocks and collections, Laylatul Qadr, two occasions at once, 3-day Eid collections -->
+  <!-- - [x] Optional special collection (Ashura has none) -->
+  - [ ] Check the placeholder duas of the special collections and the two Eid duas, and add celebration pop-ups for the other occasions if wanted
 - [ ] **Smart Reminders:**
   <!-- - [x] Permission prompt that explains why before asking, and a message when the user says no -->
   <!-- - [x] Notification preferences screen with the daily reminder time picker -->
