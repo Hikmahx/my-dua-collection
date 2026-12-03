@@ -58,7 +58,7 @@ export default function HomeScreen() {
   const { collections, order, userCollections } = useCollections()
   // The collections of the special occasions that are on (Ramadan, Dhul Hijjah...) are pinned to the first place: they
   // always come first, and while reordering they cannot be dragged and nothing can be dropped before them.
-  const { collections: pinned } = useSpecialOccasions()
+  const { collections: pinned, bannerIconKey } = useSpecialOccasions()
   const pinnedIds = useMemo(() => pinned.map((collection) => collection.id), [pinned])
   const searchSection = useSearchMenuSection()
   const reorderOption = useReorderMenuOption(() => setReordering(true))
@@ -143,7 +143,7 @@ export default function HomeScreen() {
               arabicText={featuredDua.arabicText}
               translation={getTranslation(featuredDua, language)}
               reference={formatReference(featuredDua)}
-              artIconKey={pinned[0]?.iconKey}
+              artIconKey={bannerIconKey}
             />
           )}
 

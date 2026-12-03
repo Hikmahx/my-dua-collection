@@ -77,8 +77,8 @@ function dailyReminders({ now, settings, duas, t }: BuildInput): ReminderSpec[] 
   return specs
 }
 
-/** What the notification says on the day itself. */
-function occasionText(occasion: IslamicOccasion, year: number, t: TFunction): { title: string; body: string } {
+/** What the notification says on the day itself. The celebration pop-up (app/occasion-popup.tsx) says the same. */
+export function occasionText(occasion: IslamicOccasion, year: number, t: TFunction): { title: string; body: string } {
   switch (occasion) {
     case 'ramadanStart':
       return { title: t('reminder.ramadan.startTitle'), body: t('reminder.ramadan.startBody') }
@@ -146,6 +146,7 @@ function targetCandidates(target: ReminderTarget, { now, settings, t }: BuildInp
       id: `${target.occasion}-${dayKey(occasionDay)}`,
       kind: 'occasion',
       fireAt: dayAt(occasionDay, 0, MORNING_TIME),
+      occasion: target.occasion,
       ...day,
     },
   })

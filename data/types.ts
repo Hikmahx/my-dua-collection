@@ -121,13 +121,24 @@ export interface SpecialOccasion {
    * first line.
    */
   countdown?: { occasion: IslamicOccasion; message: string }
+  /**
+   * Only for the occasions that get a celebration pop-up on the day itself ("Ramadan Mubarak", "Eid Mubarak"). `occasion` is
+   * the day it shows on (see `occasionOf` in lib/islamic-season.ts). The pop-up says what the notification of that day says.
+   */
+  celebration?: { occasion: IslamicOccasion }
   /** The id of the regular Explore topic this block takes the place of. Without it the last topic makes room instead. */
   replacesTopicId?: string
   /** The Explore block (the same fields as a topic in constants/explore-topics.ts). */
   explore: ExploreTopic
-  /** The Home collection. Special collections list their duas themselves (`duaIds`), like the ones the user makes. */
-  collection: CollectionDef & { duaIds: string[] }
+  /**
+   * The Home collection. Special collections list their duas themselves (`duaIds`), like the ones the user makes. Missing:
+   * the occasion only has its Explore block (Ashura is a fast, with no dua of its own).
+   */
+  collection?: SpecialCollection
 }
+
+/** The collection of a special occasion. */
+export type SpecialCollection = CollectionDef & { duaIds: string[] }
 
 /** What data.json holds: the entry point of the data. */
 export interface DataManifest {

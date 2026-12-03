@@ -1,5 +1,5 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
-import { data } from '@/data'
+import { data, type SpecialCollection } from '@/data'
 
 export interface CollectionDef {
   id: string
@@ -23,7 +23,7 @@ export const COLLECTION_DEFS: CollectionDef[] = data.collections
  * occasion is on (see lib/special-occasions.ts); they are not in COLLECTION_DEFS, so they never show in the pickers or
  * count as taken names. Like the ones the user makes, they list their duas (`duaIds`).
  */
-export const SPECIAL_COLLECTIONS: (CollectionDef & { duaIds: string[] })[] = data.special.map((occasion) => occasion.collection)
+export const SPECIAL_COLLECTIONS: SpecialCollection[] = data.special.flatMap((occasion) => occasion.collection ?? [])
 
 export const getSpecialCollection = (id: string) => SPECIAL_COLLECTIONS.find((collection) => collection.id === id)
 

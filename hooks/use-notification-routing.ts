@@ -1,6 +1,6 @@
 import { duaRoute } from '@/lib/reminders/open-dua'
-import { countdownKey, countdownRoute, findCountdownOccasion, getCountdownDays } from '@/lib/special-occasions'
-import { setLastCountdown } from '@/redux/reducers/settingsSlice'
+import { getPopupForReminder, popupKey, popupRoute } from '@/lib/special-occasions'
+import { setLastPopup } from '@/redux/reducers/settingsSlice'
 import { notificationRead, remindersDelivered } from '@/redux/reducers/notificationsSlice'
 import type { RootState } from '@/redux/store'
 import * as Notifications from 'expo-notifications'
@@ -17,8 +17,8 @@ interface ReminderData {
 
 /**
  * What happens when the user taps a notification (also when that is what opened the app): the reminder is marked
- * read, and the app opens its dua (the daily reminder), the countdown pop-up (the Ramadan and Dhul Hijjah countdowns) or
- * the notification centre (the other special reminders). Mount it
+ * read, and the app opens its dua (the daily reminder), the occasion pop-up (the Ramadan and Dhul Hijjah countdowns, and the
+ * celebrations on the day: Ramadan, Eid, Arafah, Dhul Hijjah) or the notification centre (the other special reminders). Mount it
  * once in the root layout when the app is ready (the screens must exist before it navigates).
  */
 export function useNotificationRouting(enabled: boolean) {
@@ -45,13 +45,11 @@ export function useNotificationRouting(enabled: boolean) {
 
     try {
       const dua = data.duaId ? duas.find((entry) => entry.id === data.duaId) : undefined
-      // the pop-up shows the days left today, which is not the number in the text when the tap comes a day or more late
       const now = new Date()
-      const occasion = data.kind === 'countdown' ? findCountdownOccasion(data.occasion) : undefined
-      const days = occasion ? getCountdownDays(occasion, now, adjustment) : null
-      if (occasion && days) {
-        dispatch(setLastCountdown(countdownKey(occasion, days, now)))
-        router.push(countdownRoute(occasion.id, days))
+      const popup = getPopupForReminder(data.kind, data.occasion, now, adjustment)
+      if (popup) {
+        dispatch(setLastPopup(popupKey(popup.occasion, popup.days, now)))
+        router.push(popupRoute(popup.occasion.id, popup.days))
       } else if (dua) router.push(duaRoute(dua))
       else router.push('/notifications')
     } catch {

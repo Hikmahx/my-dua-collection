@@ -1,13 +1,14 @@
 import { EXPLORE_TOPICS } from '@/constants/explore-topics'
 import { useToday } from '@/hooks/use-today'
-import { arrangeExploreTopics, getActiveOccasions } from '@/lib/special-occasions'
+import { arrangeExploreTopics, getActiveOccasions, getOccasionIconKey, getPinnedCollections } from '@/lib/special-occasions'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
 import { useSelector } from 'react-redux'
 
 /**
  * The special occasions that are on today (Ramadan, Dhul Hijjah, Ashura...), and what they change on screen: the
- * Explore topics with the occasion's block in the middle, and the occasion's collections to pin first on Home. It follows
+ * Explore topics with the occasions' blocks in the middle (two at most), the collection to pin first on Home and the
+ * banner icon. It follows
  * the "Hijri date adjustment" of Settings and updates by itself at midnight. On an ordinary day nothing changes.
  */
 export function useSpecialOccasions() {
@@ -18,8 +19,11 @@ export function useSpecialOccasions() {
     const active = getActiveOccasions(new Date(), adjustment)
     return {
       active,
-      exploreTopics: arrangeExploreTopics(EXPLORE_TOPICS, active[0]),
-      collections: active.map((occasion) => occasion.collection),
+      exploreTopics: arrangeExploreTopics(EXPLORE_TOPICS, active),
+      // one collection at most (an occasion without one, like Ashura, has only its Explore block)
+      collections: getPinnedCollections(active, new Date(), adjustment),
+      // the icon that takes the mosque's place on the featured dua banner
+      bannerIconKey: active[0] && getOccasionIconKey(active[0]),
     }
     // `today` is only here so this is worked out again when the day changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
