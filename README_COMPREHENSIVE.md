@@ -298,7 +298,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 - **Search Bar:** Universal search for duas
 
 **Special Occasion Cards (built):**
-- While a special occasion is on, its block is the middle cell (5th of 9), and a second one goes in the cell under it (8th of 9) with a gold border, a greener icon box and a small label under the name ("This season" or "Special occasion"). It replaces the topic named in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or the last topic when none is named (Ashura pushes out "Habits and Life"), and the other topics shift so there are still 9. With two on, "Hijamah" makes room for the second block. Outside those days the grid is unchanged. See [Special Occasions](#special-occasions)
+- While a special occasion is on, **one block** takes the middle cell (5th of 9) with a gold border, a greener icon box and a small label under the name ("This season" or "Special occasion"). With two occasions on at once the block carries both names ("Dhul Hijjah & Arafah", "Ramadan & Laylatul Qadr") and opens the articles of both. It replaces the topic named in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or the last topic when none is named (Ashura pushes out "Habits and Life"), and the other topics shift so there are still 9. Outside those days the grid is unchanged. See [Special Occasions](#special-occasions)
 
 **Features Grid/List:**
 - **My Dua List/Notes:** Personal bullet-point notepad for duas
@@ -708,11 +708,11 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 
 | Where | What changes |
 |---|---|
-| Explore | The occasion's block is the middle cell, with a gold border and a label (see Explore Screen). With two occasions on, the second is in the bottom-middle cell |
+| Explore | One block in the middle cell, with a gold border and a label (see Explore Screen). With two occasions on at once its title has both names ("Dhul Hijjah & Arafah") |
 | Home | One occasion's collection (if it has one) is pinned first (gold border, pin icon, cannot be moved) and the featured dua banner shows the occasion's icon instead of the mosque |
 | App open and notifications | A countdown pop-up (Ramadan, Dhul Hijjah) and a celebration pop-up on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid), see below |
 
-**When each one is on** (Hijri dates, adjusted in Settings): every occasion shows from **2 days before** its first day until its last day (`leadDays` is 2), except the two Eids, which show only on their own days (`leadDays` is 0). That way never more than two occasions are on at once (checked for the next four years). The countdown days (100 days before Ramadan, 3 days before Dhul Hijjah...) are only the pop-up and the notification: the block and the collection wait until 2 days before.
+**When each one is on** (Hijri dates, adjusted in Settings): the seasons and the single days with no overlap show from **2 days before** their first day (`leadDays` is 2). Laylatul Qadr, Arafah and the two Eids sit inside or right after a season, so they show only on their own days (`leadDays` is 0). That way never more than two occasions are on at once (checked for the next four years), and on 8 Dhul Hijjah the block says "Dhul Hijjah" only. The countdown days (100 days before Ramadan, 3 days before Dhul Hijjah...) are only the pop-up and the notification: the block and the collection wait until 2 days before.
 
 | Occasion | Its days | Collection |
 |---|---|---|
@@ -725,14 +725,12 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 | Ashura | 9 and 10 Muharram | No (a fast, no dua of its own) |
 | Mawlid, Isra and Mi'raj, Islamic New Year | their day | Yes |
 
-**Overlaps:** at most two occasions are on at once (Dhul Hijjah with Arafah or with Eid el-Kabir, Ramadan with Laylatul Qadr). Explore has room for two blocks and Home for one pinned collection. If more were ever on (a new occasion in `special.json`), it shows the ones whose days it is first, then the ones that start soonest, then the order of `special.json`: on Arafah day that is Arafah and Dhul Hijjah, and Eid el-Kabir takes over the next day. **The pinned collection is the one of the occasion that starts latest** of the two shown: Arafah over Dhul Hijjah, Eid el-Kabir over Dhul Hijjah, Laylatul Qadr over Ramadan (and from 2 days before Arafah, already Arafah's). If that occasion has no collection, the other one's is used.
+**Overlaps:** at most two occasions are on at once (Dhul Hijjah with Arafah or with Eid el-Kabir, Ramadan with Laylatul Qadr). Explore has **one** block, so with two on its title joins both names, the season first (`special.json` lists the season before its day) and its icon is the first one's: on 9 Dhul Hijjah "Dhul Hijjah & Arafah", on 10 Dhul Hijjah "Dhul Hijjah & Eid el-Kabir", from 21 Ramadan "Ramadan & Laylatul Qadr". It opens the articles of both occasions (the same topic is listed once). Home pins one collection: **the one of the occasion that starts latest** of the two (Arafah over Dhul Hijjah, Eid el-Kabir over Dhul Hijjah, Laylatul Qadr over Ramadan). If that occasion has no collection, the other one's is used.
 
 **One file defines an occasion:** `data/special.json` (`SpecialOccasion` in `data/types.ts`, described in `DATA.md`). Adding another occasion is one more object in that file, with no code change.
 
-**Two occasions at once** (Ramadan with Laylatul Qadr, Dhul Hijjah with Arafah or with Eid el-Kabir): each block takes the topic it replaces, "Hijamah" makes room for the second one, and the topics after it move up. Dhul Hijjah with Arafah gives: Ask DuaAI, Names of Allah, Sunnah / Tahajjud, **Arafah**, Ramadan & other fasting / Tawakkul & Yaqeen, **Dhul Hijjah**, Habits and Life. When both are on their own days, the order in `special.json` decides which one is in the middle: the day comes before the season (Arafah before Dhul Hijjah). Two blocks is the most the grid shows.
-
 **How it works:**
-- `lib/special-occasions.ts` is pure: `getActiveOccasions` says which occasions are on, `arrangeExploreTopics` puts the blocks in the grid, `getDuePopup` says which pop-up to show today and `getPopupForReminder` which one a tapped notification opens.
+- `lib/special-occasions.ts` is pure: `getActiveOccasions` says which occasions are on, `arrangeExploreTopics` puts the block in the grid (`specialBlock` in `constants/explore-topics.ts` builds it, with both names when two are on), `getDuePopup` says which pop-up to show today and `getPopupForReminder` which one a tapped notification opens.
 - `useSpecialOccasions` (`hooks/use-special-occasions.ts`) gives Explore the arranged topics and Home the collections to pin and the banner icon. It updates at midnight.
 - Special collections are not in `collection.json`, so they never show in the collection pickers. They open like any other collection (`getDuasInCollection`, `getCollectionName` and `useCollections().find` know them). They cannot be edited, because only collections the user made can.
 - The Explore block opens like any topic (`getExploreTopic` knows the special blocks). Until an occasion has its own articles it opens the articles of the topic named in `articlesTopic`.
@@ -781,6 +779,7 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 
 **How it works (built):**
 - **Local notifications only.** Everything is scheduled on the phone with `expo-notifications`, so it works offline and needs no server (`lib/reminders/scheduler.ts` is the only file that talks to the library). Push notifications, for example "Maryam shared a dua with you", need the backend and are still to do.
+- **Notification centre:** a reminder only moves into the centre when it was sent since the app last looked (`lastCheckedAt`, kept with the notifications). If the app was last open more than 14 days before (`MAX_DELIVERY_GAP_DAYS`), or the phone's clock went back, nothing is listed, because the app cannot know what the phone really sent. A moved phone clock (testing) therefore no longer fills the centre with old reminders.
 - **What is built where:** `lib/reminders/build-reminders.ts` works out the list (a pure function, tested), `useReminderScheduling` (`hooks/use-reminder-scheduling.ts`, mounted in `app/_layout.tsx`) schedules it, `useNotificationRouting` handles a tap, `NotificationPermissionProvider` asks for permission, and the `notifications` Redux slice (saved as `notifications:v1`) holds the notification centre and what is scheduled.
 - **A rolling window.** The daily reminder is scheduled 14 days ahead (a different dua each day), and the special ones about 4 months ahead (`SPECIAL_HORIZON_DAYS`, enough for the 100 days before Ramadan). iOS keeps at most 64 pending notifications, so no more than 60 are ever scheduled and the farthest special ones are left out until they come closer.
 - **Scheduled again** (everything is replaced, nothing is added to) when the app opens or comes to the front, when the day changes, when the permission is allowed or taken away, and when the daily reminder or its time, the Special reminders toggle, the Hijri date adjustment, the language or the duas change. So if the app is not opened for two weeks the daily reminders run out, and open it again to top them up.
