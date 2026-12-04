@@ -1,4 +1,4 @@
-import type { ExploreTopic } from '@/constants/explore-topics'
+import { specialBlock, type ExploreTopic } from '@/constants/explore-topics'
 import { data, type SpecialBadge, type SpecialCollection, type SpecialOccasion } from '@/data'
 import { adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment } from '@/lib/islamic-season'
 import { REMINDER_TARGETS } from '@/lib/reminders/targets'
@@ -13,17 +13,14 @@ import type { TranslationKey } from '@/locales'
 
 export const SPECIAL_OCCASIONS: readonly SpecialOccasion[] = data.special
 
-/**
- * Where the blocks go in the 3x3 Explore grid (0-based): the middle cell, and the one under it when a second occasion is
- * on. Two is the most the grid shows.
- */
-export const SPECIAL_EXPLORE_SLOTS = [4, 7] as const
+/** Where the block goes in the 3x3 Explore grid (0-based): the middle cell. */
+export const SPECIAL_EXPLORE_SLOT = 4
+
+/** At most this many occasions are on at once (they share one Explore block and Home pins one collection). */
+const MAX_ON_AT_ONCE = 2
 
 /** Home pins one special collection at most (see `getPinnedCollections`). */
 const MAX_PINNED_COLLECTIONS = 1
-
-/** With two blocks on the grid, this regular topic makes room for the second one (and the topics after it move up). */
-const DROPPED_FOR_SECOND_BLOCK = 'hijamah'
 
 /** The text under the block's label, by badge. */
 export const SPECIAL_BADGE_KEYS = {
@@ -77,7 +74,7 @@ export function getPinnedCollections(
   date: Date = new Date(),
   adjustment: HijriAdjustment = 0,
 ): SpecialCollection[] {
-  const shown = active.slice(0, SPECIAL_EXPLORE_SLOTS.length)
+  const shown = active.slice(0, MAX_ON_AT_ONCE)
   const latestFirst = [...shown].sort((a, b) => startOffset(b, date, adjustment) - startOffset(a, date, adjustment))
   return latestFirst.flatMap((occasion) => occasion.collection ?? []).slice(0, MAX_PINNED_COLLECTIONS)
 }
@@ -145,21 +142,15 @@ export const popupRoute = (occasionId: string, days?: number | null) =>
   ({ pathname: '/occasion-popup', params: days ? { occasion: occasionId, days: String(days) } : { occasion: occasionId } }) as const
 
 /**
- * The Explore topics with the active occasions' blocks in the middle cells (the second one under the first), still 9 in
- * all. Each block takes the place of the topic it names in `replacesTopicId` (Ramadan replaces "Ramadan & other
- * fasting"). Whatever is still too many goes: the last topic for one block, "Hijamah" for two. Without an occasion the
- * topics are returned as they are.
+ * The Explore topics with ONE block for the occasions that are on, in the middle cell, still 9 in all. With two
+ * occasions on the block carries both names ("Dhul Hijjah & Arafah"). It takes the place of the topics the occasions
+ * name in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting"); with none to replace, the last topic makes
+ * room. Without an occasion the topics are returned as they are.
  */
 export function arrangeExploreTopics(topics: readonly ExploreTopic[], occasions: readonly SpecialOccasion[] = []): ExploreTopic[] {
-  const shown = occasions.slice(0, SPECIAL_EXPLORE_SLOTS.length)
+  const shown = occasions.slice(0, MAX_ON_AT_ONCE)
   if (shown.length === 0) return [...topics]
-  let rest = topics.filter((topic) => !shown.some((occasion) => occasion.replacesTopicId === topic.id))
-  while (rest.length > topics.length - shown.length) {
-    const dropped = shown.length > 1 ? DROPPED_FOR_SECOND_BLOCK : undefined
-    rest = rest.some((topic) => topic.id === dropped) ? rest.filter((topic) => topic.id !== dropped) : rest.slice(0, -1)
-  }
-  shown.forEach((occasion, index) => {
-    rest.splice(SPECIAL_EXPLORE_SLOTS[index], 0, { ...occasion.explore, badge: occasion.badge })
-  })
-  return rest
+  const rest = topics.filter((topic) => !shown.some((occasion) => occasion.replacesTopicId === topic.id))
+  const kept = rest.length < topics.length ? rest : rest.slice(0, -1)
+  return [...kept.slice(0, SPECIAL_EXPLORE_SLOT), specialBlock(shown), ...kept.slice(SPECIAL_EXPLORE_SLOT)]
 }

@@ -4,12 +4,12 @@ import { parseRichText } from '@/lib/rich-text'
 
 /**
  * The articles of a topic, in the order of the data file. The Names of Allah have their own file. A special
- * occasion's block lists the articles of the topic it names in `articlesTopic`.
+ * occasion's block lists the articles of the topic (or topics) it names in `articlesTopic`.
  */
 export function getArticlesOfTopic(topicId: string): ExploreArticle[] {
-  const source = getExploreTopic(topicId)?.articlesTopic ?? topicId
-  if (source === 'names-of-allah') return data.namesOfAllah
-  return data.exploreArticles.filter((article) => article.topic === source)
+  const sources = [getExploreTopic(topicId)?.articlesTopic ?? topicId].flat()
+  if (sources.includes('names-of-allah')) return data.namesOfAllah
+  return data.exploreArticles.filter((article) => sources.includes(article.topic))
 }
 
 export function findArticle(topicId: string, articleId: string): ExploreArticle | undefined {

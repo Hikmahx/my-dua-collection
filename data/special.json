@@ -1,61 +1,69 @@
 [
   {
-    "id": "eid-al-adha",
+    "id": "ramadan",
     "window": {
-      "month": 12,
-      "fromDay": 10,
-      "toDay": 12
+      "month": 9,
+      "fromDay": 1,
+      "toDay": 30
     },
-    "leadDays": 0,
-    "badge": "occasion",
+    "leadDays": 2,
+    "badge": "season",
+    "countdown": {
+      "occasion": "ramadanStart",
+      "message": "Make space for reflection and dua."
+    },
     "celebration": {
-      "occasion": "eidAlAdha"
+      "occasion": "ramadanStart"
     },
-    "replacesTopicId": "hajj-umrah",
+    "replacesTopicId": "ramadan-fasting",
     "explore": {
-      "id": "eid-al-adha",
-      "label": "Eid el-Kabir",
-      "iconKey": "star-pillars",
+      "id": "ramadan",
+      "label": "Ramadan",
+      "iconKey": "crescent-cup",
       "kind": "articles",
-      "articlesTopic": "sunnah",
-      "searchPlaceholder": "Search Eid el-Kabir"
+      "articlesTopic": "ramadan-fasting",
+      "searchPlaceholder": "Search Ramadan"
     },
     "collection": {
-      "id": "special-eid-al-adha",
-      "name": "Eid el-Kabir",
-      "iconKey": "star-pillars",
-      "duaIds": ["eid-greeting", "eid-takbir"]
+      "id": "special-ramadan",
+      "name": "Ramadan",
+      "iconKey": "moon-sparkle",
+      "duaIds": [
+        "15",
+        "14",
+        "1",
+        "7",
+        "dhikr-astaghfirullah",
+        "dhikr-astaghfirullah-azeem",
+        "dhikr-rabbi-ghfir-li"
+      ]
     }
   },
   {
-    "id": "arafah",
+    "id": "laylatul-qadr",
     "window": {
-      "month": 12,
-      "fromDay": 9,
-      "toDay": 9
+      "month": 9,
+      "fromDay": 21,
+      "toDay": 30
     },
-    "leadDays": 2,
+    "leadDays": 0,
     "badge": "occasion",
-    "celebration": {
-      "occasion": "dayOfArafah"
-    },
-    "replacesTopicId": "hajj-umrah",
+    "replacesTopicId": "ramadan-fasting",
     "explore": {
-      "id": "arafah",
-      "label": "Day of Arafah",
-      "iconKey": "heart-check",
+      "id": "laylatul-qadr",
+      "label": "Laylatul Qadr",
+      "iconKey": "moon-sparkle",
       "kind": "articles",
-      "articlesTopic": "hajj-umrah",
-      "searchPlaceholder": "Search Day of Arafah"
+      "articlesTopic": "ramadan-fasting",
+      "searchPlaceholder": "Search Laylatul Qadr"
     },
     "collection": {
-      "id": "special-arafah",
-      "name": "Day of Arafah",
-      "iconKey": "heart-check",
+      "id": "special-laylatul-qadr",
+      "name": "Laylatul Qadr",
+      "iconKey": "moon-sparkle",
       "duaIds": [
-        "dhikr-wahdahu",
-        "dhikr-la-ilaha-illallah",
-        "dhikr-astaghfirullah"
+        "15",
+        "14"
       ]
     }
   },
@@ -98,67 +106,65 @@
     }
   },
   {
-    "id": "laylatul-qadr",
+    "id": "arafah",
     "window": {
-      "month": 9,
-      "fromDay": 21,
-      "toDay": 30
+      "month": 12,
+      "fromDay": 9,
+      "toDay": 9
     },
-    "leadDays": 2,
+    "leadDays": 0,
     "badge": "occasion",
-    "replacesTopicId": "ramadan-fasting",
+    "celebration": {
+      "occasion": "dayOfArafah"
+    },
+    "replacesTopicId": "hajj-umrah",
     "explore": {
-      "id": "laylatul-qadr",
-      "label": "Laylatul Qadr",
-      "iconKey": "moon-sparkle",
+      "id": "arafah",
+      "label": "Arafah",
+      "iconKey": "heart-check",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting",
-      "searchPlaceholder": "Search Laylatul Qadr"
+      "articlesTopic": "hajj-umrah",
+      "searchPlaceholder": "Search Arafah"
     },
     "collection": {
-      "id": "special-laylatul-qadr",
-      "name": "Laylatul Qadr",
-      "iconKey": "moon-sparkle",
-      "duaIds": ["15", "14"]
+      "id": "special-arafah",
+      "name": "Day of Arafah",
+      "iconKey": "heart-check",
+      "duaIds": [
+        "dhikr-wahdahu",
+        "dhikr-la-ilaha-illallah",
+        "dhikr-astaghfirullah"
+      ]
     }
   },
   {
-    "id": "ramadan",
+    "id": "eid-al-adha",
     "window": {
-      "month": 9,
-      "fromDay": 1,
-      "toDay": 30
+      "month": 12,
+      "fromDay": 10,
+      "toDay": 12
     },
-    "leadDays": 2,
-    "badge": "season",
-    "countdown": {
-      "occasion": "ramadanStart",
-      "message": "Make space for reflection and dua."
-    },
+    "leadDays": 0,
+    "badge": "occasion",
     "celebration": {
-      "occasion": "ramadanStart"
+      "occasion": "eidAlAdha"
     },
-    "replacesTopicId": "ramadan-fasting",
+    "replacesTopicId": "hajj-umrah",
     "explore": {
-      "id": "ramadan",
-      "label": "Ramadan",
-      "iconKey": "crescent-cup",
+      "id": "eid-al-adha",
+      "label": "Eid el-Kabir",
+      "iconKey": "star-pillars",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting",
-      "searchPlaceholder": "Search Ramadan"
+      "articlesTopic": "sunnah",
+      "searchPlaceholder": "Search Eid el-Kabir"
     },
     "collection": {
-      "id": "special-ramadan",
-      "name": "Ramadan",
-      "iconKey": "moon-sparkle",
+      "id": "special-eid-al-adha",
+      "name": "Eid el-Kabir",
+      "iconKey": "star-pillars",
       "duaIds": [
-        "15",
-        "14",
-        "1",
-        "7",
-        "dhikr-astaghfirullah",
-        "dhikr-astaghfirullah-azeem",
-        "dhikr-rabbi-ghfir-li"
+        "eid-greeting",
+        "eid-takbir"
       ]
     }
   },
@@ -204,7 +210,10 @@
       "id": "special-eid-al-fitr",
       "name": "Eid el-Fitr",
       "iconKey": "star-pillars",
-      "duaIds": ["eid-greeting", "eid-takbir"]
+      "duaIds": [
+        "eid-greeting",
+        "eid-takbir"
+      ]
     }
   },
   {
@@ -228,7 +237,9 @@
       "id": "special-mawlid",
       "name": "Mawlid",
       "iconKey": "heart-check",
-      "duaIds": ["dhikr-salawat"]
+      "duaIds": [
+        "dhikr-salawat"
+      ]
     }
   },
   {
@@ -252,7 +263,10 @@
       "id": "special-isra-miraj",
       "name": "Isra and Mi’raj",
       "iconKey": "moon-sparkle",
-      "duaIds": ["5", "dhikr-salawat"]
+      "duaIds": [
+        "5",
+        "dhikr-salawat"
+      ]
     }
   },
   {
@@ -276,7 +290,10 @@
       "id": "special-islamic-new-year",
       "name": "Islamic New Year",
       "iconKey": "checklist",
-      "duaIds": ["dhikr-astaghfirullah", "dhikr-alhamdulillah"]
+      "duaIds": [
+        "dhikr-astaghfirullah",
+        "dhikr-alhamdulillah"
+      ]
     }
   }
 ]

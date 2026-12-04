@@ -1,5 +1,5 @@
 import type { LineIconKey } from '@/components/icons/collection-icons'
-import { data, type SpecialBadge } from '@/data'
+import { data, type SpecialBadge, type SpecialOccasion } from '@/data'
 
 /**
  * What opening a topic does:
@@ -19,8 +19,8 @@ export interface ExploreTopic {
   title?: string
   /** Placeholder of the search box on the topic screen. */
   searchPlaceholder?: string
-  /** The topic whose articles it lists, for a special occasion's block (see data/special.json). Default: its own id. */
-  articlesTopic?: string
+  /** The topic (or topics) whose articles it lists, for a special occasion's block (see data/special.json). Default: its own id. */
+  articlesTopic?: string | string[]
   /** Set on the special occasion's block while it is on (see lib/special-occasions.ts): it is shown highlighted with this label. */
   badge?: SpecialBadge
 }
@@ -70,6 +70,32 @@ export const EXPLORE_TOPICS: ExploreTopic[] = [
   },
 ]
 
-/** A topic by id: one of the regular topics, or the block of a special occasion (which opens like any other topic). */
-export const getExploreTopic = (id: string | undefined) =>
-  [...EXPLORE_TOPICS, ...data.special.map((occasion) => occasion.explore)].find((topic) => topic.id === id)
+/** Joins the ids of the occasions in the id of their block (an id with no characters a route could change). */
+const BLOCK_ID_SEPARATOR = '_'
+
+/**
+ * The one Explore block of the special occasions that are on: with one occasion it is its own block, with two it is
+ * "Dhul Hijjah & Arafah" and lists the articles of both (see lib/special-occasions.ts). Its id joins the occasions' ids,
+ * so `getExploreTopic` can build it again from the id when its screen opens.
+ */
+export function specialBlock(occasions: readonly SpecialOccasion[]): ExploreTopic {
+  const [first] = occasions
+  const label = occasions.map((occasion) => occasion.explore.label).join(' & ')
+  const articles = occasions.flatMap((occasion) => occasion.explore.articlesTopic ?? occasion.explore.id)
+  return {
+    ...first.explore,
+    id: occasions.map((occasion) => occasion.id).join(BLOCK_ID_SEPARATOR),
+    label,
+    searchPlaceholder: occasions.length > 1 ? `Search ${label}` : first.explore.searchPlaceholder,
+    articlesTopic: [...new Set(articles)],
+    badge: first.badge,
+  }
+}
+
+/** A topic by id: one of the regular topics, or the block of one or two special occasions (which opens like any other topic). */
+export function getExploreTopic(id: string | undefined): ExploreTopic | undefined {
+  const regular = EXPLORE_TOPICS.find((topic) => topic.id === id)
+  if (regular || !id) return regular
+  const occasions = id.split(BLOCK_ID_SEPARATOR).map((part) => data.special.find((occasion) => occasion.id === part))
+  return occasions.every(Boolean) ? specialBlock(occasions as SpecialOccasion[]) : undefined
+}
