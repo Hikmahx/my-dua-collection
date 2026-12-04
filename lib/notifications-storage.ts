@@ -61,6 +61,7 @@ export function sanitizeNotificationsState(value: unknown): Partial<Notification
   if (items) result.items = items
   const schedule = sanitizeSchedule(saved.schedule)
   if (schedule) result.schedule = schedule
+  if (isDateText(saved.lastCheckedAt)) result.lastCheckedAt = saved.lastCheckedAt
   return result
 }
 

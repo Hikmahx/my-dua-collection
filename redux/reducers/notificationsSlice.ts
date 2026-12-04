@@ -1,4 +1,4 @@
-import { MAX_CENTRE_ITEMS } from '@/constants/reminder-config'
+import { MAX_CENTRE_ITEMS, MAX_DELIVERY_GAP_DAYS } from '@/constants/reminder-config'
 import type { ReminderKind, StoredReminder } from '@/lib/reminders/types'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
@@ -21,9 +21,11 @@ export interface NotificationsState {
   items: NotificationItem[]
   /** What is scheduled on the phone right now (see lib/reminders/). When one of them is due it moves into `items`. */
   schedule: StoredReminder[]
+  /** The last time the app moved due reminders into the centre (ISO date), to know what was sent since. */
+  lastCheckedAt: string | null
 }
 
-const initialState: NotificationsState = { items: [], schedule: [] }
+const initialState: NotificationsState = { items: [], schedule: [], lastCheckedAt: null }
 
 const notificationsSlice = createSlice({
   name: 'notifications',
@@ -34,16 +36,24 @@ const notificationsSlice = createSlice({
       state.schedule = action.payload
     },
     /**
-     * Moves the scheduled reminders that are due (their time has come) into the notification centre as unread.
-     * Called when the app opens or comes to the front, and when a notification arrives while the app is open.
+     * Moves the reminders that were sent since the app last looked (their time came after that, and before now) into the
+     * notification centre as unread. Called when the app opens or comes to the front, and when a notification arrives
+     * while the app is open. When the app was last open more than MAX_DELIVERY_GAP_DAYS ago, or the clock went back, it
+     * lists nothing: it cannot tell what the phone really sent (this is also what a moved phone clock looks like).
      */
     remindersDelivered(state, action: PayloadAction<string>) {
       const now = action.payload
+      const last = state.lastCheckedAt
+      state.lastCheckedAt = now
+      const gap = last ? Date.parse(now) - Date.parse(last) : NaN
+      const trusted = gap >= 0 && gap <= MAX_DELIVERY_GAP_DAYS * 24 * 60 * 60 * 1000
+
       const due = state.schedule.filter((reminder) => reminder.fireAt <= now)
-      if (due.length === 0) return
       state.schedule = state.schedule.filter((reminder) => reminder.fireAt > now)
+      if (!trusted) return
 
       for (const reminder of due) {
+        if (reminder.fireAt <= (last as string)) continue
         if (state.items.some((item) => item.id === reminder.id)) continue
         state.items.push({
           id: reminder.id,

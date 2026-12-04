@@ -20,6 +20,13 @@ export const SPECIAL_HORIZON_DAYS = 130
 /** iOS keeps at most 64 pending notifications, so the schedule never holds more than this (the nearest ones win). */
 export const MAX_SCHEDULED = 60
 
+/**
+ * A reminder only goes into the notification centre when the app was last open at most this many days before it was
+ * sent (the daily reminders are scheduled two weeks ahead). After a longer gap, or when the phone's clock was moved, the
+ * app cannot know what the phone really sent, so it lists nothing.
+ */
+export const MAX_DELIVERY_GAP_DAYS = 14
+
 /** The notification centre keeps this many (the oldest are dropped). */
 export const MAX_CENTRE_ITEMS = 100
 
