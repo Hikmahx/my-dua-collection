@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { NotificationRow } from '@/components/notifications/notification-row'
 import { BackButton } from '@/components/ui/back-button'
 import { ConfirmModal } from '@/components/ui/confirm-modal'
@@ -24,7 +25,7 @@ export default function NotificationsScreen() {
   const router = useRouter()
   const dispatch = useDispatch()
   const items = useSelector((state: RootState) => state.notifications.items)
-  const duas = useSelector((state: RootState) => state.duas.items)
+  const duas = useLocalizedDuas()
   const [confirmingClear, setConfirmingClear] = useState(false)
   const now = new Date()
   const hasUnread = items.some((item) => !item.read)

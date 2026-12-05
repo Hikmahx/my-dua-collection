@@ -1,4 +1,6 @@
-import { EXPLORE_TOPICS } from '@/constants/explore-topics'
+import { getExploreTopics } from '@/constants/explore-topics'
+import { useAppLanguage, useLocalizedData } from '@/hooks/use-localized-data'
+import { useT } from '@/hooks/use-t'
 import { useToday } from '@/hooks/use-today'
 import { arrangeExploreTopics, getActiveOccasions, getOccasionIconKey, getPinnedCollections } from '@/lib/special-occasions'
 import type { RootState } from '@/redux/store'
@@ -14,12 +16,16 @@ import { useSelector } from 'react-redux'
 export function useSpecialOccasions() {
   const adjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
   const today = useToday()
+  const language = useAppLanguage()
+  const { special } = useLocalizedData()
+  const t = useT()
 
   return useMemo(() => {
-    const active = getActiveOccasions(new Date(), adjustment)
+    // the occasions are the ones of the app language, so their names and texts come translated
+    const active = getActiveOccasions(new Date(), adjustment, special)
     return {
       active,
-      exploreTopics: arrangeExploreTopics(EXPLORE_TOPICS, active),
+      exploreTopics: arrangeExploreTopics(getExploreTopics(language), active, t),
       // one collection at most (an occasion without one, like Ashura, has only its Explore block)
       collections: getPinnedCollections(active, new Date(), adjustment),
       // the icon that takes the mosque's place on the featured dua banner
@@ -27,5 +33,5 @@ export function useSpecialOccasions() {
     }
     // `today` is only here so this is worked out again when the day changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adjustment, today])
+  }, [adjustment, today, language, special, t])
 }

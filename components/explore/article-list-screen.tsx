@@ -9,9 +9,10 @@ import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useSearch } from '@/hooks/use-search'
 import { useT } from '@/hooks/use-t'
-import { articleSearchFields, getArticlesOfTopic } from '@/lib/explore-utils'
+import { articleSearchFields } from '@/lib/explore-utils'
 import tw from '@/lib/tailwind'
 import { useRouter } from 'expo-router'
+import { useExploreContent } from '@/hooks/use-explore-content'
 import { useMemo } from 'react'
 import { FlatList, Text, View } from 'react-native'
 
@@ -24,7 +25,8 @@ export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
   const c = exploreTheme[isDark ? 'dark' : 'light']
   const router = useRouter()
   const t = useT()
-  const articles = useMemo(() => getArticlesOfTopic(topic.id), [topic.id])
+  const { getArticles } = useExploreContent()
+  const articles = useMemo(() => getArticles(topic.id), [topic.id, getArticles])
   const { query, setQuery, results } = useSearch(articles, articleSearchFields)
 
   return (

@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { DuaScreen } from '@/components/dua-screen/dua-screen'
 import { FAVORITES_LIST_ID, SEARCH_LIST_ID } from '@/constants/dua-config'
 import { useCollections } from '@/hooks/use-collections'
@@ -19,7 +20,7 @@ export default function DuaRoute() {
   const router = useRouter()
   const t = useT()
   const { getName, userCollections } = useCollections()
-  const allDuas = useSelector((state: RootState) => state.duas.items)
+  const allDuas = useLocalizedDuas()
   const favoriteOrder = useSelector((state: RootState) => state.duas.favoriteOrder)
 
   // Fix the list and the starting dua when the screen opens, so un-favoriting a dua while

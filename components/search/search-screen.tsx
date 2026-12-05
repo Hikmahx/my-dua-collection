@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { DuaListRow } from '@/components/dua-list/dua-list-row'
 import { FilterChip } from '@/components/search/filter-chip'
 import { MultiSelectSheet } from '@/components/search/multi-select-sheet'
@@ -16,11 +17,9 @@ import { infoToPlainText } from '@/lib/rich-text'
 import type { FacetKey } from '@/lib/dua-search'
 import tw from '@/lib/tailwind'
 import type { Dua } from '@/redux/reducers/duasSlice'
-import type { RootState } from '@/redux/store'
 import { useRouter } from 'expo-router'
 import { useCallback, useMemo, useState } from 'react'
 import { FlatList, Pressable, ScrollView, Text, View } from 'react-native'
-import { useSelector } from 'react-redux'
 
 const ItemSeparator = () => <View style={{ height: DUA_ROW_GAP }} />
 
@@ -34,7 +33,7 @@ export function SearchScreen() {
   const c = useDuaListColors()
   const router = useRouter()
   const t = useT()
-  const duas = useSelector((state: RootState) => state.duas.items)
+  const duas = useLocalizedDuas()
   const { facets, filtered, activeCount, toggle, clear, clearAll } = useDuaSearchFilters(duas)
   const { userCollections, getName } = useCollections()
 

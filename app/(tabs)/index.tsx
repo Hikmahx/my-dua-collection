@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
 import { NotificationBell } from '@/components/notifications/notification-bell'
 import { CollectionCard, COLLECTION_CARD_HEIGHT } from '@/components/ui/collection-card'
@@ -52,7 +53,7 @@ export default function HomeScreen() {
   const [dragging, setDragging] = useState(false)
   const scroll = useReorderScroll()
 
-  const duas = useSelector((state: RootState) => state.duas.items)
+  const duas = useLocalizedDuas()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const featuredDua = duas.find((d) => d.id === FEATURED_DUA_ID)
   const { collections, order, userCollections } = useCollections()

@@ -1,12 +1,12 @@
 import { ArticleScreen } from '@/components/explore/article-screen'
-import { getExploreTopic } from '@/constants/explore-topics'
-import { findArticle } from '@/lib/explore-utils'
+import { useExploreContent } from '@/hooks/use-explore-content'
 import { useLocalSearchParams } from 'expo-router'
 
 /** One article of a topic. */
 export default function ArticleRoute() {
   const { topic: topicId, article: articleId } = useLocalSearchParams<{ topic: string; article: string }>()
-  const topic = getExploreTopic(topicId)
+  const { getTopic, findArticle } = useExploreContent()
+  const topic = getTopic(topicId)
   const article = topic ? findArticle(topic.id, articleId) : undefined
 
   if (!topic || !article) return null

@@ -1,4 +1,5 @@
 import { getCollectionName, getSpecialCollection, type CollectionDef, type UserCollection } from '@/constants/collections'
+import { useAppLanguage } from '@/hooks/use-localized-data'
 import { getAllCollections } from '@/lib/collection-utils'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
@@ -11,15 +12,16 @@ import { useSelector } from 'react-redux'
 export function useCollections() {
   const userCollections = useSelector((state: RootState) => state.collections.items)
   const order = useSelector((state: RootState) => state.collections.order)
+  const language = useAppLanguage()
 
   return useMemo(() => {
-    const collections = getAllCollections(userCollections)
+    const collections = getAllCollections(userCollections, language)
     return {
       userCollections: userCollections as UserCollection[],
       collections,
       order,
-      getName: (id: string) => getCollectionName(id, userCollections),
-      find: (id: string): CollectionDef | undefined => collections.find((c) => c.id === id) ?? getSpecialCollection(id),
+      getName: (id: string) => getCollectionName(id, userCollections, language),
+      find: (id: string): CollectionDef | undefined => collections.find((c) => c.id === id) ?? getSpecialCollection(id, language),
     }
-  }, [userCollections, order])
+  }, [userCollections, order, language])
 }

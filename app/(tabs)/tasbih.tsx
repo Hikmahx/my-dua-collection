@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
 import { TasbihCounter } from '@/components/tasbih/tasbih-counter'
 import { TasbihCustomTargetModal } from '@/components/tasbih/tasbih-custom-target-modal'
@@ -30,7 +31,7 @@ export default function TasbihScreen() {
   const t = useT()
 
   const { count, target, dhikrId } = useSelector((s: RootState) => s.tasbih)
-  const duas = useSelector((s: RootState) => s.duas.items)
+  const duas = useLocalizedDuas()
   const language = useSelector((s: RootState) => s.settings.translationLanguage)
   const feedback = useTasbihFeedback()
 

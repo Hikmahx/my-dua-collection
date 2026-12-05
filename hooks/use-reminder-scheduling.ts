@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { CHANNEL_NAMES } from '@/constants/reminder-config'
 import { useT } from '@/hooks/use-t'
 import { useToday } from '@/hooks/use-today'
@@ -30,7 +31,7 @@ export function useReminderScheduling(enabled: boolean) {
   const t = useT()
   const day = useToday()
   const settings = useSelector((state: RootState) => state.settings)
-  const duas = useSelector((state: RootState) => state.duas.items)
+  const duas = useLocalizedDuas()
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const { dailyReminder, dailyReminderTime, monthlyReminders, hijriAdjustment, translationLanguage } = settings

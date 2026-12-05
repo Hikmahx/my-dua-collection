@@ -1,8 +1,9 @@
 import { OccasionPopupCard } from '@/components/ui/occasion-popup-card'
+import { useLocalizedData } from '@/hooks/use-localized-data'
 import { useSpecialOccasions } from '@/hooks/use-special-occasions'
 import { useT } from '@/hooks/use-t'
 import { occasionText } from '@/lib/reminders/build-reminders'
-import { getOccasionIconKey, SPECIAL_OCCASIONS } from '@/lib/special-occasions'
+import { getOccasionIconKey } from '@/lib/special-occasions'
 import { useLocalSearchParams } from 'expo-router'
 
 /**
@@ -16,8 +17,9 @@ export default function OccasionPopupScreen() {
   const { occasion: occasionId, days: daysParam } = useLocalSearchParams<{ occasion: string; days?: string }>()
   const t = useT()
   const { active } = useSpecialOccasions()
+  const { special } = useLocalizedData()
 
-  const occasion = SPECIAL_OCCASIONS.find((item) => item.id === occasionId)
+  const occasion = special.find((item) => item.id === occasionId)
   if (!occasion) return null
   const iconKey = getOccasionIconKey(occasion)
   const name = occasion.explore.label

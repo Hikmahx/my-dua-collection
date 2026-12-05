@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { DuaPickList } from '@/components/ui/dua-pick-list'
 import { PickerSheet } from '@/components/ui/picker-sheet'
 import { useDuaPickerSearch } from '@/hooks/use-dua-picker-search'
@@ -24,7 +25,7 @@ export function TasbihDuaPickerModal({
   onSelect,
   onClose,
 }: TasbihDuaPickerModalProps) {
-  const duas = useSelector((s: RootState) => s.duas.items)
+  const duas = useLocalizedDuas()
   const language = useSelector((s: RootState) => s.settings.translationLanguage)
   const t = useT()
   const { query, setQuery, results, isSearching } = useDuaPickerSearch(duas, visible)

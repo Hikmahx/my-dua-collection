@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { FormField } from '@/components/add-dua/form-field'
 import { DuaPickRow } from '@/components/ui/dua-pick-row'
 import { SearchField } from '@/components/ui/search-field'
@@ -23,7 +24,7 @@ interface ExistingDuaPickerProps {
 export function ExistingDuaPicker({ selectedIds, onToggle }: ExistingDuaPickerProps) {
   const c = useAddDuaColors()
   const t = useT()
-  const duas = useSelector((state: RootState) => state.duas.items)
+  const duas = useLocalizedDuas()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const { query, setQuery, results } = useSearch(duas, duaSearchFields)
   const visible = results.slice(0, MAX_ROWS)

@@ -1,3 +1,4 @@
+import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { DeleteCollectionDialog } from '@/components/collection-edit/delete-collection-dialog'
 import { EditCollectionSheet } from '@/components/collection-edit/edit-collection-sheet'
 import { EditDuaPicker } from '@/components/collection-edit/edit-dua-picker'
@@ -31,7 +32,7 @@ export default function CollectionScreen() {
   const dispatch = useDispatch<AppDispatch>()
   const toast = useToast()
   const t = useT()
-  const allDuas = useSelector((state: RootState) => state.duas.items)
+  const allDuas = useLocalizedDuas()
   const { userCollections, getName, find } = useCollections()
 
   const liveDuas = useMemo(
