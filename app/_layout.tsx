@@ -41,6 +41,9 @@ import { cleanUpCollections } from '@/redux/thunks'
 
 SplashScreen.preventAutoHideAsync()
 
+// A crash while drawing a screen shows the fallback screen instead of a blank one (see components/ui/error-fallback.tsx)
+export { ErrorBoundary } from '@/components/ui/error-fallback'
+
 export const unstable_settings = {
   anchor: '(tabs)',
 }

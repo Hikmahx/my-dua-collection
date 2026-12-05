@@ -627,6 +627,10 @@ Files: `components/export/export-collection-modal.tsx` (the dialog), `lib/pdf/` 
 - It works in Expo Go, in development builds and on web (see above).
 - To change what the PDF looks like, edit `buildStyles` in `lib/pdf/collection-pdf-html.ts`. To add a switch: add it to `PdfExportOptions` and `DEFAULT_PDF_OPTIONS` (`pdf-config.ts`), the text keys in `locales/en.ts`, the `OPTION_ROWS` list in the dialog, and use it in `buildDuaUnit`.
 
+### Crash Screen
+
+A screen that crashes while drawing shows a fallback (`components/ui/error-fallback.tsx`, exported as the `ErrorBoundary` of `app/_layout.tsx`) instead of a blank screen: "Something went wrong", **Try again** (draws the screen again) and **Contact support** (emails `SUPPORT_EMAIL`). It sits outside the app's providers, so it uses plain text and the phone's light or dark setting. In development it also shows the error message. It does not catch errors inside button handlers or requests. To check it, make a screen throw while it draws (for example `throw new Error('test')` at the top of a screen component), look at the fallback, then remove the line.
+
 ### Project Structure and Naming
 
 - File names are lowercase with hyphens (`explore-card.tsx`, `theme-colors.ts`). Redux reducer files stay camelCase (`duasSlice.ts`). Route files in `app/` follow Expo Router
