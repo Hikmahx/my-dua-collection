@@ -365,6 +365,8 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 1. **Personal Content:**
    - Profile details (name and avatar). Without signing in, the app starts as **Guest**: the name shows as "Guest" with the default avatar until the user changes it, and any change is saved on this device only. Signing out goes back to the guest profile
 
+   - **Delete account** (built, signed in only): under Sign out on the profile screen. A confirmation says what is deleted (the account, the user code, and the kindred and shares) and that it cannot be undone. The duas and collections on the phone stay. On confirm, `useUserActions().deleteAccount` calls `deleteAccount()` in `lib/auth.ts`, then signs out and shows "Your account was deleted". If the request throws, it shows "Could not delete your account" and keeps the user signed in. `deleteAccount()` is a **placeholder** until the backend exists (the backend deletes the user, the user code, the kindred links and the shares, and revokes the Google or Facebook sign-in). Apple requires this inside the app; Google Play also asks for a web page where a user can request deletion, which goes with the privacy policy (see the To Do list)
+
 2. **Islamic Calendar:**
    - Today's date in Islamic calendar
    - Gregorian date
@@ -1147,6 +1149,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Check the dates and the adjustment on a real iPhone and Android phone (the phone's calendar decides the dates)
   <!-- - [x] Ramadan and Dhul Hijjah countdown pop-up (app open and notification tap) -->
   <!-- - [x] Special occasion cards on Explore screen -->
+  - [ ] **Account deletion in the backend and on the web**: make `deleteAccount()` in `lib/auth.ts` really delete the account and its data, and publish a web page where someone can request deletion (Google Play asks for its link in the Data safety form, next to the privacy policy)
   - [ ] **Privacy policy** (needed before the stores): write it, publish it as a public web page, and make the Privacy policy row in Settings > About & support open that link. It must match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, Ask DuaAI questions go to the server, reminders are made on the phone
   - [ ] Real articles for the special occasion blocks
   <!-- - [x] Celebration pop-ups on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid) -->

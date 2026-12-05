@@ -12,6 +12,7 @@ import { GoldButton } from '@/components/ui/gold-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { useProfile } from '@/hooks/use-profile'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
+import { useToast } from '@/hooks/use-toast'
 import { useUserActions } from '@/hooks/use-user-actions'
 import {
   cleanName,
@@ -29,7 +30,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-type Confirm = 'discard' | 'signOut' | 'resetCode' | null
+type Confirm = 'discard' | 'signOut' | 'deleteAccount' | 'resetCode' | null
 
 /**
  * Profile details: the avatar editor (male / female and the colors), the name, the connected
@@ -49,6 +50,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
   const insets = useSafeAreaInsets()
   const actions = useUserActions()
   const t = useT()
+  const toast = useToast()
 
   const saved = useMemo(() => draftFromProfile(profile), [profile])
   const [draft, setDraft] = useState<ProfileDraft>(saved)
@@ -159,6 +161,14 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 chevron={false}
                 onPress={() => setConfirm('signOut')}
               />,
+              <SettingsRow
+                key='delete'
+                icon='account-remove-outline'
+                title={t('profile.deleteAccount')}
+                destructive
+                chevron={false}
+                onPress={() => setConfirm('deleteAccount')}
+              />,
             ]
           ) : (
             <View style={tw`py-4`}>
@@ -193,6 +203,22 @@ function ProfileEditor({ profile }: { profile: Profile }) {
         onConfirm={() => {
           setConfirm(null)
           actions.signOut()
+        }}
+        onCancel={() => setConfirm(null)}
+      />
+      <ConfirmModal
+        visible={confirm === 'deleteAccount'}
+        title={t('profile.deleteAccountTitle')}
+        message={t('profile.deleteAccountMessage')}
+        confirmLabel={t('profile.deleteAccount')}
+        onConfirm={async () => {
+          setConfirm(null)
+          try {
+            await actions.deleteAccount()
+            toast.success(t('profile.deleteAccountDone'))
+          } catch {
+            toast.error(t('profile.deleteAccountFailed'))
+          }
         }}
         onCancel={() => setConfirm(null)}
       />

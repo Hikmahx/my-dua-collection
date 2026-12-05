@@ -178,6 +178,12 @@ export const en = {
   'profile.keepEditing': 'Keep editing',
   'profile.signOutTitle': 'Sign out?',
   'profile.signOutMessage': 'You can sign in again at any time.',
+  'profile.deleteAccount': 'Delete account',
+  'profile.deleteAccountTitle': 'Delete your account?',
+  'profile.deleteAccountMessage':
+    'This permanently deletes your account, your user code, and your kindred and shares. You cannot undo it. The duas and collections on this phone stay.',
+  'profile.deleteAccountDone': 'Your account was deleted',
+  'profile.deleteAccountFailed': 'Could not delete your account. Please try again.',
   'profile.resetCodeTitle': 'Reset your user code?',
   'profile.resetCodeMessage': 'Your current code stops working right away. Your kindred and shares are not affected.',
   'profile.resetCode': 'Reset code',

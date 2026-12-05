@@ -213,6 +213,7 @@ Users can currently:
 - The tab is a placeholder for now.
 - Dark and light mode can already be switched from the filter icon on the Home, Explore, Tasbih, Collection and Bookmark screens.
 - Without signing in, the user shows as Guest until they change their name or avatar on the profile screen (saved on the device only).
+- Signed in, the profile screen has **Sign out** and **Delete account**. Delete account asks "Delete your account?" (it deletes the account, the user code, and the kindred and shares, and cannot be undone; the duas and collections on the phone stay), then signs out. It tells the user when the deletion fails and keeps them signed in.
 
 ---
 
@@ -297,7 +298,7 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [ ] AI chat assistant -->
 <!-- - [x] Image upload and AI generated dua screens (the text reading, the AI and the source check need the backend) -->
 - [ ] Backend for OCR, AI generation and source verification
-- [ ] Audio recitations (the Dua screen's audio button was replaced by **Save to collection**; the audio button comes back when recitations exist)
+<!-- - [ ] Audio recitations (the Dua screen's audio button was replaced by **Save to collection**; the audio button comes back when recitations exist) -->
 <!-- - [x] Ramadan and Dhul Hijjah logic (`lib/islamic-season.ts`: is it Ramadan, the 1st of Ramadan, Eid, days until the next one) and the ±1 day Hijri date adjustment in Settings; no screens yet -->
 <!-- - [x] Reminders: daily dua, special reminders (Ramadan countdown, "Ramadan Mubarak", last ten nights, Eid, Arafah, Ashura and more), permission flow, preferences screen and notification centre; still to check on real devices -->
 <!-- - [ ] Check the reminders on real devices, and Ramadan mode screens -->

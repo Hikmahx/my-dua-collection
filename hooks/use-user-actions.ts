@@ -1,4 +1,4 @@
-import { signInWithProvider } from '@/lib/auth'
+import { deleteAccount, signInWithProvider } from '@/lib/auth'
 import { generateUniqueUserCode } from '@/lib/user-code'
 import { data, type AuthProvider } from '@/data'
 import {
@@ -30,6 +30,12 @@ export function useUserActions() {
       },
 
       signOut: () => dispatch(signedOut()),
+
+      /** Deletes the account (the backend), then signs out. Throws when the deletion failed, and then nothing changes. */
+      deleteAccount: async () => {
+        await deleteAccount()
+        dispatch(signedOut())
+      },
 
       /** Gives the signed-in user a new code. The backend will check that nobody has it. */
       resetUserCode: () => {
