@@ -1,5 +1,9 @@
 import type { LineIconKey } from '@/components/icons/collection-icons'
-import { data, type SpecialBadge, type SpecialOccasion } from '@/data'
+import type { SpecialBadge, SpecialOccasion } from '@/data'
+import type { AppLanguageCode } from '@/constants/languages'
+import { getContentOverlay, localizeList, perLanguage } from '@/lib/localize'
+import { getLocalizedData } from '@/lib/localized-data'
+import { makeT, type TFunction } from '@/locales'
 
 /**
  * What opening a topic does:
@@ -25,7 +29,7 @@ export interface ExploreTopic {
   badge?: SpecialBadge
 }
 
-/** Explore grid, in reading order (3 per row). Alternating cell shades follow this order. */
+/** Explore grid, in reading order (3 per row), in English. Alternating cell shades follow this order. */
 export const EXPLORE_TOPICS: ExploreTopic[] = [
   { id: 'ask-duaai', label: 'Ask DuaAI', iconKey: 'chat-sparkle', kind: 'chat' },
   {
@@ -76,9 +80,9 @@ const BLOCK_ID_SEPARATOR = '_'
 /**
  * The one Explore block of the special occasions that are on: with one occasion it is its own block, with two it is
  * "Dhul Hijjah & Arafah" and lists the articles of both (see lib/special-occasions.ts). Its id joins the occasions' ids,
- * so `getExploreTopic` can build it again from the id when its screen opens.
+ * so `getExploreTopic` can build it again from the id when its screen opens. Pass the occasions in the app language.
  */
-export function specialBlock(occasions: readonly SpecialOccasion[]): ExploreTopic {
+export function specialBlock(occasions: readonly SpecialOccasion[], t: TFunction): ExploreTopic {
   const [first] = occasions
   const label = occasions.map((occasion) => occasion.explore.label).join(' & ')
   const articles = occasions.flatMap((occasion) => occasion.explore.articlesTopic ?? occasion.explore.id)
@@ -86,16 +90,20 @@ export function specialBlock(occasions: readonly SpecialOccasion[]): ExploreTopi
     ...first.explore,
     id: occasions.map((occasion) => occasion.id).join(BLOCK_ID_SEPARATOR),
     label,
-    searchPlaceholder: occasions.length > 1 ? `Search ${label}` : first.explore.searchPlaceholder,
+    searchPlaceholder: t('explore.searchNamed', { label }),
     articlesTopic: [...new Set(articles)],
     badge: first.badge,
   }
 }
 
+/** The regular topics in the app language. */
+export const getExploreTopics = perLanguage((language) => localizeList(EXPLORE_TOPICS, getContentOverlay(language)?.exploreTopics))
+
 /** A topic by id: one of the regular topics, or the block of one or two special occasions (which opens like any other topic). */
-export function getExploreTopic(id: string | undefined): ExploreTopic | undefined {
-  const regular = EXPLORE_TOPICS.find((topic) => topic.id === id)
+export function getExploreTopic(id: string | undefined, language?: AppLanguageCode): ExploreTopic | undefined {
+  const regular = getExploreTopics(language).find((topic) => topic.id === id)
   if (regular || !id) return regular
-  const occasions = id.split(BLOCK_ID_SEPARATOR).map((part) => data.special.find((occasion) => occasion.id === part))
-  return occasions.every(Boolean) ? specialBlock(occasions as SpecialOccasion[]) : undefined
+  const { special } = getLocalizedData(language)
+  const occasions = id.split(BLOCK_ID_SEPARATOR).map((part) => special.find((occasion) => occasion.id === part))
+  return occasions.every(Boolean) ? specialBlock(occasions as SpecialOccasion[], makeT(language)) : undefined
 }

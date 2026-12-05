@@ -1,5 +1,7 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
+import type { AppLanguageCode } from '@/constants/languages'
 import { data, type SpecialCollection } from '@/data'
+import { getLocalizedData } from '@/lib/localized-data'
 
 export interface CollectionDef {
   id: string
@@ -15,28 +17,30 @@ export interface CollectionDef {
   sharedBy?: string | null
 }
 
-/** Collection definitions: collection id -> display name and icon. Used for home grid. Read from data/collection.json. */
+/** Collection definitions: collection id -> display name and icon, in English. Used for home grid. Read from data/collection.json. */
 export const COLLECTION_DEFS: CollectionDef[] = data.collections
 
 /**
- * The collections of the special occasions (Ramadan, Dhul Hijjah...), read from data/special.json. Home pins one while its
+ * The collections of the special occasions (Ramadan, Dhul Hijjah...), in English, read from data/special.json. Home pins one while its
  * occasion is on (see lib/special-occasions.ts); they are not in COLLECTION_DEFS, so they never show in the pickers or
  * count as taken names. Like the ones the user makes, they list their duas (`duaIds`).
  */
 export const SPECIAL_COLLECTIONS: SpecialCollection[] = data.special.flatMap((occasion) => occasion.collection ?? [])
 
-export const getSpecialCollection = (id: string) => SPECIAL_COLLECTIONS.find((collection) => collection.id === id)
+/** A special occasion's collection by id, with its name in `language`. */
+export const getSpecialCollection = (id: string, language?: AppLanguageCode) =>
+  getLocalizedData(language).specialCollections.find((collection) => collection.id === id)
 
 /** A collection the user made (or received). The only kind that can be edited or deleted. */
 export type UserCollection = CollectionDef & { isUserCreated: true; duaIds: string[] }
 
 /**
- * Display name of a collection id. Pass the user's own collections to find theirs too.
- * Unknown ids are shown as they are.
+ * Display name of a collection id, in the app language for the pre-made ones. Pass the user's own collections to find
+ * theirs too (their names are never translated). Unknown ids are shown as they are.
  */
-export const getCollectionName = (id: string, userCollections: CollectionDef[] = []) =>
-  COLLECTION_DEFS.find((c) => c.id === id)?.name ??
-  getSpecialCollection(id)?.name ??
+export const getCollectionName = (id: string, userCollections: CollectionDef[] = [], language?: AppLanguageCode) =>
+  getLocalizedData(language).collections.find((c) => c.id === id)?.name ??
+  getSpecialCollection(id, language)?.name ??
   userCollections.find((c) => c.id === id)?.name ??
   id
 

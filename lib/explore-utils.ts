@@ -1,32 +1,35 @@
 import { getExploreTopic } from '@/constants/explore-topics'
-import { data, type ExploreArticle } from '@/data'
+import type { ExploreArticle } from '@/data'
+import type { AppLanguageCode } from '@/constants/languages'
+import { getLocalizedData } from '@/lib/localized-data'
 import { parseRichText } from '@/lib/rich-text'
 
 /**
  * The articles of a topic, in the order of the data file. The Names of Allah have their own file. A special
  * occasion's block lists the articles of the topic (or topics) it names in `articlesTopic`.
  */
-export function getArticlesOfTopic(topicId: string): ExploreArticle[] {
-  const sources = [getExploreTopic(topicId)?.articlesTopic ?? topicId].flat()
-  if (sources.includes('names-of-allah')) return data.namesOfAllah
-  return data.exploreArticles.filter((article) => sources.includes(article.topic))
+export function getArticlesOfTopic(topicId: string, language?: AppLanguageCode): ExploreArticle[] {
+  const sources = [getExploreTopic(topicId, language)?.articlesTopic ?? topicId].flat()
+  const { namesOfAllah, exploreArticles } = getLocalizedData(language)
+  if (sources.includes('names-of-allah')) return namesOfAllah
+  return exploreArticles.filter((article) => sources.includes(article.topic))
 }
 
-export function findArticle(topicId: string, articleId: string): ExploreArticle | undefined {
-  return getArticlesOfTopic(topicId).find((article) => article.id === articleId)
+export function findArticle(topicId: string, articleId: string, language?: AppLanguageCode): ExploreArticle | undefined {
+  return getArticlesOfTopic(topicId, language).find((article) => article.id === articleId)
 }
 
-const plainTextCache = new Map<string, string>()
+// keyed by the article itself: each language has its own article objects, so the languages never share an entry
+const plainTextCache = new WeakMap<ExploreArticle, string>()
 
 /** The article as plain text (tags removed), cached because the lists search and preview it on every keystroke. */
 export function getArticleText(article: ExploreArticle): string {
-  const key = `${article.topic}/${article.id}`
-  let text = plainTextCache.get(key)
+  let text = plainTextCache.get(article)
   if (text === undefined) {
     text = parseRichText(article.body)
       .map((block) => block.runs.map((run) => run.text).join(''))
       .join(' ')
-    plainTextCache.set(key, text)
+    plainTextCache.set(article, text)
   }
   return text
 }

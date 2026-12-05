@@ -1,12 +1,14 @@
 import { COLLECTION_DEFS, getSpecialCollection, type CollectionDef, type UserCollection } from '@/constants/collections'
+import type { AppLanguageCode } from '@/constants/languages'
+import { getLocalizedData } from '@/lib/localized-data'
 import { createId } from '@/lib/id'
 import { normalizeOrder } from '@/lib/list'
 import type { TranslationKey } from '@/locales'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 
-/** Pre-made collections followed by the ones the user made. */
-export const getAllCollections = (userCollections: CollectionDef[]): CollectionDef[] => [
-  ...COLLECTION_DEFS,
+/** Pre-made collections (named in `language`) followed by the ones the user made. */
+export const getAllCollections = (userCollections: CollectionDef[], language?: AppLanguageCode): CollectionDef[] => [
+  ...getLocalizedData(language).collections,
   ...userCollections,
 ]
 

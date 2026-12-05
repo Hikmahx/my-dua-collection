@@ -2,7 +2,7 @@ import { specialBlock, type ExploreTopic } from '@/constants/explore-topics'
 import { data, type SpecialBadge, type SpecialCollection, type SpecialOccasion } from '@/data'
 import { adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment } from '@/lib/islamic-season'
 import { REMINDER_TARGETS } from '@/lib/reminders/targets'
-import type { TranslationKey } from '@/locales'
+import type { TFunction, TranslationKey } from '@/locales'
 
 /**
  * The special occasions (data/special.json): Ramadan, Dhul Hijjah, Ashura, Eid, Mawlid... For the days one is on,
@@ -47,12 +47,16 @@ const isInWindow = (occasion: SpecialOccasion, date: Date, adjustment: HijriAdju
 
 /**
  * The occasions that are on today, the first one first. The ones whose days it is come first, then the ones that start
- * soonest; at a tie the order of the data file decides. Explore shows the first two blocks and Home pins one
+ * soonest; at a tie the order of the data file decides. Pass the occasions in the app language (see `useLocalizedData`) to get them translated. Explore shows the first two blocks and Home pins one
  * collection, so the day itself is never left out for an occasion that starts tomorrow.
  */
-export function getActiveOccasions(date: Date = new Date(), adjustment: HijriAdjustment = 0): SpecialOccasion[] {
+export function getActiveOccasions(
+  date: Date = new Date(),
+  adjustment: HijriAdjustment = 0,
+  occasions: readonly SpecialOccasion[] = SPECIAL_OCCASIONS,
+): SpecialOccasion[] {
   const rank = (occasion: SpecialOccasion) => (isInWindow(occasion, date, adjustment) ? -1 : daysUntilStart(occasion, date, adjustment))
-  return SPECIAL_OCCASIONS.filter((occasion) => isOccasionOn(occasion, date, adjustment)).sort((a, b) => rank(a) - rank(b))
+  return occasions.filter((occasion) => isOccasionOn(occasion, date, adjustment)).sort((a, b) => rank(a) - rank(b))
 }
 
 /** The icon of an occasion: its collection's, or its Explore block's when it has no collection. */
@@ -147,10 +151,10 @@ export const popupRoute = (occasionId: string, days?: number | null) =>
  * name in `replacesTopicId` (Ramadan replaces "Ramadan & other fasting"); with none to replace, the last topic makes
  * room. Without an occasion the topics are returned as they are.
  */
-export function arrangeExploreTopics(topics: readonly ExploreTopic[], occasions: readonly SpecialOccasion[] = []): ExploreTopic[] {
+export function arrangeExploreTopics(topics: readonly ExploreTopic[], occasions: readonly SpecialOccasion[], t: TFunction): ExploreTopic[] {
   const shown = occasions.slice(0, MAX_ON_AT_ONCE)
   if (shown.length === 0) return [...topics]
   const rest = topics.filter((topic) => !shown.some((occasion) => occasion.replacesTopicId === topic.id))
   const kept = rest.length < topics.length ? rest : rest.slice(0, -1)
-  return [...kept.slice(0, SPECIAL_EXPLORE_SLOT), specialBlock(shown), ...kept.slice(SPECIAL_EXPLORE_SLOT)]
+  return [...kept.slice(0, SPECIAL_EXPLORE_SLOT), specialBlock(shown, t), ...kept.slice(SPECIAL_EXPLORE_SLOT)]
 }
