@@ -1,0 +1,56 @@
+{
+  "1": {
+    "title": "Dua coranique",
+    "info": "<p>La dua du prophète Yunus (paix sur lui) lorsqu’il appela depuis les ténèbres.</p>"
+  },
+  "2": {
+    "title": "Dua du matin"
+  },
+  "3": {
+    "title": "Dua du Tahajjud"
+  },
+  "4": {
+    "title": "Le pouvoir de la prière"
+  },
+  "5": {
+    "title": "Après la prière"
+  },
+  "6": {
+    "title": "Dua du soir"
+  },
+  "7": {
+    "title": "Le bien ici-bas et dans l’au-delà"
+  },
+  "8": {
+    "title": "Facilite ma tâche"
+  },
+  "9": {
+    "title": "Augmente mon savoir"
+  },
+  "10": {
+    "title": "Des cœurs fermes"
+  },
+  "11": {
+    "title": "Miséricorde pour les parents"
+  },
+  "12": {
+    "title": "Avant de dormir"
+  },
+  "13": {
+    "title": "Au réveil"
+  },
+  "14": {
+    "title": "Le maître de la demande de pardon"
+  },
+  "15": {
+    "title": "Demande de pardon"
+  },
+  "eid-greeting": {
+    "title": "Salutations de l’Aïd",
+    "info": "<p>Ce que l’on se dit le jour de l’Aïd. Il est rapporté que les Compagnons du Prophète ﷺ se saluaient avec ces paroles.</p>"
+  },
+  "eid-takbir": {
+    "title": "Takbir de l’Aïd",
+    "info": "<p>Dit à voix haute en se rendant à la prière de l’Aïd et durant les jours de l’Aïd.</p>"
+  }
+}

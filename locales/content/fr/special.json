@@ -1,0 +1,85 @@
+{
+  "ramadan": {
+    "explore": {
+      "label": "Ramadan"
+    },
+    "collection": {
+      "name": "Ramadan"
+    },
+    "countdown": {
+      "message": "Faites de la place à la réflexion et à la dua."
+    }
+  },
+  "laylatul-qadr": {
+    "explore": {
+      "label": "Laylatul Qadr"
+    },
+    "collection": {
+      "name": "Laylatul Qadr"
+    }
+  },
+  "dhul-hijjah": {
+    "explore": {
+      "label": "Dhul Hijjah"
+    },
+    "collection": {
+      "name": "Dhul Hijjah"
+    },
+    "countdown": {
+      "message": "Préparez-vous aux jours bénis qui arrivent."
+    }
+  },
+  "arafah": {
+    "explore": {
+      "label": "Arafah"
+    },
+    "collection": {
+      "name": "Jour d’Arafah"
+    }
+  },
+  "eid-al-adha": {
+    "explore": {
+      "label": "Aïd el-Kébir"
+    },
+    "collection": {
+      "name": "Aïd el-Kébir"
+    }
+  },
+  "ashura": {
+    "explore": {
+      "label": "Achoura"
+    }
+  },
+  "eid-al-fitr": {
+    "explore": {
+      "label": "Aïd el-Fitr"
+    },
+    "collection": {
+      "name": "Aïd el-Fitr"
+    }
+  },
+  "mawlid": {
+    "explore": {
+      "label": "Mawlid"
+    },
+    "collection": {
+      "name": "Mawlid"
+    }
+  },
+  "isra-miraj": {
+    "explore": {
+      "label": "Isra et Mi’raj"
+    },
+    "collection": {
+      "name": "Isra et Mi’raj"
+    }
+  },
+  "islamic-new-year": {
+    "explore": {
+      "label": "Nouvel An islamique"
+    },
+    "collection": {
+      "name": "Nouvel An islamique"
+    }
+  }
+}

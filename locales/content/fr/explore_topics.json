@@ -1,0 +1,39 @@
+{
+  "ask-duaai": {
+    "label": "Demander à DuaAI"
+  },
+  "names-of-allah": {
+    "label": "Noms d’Allah",
+    "title": "Les 99 noms d’Allah",
+    "searchPlaceholder": "Rechercher un nom"
+  },
+  "sunnah": {
+    "label": "Sunna",
+    "searchPlaceholder": "Rechercher dans la sunna"
+  },
+  "tahajjud": {
+    "label": "Tahajjud",
+    "searchPlaceholder": "Rechercher dans le tahajjud"
+  },
+  "hajj-umrah": {
+    "label": "Hajj et Omra",
+    "searchPlaceholder": "Rechercher dans hajj et omra"
+  },
+  "ramadan-fasting": {
+    "label": "Ramadan et autres jeûnes",
+    "title": "Ramadan et jeûne",
+    "searchPlaceholder": "Rechercher dans le jeûne"
+  },
+  "hijamah": {
+    "label": "Hijama",
+    "searchPlaceholder": "Rechercher dans la hijama"
+  },
+  "tawakkul-yaqeen": {
+    "label": "Tawakkul et Yaqeen",
+    "searchPlaceholder": "Rechercher dans tawakkul et yaqeen"
+  },
+  "habits-life": {
+    "label": "Habitudes et vie",
+    "searchPlaceholder": "Rechercher dans les habitudes"
+  }
+}
