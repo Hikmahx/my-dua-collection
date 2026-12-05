@@ -1,5 +1,8 @@
 import type { TranslationKey } from './en'
 
+/** French: 0 and 1 are singular. `many` is the singular with an s unless given. */
+const plural = (count: number, one: string, many = `${one}s`) => (count > 1 ? many : one)
+
 /**
  * French text of the app. Same keys as en.ts. Use {placeholders} for values, or a function for plurals
  * (in French, 0 and 1 are singular).
@@ -23,6 +26,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'explore.searchTopics': 'Rechercher des thèmes',
   'explore.noTopics': 'Aucun thème trouvé',
   'explore.noResults': 'Aucun résultat',
+  'explore.searchNamed': 'Rechercher {label}',
   'chat.title': 'Demander à DuaAI',
   'chat.sender': 'DuaAI',
   'chat.today': 'Aujourd’hui',
@@ -84,12 +88,12 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'notifications.permissionOff': 'Désactivées. Touchez pour autoriser les notifications',
   'notifications.center': 'Centre de notifications',
   'notifications.centerNone': 'Aucune nouvelle notification',
-  'notifications.centerNew': ({ count }: { count: number }) => `${count} ${count > 1 ? 'nouvelles' : 'nouvelle'}`,
+  'notifications.centerNew': ({ count }: { count: number }) => `${count} ${plural(count, 'nouvelle')}`,
   'notifications.daily': 'Rappel quotidien',
   'notifications.dailySubtitle': 'Tous les jours · {time}',
   'notifications.monthly': 'Rappels spéciaux',
   'notifications.monthlySubtitle': 'Ramadan, Achoura, les 10 dernières nuits et plus',
-  'collection.duaCount': ({ count }: { count: number }) => `${count} ${count > 1 ? 'Duas' : 'Dua'}`,
+  'collection.duaCount': ({ count }: { count: number }) => `${count} ${plural(count, 'Dua')}`,
   'common.closeMenu': 'Fermer le menu',
   'menu.filtersAndAppearance': 'Filtres et apparence',
   'banner.moreInfo': 'Plus d’infos',
@@ -109,7 +113,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'bar.virtue': 'Mérite de la dua',
   'bar.remaining': 'Reste {remaining}. Touchez pour décompter',
   'duaPage.viewVirtue': 'Voir le mérite de la dua ›',
-  'list.duaCount': ({ count }: { count: number }) => `${count} ${count > 1 ? 'duas' : 'dua'}`,
+  'list.duaCount': ({ count }: { count: number }) => `${count} ${plural(count, 'dua')}`,
   'list.reordering': 'Réorganisation',
   'list.doneReordering': 'Terminer la réorganisation',
   'list.closeSearch': 'Fermer la recherche',
@@ -117,11 +121,11 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'list.reorder': 'Réorganiser',
   'list.reorderHint': 'Appuyez longuement sur les points, puis faites glisser pour réorganiser',
   'list.selectHint': 'Touchez les duas que vous voulez retirer de cette collection',
-  'list.selectedCount': ({ count }: { count: number }) => `${count} ${count > 1 ? 'sélectionnées' : 'sélectionnée'}`,
+  'list.selectedCount': ({ count }: { count: number }) => `${count} ${plural(count, 'sélectionnée')}`,
   'list.removeFromCollection': ({ count }: { count: number }) =>
-    count === 0 ? 'Retirer de la collection' : `Retirer ${count} ${count > 1 ? 'duas' : 'dua'} de la collection`,
+    count === 0 ? 'Retirer de la collection' : `Retirer ${count} ${plural(count, 'dua')} de la collection`,
   'list.deleteEverywhere': ({ count }: { count: number }) =>
-    `Supprimer définitivement ${count} ${count > 1 ? 'duas' : 'dua'} partout`,
+    `Supprimer définitivement ${count} ${plural(count, 'dua')} partout`,
   'list.searchPlaceholder': 'Rechercher des duas, sourates ou hadiths',
   'filter.surah': 'Sourate',
   'filter.hadith': 'Hadith',
@@ -225,6 +229,8 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'addDua.arabicPlaceholder': 'Saisissez le texte arabe de la dua',
   'addDua.translationLabel': 'Traduction *',
   'addDua.translationPlaceholder': 'Saisissez la traduction',
+  'addDua.translationOther': '{language} : {text}',
+  'translation.shownIn': 'Traduction en {language}',
   'addDua.collection': 'Collection *',
   'addDua.source': 'Source (facultatif)',
   'addDua.reference': 'Référence (facultatif)',
@@ -277,9 +283,9 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
       ? 'La dua prédéfinie que vous avez sélectionnée est seulement retirée de cette collection. Les duas prédéfinies ne sont jamais supprimées.'
       : `Les ${count} duas prédéfinies que vous avez sélectionnées sont seulement retirées de cette collection. Les duas prédéfinies ne sont jamais supprimées.`,
   'permanentDelete.otherCollections': ({ count }: { count: number }) =>
-    `Elles quittent aussi ${count} autre${count > 1 ? 's' : ''} collection${count > 1 ? 's' : ''}.`,
+    `Elles quittent aussi ${count} autre${plural(count, '', 's')} collection${plural(count, '', 's')}.`,
   'permanentDelete.emptied': ({ count, names }: { count: number; names: string }) =>
-    `${count === 1 ? 'Cette collection serait vide, elle est donc' : 'Ces collections seraient vides, elles sont donc'} supprimée${count > 1 ? 's' : ''} aussi : ${names}.`,
+    `${count === 1 ? 'Cette collection serait vide, elle est donc' : 'Ces collections seraient vides, elles sont donc'} supprimée${plural(count, '', 's')} aussi : ${names}.`,
   'permanentDelete.thisCollection': '{name} serait vide, elle est donc supprimée aussi.',
   'permanentDelete.shared': 'Les personnes avec qui vous avez déjà partagé gardent leur propre copie.',
   'permanentDelete.typePrompt': 'Saisissez {word} pour confirmer',
@@ -320,7 +326,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'addDua.modeNew': 'Nouvelle',
   'addDua.modeExisting': 'Existante',
   'addDua.existingLabel': 'Duas *',
-  'addDua.selectedCount': ({ count }: { count: number }) => `${count} ${count > 1 ? 'sélectionnées' : 'sélectionnée'}`,
+  'addDua.selectedCount': ({ count }: { count: number }) => `${count} ${plural(count, 'sélectionnée')}`,
   'addDua.keepTyping': 'Saisissez pour affiner la liste',
   'addDua.submitExisting': 'Ajouter à la collection',
   'addDua.chooseDuaTitle': 'Choisir une dua',
@@ -328,7 +334,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'addDua.nothingNewTitle': 'Déjà dans votre collection',
   'addDua.nothingNewBody': 'Ces duas sont déjà dans la collection que vous avez choisie.',
   'addDua.existingSuccessBody': ({ count }: { count: number }) =>
-    `${count > 1 ? 'Duas ajoutées' : 'Dua ajoutée'} à votre collection !`,
+    `${plural(count, 'Dua ajoutée', 'Duas ajoutées')} à votre collection !`,
   'duplicateDua.title': 'Cette dua existe déjà',
   'duplicateDua.message': 'Une dua avec ce texte arabe existe déjà dans l’application. Préférez-vous la sélectionner ?',
   'duplicateDua.select': 'La sélectionner',
@@ -433,7 +439,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'share.showKindred': 'Afficher les proches',
   'share.addByCode': 'Ajouter par code',
   'share.oneOff': 'Ponctuel',
-  'share.groupMembers': ({ count }: { count: number }) => `${count} ${count > 1 ? 'proches' : 'proche'}`,
+  'share.groupMembers': ({ count }: { count: number }) => `${count} ${plural(count, 'proche')}`,
   'share.noKindred': 'Aucun proche pour le moment',
   'share.noKindredHint': 'Touchez « Ajouter par code » et saisissez le code utilisateur de la personne avec qui vous voulez partager.',
   'share.noMatches': 'Aucun résultat pour « {query} »',
@@ -454,8 +460,8 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'share.send': ({ groups, people }: { groups: number; people: number }) =>
     'Envoyer à ' +
     [
-      groups > 0 ? `${groups} ${groups > 1 ? 'groupes' : 'groupe'}` : '',
-      people > 0 ? `${people} ${people > 1 ? 'personnes' : 'personne'}` : '',
+      groups > 0 ? `${groups} ${plural(groups, 'groupe')}` : '',
+      people > 0 ? `${people} ${plural(people, 'personne')}` : '',
     ]
       .filter(Boolean)
       .join(' et '),
@@ -472,8 +478,8 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'toast.collectionDeleted': 'Collection supprimée',
   'toast.collectionRenamed': 'Collection renommée',
   'toast.duaUpdated': 'Dua mise à jour',
-  'toast.duasDeleted': ({ count }: { count: number }) => `${count > 1 ? 'Duas supprimées' : 'Dua supprimée'} définitivement`,
-  'toast.duasRemoved': ({ count }: { count: number }) => `${count > 1 ? 'Duas retirées' : 'Dua retirée'} de la collection`,
+  'toast.duasDeleted': ({ count }: { count: number }) => `${plural(count, 'Dua supprimée', 'Duas supprimées')} définitivement`,
+  'toast.duasRemoved': ({ count }: { count: number }) => `${plural(count, 'Dua retirée', 'Duas retirées')} de la collection`,
   'share.status.denied': 'Autorisez l’accès aux photos dans les réglages de votre téléphone pour enregistrer la carte.',
   'share.status.error': 'Impossible de créer la carte. Veuillez réessayer.',
   'share.status.unavailable': 'Le partage n’est pas disponible sur cet appareil.',
@@ -619,7 +625,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'inbox.collectionUnavailable': 'Cette collection n’a pas pu être ajoutée.',
 
   'kindred.title': 'Proches',
-  'kindred.count': ({ count }: { count: number }) => `${count} ${count > 1 ? 'personnes' : 'personne'}`,
+  'kindred.count': ({ count }: { count: number }) => `${count} ${plural(count, 'personne')}`,
   'kindred.subtitleEmpty': 'Les personnes avec qui vous partagez',
   'kindred.add': 'Ajouter par code',
   'kindred.empty': 'Aucun proche pour le moment',

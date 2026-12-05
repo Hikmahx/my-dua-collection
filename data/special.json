@@ -21,8 +21,7 @@
       "label": "Ramadan",
       "iconKey": "crescent-cup",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting",
-      "searchPlaceholder": "Search Ramadan"
+      "articlesTopic": "ramadan-fasting"
     },
     "collection": {
       "id": "special-ramadan",
@@ -54,8 +53,7 @@
       "label": "Laylatul Qadr",
       "iconKey": "moon-sparkle",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting",
-      "searchPlaceholder": "Search Laylatul Qadr"
+      "articlesTopic": "ramadan-fasting"
     },
     "collection": {
       "id": "special-laylatul-qadr",
@@ -89,8 +87,7 @@
       "label": "Dhul Hijjah",
       "iconKey": "kaaba",
       "kind": "articles",
-      "articlesTopic": "hajj-umrah",
-      "searchPlaceholder": "Search Dhul Hijjah"
+      "articlesTopic": "hajj-umrah"
     },
     "collection": {
       "id": "special-dhul-hijjah",
@@ -123,8 +120,7 @@
       "label": "Arafah",
       "iconKey": "heart-check",
       "kind": "articles",
-      "articlesTopic": "hajj-umrah",
-      "searchPlaceholder": "Search Arafah"
+      "articlesTopic": "hajj-umrah"
     },
     "collection": {
       "id": "special-arafah",
@@ -155,8 +151,7 @@
       "label": "Eid el-Kabir",
       "iconKey": "star-pillars",
       "kind": "articles",
-      "articlesTopic": "sunnah",
-      "searchPlaceholder": "Search Eid el-Kabir"
+      "articlesTopic": "sunnah"
     },
     "collection": {
       "id": "special-eid-al-adha",
@@ -182,8 +177,7 @@
       "label": "Ashura",
       "iconKey": "crescent-cup",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting",
-      "searchPlaceholder": "Search Ashura"
+      "articlesTopic": "ramadan-fasting"
     }
   },
   {
@@ -203,8 +197,7 @@
       "label": "Eid el-Fitr",
       "iconKey": "star-pillars",
       "kind": "articles",
-      "articlesTopic": "sunnah",
-      "searchPlaceholder": "Search Eid el-Fitr"
+      "articlesTopic": "sunnah"
     },
     "collection": {
       "id": "special-eid-al-fitr",
@@ -230,8 +223,7 @@
       "label": "Mawlid",
       "iconKey": "heart-check",
       "kind": "articles",
-      "articlesTopic": "sunnah",
-      "searchPlaceholder": "Search Mawlid"
+      "articlesTopic": "sunnah"
     },
     "collection": {
       "id": "special-mawlid",
@@ -256,8 +248,7 @@
       "label": "Isra and Mi’raj",
       "iconKey": "moon-sparkle",
       "kind": "articles",
-      "articlesTopic": "sunnah",
-      "searchPlaceholder": "Search Isra and Mi’raj"
+      "articlesTopic": "sunnah"
     },
     "collection": {
       "id": "special-isra-miraj",
@@ -283,8 +274,7 @@
       "label": "Islamic New Year",
       "iconKey": "checklist",
       "kind": "articles",
-      "articlesTopic": "habits-life",
-      "searchPlaceholder": "Search Islamic New Year"
+      "articlesTopic": "habits-life"
     },
     "collection": {
       "id": "special-islamic-new-year",
