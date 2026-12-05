@@ -388,10 +388,10 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
    - Personal dua list management -->
 
 6. **About & Support:**
-   - App information
-   - Help documentation
-   - Contact support
-   - Privacy policy
+   - App information (built, `app/app-info.tsx`): the name and version, what the app is for, and how it works (offline, saved on the phone, Hijri dates)
+   - Help documentation (built, `app/help.tsx`): a list of questions that open to their answers. The text is in `constants/help-topics.ts`, so adding a question is one more object there
+   - Contact support (built): opens an email to `SUPPORT_EMAIL` in `constants/settings-config.ts`
+   - Privacy policy (not built, see the To Do list)
 
 ## Dua Features
 
@@ -1143,6 +1143,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [ ] Check the dates and the adjustment on a real iPhone and Android phone (the phone's calendar decides the dates)
   <!-- - [x] Ramadan and Dhul Hijjah countdown pop-up (app open and notification tap) -->
   <!-- - [x] Special occasion cards on Explore screen -->
+  - [ ] **Privacy policy** (needed before the stores): write it, publish it as a public web page, and make the Privacy policy row in Settings > About & support open that link. It must match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, Ask DuaAI questions go to the server, reminders are made on the phone
   - [ ] Real articles for the special occasion blocks
   <!-- - [x] Celebration pop-ups on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid) -->
   <!-- - [x] Eid el-Kabir and Day of Arafah blocks and collections, Laylatul Qadr, two occasions at once, 3-day Eid collections -->

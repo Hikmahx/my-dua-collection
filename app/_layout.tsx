@@ -139,6 +139,8 @@ function AppShell() {
             <Stack.Screen name='search' options={{ headerShown: false }} />
             <Stack.Screen name='profile' options={{ headerShown: false }} />
             <Stack.Screen name='notification-preferences' options={{ headerShown: false }} />
+            <Stack.Screen name='app-info' options={{ headerShown: false }} />
+            <Stack.Screen name='help' options={{ headerShown: false }} />
             <Stack.Screen name='notifications' options={{ headerShown: false }} />
             <Stack.Screen name='shared-with-you' options={{ headerShown: false }} />
             <Stack.Screen name='sent-shares' options={{ headerShown: false }} />

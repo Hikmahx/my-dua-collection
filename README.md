@@ -304,6 +304,7 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [x] Share cards and the share sheet (kindred, groups, Add by code, apps, save image, copy text); still to check on real devices -->
 <!-- - [x] Toasts (success messages for add dua, collections, PDF export and the share sheet); still to check on real devices -->
 <!-- - [x] Receive shares (pending shares, accept or decline), manage kindred, sent shares and sharing a whole collection; still to check on real devices -->
+- [ ] Privacy policy: write it and publish it as a web page (Apple and Google both ask for a public link once the app has sign-in and a backend), then make the **Privacy policy** row in Settings > About & support open that link. It has to match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, Ask DuaAI questions go to the server, and reminders are made on the phone
 - [ ] Backend and cloud sync
 
 The full list is in [README_COMPREHENSIVE.md](README_COMPREHENSIVE.md#to-do).
