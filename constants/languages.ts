@@ -24,7 +24,7 @@ export const LANGUAGES: readonly LanguageInfo[] = [
  * The languages the app's own text (buttons, titles, messages) is available in. To add one:
  * create locales/<code>.ts, register it in locales/index.ts, then add its code here.
  */
-export const APP_LANGUAGE_CODES = ['en'] as const
+export const APP_LANGUAGE_CODES = ['en', 'fr'] as const
 export type AppLanguageCode = (typeof APP_LANGUAGE_CODES)[number]
 
 export const DEFAULT_APP_LANGUAGE: AppLanguageCode = 'en'
