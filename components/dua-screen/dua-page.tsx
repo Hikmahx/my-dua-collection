@@ -1,7 +1,8 @@
 import { useT } from '@/hooks/use-t'
 import { ArabicText } from '@/components/ui/arabic-text'
 import { useDuaScreenColors } from '@/hooks/use-dua-screen-colors'
-import { formatSourceLine, getTranslation } from '@/lib/dua-utils'
+import { TranslationLanguageBadge } from '@/components/ui/translation-language-badge'
+import { formatSourceLine, getShownTranslation, isTranslationInOtherLanguage } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
@@ -23,6 +24,9 @@ export function DuaPage({ dua, position, total, width, onOpenVirtue }: DuaPagePr
   const t = useT()
   const { fontSizes, translationLanguage: language, showTransliteration } = useSelector((state: RootState) => state.settings)
   const source = formatSourceLine(dua)
+  const translation = getShownTranslation(dua, language)
+  // a translation in another language than the one chosen gets a small tag, with less space above the text
+  const otherLanguage = isTranslationInOtherLanguage(translation, language)
 
   return (
     <ScrollView
@@ -63,13 +67,14 @@ export function DuaPage({ dua, position, total, width, onOpenVirtue }: DuaPagePr
         </Text>
       )}
 
+      <TranslationLanguageBadge shown={translation} chosen={language} color={c.muted} style={tw`mt-[24px]`} />
       <Text
         style={[
-          tw`font-nunito mt-[24px]`,
+          tw`font-nunito ${otherLanguage ? 'mt-[8px]' : 'mt-[24px]'}`,
           { color: c.text, fontSize: fontSizes.translation, lineHeight: fontSizes.translation * 1.65 },
         ]}
       >
-        {getTranslation(dua, language)}
+        {translation.text}
       </Text>
 
       <Pressable

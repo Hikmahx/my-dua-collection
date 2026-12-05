@@ -34,15 +34,28 @@ export function isValidReference(source: DuaSource, reference: string): boolean 
   return surah >= 1 && surah <= 114 && start >= 1 && end >= start
 }
 
-/** Shows the translation in the chosen language, falling back to English. */
-export function getTranslation(dua: Dua, language: string): string {
-  return (
-    dua.translations[language] ??
-    dua.translations.en ??
-    Object.values(dua.translations)[0] ??
-    ''
-  )
+/** The translation to show and the language it is in. */
+export interface ShownTranslation {
+  text: string
+  language: string
 }
+
+/**
+ * The translation in the chosen language. A dua that has none in it shows English, then whichever language it does have
+ * (a dua added or received in another language), so `language` of the result tells which one it is.
+ */
+export function getShownTranslation(dua: Dua, language: string): ShownTranslation {
+  if (dua.translations[language] !== undefined) return { text: dua.translations[language], language }
+  if (dua.translations.en !== undefined) return { text: dua.translations.en, language: 'en' }
+  const [first] = Object.entries(dua.translations)
+  return first ? { text: first[1], language: first[0] } : { text: '', language }
+}
+
+/** True when the translation shown is not in the language chosen in Settings (the badge says so). */
+export const isTranslationInOtherLanguage = (shown: ShownTranslation, chosen: string) => !!shown.text && shown.language !== chosen
+
+/** The text of the translation in the chosen language, falling back as `getShownTranslation` does. */
+export const getTranslation = (dua: Dua, language: string): string => getShownTranslation(dua, language).text
 
 /** e.g. 'Quran 21:87'. Undefined when the dua has no source. */
 export function formatReference(

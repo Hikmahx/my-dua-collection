@@ -15,7 +15,8 @@ import { useDuplicateDuaGuard } from '@/hooks/use-duplicate-dua-guard'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import { COLLECTION_NAME_ERROR_KEYS } from '@/lib/collection-utils'
-import { createDuaId, REFERENCE_PLACEHOLDERS, SOURCE_LABELS } from '@/lib/dua-utils'
+import { getLanguage } from '@/constants/languages'
+import { createDuaId, getShownTranslation, REFERENCE_PLACEHOLDERS, SOURCE_LABELS } from '@/lib/dua-utils'
 import type { DraftOrigin, DuaDraft } from '@/lib/dua-draft'
 import { normalizeArabicForComparison } from '@/lib/dua-duplicates'
 import { toggleInList } from '@/lib/list'
@@ -67,6 +68,10 @@ export default function AddDuaModal() {
     const dua = edit ? state.duas.items.find((item) => item.id === edit) : undefined
     return dua && !isBuiltInDuaId(dua.id) ? dua : undefined
   })
+
+  // Editing a dua that has no translation in the language chosen in Settings (one added or received in another
+  // language): its text in that language is shown as the hint, to translate from
+  const otherTranslation = editing && editing.translations[language] === undefined ? getShownTranslation(editing, language) : undefined
 
   const [fontsLoaded] = useFonts({
     BerkshireSwash_400Regular,
@@ -444,7 +449,11 @@ export default function AddDuaModal() {
                     {/* Translation (saved in the language chosen in Settings) */}
                     <FormField label={t('addDua.translationLabel')} autofilled={autofilled.has('translation')}>
                       <FormInput
-                        placeholder={t('addDua.translationPlaceholder')}
+                        placeholder={
+                          otherTranslation?.text
+                            ? t('addDua.translationOther', { language: getLanguage(otherTranslation.language).nativeName, text: otherTranslation.text })
+                            : t('addDua.translationPlaceholder')
+                        }
                         value={translation}
                         onChangeText={editField('translation', setTranslation)}
                         multiline

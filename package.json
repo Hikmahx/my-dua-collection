@@ -8,7 +8,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "check:translations": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/almarai": "^0.4.1",

@@ -3,7 +3,8 @@ import { ArabicText } from '@/components/ui/arabic-text'
 import type { ShareTarget } from '@/data'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
-import { formatSourceLine, getTranslation } from '@/lib/dua-utils'
+import { TranslationLanguageBadge } from '@/components/ui/translation-language-badge'
+import { formatSourceLine, getShownTranslation } from '@/lib/dua-utils'
 import type { SharedItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import type { RootState } from '@/redux/store'
@@ -51,7 +52,8 @@ export function SharedItemPreview({ item, type }: SharedItemPreviewProps) {
   }
 
   const { dua } = item
-  const translation = getTranslation(dua, language).trim()
+  const shown = getShownTranslation(dua, language)
+  const translation = shown.text.trim()
   const source = formatSourceLine(dua)
   return (
     <View style={box}>
@@ -61,6 +63,7 @@ export function SharedItemPreview({ item, type }: SharedItemPreviewProps) {
       <ArabicText numberOfLines={2} size={20} color={c.accent} style={tw`text-right mt-[6px]`}>
         {dua.arabicText}
       </ArabicText>
+      <TranslationLanguageBadge shown={shown} chosen={language} color={c.muted} style={tw`mt-[6px]`} />
       {translation ? (
         <Text numberOfLines={2} style={[tw`font-nunito text-[12px] leading-[18px] mt-[6px]`, { color: c.muted }]}>
           {translation}
