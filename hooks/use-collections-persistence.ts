@@ -1,5 +1,12 @@
-import { loadCollectionOrder, loadCollections, saveCollectionOrder, saveCollections } from '@/lib/collections-storage'
-import { setCollectionOrder, setCollections } from '@/redux/reducers/collectionsSlice'
+import {
+  loadCollectionOrder,
+  loadCollections,
+  loadCollectionTombstones,
+  saveCollectionOrder,
+  saveCollections,
+  saveCollectionTombstones,
+} from '@/lib/collections-storage'
+import { setCollectionOrder, setCollections, setCollectionTombstones } from '@/redux/reducers/collectionsSlice'
 import type { RootState } from '@/redux/store'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -15,15 +22,17 @@ export function useCollectionsPersistence(): boolean {
   const dispatch = useDispatch()
   const collections = useSelector((state: RootState) => state.collections.items)
   const order = useSelector((state: RootState) => state.collections.order)
+  const deleted = useSelector((state: RootState) => state.collections.deleted)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
     let active = true
-    Promise.all([loadCollections(), loadCollectionOrder()]).then(([saved, savedOrder]) => {
+    Promise.all([loadCollections(), loadCollectionOrder(), loadCollectionTombstones()]).then(([saved, savedOrder, savedDeleted]) => {
       if (!active) return
       // the collections first: the order drops the ids of collections that do not exist
       if (saved) dispatch(setCollections(saved))
       if (savedOrder) dispatch(setCollectionOrder(savedOrder))
+      dispatch(setCollectionTombstones(savedDeleted))
       setReady(true)
     })
     return () => {
@@ -40,6 +49,11 @@ export function useCollectionsPersistence(): boolean {
     if (!ready) return
     saveCollectionOrder(order)
   }, [order, ready])
+
+  useEffect(() => {
+    if (!ready) return
+    saveCollectionTombstones(deleted)
+  }, [deleted, ready])
 
   return ready
 }

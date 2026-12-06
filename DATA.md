@@ -40,6 +40,7 @@ The built-in duas. An array of `Dua` objects without `isFavorite`.
 | `origin` | `"builtin"`, `"manual"`, `"ai"`, `"image"` or `"shared"` | Required | Where the dua came from. Anything but `builtin` can be edited and deleted. |
 | `sharedBy` | string | Optional | The id of the user who shared it. Present only on a shared copy (`origin: "shared"`). Missing when the user made the dua themselves. |
 | `iconPath` | string | Optional | Path to the icon SVG. Every built-in dua has one. |
+| `updatedAt` | date string | Optional | When the user last changed the dua. Set by the app on every add and edit of a dua the user added or received; missing on built-in duas (never synced). See [Sync](#sync). |
 
 `isFavorite` is not stored in the file. Who favorited what is in `user_favorites.json`.
 
@@ -57,6 +58,7 @@ The collections on the home grid. An array of `CollectionDef` objects.
 | `isUserCreated` | boolean | Optional | `true` for a collection the user made or received through a share. Missing means pre-made. |
 | `duaIds` | string[] | Optional | Only on a collection the user made (never empty: a collection is created together with its first dua, and is deleted when its last dua is deleted from the library): the ids of its duas in the order shown. Pre-made collections have none: their duas are the ones that name them in `collection`. Ids of duas that no longer exist are skipped. |
 | `sharedBy` | string | Optional | The id of the user who shared it. Missing when the user made it themselves. |
+| `updatedAt` | date string | Optional | When the user last changed the collection (made, renamed, duas added, removed or reordered). Set by the app; missing on pre-made collections (never synced). See [Sync](#sync). |
 
 ## user.json
 
@@ -178,6 +180,17 @@ Example of a copy (not in `dua.json`):
 - Whether a duplicate collection should offer to merge into the existing one. Today it only offers to keep both under a new name.
 - Duas without `source` and `reference` cannot be matched by the dua check. A fallback would be to compare the Arabic text.
 - A pre-made collection lists its duas through the duas' `collection`, but a collection the user made lists its own `duaIds`, so it can hold built-in duas too. When a shared collection is copied, its `duaIds` must point at duas the recipient has: a built-in dua is the same on every device, but an added dua has to be copied with the collection.
+
+## Sync
+
+What the app keeps now so cloud sync can be added without changing the data. Nothing here talks to a server yet. The helpers are in `lib/sync-meta.ts`.
+
+- **`updatedAt`** is on every dua and collection the user owns. The data layer (the reducers) sets it to the time now on every change, so a screen never has to. Loading what was saved does not change it. A dua or collection saved before this existed gets the time of the first launch after the update, once. There is no version number: the time is all the rule needs.
+- **Deleted items** are not kept in the lists. Each slice keeps a separate list of tombstones, `{ id, deletedAt }`, so no screen has to filter anything out. Duas: `deleted` in the `duas:v2` save. Collections: the `collection-deleted:v1` key. A collection left with no dua is deleted too, so it gets a tombstone as well. An item that comes back with the same id drops its tombstone. A sync that the server has confirmed can clear the tombstones it covers.
+- **Favorites** are one ordered list, not one row per dua, so they have one `favoritesUpdatedAt` (in `duas:v2`). It is set when the list changes: a dua added to or removed from the favorites, or the order changed. Changing a dua's text does not touch it, and favoriting a dua does not change that dua's `updatedAt`.
+- **Not synced:** the built-in duas and pre-made collections, the order of the collections on Home, settings, and reminders.
+- **Conflict rule: last write wins** (`winner` in `lib/sync-meta.ts`). If this device and the server both changed the same item, the one with the later time is kept whole, with no mixing of fields. The time of a deleted item is its `deletedAt`, so a delete after an edit wins, and an edit after a delete brings the item back. A missing time is the oldest, and on a tie the server wins. It only applies when both sides have the item.
+- **Clocks:** `updatedAt` comes from the phone's clock. When the server exists it should stamp the time it receives a change (or reject one from far in the future), so a wrong phone clock cannot win every conflict.
 
 ## special.json
 

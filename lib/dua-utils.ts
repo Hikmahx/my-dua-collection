@@ -5,6 +5,7 @@ import { normalizeForSearch } from '@/lib/search'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { getFavoriteDuas, normalizeFavoriteOrder } from '@/lib/favorites'
 import { createId } from '@/lib/id'
+import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-meta'
 import type { Dua, DuaContent, DuaSource } from '@/redux/reducers/duasSlice'
 
 export const SOURCE_LABELS: Record<DuaSource, string> = {
@@ -218,15 +219,32 @@ export interface StoredDuas {
   favoriteIds: string[]
   /** The duas the user added (anything that is not `builtin`), without `isFavorite`. */
   userDuas: DuaContent[]
+  /** Sync bookkeeping, both optional so older saves load as they are: when the favorites last changed. */
+  favoritesUpdatedAt?: string
+  /** Sync bookkeeping: the duas the user deleted, kept until the server has been told. */
+  deleted?: Tombstone[]
+}
+
+/** The sync bookkeeping the duas slice keeps next to the duas and saves with them. */
+export interface DuasSyncMeta {
+  favoritesUpdatedAt?: string
+  deleted: Tombstone[]
 }
 
 /**
  * The part of the current duas that is worth saving. A dua counts as built-in when its id is one
  * of `builtIn` (not by its `origin` label), so it is never saved twice.
  */
-export function toStoredDuas(duas: Dua[], builtIn: Dua[], favoriteOrder: string[] = []): StoredDuas {
+export function toStoredDuas(
+  duas: Dua[],
+  builtIn: Dua[],
+  favoriteOrder: string[] = [],
+  meta?: Partial<DuasSyncMeta>,
+): StoredDuas {
   const builtInIds = new Set(builtIn.map((dua) => dua.id))
   return {
+    ...(meta?.favoritesUpdatedAt ? { favoritesUpdatedAt: meta.favoritesUpdatedAt } : {}),
+    ...(meta?.deleted && meta.deleted.length > 0 ? { deleted: meta.deleted } : {}),
     favoriteIds: normalizeFavoriteOrder(duas, favoriteOrder),
     userDuas: duas
       .filter((dua) => dua.origin !== 'builtin' && !builtInIds.has(dua.id))
@@ -250,17 +268,28 @@ export function isStoredDuas(value: unknown): value is StoredDuas {
   )
 }
 
+/** The sync bookkeeping in a save, tidied: a date that is not usable is dropped, and so is a bad tombstone. */
+export const getStoredSyncMeta = (stored: StoredDuas): DuasSyncMeta => ({
+  favoritesUpdatedAt: parseIso(stored.favoritesUpdatedAt),
+  deleted: parseTombstones(stored.deleted),
+})
+
 /**
  * The built-in duas plus what the user saved: their favorites, and the duas they added.
- * A saved dua whose id is now a built-in one is ignored, so the built-in text wins.
+ * A saved dua whose id is now a built-in one is ignored, so the built-in text wins. A dua saved before `updatedAt`
+ * existed gets `now` once, and keeps it from then on (it is saved with the rest).
  */
-export function mergeStoredDuas(stored: StoredDuas, builtIn: Dua[]): Dua[] {
+export function mergeStoredDuas(stored: StoredDuas, builtIn: Dua[], now: string = nowIso()): Dua[] {
   const favorites = new Set(stored.favoriteIds)
   const builtInIds = new Set(builtIn.map((dua) => dua.id))
   const fresh = builtIn.map((dua) => ({ ...dua, isFavorite: favorites.has(dua.id) }))
   const added = stored.userDuas
     .filter((dua) => !builtInIds.has(dua.id) && dua.origin !== 'builtin')
-    .map((dua) => ({ ...withCollection(dua), isFavorite: favorites.has(dua.id) }))
+    .map((dua) => ({
+      ...withCollection(dua),
+      updatedAt: parseIso(dua.updatedAt) ?? now,
+      isFavorite: favorites.has(dua.id),
+    }))
   return [...fresh, ...added]
 }
 

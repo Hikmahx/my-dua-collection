@@ -1,6 +1,7 @@
 import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { data } from '@/data'
 import { normalizeFavoriteOrder } from '@/lib/favorites'
+import { addTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
 
 export type DuaSource = 'quran' | 'hadith'
 export type DuaOrigin = 'builtin' | 'manual' | 'ai' | 'image' | 'shared'
@@ -24,6 +25,11 @@ export interface Dua {
   sharedBy?: string | null
   isFavorite: boolean
   iconPath?: string // Path to the icon SVG
+  /**
+   * When the user last changed this dua (ISO 8601, UTC), set by the data layer on every add and edit. Missing on the
+   * built-in duas, which are never synced. Sync keeps the copy with the later time (see "Sync" in DATA.md).
+   */
+  updatedAt?: string
 }
 
 /** A dua without the user's own state. This is what dua.json holds and what is saved for added duas. */
@@ -45,6 +51,10 @@ interface DuasState {
   items: Dua[]
   /** Ids of the favorite duas in the order the user arranged them (Favorites lists them this way). */
   favoriteOrder: string[]
+  /** When the favorites list (which duas, and their order) last changed. Missing until the user changes it. */
+  favoritesUpdatedAt?: string
+  /** The duas the user deleted, kept until the server has been told (see `Tombstone`). */
+  deleted: Tombstone[]
 }
 
 /** A collection the user is making together with a dua: it only exists once the dua is saved. */
@@ -79,16 +89,25 @@ export const addDuasToCollections = createAction<{
 const initialState: DuasState = {
   items: BUILT_IN_DUAS,
   favoriteOrder: [],
+  deleted: [],
 }
 
-/** Keeps `favoriteOrder` matching the favorites: a new favorite goes last, an unfavorited or deleted dua leaves. */
-const syncFavoriteOrder = (state: DuasState) => {
-  state.favoriteOrder = normalizeFavoriteOrder(state.items, state.favoriteOrder)
+/**
+ * Keeps `favoriteOrder` matching the favorites: a new favorite goes last, an unfavorited or deleted dua leaves.
+ * When that changes the list compared with `previous` (the order before this action, by default the current one),
+ * `favoritesUpdatedAt` is set to now.
+ */
+const syncFavoriteOrder = (state: DuasState, previous: string[] = state.favoriteOrder) => {
+  const next = normalizeFavoriteOrder(state.items, state.favoriteOrder)
+  const changed = next.length !== previous.length || next.some((id, index) => id !== previous[index])
+  if (changed) state.favoritesUpdatedAt = nowIso()
+  state.favoriteOrder = next
 }
 
-/** Adds a dua to the list and keeps `favoriteOrder` matching. */
+/** Adds a dua to the list (stamped with the time now, unless it is built in) and keeps `favoriteOrder` matching. */
 const pushDua = (state: DuasState, dua: Dua) => {
-  state.items.push(dua)
+  state.items.push(isBuiltInDuaId(dua.id) ? dua : { ...dua, updatedAt: nowIso() })
+  state.deleted = dropTombstone(state.deleted, dua.id)
   syncFavoriteOrder(state)
 }
 
@@ -106,7 +125,9 @@ const duasSlice = createSlice({
     /** Deletes a dua the user added. Pre-made duas are read only, so this ignores them. */
     removeDua(state, action: PayloadAction<string>) {
       if (isBuiltInDuaId(action.payload)) return
+      if (!state.items.some((dua) => dua.id === action.payload)) return
       state.items = state.items.filter((dua) => dua.id !== action.payload)
+      state.deleted = addTombstones(state.deleted, [action.payload], nowIso())
       syncFavoriteOrder(state)
     },
     toggleFavorite(state, action: PayloadAction<string>) {
@@ -119,14 +140,20 @@ const duasSlice = createSlice({
       if (isBuiltInDuaId(action.payload.id)) return
       const index = state.items.findIndex((d) => d.id === action.payload.id)
       if (index !== -1) {
-        state.items[index] = action.payload
+        state.items[index] = { ...action.payload, updatedAt: nowIso() }
       }
       syncFavoriteOrder(state)
     },
     /** The user arranged their favorites: `ids` is the new order (anything that is not a favorite is ignored). */
     setFavoriteOrder(state, action: PayloadAction<string[]>) {
+      const previous = [...state.favoriteOrder]
       state.favoriteOrder = action.payload
-      syncFavoriteOrder(state)
+      syncFavoriteOrder(state, previous)
+    },
+    /** Puts back what was saved on the device at launch: when the favorites last changed, and the deleted duas. */
+    setDuasSyncMeta(state, action: PayloadAction<{ favoritesUpdatedAt?: string; deleted: Tombstone[] }>) {
+      state.favoritesUpdatedAt = action.payload.favoritesUpdatedAt
+      state.deleted = action.payload.deleted
     },
   },
   extraReducers: (builder) => {
@@ -136,6 +163,6 @@ const duasSlice = createSlice({
   },
 })
 
-export const { setDuas, addDua, removeDua, toggleFavorite, updateDua, setFavoriteOrder } =
+export const { setDuas, addDua, removeDua, toggleFavorite, updateDua, setFavoriteOrder, setDuasSyncMeta } =
   duasSlice.actions
 export default duasSlice.reducer

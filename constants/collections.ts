@@ -15,6 +15,12 @@ export interface CollectionDef {
   duaIds?: string[]
   /** Id of the user who shared this collection. Missing (or null) when the user made it themselves. */
   sharedBy?: string | null
+  /**
+   * When the user last changed this collection (ISO 8601, UTC): made, renamed, its duas added, removed or reordered.
+   * Set by the data layer. Missing on pre-made collections, which are never synced. Sync keeps the copy with the
+   * later time (see "Sync" in DATA.md).
+   */
+  updatedAt?: string
 }
 
 /** Collection definitions: collection id -> display name and icon, in English. Used for home grid. Read from data/collection.json. */

@@ -1,23 +1,24 @@
-import { isStoredDuas, mergeStoredDuas, toStoredDuas, type StoredDuas } from '@/lib/dua-utils'
+import { getStoredSyncMeta, isStoredDuas, mergeStoredDuas, toStoredDuas, type DuasSyncMeta, type StoredDuas } from '@/lib/dua-utils'
 import { normalizeFavoriteOrder } from '@/lib/favorites'
 import { BUILT_IN_DUAS, type Dua } from '@/redux/reducers/duasSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 // Bump the version only when the saved shape itself changes. Edits to data/dua.json need no bump:
-// the built-in duas are always read from dua.json (see mergeStoredDuas).
-const DUAS_KEY = 'duas:v2' // { favoriteIds (in the user's order), userDuas }
+// the built-in duas are always read from dua.json (see mergeStoredDuas). Fields that are added and optional
+// (`updatedAt` on a dua, `favoritesUpdatedAt`, `deleted`) need no bump either: older saves load without them.
+const DUAS_KEY = 'duas:v2' // { favoriteIds (in the user's order), userDuas, favoritesUpdatedAt?, deleted? }
 // v1 saved the whole duas array (built-in duas included). It is converted once, then removed.
 const LEGACY_DUAS_KEY = 'duas:v1'
 
-/** The duas, and the favorites in the order the user arranged them. */
-export interface CachedDuas {
+/** The duas, the favorites in the order the user arranged them, and the sync bookkeeping (deleted duas, when the favorites changed). */
+export interface CachedDuas extends DuasSyncMeta {
   duas: Dua[]
   favoriteOrder: string[]
 }
 
 const toCached = (stored: StoredDuas): CachedDuas => {
   const duas = mergeStoredDuas(stored, BUILT_IN_DUAS)
-  return { duas, favoriteOrder: normalizeFavoriteOrder(duas, stored.favoriteIds) }
+  return { duas, favoriteOrder: normalizeFavoriteOrder(duas, stored.favoriteIds), ...getStoredSyncMeta(stored) }
 }
 
 /** The saved favorites and added duas merged with dua.json, or null if nothing was saved yet (=> use dua.json). */
@@ -34,10 +35,10 @@ export async function loadCachedDuas(): Promise<CachedDuas | null> {
   }
 }
 
-/** Saves only what the user changed: the favorites (in their order), and the duas they added. */
-export async function saveCachedDuas(duas: Dua[], favoriteOrder: string[]) {
+/** Saves only what the user changed: the favorites (in their order), the duas they added, and the sync bookkeeping. */
+export async function saveCachedDuas(duas: Dua[], favoriteOrder: string[], meta?: Partial<DuasSyncMeta>) {
   try {
-    await AsyncStorage.setItem(DUAS_KEY, JSON.stringify(toStoredDuas(duas, BUILT_IN_DUAS, favoriteOrder)))
+    await AsyncStorage.setItem(DUAS_KEY, JSON.stringify(toStoredDuas(duas, BUILT_IN_DUAS, favoriteOrder, meta)))
   } catch {
     // not critical – the data still lives in memory for this session
   }
