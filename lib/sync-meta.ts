@@ -11,6 +11,9 @@ export interface Tombstone {
   deletedAt: string
 }
 
+/** An ISO date as a number to compare (milliseconds). A missing or unusable date is 0, the oldest. */
+export const timeOf = (at: string | null | undefined): number => Date.parse(at ?? '') || 0
+
 /** The time now, as the app writes every date: ISO 8601, UTC. */
 export const nowIso = (): string => new Date().toISOString()
 
@@ -44,7 +47,9 @@ export const addTombstones = (list: readonly Tombstone[], ids: readonly string[]
 export const dropTombstone = (list: readonly Tombstone[], id: string): Tombstone[] =>
   list.filter((tombstone) => tombstone.id !== id)
 
-const time = (at: string | undefined): number => Date.parse(at ?? '') || 0
+/** `list` without the tombstones made at or before `at`: the server has been told about them (a sync that began at `at`). */
+export const clearSyncedTombstones = (list: readonly Tombstone[], at: string): Tombstone[] =>
+  list.filter((tombstone) => timeOf(tombstone.deletedAt) > timeOf(at))
 
 /**
  * The conflict rule: LAST WRITE WINS. When this device and the server both changed the same dua or collection, the
@@ -56,4 +61,4 @@ const time = (at: string | undefined): number => Date.parse(at ?? '') || 0
  * received. The favorites are one ordered list with one `favoritesUpdatedAt`, so the whole list is compared.
  */
 export const winner = (localAt: string | undefined, remoteAt: string | undefined): 'local' | 'remote' =>
-  time(localAt) > time(remoteAt) ? 'local' : 'remote'
+  timeOf(localAt) > timeOf(remoteAt) ? 'local' : 'remote'

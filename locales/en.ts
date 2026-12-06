@@ -650,6 +650,38 @@ export const en = {
   'sent.toPerson': 'Sent to {name}',
   'sent.toPersonDua': 'Dua to {name}',
   'sent.toPersonCollection': 'Collection to {name}',
+  // Backup & sync (Settings, the Home banner, the toasts of "Sync now")
+  'sync.title': 'Backup & sync',
+  'sync.guestTitle': 'Back up your duas',
+  'sync.guestSubtitle': 'Sign in to keep your duas and collections safe',
+  'sync.auto': 'Sync automatically',
+  'sync.autoSubtitle': 'Back up your duas and collections when you are online',
+  'sync.wifiOnly': 'Wi-Fi only',
+  'sync.wifiOnlySubtitle': 'Do not use mobile data to sync',
+  'sync.syncNow': 'Sync now',
+  'sync.syncing': 'Syncing…',
+  'sync.neverSynced': 'Not synced yet',
+  'sync.lastSynced': 'Last synced {when}',
+  'sync.justNow': 'just now',
+  'sync.minutesAgo': ({ count }: { count: number }) => `${count} min ago`,
+  'sync.hoursAgo': ({ count }: { count: number }) => `${count} ${count === 1 ? 'hour' : 'hours'} ago`,
+  'sync.daysAgo': ({ count }: { count: number }) => `${count} ${count === 1 ? 'day' : 'days'} ago`,
+  'sync.onDate': 'on {date}',
+  'sync.pending': ({ count }: { count: number }) => `${count} ${count === 1 ? 'change' : 'changes'} waiting`,
+  'sync.upToDate': 'Everything is backed up',
+  'sync.nothingToBackUp': 'Nothing to back up yet',
+  'sync.waitingWifi': 'Waiting for Wi-Fi',
+  'sync.waitingInternet': 'Waiting for internet',
+  'sync.failed': 'The last sync did not work',
+  'sync.toastDone': 'Everything is backed up',
+  'sync.toastOffline': 'You are offline. Your changes will sync when you are back online.',
+  'sync.toastFailed': 'Could not sync. Please try again.',
+  'sync.bannerStaleTitle': 'Your duas are not backed up',
+  'sync.bannerStaleBody': ({ count, date }: { count: number; date: string }) =>
+    `${count} ${count === 1 ? 'change has' : 'changes have'} not been synced since ${date}.`,
+  'sync.bannerNeverBody': ({ count }: { count: number }) =>
+    `${count} ${count === 1 ? 'change has' : 'changes have'} not been backed up yet.`,
+  'sync.bannerGuestBody': 'Sign in to keep the duas and collections you made safe, even if you change or lose your phone.',
 } as const
 
 export type TranslationKey = keyof typeof en
