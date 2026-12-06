@@ -33,7 +33,9 @@ import { useOccasionPopupPrompt } from '@/hooks/use-occasion-popup-prompt'
 import { useNotificationsPersistence } from '@/hooks/use-notifications-persistence'
 import { useReminderScheduling } from '@/hooks/use-reminder-scheduling'
 import { NotificationPermissionProvider } from '@/components/notifications/notification-permission-provider'
+import { useAutoSync } from '@/hooks/use-auto-sync'
 import { useSettingsPersistence } from '@/hooks/use-settings-persistence'
+import { useSyncPersistence } from '@/hooks/use-sync-persistence'
 import { useUserPersistence } from '@/hooks/use-user-persistence'
 import { useTasbihPersistence } from '@/hooks/use-tasbih-persistence'
 import store, { type AppDispatch } from '@/redux/store'
@@ -99,19 +101,32 @@ function AppShell() {
   // 6) Restore / save the notification centre and what is scheduled
   const notificationsReady = useNotificationsPersistence()
 
+  // 7) Restore / save the sync choices (automatic, Wi-Fi only) and when the library was last synced
+  const syncReady = useSyncPersistence()
+
   // Duas and collections are saved separately: once both are loaded, collections forget dua ids that no longer exist
   useEffect(() => {
     if (duasReady && collectionsReady) dispatch(cleanUpCollections())
   }, [duasReady, collectionsReady, dispatch])
 
   const ready =
-    fontsLoaded && settingsReady && duasReady && tasbihReady && collectionsReady && kindredReady && notificationsReady
+    fontsLoaded &&
+    settingsReady &&
+    duasReady &&
+    tasbihReady &&
+    collectionsReady &&
+    kindredReady &&
+    notificationsReady &&
+    syncReady
 
-  // 7) Keep the reminders scheduled on the phone right, and open the right screen when one is tapped
+  // 8) Back up the library by itself while signed in (when the app opens, after changes, when the internet returns)
+  useAutoSync(ready)
+
+  // 9) Keep the reminders scheduled on the phone right, and open the right screen when one is tapped
   useReminderScheduling(ready)
   useNotificationRouting(ready)
 
-  // 8) On a countdown day (Ramadan, Dhul Hijjah) or the day of an occasion (Eid, Arafah...) show its pop-up when the app opens, with or without notifications
+  // 10) On a countdown day (Ramadan, Dhul Hijjah) or the day of an occasion (Eid, Arafah...) show its pop-up when the app opens, with or without notifications
   useOccasionPopupPrompt(ready)
 
   // The native splash (just a background colour, see app.json) only has to cover font loading.

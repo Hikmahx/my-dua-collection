@@ -1,6 +1,7 @@
 import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
 import { NotificationBell } from '@/components/notifications/notification-bell'
+import { SyncBanner } from '@/components/sync/sync-banner'
 import { CollectionCard, COLLECTION_CARD_HEIGHT } from '@/components/ui/collection-card'
 import { DoneButton } from '@/components/ui/done-button'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
@@ -136,6 +137,9 @@ export default function HomeScreen() {
               </View>
             )}
           </View>
+
+          {/* Not backed up (signed in) or worth backing up (guest): see components/sync/sync-banner.tsx */}
+          {!reordering && <SyncBanner />}
 
           {/* Featured banner */}
           {featuredDua && (

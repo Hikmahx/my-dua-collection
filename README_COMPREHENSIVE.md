@@ -39,6 +39,7 @@ A comprehensive Islamic dua management application designed to help Muslims orga
   - [Smart Reminders](#smart-reminders)
   - [Month Mode](#month-mode)
   - [Toasts](#toasts)
+  - [Backup and Sync](#backup-and-sync)
   - [Share Features](#share-features)
     - [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred)
 - [Technical Stack](#technical-stack)
@@ -850,6 +851,18 @@ Short messages that go away by themselves: "Dua added successfully!", "PDF saved
 - **Toast or Alert?** A toast is for what went well and needs no answer. Keep `Alert` for a confirmation (delete, change a locked source), a missing field, and an error the person has to read.
 - **Where the iOS banner is drawn:** `ToastProvider` (in `app/_layout.tsx`) keeps the toast, and a `ToastHost` draws it. A native Modal covers everything under it, so the root layout, `BottomSheet`, `DialogModal` and the Add dua screen (`app/modal.tsx`) each hold a `ToastHost`; the one opened last draws the toast, and when it closes the next one takes over. A new Modal or modal screen needs a `<ToastHost />` inside it.
 - **Where toasts are used today:** Add dua (added, and existing duas added), Save to collection (collections updated), Edit collection (renamed, duas removed, duas permanently removed, dua updated, deleted), PDF export (saved), and the share sheet (saved to photos, copied, sent, and what went wrong). Errors that need reading stay `Alert`s.
+
+### Backup and Sync
+
+The front end of cloud backup is built; the server is not, so everything runs against a pretend one (`lib/sync-api.ts`) and can be tried now. The data side (`updatedAt`, deleted lists, the last-write-wins rule) is in [DATA.md](DATA.md#sync).
+
+- **Who:** only a signed-in user syncs. A guest sees one row in Settings (Backup & sync) that leads to the profile screen to sign in.
+- **Settings > Backup & sync:** *Sync automatically* (on by default), *Wi-Fi only* (shown while automatic sync is on), and *Sync now*, whose line says when the last sync was and how many changes are still waiting (`Last synced 5 min ago · 2 changes waiting`), or that it is waiting for Wi-Fi or the internet, or that the last sync did not work. *Sync now* works on mobile data even with Wi-Fi only on, and says how it went in a toast. Automatic syncs are silent.
+- **When it syncs by itself** (`hooks/use-auto-sync.ts`): a few seconds after the app opens or the user signs in or turns the switch on; when the app comes back to the front (at most every 5 minutes); 15 seconds after the last change (so several edits become one sync); and when the internet comes back. After a failed or offline attempt it stays quiet for 5 minutes. "Wi-Fi only" and being offline are decided in the sync thunk (`redux/sync-thunk.ts`), which also never runs two syncs at once.
+- **What is waiting:** `getUnsyncedInfo` (`lib/sync-status.ts`) counts what changed since `lastSyncedAt`: duas, collections, the favorites list and deletions. `lastSyncedAt` is the time the last successful sync *began*, so something changed while it ran is still counted as waiting afterwards. A confirmed sync clears the deleted lists up to that time. Signing in or out starts again (`lastSyncedAt` is empty), because the next account has nothing on the server yet.
+- **Home banner** (`components/sync/sync-banner.tsx`, rules in `getSyncBanner`): signed in, with changes waiting for 7 days or more since the last sync: "Your duas are not backed up" with a Sync now button. A guest with at least 3 duas and collections of their own: "Back up your duas" with a Sign in button. Closing it hides it for 3 days (30 for the sign-in one). It never shows when nothing is waiting.
+- **Saved on the device:** `sync:v1` has `auto`, `wifiOnly`, `lastSyncedAt` and `bannerDismissedAt`. What is happening now (syncing, failed, waiting for Wi-Fi) is not saved.
+- **When the backend exists, only these files change:** `lib/sync-api.ts` (the real requests, and the later of two copies kept with `winner`), `lib/network.ts` (the real Wi-Fi and internet check, see the instructions inside: `expo-network`) and `lib/auth.ts`. The one new piece is applying what the server had that the device did not, in `redux/sync-thunk.ts`. Screens, texts and settings stay as they are. The constants to adjust are at the top of `lib/sync-status.ts` (7 days, 3 items, snooze days) and `hooks/use-auto-sync.ts` (the delays).
 
 ### Share Features
 
