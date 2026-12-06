@@ -1,6 +1,6 @@
 import { sanitizeAvatar } from '@/lib/avatar-utils'
 import type { GuestProfile, UserState } from '@/redux/reducers/userSlice'
-import type { User } from '@/data/types'
+import { AUTH_PROVIDER_IDS, type User } from '@/data/types'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const USER_KEY = 'user:v1'
@@ -11,7 +11,7 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 function sanitizeUser(value: unknown): User | null {
   if (!value || typeof value !== 'object') return null
   const user = value as Record<string, unknown>
-  const validProvider = user.authProvider === 'google' || user.authProvider === 'facebook'
+  const validProvider = AUTH_PROVIDER_IDS.some((id) => id === user.authProvider)
   if (!isText(user.id) || !isText(user.userCode) || !isText(user.firstName) || !validProvider) return null
   if (!isText(user.providerUserId) || !isText(user.createdAt) || !isText(user.updatedAt)) return null
 

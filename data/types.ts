@@ -12,14 +12,16 @@ import type { IslamicOccasion } from '@/lib/islamic-season'
  * The Dua type is in redux/reducers/duasSlice.ts and the collection type is in constants/collections.ts.
  */
 
-export type AuthProvider = 'google' | 'facebook'
+/** The accounts a person can sign in with. Apple is offered on iOS only (see constants/auth-config.ts). */
+export const AUTH_PROVIDER_IDS = ['google', 'facebook', 'apple'] as const
+export type AuthProvider = (typeof AUTH_PROVIDER_IDS)[number]
 
-/** Someone who signed in with Google or Facebook. user.json */
+/** Someone who signed in with Google, Facebook or Apple. user.json */
 export interface User {
   id: string
   /** What other people type to find this user, e.g. 'BG7K3M' (shown as 'BG-7K3M'). See lib/user-code.ts. */
   userCode: string
-  /** Missing when the provider did not give one (Facebook can leave it out). */
+  /** Missing when the provider did not give one (Facebook can leave it out; Apple can give a private relay address). */
   email?: string
   firstName: string
   /** Missing when the provider gave a single name. */
@@ -27,7 +29,7 @@ export interface User {
   /** The customizable avatar (see constants/avatar-config.ts). */
   avatar: AvatarConfig
   authProvider: AuthProvider
-  /** The id Google / Facebook gave this person. */
+  /** The id Google / Facebook / Apple gave this person. */
   providerUserId: string
   createdAt: string
   updatedAt: string

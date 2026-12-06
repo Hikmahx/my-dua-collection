@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.hikmahx.myduacollection"
+      "bundleIdentifier": "com.hikmahx.myduacollection",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.hikmahx.myduacollection",

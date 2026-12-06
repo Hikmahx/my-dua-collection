@@ -62,20 +62,20 @@ The collections on the home grid. An array of `CollectionDef` objects.
 
 ## user.json
 
-People who signed in with Google or Facebook. An array of `User` objects.
+People who signed in with Google, Facebook or Apple. An array of `User` objects.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `id` | string (UUID) | Required | Unique. This is what kindred, favorites and shares point to. |
 | `userCode` | string | Required | Unique, 6 characters without the hyphen (`"BG7K3M"`). See [User code](#user-code). |
-| `email` | string | Optional | Missing when the provider did not give one (Facebook can leave it out). Searchable in the share sheet. |
+| `email` | string | Optional | Missing when the provider did not give one (Facebook can leave it out; Apple can give a private relay address). Searchable in the share sheet. |
 | `firstName` | string | Required | |
 | `lastName` | string | Optional | Missing when the provider gave a single name. |
 | `avatar` | object | Required | The same `AvatarConfig` as the Settings avatar. |
 | `avatar.gender` | `"male"` or `"female"` | Required | |
 | `avatar.skin`, `avatar.hair`, `avatar.shirt`, `avatar.cap`, `avatar.hijab` | string (`#RRGGBB`) | Required | `cap` shows on the male avatar and `hijab` on the female one, but both are always stored. |
-| `authProvider` | `"google"` or `"facebook"` | Required | |
-| `providerUserId` | string | Required | The id Google or Facebook gave this person. |
+| `authProvider` | `"google"`, `"facebook"` or `"apple"` | Required | Apple is only offered on iOS. |
+| `providerUserId` | string | Required | The id Google, Facebook or Apple gave this person. |
 | `createdAt` | date string | Required | |
 | `updatedAt` | date string | Required | Not earlier than `createdAt`. |
 

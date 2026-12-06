@@ -1,11 +1,11 @@
 import { useT } from '@/hooks/use-t'
-import { AUTH_PROVIDERS } from '@/constants/auth-config'
+import { getSignInProviders } from '@/constants/auth-config'
 import type { AuthProvider } from '@/data/types'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import tw from '@/lib/tailwind'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useState } from 'react'
-import { ActivityIndicator, Pressable, Text, View } from 'react-native'
+import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native'
 
 interface SignInOptionsProps {
   /** Resolves when the user is signed in. */
@@ -14,7 +14,7 @@ interface SignInOptionsProps {
   onSignedIn?: () => void
 }
 
-/** "Continue with Google" and "Continue with Facebook", with a short reason to sign in. */
+/** "Continue with Apple" (iOS only), "Continue with Google" and "Continue with Facebook". */
 export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
   const c = useSettingsColors()
   const [busy, setBusy] = useState<AuthProvider | null>(null)
@@ -36,7 +36,7 @@ export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
 
   return (
     <View>
-      {AUTH_PROVIDERS.map(({ id, label, icon }) => (
+      {getSignInProviders(Platform.OS).map(({ id, label, icon }) => (
         <Pressable
           key={id}
           onPress={() => signIn(id)}
