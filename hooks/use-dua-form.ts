@@ -8,7 +8,7 @@ import { useRef, useState } from 'react'
 import { Alert, type TextInput } from 'react-native'
 
 /** The fields of the form that an image scan or the AI can fill in. */
-export type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'translation' | 'source' | 'reference' | 'notes' | 'tags'
+export type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'translation' | 'source' | 'reference' | 'info' | 'tags'
 
 /**
  * The fields of the "Add dua" / "Edit dua" form, and what goes with them: the fields an image scan or the AI filled
@@ -17,7 +17,7 @@ export type AutofillField = 'title' | 'arabicText' | 'transliteration' | 'transl
  */
 export function useDuaForm(editing: Dua | undefined, language: string) {
   const t = useT()
-  const initialNotes = useRef(editing?.info ? infoToPlainText(editing.info) : '').current
+  const initialInfo = useRef(editing?.info ? infoToPlainText(editing.info) : '').current
 
   const [title, setTitle] = useState(editing?.title ?? '')
   const [arabicText, setArabicText] = useState(editing?.arabicText ?? '')
@@ -25,7 +25,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
   const [translation, setTranslation] = useState(editing?.translations[language] ?? '')
   const [source, setSource] = useState<DuaSource | null>(editing?.source ?? null)
   const [reference, setReference] = useState(editing?.reference ?? '')
-  const [notes, setNotes] = useState(initialNotes)
+  const [info, setInfo] = useState(initialInfo)
   const [tags, setTags] = useState<string[]>(editing?.tags ?? [])
   // Image and AI fill in this same form (like an autofill) and are saved as a dua with that origin
   const [draftOrigin, setDraftOrigin] = useState<DraftOrigin | null>(null)
@@ -67,7 +67,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     setTranslation(draft.translation)
     setSource(draft.source ?? null)
     setReference(draft.reference ?? '')
-    setNotes(draft.notes ?? '')
+    setInfo(draft.info ?? '')
     setTags(draft.tags ?? [])
 
     const filled = new Set<AutofillField>(['arabicText'])
@@ -76,7 +76,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     if (draft.translation) filled.add('translation')
     if (draft.source) filled.add('source')
     if (draft.reference) filled.add('reference')
-    if (draft.notes) filled.add('notes')
+    if (draft.info) filled.add('info')
     if (draft.tags?.length) filled.add('tags')
 
     setAutofilled(filled)
@@ -92,7 +92,7 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     setTranslation('')
     setSource(null)
     setReference('')
-    setNotes('')
+    setInfo('')
     setTags([])
     setAiPrompt('')
     setDraftOrigin(null)
@@ -170,9 +170,9 @@ export function useDuaForm(editing: Dua | undefined, language: string) {
     source,
     reference,
     setReference,
-    notes,
-    setNotes,
-    initialNotes,
+    info,
+    setInfo,
+    initialInfo,
     tags,
     changeTags,
     draftOrigin,

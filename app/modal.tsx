@@ -93,9 +93,9 @@ export default function AddDuaModal() {
     source,
     reference,
     setReference,
-    notes,
-    setNotes,
-    initialNotes,
+    info,
+    setInfo,
+    initialInfo,
     tags,
     changeTags,
     draftOrigin,
@@ -220,7 +220,7 @@ export default function AddDuaModal() {
       isFavorite: false,
       ...(source && { source }),
       ...(source && reference.trim() && { reference: reference.trim() }),
-      ...(notes.trim() && { info: plainTextToInfo(notes) }),
+      ...(info.trim() && { info: plainTextToInfo(info) }),
     }
     finishSave(
       dispatch(createDuaInCollections(newDua, chosen.existingIds, chosen.newCollections)),
@@ -259,7 +259,7 @@ export default function AddDuaModal() {
       source: source ?? undefined,
       reference: source && reference.trim() ? reference.trim() : undefined,
       // the note is only rewritten when it was changed, so formatting the form cannot show is not lost
-      info: notes === initialNotes ? editing.info : notes.trim() ? plainTextToInfo(notes) : undefined,
+      info: info === initialInfo ? editing.info : info.trim() ? plainTextToInfo(info) : undefined,
     }
     const save = () => {
       dispatch(updateDua(updated))
@@ -515,11 +515,11 @@ export default function AddDuaModal() {
                     </FormField>
 
                     {/* Notes (optional): background or context, saved as the dua's note */}
-                    <FormField label={t('addDua.notesLabel')} autofilled={autofilled.has('notes')} last>
+                    <FormField label={t('addDua.notesLabel')} autofilled={autofilled.has('info')} last>
                       <FormInput
                         placeholder={t('addDua.notesPlaceholder')}
-                        value={notes}
-                        onChangeText={editField('notes', setNotes)}
+                        value={info}
+                        onChangeText={editField('info', setInfo)}
                         multiline
                         numberOfLines={3}
                       />

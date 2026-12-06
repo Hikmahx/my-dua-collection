@@ -17,8 +17,8 @@ export interface DuaDraft {
   translation: string
   source?: DuaSource
   reference?: string
-  /** Background or context; saved as the dua's notes. */
-  notes?: string
+  /** Background or context, as plain text; saved as the dua's `info`. */
+  info?: string
   /** Up to 5 words to search by (the form asks for at least 1 before saving). */
   tags?: string[]
 }
@@ -70,7 +70,7 @@ export function parseDraft(raw: unknown, language: string): DuaDraft {
     translation: text(data.translation) || text(translations[language]) || text(translations.en),
     ...(source && { source }),
     ...(source && reference && isValidReference(source, reference) && { reference }),
-    ...(text(data.notes) && { notes: text(data.notes) }),
+    ...(text(data.info) && { info: text(data.info) }),
     ...(tags.length > 0 && { tags }),
   }
 }
@@ -90,7 +90,7 @@ async function postToBackend(path: string, body: FormData | string, isJson: bool
  * as a draft. The picture is already shrunk (see lib/pick-dua-image.ts).
  *
  * Backend contract: POST {API_URL}/api/duas/scan, multipart with `image` and `language`. Answers
- * `{ arabicText, title?, transliteration?, translation?, source?, reference?, notes?, tags? }` (`tags`: up to 5 short lowercase words).
+ * `{ arabicText, title?, transliteration?, translation?, source?, reference?, info?, tags? }` (`tags`: up to 5 short lowercase words).
  * PLACEHOLDER without EXPO_PUBLIC_API_URL: waits a moment and returns a sample dua.
  */
 export async function scanDuaImage(imageUri: string, language: string): Promise<DuaDraft> {
