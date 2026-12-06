@@ -1,7 +1,8 @@
 import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { data } from '@/data'
 import { normalizeFavoriteOrder } from '@/lib/favorites'
-import { addTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
+import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
+import { syncSucceeded } from '@/redux/reducers/syncSlice'
 
 export type DuaSource = 'quran' | 'hadith'
 export type DuaOrigin = 'builtin' | 'manual' | 'ai' | 'image' | 'shared'
@@ -47,14 +48,18 @@ const BUILT_IN_IDS = new Set(BUILT_IN_DUAS.map((dua) => dua.id))
  */
 export const isBuiltInDuaId = (id: string) => BUILT_IN_IDS.has(id)
 
-interface DuasState {
-  items: Dua[]
-  /** Ids of the favorite duas in the order the user arranged them (Favorites lists them this way). */
-  favoriteOrder: string[]
+/** The sync bookkeeping the duas slice keeps next to the duas, and saves with them. */
+export interface DuasSyncMeta {
   /** When the favorites list (which duas, and their order) last changed. Missing until the user changes it. */
   favoritesUpdatedAt?: string
   /** The duas the user deleted, kept until the server has been told (see `Tombstone`). */
   deleted: Tombstone[]
+}
+
+interface DuasState extends DuasSyncMeta {
+  items: Dua[]
+  /** Ids of the favorite duas in the order the user arranged them (Favorites lists them this way). */
+  favoriteOrder: string[]
 }
 
 /** A collection the user is making together with a dua: it only exists once the dua is saved. */
@@ -151,7 +156,7 @@ const duasSlice = createSlice({
       syncFavoriteOrder(state, previous)
     },
     /** Puts back what was saved on the device at launch: when the favorites last changed, and the deleted duas. */
-    setDuasSyncMeta(state, action: PayloadAction<{ favoritesUpdatedAt?: string; deleted: Tombstone[] }>) {
+    setDuasSyncMeta(state, action: PayloadAction<DuasSyncMeta>) {
       state.favoritesUpdatedAt = action.payload.favoritesUpdatedAt
       state.deleted = action.payload.deleted
     },
@@ -159,6 +164,10 @@ const duasSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(addDuaWithCollections, (state, action) => {
       pushDua(state, action.payload.dua)
+    })
+    // The server has been told about the deletions made before the sync began: they need no more remembering
+    builder.addCase(syncSucceeded, (state, action) => {
+      state.deleted = clearSyncedTombstones(state.deleted, action.payload.at)
     })
   },
 })

@@ -1,6 +1,6 @@
-import { getStoredSyncMeta, isStoredDuas, mergeStoredDuas, toStoredDuas, type DuasSyncMeta, type StoredDuas } from '@/lib/dua-utils'
+import { getStoredSyncMeta, isStoredDuas, mergeStoredDuas, toStoredDuas, type StoredDuas } from '@/lib/dua-utils'
 import { normalizeFavoriteOrder } from '@/lib/favorites'
-import { BUILT_IN_DUAS, type Dua } from '@/redux/reducers/duasSlice'
+import { BUILT_IN_DUAS, type Dua, type DuasSyncMeta } from '@/redux/reducers/duasSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 // Bump the version only when the saved shape itself changes. Edits to data/dua.json need no bump:

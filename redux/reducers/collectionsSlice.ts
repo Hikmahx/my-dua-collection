@@ -1,7 +1,7 @@
 import { NEW_COLLECTION_ICON_KEY, type UserCollection } from '@/constants/collections'
 import { getAllCollections, isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
 import { normalizeOrder } from '@/lib/list'
-import { addTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
+import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
 import {
   addDuasToCollections,
   addDuaWithCollections,
@@ -9,6 +9,7 @@ import {
   removeDua,
   type NewCollectionDraft,
 } from '@/redux/reducers/duasSlice'
+import { syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 interface CollectionsState {
@@ -33,6 +34,14 @@ function dropEmptyCollections(state: CollectionsState, at: string) {
   state.deleted = addTombstones(state.deleted, emptied.map((collection) => collection.id), at)
 }
 
+/** Keeps only the duas of `collection` that pass `keep`. If that removes any, the collection is stamped `at`. */
+function keepDuas(collection: UserCollection, keep: (duaId: string) => boolean, at: string) {
+  const kept = collection.duaIds.filter(keep)
+  if (kept.length === collection.duaIds.length) return
+  collection.duaIds = kept
+  collection.updatedAt = at
+}
+
 /**
  * Makes `duaId` belong to exactly `collectionIds` among the user's collections (plus the new ones,
  * which are created with this dua as their first). A collection that loses its last dua is
@@ -49,15 +58,11 @@ function applyDuaMembership(
   const at = nowIso()
   for (const collection of state.items) {
     const wanted = collectionIds.includes(collection.id)
-    const has = collection.duaIds.includes(duaId)
-    if (wanted && !has) {
+    if (wanted && !collection.duaIds.includes(duaId)) {
       collection.duaIds.push(duaId)
       collection.updatedAt = at
     }
-    if (!wanted && has && removeFromOthers) {
-      collection.duaIds = collection.duaIds.filter((id) => id !== duaId)
-      collection.updatedAt = at
-    }
+    if (!wanted && removeFromOthers) keepDuas(collection, (id) => id !== duaId, at)
   }
   for (const { id, name } of newCollections) {
     if (state.items.some((collection) => collection.id === id)) continue
@@ -126,9 +131,7 @@ const collectionsSlice = createSlice({
       if (!collection) return
       const removed = new Set(action.payload.duaIds)
       const at = nowIso()
-      const before = collection.duaIds.length
-      collection.duaIds = collection.duaIds.filter((duaId) => !removed.has(duaId))
-      if (collection.duaIds.length !== before) collection.updatedAt = at
+      keepDuas(collection, (duaId) => !removed.has(duaId), at)
       dropEmptyCollections(state, at)
     },
     /**
@@ -138,11 +141,7 @@ const collectionsSlice = createSlice({
     pruneMissingDuas(state, action: PayloadAction<string[]>) {
       const existing = new Set(action.payload)
       const at = nowIso()
-      for (const collection of state.items) {
-        const before = collection.duaIds.length
-        collection.duaIds = collection.duaIds.filter((duaId) => existing.has(duaId))
-        if (collection.duaIds.length !== before) collection.updatedAt = at
-      }
+      for (const collection of state.items) keepDuas(collection, (duaId) => existing.has(duaId), at)
       dropEmptyCollections(state, at)
     },
     /**
@@ -195,16 +194,16 @@ const collectionsSlice = createSlice({
         applyDuaMembership(state, duaId, wanted, index === 0 ? newCollections : [], false),
       )
     })
+    // The server has been told about the deletions made before the sync began: they need no more remembering
+    builder.addCase(syncSucceeded, (state, action) => {
+      state.deleted = clearSyncedTombstones(state.deleted, action.payload.at)
+    })
     // A dua deleted from the library leaves every collection. A collection that only had this dua
     // goes with it, because a collection cannot exist without a dua
     builder.addCase(removeDua, (state, action) => {
       if (isBuiltInDuaId(action.payload)) return // pre-made duas are never deleted (see duasSlice)
       const at = nowIso()
-      for (const collection of state.items) {
-        const before = collection.duaIds.length
-        collection.duaIds = collection.duaIds.filter((id) => id !== action.payload)
-        if (collection.duaIds.length !== before) collection.updatedAt = at
-      }
+      for (const collection of state.items) keepDuas(collection, (id) => id !== action.payload, at)
       dropEmptyCollections(state, at)
     })
   },

@@ -5,8 +5,8 @@ import { normalizeForSearch } from '@/lib/search'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { getFavoriteDuas, normalizeFavoriteOrder } from '@/lib/favorites'
 import { createId } from '@/lib/id'
-import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-meta'
-import type { Dua, DuaContent, DuaSource } from '@/redux/reducers/duasSlice'
+import { nowIso, parseIso, parseTombstones } from '@/lib/sync-meta'
+import type { Dua, DuaContent, DuaSource, DuasSyncMeta } from '@/redux/reducers/duasSlice'
 
 export const SOURCE_LABELS: Record<DuaSource, string> = {
   quran: 'Quran',
@@ -214,21 +214,12 @@ export const createDuaId = () => createId('dua')
  * What is saved on the device: only what the user changed. The built-in duas always come from
  * data/dua.json, so new or edited ones show up without clearing anything.
  */
-export interface StoredDuas {
+export interface StoredDuas extends Partial<DuasSyncMeta> {
   /** Ids of every dua marked as a favorite, built-in or added, in the order the user arranged them. */
   favoriteIds: string[]
   /** The duas the user added (anything that is not `builtin`), without `isFavorite`. */
   userDuas: DuaContent[]
-  /** Sync bookkeeping, both optional so older saves load as they are: when the favorites last changed. */
-  favoritesUpdatedAt?: string
-  /** Sync bookkeeping: the duas the user deleted, kept until the server has been told. */
-  deleted?: Tombstone[]
-}
-
-/** The sync bookkeeping the duas slice keeps next to the duas and saves with them. */
-export interface DuasSyncMeta {
-  favoritesUpdatedAt?: string
-  deleted: Tombstone[]
+  // + the sync bookkeeping, optional so older saves load as they are (`favoritesUpdatedAt`, `deleted`)
 }
 
 /**
