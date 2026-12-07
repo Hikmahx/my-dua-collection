@@ -211,6 +211,7 @@ Users can currently:
 ### Settings
 
 - The tab is a placeholder for now.
+- **App language** (Language & translation) switches the app's own text and the pre-made content (collections, articles, Names of Allah, special occasions) between English, French and Spanish. The translation language only decides which translation of a dua is shown. Run `npm run check:translations` to see what a language is missing.
 - Dark and light mode can already be switched from the filter icon on the Home, Explore, Tasbih, Collection and Bookmark screens.
 - Without signing in, the user shows as Guest until they change their name or avatar on the profile screen (saved on the device only).
 - Signed in, the profile screen has **Sign out** and **Delete account**. Delete account asks "Delete your account?" (it deletes the account, the user code, and the kindred and shares, and cannot be undone; the duas and collections on the phone stay), then signs out. It tells the user when the deletion fails and keeps them signed in.

@@ -1,0 +1,56 @@
+{
+  "1": {
+    "title": "Dua coránica",
+    "info": "<p>La dua del profeta Yunus (la paz sea con él) cuando clamó desde las tinieblas.</p>"
+  },
+  "2": {
+    "title": "Dua de la mañana"
+  },
+  "3": {
+    "title": "Dua del Tahajjud"
+  },
+  "4": {
+    "title": "El poder de la oración"
+  },
+  "5": {
+    "title": "Después de la oración"
+  },
+  "6": {
+    "title": "Dua de la tarde"
+  },
+  "7": {
+    "title": "Lo bueno en esta vida y en la otra"
+  },
+  "8": {
+    "title": "Facilítame la tarea"
+  },
+  "9": {
+    "title": "Aumenta mi conocimiento"
+  },
+  "10": {
+    "title": "Corazones firmes"
+  },
+  "11": {
+    "title": "Misericordia para los padres"
+  },
+  "12": {
+    "title": "Antes de dormir"
+  },
+  "13": {
+    "title": "Al despertar"
+  },
+  "14": {
+    "title": "El señor de la petición de perdón"
+  },
+  "15": {
+    "title": "Pedir perdón"
+  },
+  "eid-greeting": {
+    "title": "Saludo del Eid",
+    "info": "<p>Lo que se dicen unos a otros el día del Eid. Se transmite que los Compañeros del Profeta ﷺ se saludaban con estas palabras.</p>"
+  },
+  "eid-takbir": {
+    "title": "Takbir del Eid",
+    "info": "<p>Se dice en voz alta de camino a la oración del Eid y durante los días del Eid.</p>"
+  }
+}

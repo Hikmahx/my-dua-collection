@@ -1,0 +1,23 @@
+{
+  "Quranic": {
+    "name": "Duas coránicas"
+  },
+  "Morning": {
+    "name": "Mañana"
+  },
+  "Evening": {
+    "name": "Tarde"
+  },
+  "General": {
+    "name": "El poder de..."
+  },
+  "Prayer": {
+    "name": "Después de la oración"
+  },
+  "Night": {
+    "name": "Tahajjud"
+  },
+  "Dhikr": {
+    "name": "Dhikr"
+  }
+}

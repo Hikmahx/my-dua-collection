@@ -1,5 +1,6 @@
 import { DEFAULT_APP_LANGUAGE, type AppLanguageCode } from '@/constants/languages'
 import { en, type TranslationKey } from './en'
+import { es } from './es'
 import { fr } from './fr'
 
 export type { TranslationKey }
@@ -19,6 +20,7 @@ type Dictionary = Partial<Record<TranslationKey, string | ((params: any) => stri
 const DICTIONARIES: Record<AppLanguageCode, Dictionary> = {
   en,
   fr,
+  es,
 }
 
 /** Looks up a text. "Hello {name}" + { name: 'Sara' } -> "Hello Sara". Texts can also be functions (for plurals). */

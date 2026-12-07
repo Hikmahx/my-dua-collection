@@ -1,4 +1,5 @@
 import type { AppLanguageCode } from '@/constants/languages'
+import { es } from './es'
 import { fr } from './fr'
 
 /** The fields of one item to translate. Same shape as the item in data/, with only these fields. */
@@ -19,4 +20,4 @@ export type ContentOverlay = Partial<Record<ContentResource, Record<string, Item
  * The text of the data files, per app language (English is the data itself, so it has none). To add a language:
  * create locales/content/<code>/ with the files you have translated and add it here.
  */
-export const CONTENT: Partial<Record<AppLanguageCode, ContentOverlay>> = { fr }
+export const CONTENT: Partial<Record<AppLanguageCode, ContentOverlay>> = { fr, es }
