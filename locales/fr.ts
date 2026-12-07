@@ -1,7 +1,8 @@
 import type { TranslationKey } from './en'
+import { makePlural } from './plural'
 
 /** French: 0 and 1 are singular. `many` is the singular with an s unless given. */
-const plural = (count: number, one: string, many = `${one}s`) => (count > 1 ? many : one)
+const plural = makePlural((count) => count <= 1)
 
 /**
  * French text of the app. Same keys as en.ts. Use {placeholders} for values, or a function for plurals
