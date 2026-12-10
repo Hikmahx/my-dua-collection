@@ -28,17 +28,45 @@ async function readUrlAsBase64(url: string): Promise<string> {
   })
 }
 
+const readFile = (uri: string) => FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 })
+
+/**
+ * Reads one font file as base64. `Asset.localUri` can name a file that is not there (the font was loaded by another
+ * part of the app and its cached copy was cleared, which is common in Expo Go), so the ways to get the bytes are
+ * tried in turn: the local file, then a fresh download of the asset into the cache, then a plain fetch of its URL.
+ */
+async function readAssetAsBase64(asset: Asset): Promise<string> {
+  const failures: unknown[] = []
+  const attempts: (() => Promise<string>)[] = [
+    async () => {
+      if (!asset.localUri) await asset.downloadAsync()
+      if (!asset.localUri) throw new Error('No local copy of the font')
+      return readFile(asset.localUri)
+    },
+    async () => {
+      const target = `${FileSystem.cacheDirectory}pdf-font-${asset.hash ?? asset.name}.${asset.type || 'ttf'}`
+      const { uri } = await FileSystem.downloadAsync(asset.uri, target)
+      return readFile(uri)
+    },
+    () => readUrlAsBase64(asset.uri),
+  ]
+  for (const attempt of attempts) {
+    try {
+      const base64 = await attempt()
+      if (base64) return base64
+    } catch (error) {
+      failures.push(error)
+    }
+  }
+  throw failures[failures.length - 1] ?? new Error('Could not read the font')
+}
+
 function readFontAsBase64(module: number): Promise<string> {
   const cached = cache.get(module)
   if (cached) return cached
 
-  const loading = (async () => {
-    const asset = Asset.fromModule(module)
-    if (Platform.OS === 'web') return readUrlAsBase64(asset.uri)
-    if (!asset.localUri) await asset.downloadAsync()
-    const uri = asset.localUri ?? asset.uri
-    return FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 })
-  })()
+  const asset = Asset.fromModule(module)
+  const loading = Platform.OS === 'web' ? readUrlAsBase64(asset.uri) : readAssetAsBase64(asset)
 
   // a failed read is not kept, so the next export tries again
   loading.catch(() => cache.delete(module))
