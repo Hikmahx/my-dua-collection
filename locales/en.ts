@@ -587,7 +587,6 @@ export const en = {
   'sharing.title': 'Sharing',
   'sharing.signInRequired': 'Sign in to send and receive duas and collections with your kindred.',
   'collection.share': 'Share collection',
-  'share.collection.more': '+{count} more',
 
   'inbox.title': 'Shared with you',
   'inbox.waiting': ({ count }: { count: number }) => `${count} waiting`,

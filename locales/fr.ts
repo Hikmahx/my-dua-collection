@@ -593,7 +593,6 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'sharing.title': 'Partage',
   'sharing.signInRequired': 'Connectez-vous pour envoyer et recevoir des duas et des collections avec vos proches.',
   'collection.share': 'Partager la collection',
-  'share.collection.more': '+{count} de plus',
 
   'inbox.title': 'Partagé avec vous',
   'inbox.waiting': ({ count }: { count: number }) => `${count} en attente`,
