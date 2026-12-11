@@ -5,7 +5,7 @@ import { useDuaScreenColors } from '@/hooks/use-dua-screen-colors'
 import { Feather } from '@expo/vector-icons'
 import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 const BAR_HEIGHT = 80
 const COUNTER_SIZE = 94
@@ -78,7 +78,7 @@ export function DuaBottomBar({
 }: DuaBottomBarProps) {
   const t = useT()
   const c = useDuaScreenColors()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const barHeight = BAR_HEIGHT + insets.bottom
 
   return (

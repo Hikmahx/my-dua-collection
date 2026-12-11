@@ -87,8 +87,8 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
     return t('export.errorBody')
   }
 
-  /** `share` opens the share sheet; `save` (Android) saves the file in a folder the user picks. */
-  const handleExport = async (mode: 'share' | 'save' = 'share') => {
+  /** `save` (the Export PDF button) puts the file in a folder the user picks; `share` opens the share sheet instead. */
+  const handleExport = async (mode: 'save' | 'share') => {
     if (busy) return
     if (duas.length === 0) {
       setError(t('export.emptyBody'))
@@ -124,25 +124,12 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
 
     setBusy(false)
 
-    if (mode === 'save') {
-      try {
-        const saved = await savePdfToDevice(fileUri, pdfFileName(collectionName))
-        if (saved) {
-          onClose()
-          toast.success(t('export.savedBody'))
-        }
-      } catch (caught) {
-        console.warn(caught)
-        setError(errorMessage(caught))
-      }
-      return
-    }
-
-    // the PDF is ready: close the dialog first, then open the share sheet over the collection
+    // the PDF is ready: close the dialog first, then open the folder picker (or the share sheet) over the collection
     onClose()
     await wait(CLOSE_ANIMATION_MS)
     try {
-      await shareCollectionPdf(fileUri, t)
+      if (mode === 'share') await shareCollectionPdf(fileUri, t)
+      else if (await savePdfToDevice(fileUri, pdfFileName(collectionName))) toast.success(t('export.savedBody'))
     } catch (caught) {
       console.warn(caught)
       Alert.alert(t('export.errorTitle'), errorMessage(caught))
@@ -163,21 +150,21 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
               {error}
             </Text>
           )}
-          {Platform.OS === 'android' && (
+          {Platform.OS !== 'web' && (
             <Pressable
-              onPress={() => handleExport('save')}
+              onPress={() => handleExport('share')}
               disabled={busy}
               accessibilityRole='button'
               style={tw`items-center py-[10px] mb-[8px] ${busy ? 'opacity-50' : ''}`}
             >
-              <Text style={[tw`font-nunito-semibold text-[14px]`, { color: c.title }]}>{t('export.saveToDevice')}</Text>
+              <Text style={[tw`font-nunito-semibold text-[14px]`, { color: c.title }]}>{t('export.shareInstead')}</Text>
             </Pressable>
           )}
           <DialogButtons
             confirmLabel={busy ? t('export.working') : t('export.action')}
             onCancel={close}
-            onConfirm={() => handleExport('share')}
-            confirmDisabled={busy}
+            onConfirm={() => handleExport('save')}
+            confirmLoading={busy}
           />
         </>
       }

@@ -3,7 +3,7 @@ import { useCollectionEditColors } from '@/hooks/use-collection-edit-colors'
 import { useT } from '@/hooks/use-t'
 import tw from '@/lib/tailwind'
 import { View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 interface SelectActionBarProps {
   /** How many duas are selected. The first button is dimmed while it is 0. */
@@ -21,7 +21,7 @@ interface SelectActionBarProps {
  */
 export function SelectActionBar({ count, deletableCount, onRemove, onDelete }: SelectActionBarProps) {
   const c = useCollectionEditColors()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const t = useT()
 
   return (

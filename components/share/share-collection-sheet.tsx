@@ -1,34 +1,27 @@
-import { ShareSheet } from '@/components/share/share-sheet'
-import type { CardSource } from '@/hooks/use-share-card'
-import type { Dua } from '@/redux/reducers/duasSlice'
-import { useMemo } from 'react'
+import { SharePickerStep } from '@/components/share/share-picker-step'
+import { BottomSheet } from '@/components/ui/bottom-sheet'
+import { useShareColors } from '@/hooks/use-share-colors'
+import { useShareSheet } from '@/hooks/use-share-sheet'
+import { useWindowDimensions } from 'react-native'
 
 interface ShareCollectionSheetProps {
   visible: boolean
   collectionId: string
-  collectionName: string
-  /** The duas of the collection, as the Collection screen lists them. */
-  duas: Dua[]
-  /** Only collections the user made can be sent to kindred (`isEditableCollection`). */
-  kindredAllowed: boolean
   onClose: () => void
 }
 
 /**
- * The Share sheet of the Collection screen: the same sheet as a dua's, sending the whole collection to kindred
- * (each gets a pending share) or sharing its card, which lists the duas in it.
+ * The Share sheet of the Collection screen: only for sending the whole collection to kindred (each gets a pending
+ * share). A collection has no picture, no copied text and no apps row: those are for a single dua (ShareDuaSheet).
  */
-export function ShareCollectionSheet({ visible, collectionId, collectionName, duas, kindredAllowed, onClose }: ShareCollectionSheetProps) {
-  const source = useMemo<CardSource>(() => ({ kind: 'collection', name: collectionName, duas }), [collectionName, duas])
+export function ShareCollectionSheet({ visible, collectionId, onClose }: ShareCollectionSheetProps) {
+  const c = useShareColors()
+  const { height } = useWindowDimensions()
+  const { picker, signIn, canSendToKindred } = useShareSheet({ visible, onClose, target: { type: 'collection', id: collectionId } })
 
   return (
-    <ShareSheet
-      visible={visible}
-      onClose={onClose}
-      source={source}
-      target={{ type: 'collection', id: collectionId }}
-      kindredAllowed={kindredAllowed}
-      available={{ showTransliteration: false, showTranslation: false, showReference: false }}
-    />
+    <BottomSheet visible={visible} onClose={onClose} backgroundColor={c.sheetBg} handleColor={c.handle} height={Math.round(height * 0.78)}>
+      <SharePickerStep picker={picker} canSendToKindred={canSendToKindred} onSignIn={signIn} onSent={onClose} />
+    </BottomSheet>
   )
 }

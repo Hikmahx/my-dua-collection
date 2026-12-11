@@ -99,27 +99,9 @@ export function ShareCard({ content, theme, width, radius = 0, viewRef, onSize }
         </View>
 
         <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: u(22) }}>
-          {content.items?.length ? (
-            // a collection: the titles of its duas
-            <View style={{ alignSelf: 'stretch' }}>
-              {content.items.map((item, index) => (
-                <Text
-                  key={index}
-                  numberOfLines={1}
-                  style={[
-                    tw`font-nunito-semibold text-center`,
-                    { color: theme.translation, fontSize: u(15), lineHeight: u(15) * 1.75 },
-                  ]}
-                >
-                  {item}
-                </Text>
-              ))}
-            </View>
-          ) : (
-            <ArabicText size={u(28) * scale} color={theme.arabic} style={{ textAlign: 'center' }}>
-              {content.arabic}
-            </ArabicText>
-          )}
+          <ArabicText size={u(28) * scale} color={theme.arabic} style={{ textAlign: 'center' }}>
+            {content.arabic}
+          </ArabicText>
 
           {content.transliteration ? (
             <Text

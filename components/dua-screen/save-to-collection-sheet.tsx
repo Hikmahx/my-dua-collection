@@ -2,7 +2,7 @@ import { CollectionIcon } from '@/components/icons/collection-icons'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
-import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
+import { collectionChoiceRows } from '@/lib/collection-rows'
 import { useCollectionChoice } from '@/hooks/use-collection-choice'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
@@ -79,20 +79,7 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
     )
   }
 
-  const rows = [
-    ...userCollections.map((collection) => ({
-      id: collection.id,
-      name: collection.name,
-      iconKey: collection.iconKey,
-      subtitle: t('collection.duaCount', { count: collection.duaIds.length }),
-    })),
-    ...pendingCollections.map((draft) => ({
-      id: draft.id,
-      name: draft.name,
-      iconKey: NEW_COLLECTION_ICON_KEY,
-      subtitle: t('saveToCollection.newNote'),
-    })),
-  ]
+  const rows = collectionChoiceRows(userCollections, pendingCollections, t)
 
   return (
     <BottomSheet visible={visible} onClose={onClose} backgroundColor={c.body} handleColor={c.muted}>
