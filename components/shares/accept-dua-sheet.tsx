@@ -4,7 +4,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { ConfirmModal } from '@/components/ui/confirm-modal'
 import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
-import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
+import { collectionChoiceRows } from '@/lib/collection-rows'
 import type { Share } from '@/data'
 import { useCollections } from '@/hooks/use-collections'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
@@ -104,15 +104,7 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
     save()
   }
 
-  const rows = [
-    ...userCollections.map((collection) => ({
-      id: collection.id,
-      name: collection.name,
-      iconKey: collection.iconKey,
-      subtitle: t('collection.duaCount', { count: collection.duaIds.length }),
-    })),
-    ...(draft ? [{ id: draft.id, name: draft.name, iconKey: NEW_COLLECTION_ICON_KEY, subtitle: t('saveToCollection.newNote') }] : []),
-  ]
+  const rows = collectionChoiceRows(userCollections, draft ? [draft] : [], t)
 
   return (
     <BottomSheet visible={!!target} onClose={close} backgroundColor={c.body} handleColor={c.muted}>

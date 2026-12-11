@@ -5,7 +5,8 @@ import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
 import type { ReactNode } from 'react'
 import { Text, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
+import { useResponsive } from '@/hooks/use-responsive'
 
 interface ScreenHeaderProps {
   title: string
@@ -33,7 +34,8 @@ export function ScreenHeader({
 }: ScreenHeaderProps) {
   const isDark = useColorScheme() === 'dark'
   const colors = Colors[isDark ? 'dark' : 'light']
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
+  const { sideMargin } = useResponsive()
 
   return (
     <View
@@ -41,7 +43,7 @@ export function ScreenHeader({
         backgroundColor: colors.headerSurface,
         paddingTop: insets.top,
         paddingBottom: bottomPadding,
-        paddingHorizontal: 30,
+        paddingHorizontal: sideMargin,
       }}
     >
       <View style={tw`flex-row items-start`}>
@@ -52,7 +54,8 @@ export function ScreenHeader({
             <Text
               numberOfLines={1}
               style={[
-                tw`font-nunito-extrabold text-[21px]`,
+                // an explicit line height: Android otherwise cuts the tails of letters like g and y
+                tw`font-nunito-extrabold text-[21px] leading-[30px]`,
                 { color: isDark ? themeColors.lightGrayishText : themeColors.darkText },
               ]}
             >

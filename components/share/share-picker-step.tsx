@@ -1,23 +1,22 @@
 import { CodeFlow } from '@/components/share/code-flow'
 import { KindredGrid } from '@/components/share/kindred-grid'
-import { ShareActionsRow } from '@/components/share/share-actions-row'
 import { GoldButton } from '@/components/ui/gold-button'
 import { SearchField } from '@/components/ui/search-field'
 import { useShareColors } from '@/hooks/use-share-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import type { ShareCardController } from '@/hooks/use-share-card'
 import type { SharePicker } from '@/hooks/use-share-picker'
 import tw from '@/lib/tailwind'
 import { Ionicons } from '@expo/vector-icons'
+import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
 interface SharePickerStepProps {
   picker: SharePicker
-  card: ShareCardController
+  /** The row of apps and actions at the bottom (a dua has it, a collection does not). Shown while nobody is picked. */
+  actions?: ReactNode
   /** False when sending to kindred needs a sign-in the user has not done (REQUIRE_SIGN_IN_TO_SHARE). */
   canSendToKindred: boolean
-  onOpenCard: () => void
   /** The Sign in button of the signed-out message (only shown when REQUIRE_SIGN_IN_TO_SHARE is on). */
   onSignIn: () => void
   /** Called right after a share is sent, so the sheet closes at once. */
@@ -29,7 +28,7 @@ interface SharePickerStepProps {
  * fixed at the top, your kindred (or groups) scrolling in the middle, and fixed at the bottom either
  * the row of apps and actions (scrolls sideways) or, once someone is picked, the Send button.
  */
-export function SharePickerStep({ picker, card, canSendToKindred, onOpenCard, onSignIn, onSent }: SharePickerStepProps) {
+export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, onSent }: SharePickerStepProps) {
   const c = useShareColors()
   const t = useT()
   const inCodeMode = picker.mode === 'code'
@@ -95,16 +94,18 @@ export function SharePickerStep({ picker, card, canSendToKindred, onOpenCard, on
         )}
       </View>
 
-      {/* fixed at the bottom */}
-      <View style={[tw`pt-[10px]`, { borderTopWidth: 1, borderTopColor: c.rowBorder }]}>
-        {inCodeMode ? null : picker.recipientIds.length > 0 ? (
-          <View style={tw`px-[20px] pb-[4px]`}>
-            <GoldButton label={t('share.send', picker.pickCounts)} onPress={send} />
-          </View>
-        ) : (
-          <ShareActionsRow card={card} onOpenCard={onOpenCard} />
-        )}
-      </View>
+      {/* fixed at the bottom: nothing at all for a collection until someone is picked */}
+      {!inCodeMode && (picker.recipientIds.length > 0 || actions) && (
+        <View style={[tw`pt-[10px]`, { borderTopWidth: 1, borderTopColor: c.rowBorder }]}>
+          {picker.recipientIds.length > 0 ? (
+            <View style={tw`px-[20px] pb-[4px]`}>
+              <GoldButton label={t('share.send', picker.pickCounts)} onPress={send} />
+            </View>
+          ) : (
+            actions
+          )}
+        </View>
+      )}
     </View>
   )
 }

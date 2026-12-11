@@ -1,5 +1,6 @@
 import tw from '@/lib/tailwind'
-import { Pressable, Text, type StyleProp, type ViewStyle } from 'react-native'
+import { ButtonLabel } from '@/components/ui/button-label'
+import { Pressable, type StyleProp, type ViewStyle } from 'react-native'
 
 interface PillButtonProps {
   label: string
@@ -28,7 +29,7 @@ export function PillButton({ label, onPress, backgroundColor, textColor, borderC
         style,
       ]}
     >
-      <Text style={[tw`font-nunito-semibold text-[14px]`, { color: textColor }]}>{label}</Text>
+      <ButtonLabel style={[tw`font-nunito-semibold`, { color: textColor }]}>{label}</ButtonLabel>
     </Pressable>
   )
 }

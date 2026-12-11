@@ -1,7 +1,7 @@
 import { useT } from '@/hooks/use-t'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Animated, Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 interface SideSheetProps {
   visible: boolean
@@ -16,7 +16,7 @@ const SLIDE_OUT_MS = 200
 /** A panel that slides in from the right edge over a dimmed screen. Tap the dim area or back to close. */
 export function SideSheet({ visible, onClose, backgroundColor, children }: SideSheetProps) {
   const { width } = useWindowDimensions()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const t = useT()
   const panelWidth = Math.min(width * 0.85, 380)
 

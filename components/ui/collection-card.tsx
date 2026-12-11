@@ -34,13 +34,8 @@ export function CollectionCard({
     <View
       style={[
         tw`w-full rounded-2xl ${isDark ? 'bg-very-dark-bg' : 'bg-white border-light-grayish-bg'}`,
-        {
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: isDark ? 0 : 0.07,
-          shadowRadius: 8,
-          elevation: isDark ? 0 : 2,
-        },
+        // boxShadow, not Android's elevation, which drew the shadow late (only after a screen change)
+        !isDark && { boxShadow: '0px 2px 8px rgba(0,0,0,0.1)' },
         pinned && { borderWidth: 1, borderColor: themeColors.brightGold },
       ]}
     >

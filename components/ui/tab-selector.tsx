@@ -74,7 +74,7 @@ export function TabSelector({ tabs, activeTab, onTabChange }: TabSelectorProps) 
 
   return (
     <View
-      style={tw`flex-row items-center p-1 rounded-full ${isDark ? 'bg-very-dark-bg' : 'bg-pill-bg'}`}
+      style={tw`flex-row items-center flex-shrink-0 p-1 rounded-full ${isDark ? 'bg-very-dark-bg' : 'bg-pill-bg'}`}
     >
       {tabs.map((tab) => (
         <TabButton

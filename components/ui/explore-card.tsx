@@ -4,6 +4,9 @@ import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
+/** Tall enough for Berkshire Swash's descenders and flourishes on Android, which cut a tighter line. */
+const LABEL_LINE_HEIGHT = 22
+
 export interface ExploreCardProps {
   label?: string
   iconKey?: LineIconKey
@@ -69,13 +72,13 @@ export function ExploreCard({
             {/* size = the icon's designed size, so every icon looks like it does in Figma */}
             <CollectionIcon name={iconKey} color={c.icon} size={lineIconNativeSize(iconKey)} />
           </View>
-          {/* fixed 2-line slot so one-line and two-line labels keep the icons aligned */}
-          <View style={tw`h-[40px] justify-start`}>
+          {/* a slot of at least 2 lines so one-line and two-line labels keep the icons aligned; it grows rather than cutting a long label */}
+          <View style={{ minHeight: 2 * LABEL_LINE_HEIGHT + 4, justifyContent: 'flex-start' }}>
             <Text
               numberOfLines={2}
               style={[
                 tw`font-berkshire text-[15px] text-center`,
-                { color: c.label, lineHeight: 19 },
+                { color: c.label, lineHeight: LABEL_LINE_HEIGHT },
               ]}
             >
               {label}

@@ -5,7 +5,7 @@ import tw from '@/lib/tailwind'
 import { Ionicons } from '@expo/vector-icons'
 import { useContext, useEffect, useId, useRef, useState } from 'react'
 import { Animated, Platform, Pressable, Text, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 const ICONS = { success: 'checkmark-circle', error: 'alert-circle', info: 'information-circle' } as const
 
@@ -19,7 +19,7 @@ const ICONS = { success: 'checkmark-circle', error: 'alert-circle', info: 'infor
 export function ToastHost({ enabled = true }: { enabled?: boolean }) {
   const context = useContext(ToastContext)
   const id = useId()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const c = toastTheme[useColorScheme() === 'dark' ? 'dark' : 'light']
   const progress = useRef(new Animated.Value(0)).current
   const [shown, setShown] = useState<ActiveToast | null>(null)

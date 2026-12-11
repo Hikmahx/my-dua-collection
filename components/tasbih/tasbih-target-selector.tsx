@@ -12,7 +12,7 @@ function Pill({ label, active, onPress }: { label: string; active: boolean; onPr
       accessibilityRole='button'
       accessibilityState={{ selected: active }}
       style={({ pressed }) => [
-        tw`h-[29px] rounded-full px-[18px] items-center justify-center border mr-[7px]`,
+        tw`h-[29px] rounded-full px-[14px] items-center justify-center border mr-[6px] flex-shrink`,
         {
           backgroundColor: active ? c.pillActiveBg : c.pillBg,
           borderColor: active ? c.pillActiveBg : c.pillBorder,
@@ -21,6 +21,7 @@ function Pill({ label, active, onPress }: { label: string; active: boolean; onPr
       ]}
     >
       <Text
+        numberOfLines={1}
         style={[
           active ? tw`font-nunito-semibold` : tw`font-nunito`,
           { fontSize: 12, color: active ? c.pillActiveText : c.pillText },
@@ -46,8 +47,9 @@ export function TasbihTargetSelector({
 }: TasbihTargetSelectorProps) {
   const isCustom = !(PRESET_TARGETS as readonly number[]).includes(target)
   const t = useT()
+  // shrinks (the pills get tighter) instead of pushing the sound and vibration buttons off the screen
   return (
-    <View style={tw`flex-row`}>
+    <View style={tw`flex-row flex-shrink mr-[8px]`}>
       {PRESET_TARGETS.map((preset) => (
         <Pill key={preset} label={String(preset)} active={target === preset} onPress={() => onSelectPreset(preset)} />
       ))}

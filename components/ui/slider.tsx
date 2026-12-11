@@ -35,7 +35,10 @@ export function Slider({
 }: SliderProps) {
   const [width, setWidth] = useState(0)
   const widthRef = useRef(0)
-  const startX = useRef(0)
+  const viewRef = useRef<View>(null)
+  // the slider's left edge on the screen: touch positions are taken from the screen (pageX), because `locationX`
+  // is relative to whichever view Android reports and jumps around while dragging
+  const left = useRef(0)
   // the gesture handlers below are created once, so they read the latest props from here
   const latest = useRef({ value, min, max, step, onChange })
   latest.current = { value, min, max, step, onChange }
@@ -49,13 +52,17 @@ export function Slider({
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => true, // a parent ScrollView must not take the drag
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (event) => {
-        startX.current = event.nativeEvent.locationX
-        setFromX(startX.current)
+        const pageX = event.nativeEvent.pageX
+        viewRef.current?.measureInWindow((x) => {
+          left.current = x
+          setFromX(pageX - x)
+        })
       },
-      onPanResponderMove: (_, gesture) => setFromX(startX.current + gesture.dx),
+      onPanResponderMove: (_, gesture) => setFromX(gesture.moveX - left.current),
     }),
   ).current
 
@@ -63,6 +70,8 @@ export function Slider({
 
   return (
     <View
+      ref={viewRef}
+      collapsable={false}
       {...pan.panHandlers}
       onLayout={(event) => {
         widthRef.current = event.nativeEvent.layout.width

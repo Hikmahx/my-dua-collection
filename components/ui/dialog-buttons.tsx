@@ -3,7 +3,8 @@ import { GoldButton } from '@/components/ui/gold-button'
 import { themeColors } from '@/constants/theme-colors'
 import tw from '@/lib/tailwind'
 import { useColorScheme } from '@/hooks/use-color-scheme'
-import { Pressable, Text, View } from 'react-native'
+import { ButtonLabel } from '@/components/ui/button-label'
+import { Pressable, View } from 'react-native'
 
 interface DialogButtonsProps {
   cancelLabel?: string
@@ -11,6 +12,8 @@ interface DialogButtonsProps {
   onCancel: () => void
   onConfirm: () => void
   confirmDisabled?: boolean
+  /** The confirm action is running: its button shows a spinner (see GoldButton). */
+  confirmLoading?: boolean
   /** Always use the dark look (for dialogs drawn on a black backdrop). */
   forceDark?: boolean
 }
@@ -22,6 +25,7 @@ export function DialogButtons({
   onCancel,
   onConfirm,
   confirmDisabled = false,
+  confirmLoading = false,
   forceDark = false,
 }: DialogButtonsProps) {
   const isDark = useColorScheme() === 'dark' || forceDark
@@ -37,14 +41,15 @@ export function DialogButtons({
           { borderColor: isDark ? themeColors.darkGrayishBorder : themeColors.veryLightGrayishBorder, opacity: pressed ? 0.7 : 1 },
         ]}
       >
-        <Text style={tw`font-nunito-semibold text-[14px] ${isDark ? 'text-white' : 'text-dark-text'}`}>
+        <ButtonLabel style={tw`font-nunito-semibold ${isDark ? 'text-white' : 'text-dark-text'}`}>
           {cancelLabel ?? t('common.cancel')}
-        </Text>
+        </ButtonLabel>
       </Pressable>
       <GoldButton
         label={confirmLabel}
         onPress={onConfirm}
         disabled={confirmDisabled}
+        loading={confirmLoading}
         style={tw`flex-1`}
       />
     </View>

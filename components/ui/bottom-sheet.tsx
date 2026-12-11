@@ -2,7 +2,7 @@ import { ToastHost } from '@/components/ui/toast-host'
 import { useT } from '@/hooks/use-t'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Animated, Keyboard, Modal, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 interface BottomSheetProps {
   visible: boolean
@@ -23,13 +23,18 @@ const SLIDE_OUT_MS = 200
 /** A panel that slides up from the bottom over a dimmed screen (and above the keyboard). Tap the dim area or back to close. */
 export function BottomSheet({ visible, onClose, backgroundColor, handleColor, height: fixedHeight, behind, children }: BottomSheetProps) {
   const { height } = useWindowDimensions()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const t = useT()
 
   // keep the Modal mounted while the sheet slides down
   const [mounted, setMounted] = useState(visible)
   // the sheet rides up with the keyboard so a text field inside it is never hidden
   const [keyboardHeight, setKeyboardHeight] = useState(0)
+  // the height this Modal really has: on Android the keyboard often shrinks the Modal itself, and lifting the
+  // sheet by the keyboard's height as well would push it far up the screen (off the top)
+  const [containerHeight, setContainerHeight] = useState(height)
+  const alreadyResized = Math.max(0, height - containerHeight)
+  const lift = Math.max(0, keyboardHeight - alreadyResized)
   const progress = useRef(new Animated.Value(visible ? 1 : 0)).current
 
   useEffect(() => {
@@ -60,7 +65,7 @@ export function BottomSheet({ visible, onClose, backgroundColor, handleColor, he
 
   return (
     <Modal visible transparent animationType='none' statusBarTranslucent onRequestClose={onClose}>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} onLayout={(event) => setContainerHeight(event.nativeEvent.layout.height)}>
         {behind}
         <Animated.View
           style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)', opacity: progress }]}
@@ -73,10 +78,10 @@ export function BottomSheet({ visible, onClose, backgroundColor, handleColor, he
             position: 'absolute',
             left: 0,
             right: 0,
-            bottom: keyboardHeight,
+            bottom: lift,
             ...(fixedHeight
-              ? { height: Math.min(fixedHeight, height * 0.92 - keyboardHeight) }
-              : { maxHeight: height * 0.8 - keyboardHeight }),
+              ? { height: Math.min(fixedHeight, containerHeight * 0.92 - lift) }
+              : { maxHeight: containerHeight * 0.8 - lift }),
             backgroundColor,
             borderTopLeftRadius: 24,
             borderTopRightRadius: 24,

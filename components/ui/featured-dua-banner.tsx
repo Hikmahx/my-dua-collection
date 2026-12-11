@@ -47,12 +47,8 @@ const FeaturedDuaBanner = ({
         {
           minHeight: 150,
           borderRadius: RADIUS,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 6 },
-          shadowOpacity: 0.18,
-          shadowRadius: 14,
-          elevation: 5,
         },
+        { boxShadow: '0px 6px 14px rgba(0,0,0,0.18)' },
       ]}
     >
       <Pressable
