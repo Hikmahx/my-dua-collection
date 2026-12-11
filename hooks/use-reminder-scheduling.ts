@@ -4,11 +4,10 @@ import { useT } from '@/hooks/use-t'
 import { useToday } from '@/hooks/use-today'
 import { getTranslation } from '@/lib/dua-utils'
 import { buildReminders } from '@/lib/reminders/build-reminders'
-import { getPermission, replaceScheduledReminders, setUpNotifications } from '@/lib/reminders/scheduler'
+import { getPermission, onNotificationReceived, replaceScheduledReminders, setUpNotifications } from '@/lib/reminders/scheduler'
 import type { StoredReminder } from '@/lib/reminders/types'
 import { remindersDelivered, remindersScheduled } from '@/redux/reducers/notificationsSlice'
 import type { RootState } from '@/redux/store'
-import * as Notifications from 'expo-notifications'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { AppState } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
@@ -105,9 +104,8 @@ export function useReminderScheduling(enabled: boolean) {
   // a notification that arrives while the app is open goes into the centre at once
   useEffect(() => {
     if (!enabled) return
-    const subscription = Notifications.addNotificationReceivedListener(() => {
+    return onNotificationReceived(() => {
       dispatch(remindersDelivered(new Date().toISOString()))
     })
-    return () => subscription.remove()
   }, [enabled, dispatch])
 }

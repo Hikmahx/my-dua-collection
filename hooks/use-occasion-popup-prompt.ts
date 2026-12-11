@@ -1,7 +1,7 @@
 import { getDuePopup, popupKey, popupRoute } from '@/lib/special-occasions'
 import { setLastPopup } from '@/redux/reducers/settingsSlice'
 import type { RootState } from '@/redux/store'
-import * as Notifications from 'expo-notifications'
+import { useLastNotificationResponse } from '@/lib/reminders/scheduler'
 import { useRouter } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -19,7 +19,7 @@ export function useOccasionPopupPrompt(enabled: boolean) {
   const adjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
   const lastPopup = useSelector((state: RootState) => state.settings.lastPopup)
   // undefined while the phone is still telling us whether a notification opened the app
-  const response = Notifications.useLastNotificationResponse()
+  const response = useLastNotificationResponse()
   const checked = useRef(false)
 
   useEffect(() => {

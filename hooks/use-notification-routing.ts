@@ -3,7 +3,7 @@ import { getPopupForReminder, popupKey, popupRoute } from '@/lib/special-occasio
 import { setLastPopup } from '@/redux/reducers/settingsSlice'
 import { notificationRead, remindersDelivered } from '@/redux/reducers/notificationsSlice'
 import type { RootState } from '@/redux/store'
-import * as Notifications from 'expo-notifications'
+import { clearLastNotificationResponse, isDefaultTap, useLastNotificationResponse } from '@/lib/reminders/scheduler'
 import { useRouter } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -26,12 +26,12 @@ export function useNotificationRouting(enabled: boolean) {
   const dispatch = useDispatch()
   const duas = useSelector((state: RootState) => state.duas.items)
   const adjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
-  const response = Notifications.useLastNotificationResponse()
+  const response = useLastNotificationResponse()
   const handled = useRef<string | null>(null)
 
   useEffect(() => {
     if (!enabled || !response) return
-    if (response.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return
+    if (!isDefaultTap(response)) return
 
     const { identifier, content } = response.notification.request
     const key = `${identifier}:${response.notification.date}`
@@ -55,6 +55,6 @@ export function useNotificationRouting(enabled: boolean) {
     } catch {
       // the screen could not be opened: the notification is still in the centre
     }
-    Notifications.clearLastNotificationResponse()
+    clearLastNotificationResponse()
   }, [enabled, response, duas, adjustment, dispatch, router])
 }

@@ -11,6 +11,7 @@ import {
 import { loadPdfFonts } from '@/lib/pdf/pdf-fonts'
 import type { TFunction } from '@/locales'
 import type { Dua } from '@/redux/reducers/duasSlice'
+import { Directory, File } from 'expo-file-system'
 import * as FileSystem from 'expo-file-system/legacy'
 import * as Print from 'expo-print'
 import * as Sharing from 'expo-sharing'
@@ -81,19 +82,16 @@ export async function createCollectionPdf(params: CreateCollectionPdfParams): Pr
 }
 
 /**
- * Android: saves the PDF in a folder the user picks (the system folder picker, e.g. Downloads). Returns false when
- * the user did not pick a folder. An emulator often has no app in its share sheet that can save a file, so this is
- * the sure way to get the file onto the device.
+ * Saves the PDF on the device, in a folder the user picks (the system folder picker: Downloads, Files, iCloud Drive...).
+ * Works the same on Android and iOS. Returns false when the user did not pick a folder.
  */
 export async function savePdfToDevice(fileUri: string, fileName: string): Promise<boolean> {
-  const { StorageAccessFramework } = FileSystem
-  const permission = await StorageAccessFramework.requestDirectoryPermissionsAsync()
-  if (!permission.granted) return false
+  const folder = await Directory.pickDirectoryAsync().catch(() => null) // null: the picker was closed without choosing
+  if (!folder) return false
 
   try {
-    const base64 = await FileSystem.readAsStringAsync(fileUri, { encoding: FileSystem.EncodingType.Base64 })
-    const target = await StorageAccessFramework.createFileAsync(permission.directoryUri, fileName, 'application/pdf')
-    await FileSystem.writeAsStringAsync(target, base64, { encoding: FileSystem.EncodingType.Base64 })
+    const target = folder.createFile(`${fileName}.pdf`, 'application/pdf')
+    target.write(await new File(fileUri).bytes())
     return true
   } catch (error) {
     throw new PdfExportError('failed', error)
