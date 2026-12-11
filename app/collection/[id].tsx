@@ -173,7 +173,8 @@ export default function CollectionScreen() {
   }
 
   // The dropdown has one entry for the collection's own editing: Edit collection (the sheet opens once the dropdown
-  // has closed). Share works for every collection that has duas (pre-made or the user's own); its sheet opens the same way.
+  // has closed). Share is only for the user's own collections that have duas (it sends them to kindred; there is no
+  // picture or app sharing for a collection, and pre-made collections have no Share entry); its sheet opens the same way.
   const ownActions: FilterMenuOption[] = editable
     ? [
         {
@@ -185,7 +186,7 @@ export default function CollectionScreen() {
       ]
     : []
   const shareAction: FilterMenuOption[] =
-    duas.length > 0
+    editable && duas.length > 0
       ? [
           {
             id: 'share',
@@ -305,9 +306,6 @@ export default function CollectionScreen() {
       <ShareCollectionSheet
         visible={shareOpen}
         collectionId={id}
-        collectionName={name}
-        kindredAllowed={editable}
-        duas={duas}
         onClose={() => setShareOpen(false)}
       />
       <ExportCollectionModal

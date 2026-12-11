@@ -28,7 +28,7 @@ import tw from '@/lib/tailwind'
 import { useNavigation, useRouter } from 'expo-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 type Confirm = 'discard' | 'signOut' | 'deleteAccount' | 'resetCode' | null
 
@@ -47,7 +47,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
   const c = useSettingsColors()
   const router = useRouter()
   const navigation = useNavigation()
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const actions = useUserActions()
   const t = useT()
   const toast = useToast()

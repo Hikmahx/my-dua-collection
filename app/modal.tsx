@@ -36,7 +36,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
-  Dimensions,
+  useWindowDimensions,
   Easing,
   KeyboardAvoidingView,
   Platform,
@@ -46,8 +46,20 @@ import {
   View,
 } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
 
-const { height: SCREEN_HEIGHT } = Dimensions.get('window')
+
+/**
+ * How tall the sheet is for each step: a share of the screen, but never less than the step needs (so on a short
+ * screen the choices and the form are not cut off) and never more than the screen under the status bar.
+ */
+const SHEET_STEPS = {
+  method: { fraction: 0.4, min: 470 },
+  upload: { fraction: 0.62, min: 500 },
+  ai: { fraction: 0.72, min: 560 },
+  manual: { fraction: 0.8, min: 640 },
+  existing: { fraction: 0.86, min: 700 },
+} as const
 
 /** Manual form: a dua that is not in the app yet, or duas that already are. */
 type DuaMode = 'new' | 'existing'
@@ -58,6 +70,8 @@ export default function AddDuaModal() {
   const dispatch = useDispatch<AppDispatch>()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
   const t = useT()
+  const insets = useScreenInsets()
+  const { height: screenHeight } = useWindowDimensions()
   const toast = useToast()
   // Opened from a collection's "Add duas": the dua goes into that collection. Opened with `edit` (a dua id, from a
   // collection's "Edit a dua"): the same form edits that dua instead, without the add choices
@@ -121,26 +135,24 @@ export default function AddDuaModal() {
     if (edit && !editing) router.back()
   }, [edit, editing, router])
 
-  const sheetHeight = useRef(new Animated.Value(SCREEN_HEIGHT * 0.5)).current
+  const sheetHeight = useRef(new Animated.Value(screenHeight * 0.5)).current
 
   useEffect(() => {
-    const fraction =
+    const step =
       selectedMethod === 'manual'
-        ? duaMode === 'existing'
-          ? 0.86
-          : 0.8
-        : selectedMethod === 'ai'
-          ? 0.72
-          : selectedMethod === 'upload'
-            ? 0.62
-            : 0.4
+        ? SHEET_STEPS[duaMode === 'existing' ? 'existing' : 'manual']
+        : selectedMethod
+          ? SHEET_STEPS[selectedMethod]
+          : SHEET_STEPS.method
+    // the sheet reaches down behind the system buttons, so it is taller by their height
+    const wanted = Math.max(screenHeight * step.fraction, step.min) + insets.bottom
     Animated.timing(sheetHeight, {
-      toValue: SCREEN_HEIGHT * fraction,
+      toValue: Math.min(wanted, screenHeight - insets.top),
       duration: 300,
       easing: Easing.out(Easing.ease),
       useNativeDriver: false,
     }).start()
-  }, [duaMode, selectedMethod, sheetHeight])
+  }, [duaMode, selectedMethod, sheetHeight, insets.bottom, insets.top, screenHeight])
 
   const toggleExistingDua = (id: string) => setExistingDuaIds((current) => toggleInList(current, id))
 
@@ -333,7 +345,7 @@ export default function AddDuaModal() {
       <ScrollView
         keyboardShouldPersistTaps='handled'
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 40 }}
+        contentContainerStyle={{ paddingBottom: 24 + insets.bottom }}
         style={tw`flex-1`}
       >
         {/* Method Selection - Only show if not already selected */}

@@ -1,5 +1,7 @@
 import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
+import { useResponsive } from '@/hooks/use-responsive'
 import { NotificationBell } from '@/components/notifications/notification-bell'
 import { SyncBanner } from '@/components/sync/sync-banner'
 import { CollectionCard, COLLECTION_CARD_HEIGHT } from '@/components/ui/collection-card'
@@ -26,12 +28,10 @@ import { RootState } from '@/redux/store'
 import { Feather } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useCallback, useMemo, useState } from 'react'
-import { Pressable, Text, useWindowDimensions, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import Animated from 'react-native-reanimated'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { useDispatch, useSelector } from 'react-redux'
 
-const SIDE_MARGIN = 30
 const GRID_GAP = 10
 const FEATURED_DUA_ID = '1'
 
@@ -41,12 +41,13 @@ export default function HomeScreen() {
   const router = useRouter()
   const dispatch = useDispatch()
   const t = useT()
-  const { width } = useWindowDimensions()
+  const insets = useScreenInsets()
+  const { width, sideMargin, isXs } = useResponsive()
 
   // Responsive grid: 2 columns on phones, 3 on large phones/small tablets, 4 on big tablets.
   // Content is capped and centred so it doesn't stretch edge-to-edge on tablets.
   const columns = width >= 900 ? 4 : width >= 600 ? 3 : 2
-  const contentWidth = Math.min(width, 840) - SIDE_MARGIN * 2
+  const contentWidth = Math.min(width, 840) - sideMargin * 2
   const cardWidth = Math.floor((contentWidth - GRID_GAP * (columns - 1)) / columns)
 
   const [activeTab, setActiveTab] = useState('all')
@@ -111,10 +112,7 @@ export default function HomeScreen() {
   )
 
   return (
-    <SafeAreaView
-      edges={['top']}
-      style={tw`flex-1 ${isDark ? 'bg-deep-bg' : 'bg-light-bg'}`}
-    >
+    <View style={[tw`flex-1 ${isDark ? 'bg-deep-bg' : 'bg-light-bg'}`, { paddingTop: insets.top }]}>
       <Animated.ScrollView
         {...reorderScrollViewProps(scroll, dragging)}
         showsVerticalScrollIndicator={false}
@@ -154,8 +152,9 @@ export default function HomeScreen() {
 
           {/* Dua Collection section */}
           <View style={tw`flex-row items-center justify-between mt-[34px] ${reordering ? 'mb-[8px]' : 'mb-[30px]'}`}>
-            <Text style={tw`font-nunito text-[14px] ${textColor}`}>
-              {t('home.duaCollection')}
+            {/* a shorter title on a small screen, so the tabs keep the room they need */}
+            <Text numberOfLines={1} style={tw`flex-1 mr-[8px] font-nunito text-[14px] ${textColor}`}>
+              {t(isXs ? 'home.duaCollectionShort' : 'home.duaCollection')}
             </Text>
             {reordering ? null : <TabSelector tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />}
           </View>
@@ -210,18 +209,14 @@ export default function HomeScreen() {
             tw`w-[50px] h-[50px] rounded-full bg-dark-emerald items-center justify-center`,
             {
               opacity: pressed ? 0.8 : 1,
-              shadowColor: '#000',
-              shadowOffset: { width: 0, height: 3 },
-              shadowOpacity: 0.25,
-              shadowRadius: 6,
-              elevation: 6,
             },
+            { boxShadow: '0px 3px 6px rgba(0,0,0,0.25)' },
           ]}
         >
           <Feather name='plus' size={26} color='#F3F3F3' />
         </Pressable>
       </View>
       )}
-    </SafeAreaView>
+    </View>
   )
 }

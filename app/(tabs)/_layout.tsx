@@ -1,7 +1,8 @@
 import { useT } from '@/hooks/use-t'
 import { Tabs } from 'expo-router'
 import React from 'react'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useScreenInsets } from '@/hooks/use-screen-insets'
+import { TAB_BAR } from '@/constants/ui'
 
 import { HapticTab } from '@/components/haptic-tab'
 import { Colors } from '@/constants/theme'
@@ -17,7 +18,7 @@ import TasbihIcon from '@/components/icons/tasbih-icon'
 export default function TabLayout() {
   const colorScheme = useColorScheme()
   const colors = Colors[colorScheme ?? 'light']
-  const insets = useSafeAreaInsets()
+  const insets = useScreenInsets()
   const t = useT()
 
   return (
@@ -32,8 +33,10 @@ export default function TabLayout() {
           backgroundColor: colors.tabBarBackground,
           borderTopColor: colors.tabBarBorder,
           borderTopWidth: 1,
-          height: 56 + insets.bottom,
-          paddingTop: 10,
+          height: TAB_BAR.height + insets.bottom,
+          paddingTop: TAB_BAR.paddingTop,
+          // explicit, so the icons and labels sit above the system buttons (the bar's own default does not know our insets)
+          paddingBottom: Math.max(insets.bottom - TAB_BAR.bottomTrim, 0),
           elevation: 0,
         },
         // font size follows the user's accessibility font setting automatically

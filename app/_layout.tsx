@@ -38,8 +38,12 @@ import { useSettingsPersistence } from '@/hooks/use-settings-persistence'
 import { useSyncPersistence } from '@/hooks/use-sync-persistence'
 import { useUserPersistence } from '@/hooks/use-user-persistence'
 import { useTasbihPersistence } from '@/hooks/use-tasbih-persistence'
+import { setUpTextScaling } from '@/lib/font-scale'
 import store, { type AppDispatch } from '@/redux/store'
 import { cleanUpCollections } from '@/redux/thunks'
+
+// text follows the screen size, and on Android the phone's font size cannot make it too big (see lib/font-scale.ts)
+setUpTextScaling()
 
 SplashScreen.preventAutoHideAsync()
 

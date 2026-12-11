@@ -19,7 +19,7 @@ import type { RootState } from '@/redux/store'
 import tw from '@/lib/tailwind'
 import Constants from 'expo-constants'
 import { useMemo } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { Platform, ScrollView, Text, View } from 'react-native'
 import { useSelector } from 'react-redux'
 
 /**
@@ -39,7 +39,7 @@ export default function SettingsScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.body }}>
-      <ScreenHeader title={t('tabs.settings')} right={null} bottomPadding={0} />
+      <ScreenHeader title={t('tabs.settings')} right={null} bottomPadding={Platform.OS === 'android' ? 12 : 0} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={tw`pb-10`}>
         <ProfileHeader
