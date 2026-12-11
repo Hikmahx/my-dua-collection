@@ -8,10 +8,8 @@ import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import {
   createCollectionPdf,
-  PdfExportError,
   printCollectionPdfInBrowser,
   savePdfToDevice,
-  shareCollectionPdf,
 } from '@/lib/pdf/export-collection-pdf'
 import { DEFAULT_PDF_OPTIONS, pdfFileName, type PdfExportOptions } from '@/lib/pdf/pdf-config'
 import tw from '@/lib/tailwind'
@@ -19,7 +17,7 @@ import type { TranslationKey } from '@/locales'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
 import { useState } from 'react'
-import { Alert, Platform, Pressable, Text, View } from 'react-native'
+import { Alert, Platform, Text, View } from 'react-native'
 import { useSelector } from 'react-redux'
 
 interface ExportCollectionModalProps {
@@ -81,14 +79,8 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
     onClose()
   }
 
-  const errorMessage = (caught: unknown) => {
-    const code = caught instanceof PdfExportError ? caught.code : 'failed'
-    if (code === 'sharing-unavailable') return t('export.sharingUnavailableBody')
-    return t('export.errorBody')
-  }
-
-  /** `save` (the Export PDF button) puts the file in a folder the user picks; `share` opens the share sheet instead. */
-  const handleExport = async (mode: 'save' | 'share') => {
+  /** Makes the PDF and saves it in a folder the user picks. */
+  const handleExport = async () => {
     if (busy) return
     if (duas.length === 0) {
       setError(t('export.emptyBody'))
@@ -106,7 +98,7 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
         onClose()
       } catch (caught) {
         console.warn(caught)
-        setError(errorMessage(caught))
+        setError(t('export.errorBody'))
       }
       setBusy(false)
       return
@@ -117,22 +109,21 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
       fileUri = await createCollectionPdf(params)
     } catch (caught) {
       console.warn(caught)
-      setError(errorMessage(caught))
+      setError(t('export.errorBody'))
       setBusy(false)
       return
     }
 
     setBusy(false)
 
-    // the PDF is ready: close the dialog first, then open the folder picker (or the share sheet) over the collection
+    // the PDF is ready: close the dialog first (iOS cannot show two native screens at once), then open the folder picker
     onClose()
     await wait(CLOSE_ANIMATION_MS)
     try {
-      if (mode === 'share') await shareCollectionPdf(fileUri, t)
-      else if (await savePdfToDevice(fileUri, pdfFileName(collectionName))) toast.success(t('export.savedBody'))
+      if (await savePdfToDevice(fileUri, pdfFileName(collectionName))) toast.success(t('export.savedBody'))
     } catch (caught) {
       console.warn(caught)
-      Alert.alert(t('export.errorTitle'), errorMessage(caught))
+      Alert.alert(t('export.errorTitle'), t('export.errorBody'))
     }
   }
 
@@ -150,20 +141,10 @@ export function ExportCollectionModal({ visible, collectionName, duas, onClose }
               {error}
             </Text>
           )}
-          {Platform.OS !== 'web' && (
-            <Pressable
-              onPress={() => handleExport('share')}
-              disabled={busy}
-              accessibilityRole='button'
-              style={tw`items-center py-[10px] mb-[8px] ${busy ? 'opacity-50' : ''}`}
-            >
-              <Text style={[tw`font-nunito-semibold text-[14px]`, { color: c.title }]}>{t('export.shareInstead')}</Text>
-            </Pressable>
-          )}
           <DialogButtons
             confirmLabel={busy ? t('export.working') : t('export.action')}
             onCancel={close}
-            onConfirm={() => handleExport('save')}
+            onConfirm={handleExport}
             confirmLoading={busy}
           />
         </>

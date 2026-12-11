@@ -9,7 +9,8 @@ export default function TasbihIcon({
   size?: number
 }) {
   return (
-    <Svg width={size} height={size} viewBox='0 0 24 24' fill='none'>
+    <Svg width={size} height={size} // the beads are airy, so the glyph fills 94% of the box (the others about 84%) to look as big as them
+    viewBox='0.89 0.33 22.49 22.49' fill='none'>
       <Path
         d='M15.7106 3.7198C15.7106 4.67529 14.9367 5.44986 13.982 5.44986C13.0273 5.44986 12.2534 4.67529 12.2534 3.7198C12.2534 2.76432 13.0273 1.98975 13.982 1.98975C14.9367 1.98975 15.7106 2.76432 15.7106 3.7198Z'
         stroke={String(color)}

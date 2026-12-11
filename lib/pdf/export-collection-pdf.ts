@@ -14,11 +14,10 @@ import type { Dua } from '@/redux/reducers/duasSlice'
 import { Directory, File } from 'expo-file-system'
 import * as FileSystem from 'expo-file-system/legacy'
 import * as Print from 'expo-print'
-import * as Sharing from 'expo-sharing'
 import { Platform } from 'react-native'
 
 /** Why an export could not be done, so the screen can say something fitting. */
-export type PdfExportErrorCode = 'sharing-unavailable' | 'failed'
+export type PdfExportErrorCode = 'failed'
 
 export class PdfExportError extends Error {
   constructor(
@@ -83,31 +82,29 @@ export async function createCollectionPdf(params: CreateCollectionPdfParams): Pr
 
 /**
  * Saves the PDF on the device, in a folder the user picks (the system folder picker: Downloads, Files, iCloud Drive...).
- * Works the same on Android and iOS. Returns false when the user did not pick a folder.
+ * Android uses its Storage Access Framework (the one that can write into Downloads); iOS copies the file into the
+ * picked folder. Returns false when the user did not pick a folder.
  */
 export async function savePdfToDevice(fileUri: string, fileName: string): Promise<boolean> {
-  const folder = await Directory.pickDirectoryAsync().catch(() => null) // null: the picker was closed without choosing
-  if (!folder) return false
-
   try {
-    const target = folder.createFile(`${fileName}.pdf`, 'application/pdf')
-    target.write(await new File(fileUri).bytes())
+    if (Platform.OS === 'android') {
+      const { StorageAccessFramework } = FileSystem
+      const permission = await StorageAccessFramework.requestDirectoryPermissionsAsync()
+      if (!permission.granted) return false
+
+      const base64 = await FileSystem.readAsStringAsync(fileUri, { encoding: FileSystem.EncodingType.Base64 })
+      // a file with the same name is not replaced: the system names the new one "name (1).pdf"
+      const target = await StorageAccessFramework.createFileAsync(permission.directoryUri, fileName, 'application/pdf')
+      await FileSystem.writeAsStringAsync(target, base64, { encoding: FileSystem.EncodingType.Base64 })
+      return true
+    }
+
+    const folder = await Directory.pickDirectoryAsync().catch(() => null) // null: the picker was closed without choosing
+    if (!folder) return false
+    const target = new File(folder.uri, `${fileName}.pdf`)
+    if (target.exists) target.delete() // exporting the same collection twice replaces the first file
+    new File(fileUri).copy(target)
     return true
-  } catch (error) {
-    throw new PdfExportError('failed', error)
-  }
-}
-
-/** Opens the share sheet for a PDF, where the user can save it to Files, send it, or print it. */
-export async function shareCollectionPdf(fileUri: string, t: TFunction): Promise<void> {
-  if (!(await Sharing.isAvailableAsync())) throw new PdfExportError('sharing-unavailable')
-
-  try {
-    await Sharing.shareAsync(fileUri, {
-      mimeType: 'application/pdf',
-      UTI: 'com.adobe.pdf',
-      dialogTitle: t('export.shareTitle'),
-    })
   } catch (error) {
     throw new PdfExportError('failed', error)
   }

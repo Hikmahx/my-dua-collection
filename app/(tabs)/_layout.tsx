@@ -2,7 +2,8 @@ import { useT } from '@/hooks/use-t'
 import { Tabs } from 'expo-router'
 import React from 'react'
 import { useScreenInsets } from '@/hooks/use-screen-insets'
-import { TAB_BAR } from '@/constants/ui'
+import { TAB_BAR, TAB_ICON_SIZE, TAB_LABEL_SIZE } from '@/constants/ui'
+import { useResponsive } from '@/hooks/use-responsive'
 
 import { HapticTab } from '@/components/haptic-tab'
 import { Colors } from '@/constants/theme'
@@ -19,6 +20,7 @@ export default function TabLayout() {
   const colorScheme = useColorScheme()
   const colors = Colors[colorScheme ?? 'light']
   const insets = useScreenInsets()
+  const { isXs } = useResponsive()
   const t = useT()
 
   return (
@@ -40,17 +42,17 @@ export default function TabLayout() {
           elevation: 0,
         },
         // font size follows the user's accessibility font setting automatically
-        tabBarLabelStyle: [tw`font-nunito`, { fontSize: 12 }],
+        tabBarLabelStyle: [tw`font-nunito`, { fontSize: isXs ? TAB_LABEL_SIZE.xs : TAB_LABEL_SIZE.other, marginHorizontal: 0 }],
       }}
     >
       <Tabs.Screen
         name='index'
         options={{
           title: t('tabs.home'),
-          tabBarIcon: ({ focused, color, size }) => (
+          tabBarIcon: ({ focused, color }) => (
             <MaterialCommunityIcons
               name={focused ? 'home' : 'home-outline'}
-              size={size ?? 28}
+              size={TAB_ICON_SIZE.standard}
               color={color}
             />
           ),
@@ -62,8 +64,8 @@ export default function TabLayout() {
         options={{
           title: t('tabs.explore'),
           tabBarHideOnKeyboard: true, // the Ask DuaAI chat has a text box at the bottom
-          tabBarIcon: ({ focused, color, size }) => (
-            <ExploreIcon color={color} size={size ?? 20} />
+          tabBarIcon: ({ focused, color }) => (
+            <ExploreIcon color={color} size={TAB_ICON_SIZE.explore} />
           ),
         }}
       />
@@ -72,8 +74,8 @@ export default function TabLayout() {
         name='tasbih'
         options={{
           title: t('tabs.tasbih'),
-          tabBarIcon: ({ focused, color, size }) => (
-            <TasbihIcon color={color} size={size ?? 20} />
+          tabBarIcon: ({ focused, color }) => (
+            <TasbihIcon color={color} size={TAB_ICON_SIZE.standard} />
           ),
         }}
       />
@@ -82,8 +84,8 @@ export default function TabLayout() {
         name='favorites'
         options={{
           title: t('tabs.favorites'),
-          tabBarIcon: ({ focused, color, size }) => (
-            <FavoriteIcon color={color} size={size ?? 20} filled={focused} />
+          tabBarIcon: ({ focused, color }) => (
+            <FavoriteIcon color={color} size={TAB_ICON_SIZE.favorite} filled={focused} />
           ),
         }}
       />
@@ -92,8 +94,8 @@ export default function TabLayout() {
         name='settings'
         options={{
           title: t('tabs.settings'),
-          tabBarIcon: ({ focused, color, size }) => (
-            <SettingsIcon color={color} size={size ?? 20} />
+          tabBarIcon: ({ focused, color }) => (
+            <SettingsIcon color={color} size={TAB_ICON_SIZE.standard} />
           ),
         }}
       />
