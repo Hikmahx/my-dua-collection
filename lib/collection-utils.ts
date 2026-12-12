@@ -3,6 +3,7 @@ import type { AppLanguageCode } from '@/constants/languages'
 import { getLocalizedData } from '@/lib/localized-data'
 import { createId } from '@/lib/id'
 import { normalizeOrder } from '@/lib/list'
+import { isNameTaken, normalizeName } from '@/lib/names'
 import type { TranslationKey } from '@/locales'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 
@@ -55,7 +56,7 @@ export function getDuasInCollection(id: string, duas: Dua[], userCollections: Us
 export const createCollectionId = () => createId('user')
 
 /** A collection name as it is saved and compared: no spaces around it, and runs of spaces made one. */
-export const normalizeCollectionName = (name: string) => name.trim().replace(/\s+/g, ' ')
+export const normalizeCollectionName = normalizeName
 
 /**
  * True when a pre-made collection, one of the user's collections, or one of `pendingNames` already
@@ -66,12 +67,12 @@ export function isCollectionNameTaken(
   userCollections: CollectionDef[],
   pendingNames: string[] = [],
 ): boolean {
-  const key = (value: string) => normalizeCollectionName(value).toLowerCase()
-  const wanted = key(name)
-  return getAllCollections(userCollections)
-    .map((collection) => collection.name)
-    .concat(pendingNames)
-    .some((existing) => key(existing) === wanted)
+  return isNameTaken(
+    name,
+    getAllCollections(userCollections)
+      .map((collection) => collection.name)
+      .concat(pendingNames),
+  )
 }
 
 /** Why a collection name cannot be used: nothing typed, or another collection already has it. */

@@ -2,6 +2,18 @@
 export const toggleInList = <T>(list: readonly T[], item: T): T[] =>
   list.includes(item) ? list.filter((other) => other !== item) : [...list, item]
 
+/** `items` in the order of `ids` (the whole new order): unknown ids are dropped and items left out go last. */
+export function reorderById<T extends { id: string }>(items: readonly T[], ids: readonly string[]): T[] {
+  const byId = new Map(items.map((item) => [item.id, item]))
+  return normalizeOrder(
+    items.map((item) => item.id),
+    ids,
+  ).flatMap((id) => {
+    const item = byId.get(id)
+    return item ? [item] : []
+  })
+}
+
 /**
  * `order` tidied up to match `ids`: ids that are no longer in `ids` (or appear twice) are dropped, and ids missing from
  * `order` (new, or never arranged) go at the end in the order of `ids`. The one rule behind every list the user arranges

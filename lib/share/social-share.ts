@@ -1,5 +1,6 @@
 import { sharePictureWithSystemSheet } from '@/lib/share/capture-card'
 import type { SocialTarget } from '@/lib/share/social-targets'
+import { Share } from 'react-native'
 
 export type SocialShareResult = 'shared' | 'cancelled' | 'fallback' | 'unavailable'
 
@@ -48,4 +49,35 @@ export async function shareImageToApp(
     }
   }
   return (await sharePictureWithSystemSheet(uri, dialogTitle)) ? 'fallback' : 'unavailable'
+}
+
+/** Opens the system share sheet with plain text. False when the person closed it or it could not open. */
+export async function shareTextWithSystemSheet(message: string, dialogTitle: string): Promise<boolean> {
+  try {
+    const result = await Share.share({ message, title: dialogTitle })
+    return result.action !== Share.dismissedAction
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Sends plain text (a Dua journal list has no card picture) straight to one app. When that is not possible (Expo Go,
+ * the app is not installed, or the app takes no text alone, like Instagram) it opens the system share sheet instead.
+ */
+export async function shareTextToApp(target: SocialTarget, message: string, dialogTitle: string): Promise<SocialShareResult> {
+  const loaded = loadShareLibrary()
+  if (loaded) {
+    try {
+      const result = await loaded.lib.shareSingle({
+        social: loaded.social[target.social] ?? target.social,
+        message,
+        failOnCancel: false,
+      })
+      return result.success ? 'shared' : 'cancelled'
+    } catch {
+      // not installed, no native module, or the app does not take text alone: fall through
+    }
+  }
+  return (await shareTextWithSystemSheet(message, dialogTitle)) ? 'fallback' : 'unavailable'
 }

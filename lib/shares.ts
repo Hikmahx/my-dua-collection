@@ -1,9 +1,12 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
 import type { UserCollection } from '@/constants/collections'
-import { data, type Share, type ShareStatus, type User } from '@/data'
-import { getAllCollections, getDuasInCollection, isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
+import type { JournalDua, JournalList, NamedJournalList } from '@/constants/journal'
+import { data, type Share, type ShareStatus, type ShareTarget, type User } from '@/data'
+import { getAllCollections, getDuasInCollection } from '@/lib/collection-utils'
+import { suggestFreeName } from '@/lib/names'
 import { createDuaId } from '@/lib/dua-utils'
 import { buildSharedCollectionCopy, buildSharedDuaCopy } from '@/lib/share-rules'
+import type { TranslationKey } from '@/locales'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 
 /**
@@ -20,8 +23,15 @@ export type SharedCollectionItem = {
   duas: Dua[]
 }
 
-/** The dua or collection a share points to, read for showing and for copying. */
-export type SharedItem = { type: 'dua'; dua: Dua } | SharedCollectionItem
+export type SharedJournalItem = {
+  type: 'journal'
+  id: string
+  name: string
+  duas: JournalDua[]
+}
+
+/** The dua, collection or Dua journal list a share points to, read for showing and for copying. */
+export type SharedItem = { type: 'dua'; dua: Dua } | SharedCollectionItem | SharedJournalItem
 
 /**
  * The duas a share can point to: the user's library, plus the sample duas of data/. With only dummy data, the
@@ -33,7 +43,16 @@ function duaPool(duas: Dua[]): Dua[] {
 }
 
 /** The dua or collection of a share, or null when it cannot be found (or a collection has no duas left). */
-export function resolveSharedItem(share: Share, duas: Dua[], userCollections: UserCollection[]): SharedItem | null {
+export function resolveSharedItem(
+  share: Share,
+  duas: Dua[],
+  userCollections: UserCollection[],
+  journalLists: NamedJournalList[] = [],
+): SharedItem | null {
+  if (share.type === 'journal') {
+    const list = journalLists.find((item) => item.id === share.targetId)
+    return list && list.duas.length > 0 ? { type: 'journal', id: list.id, name: list.name, duas: list.duas } : null
+  }
   const pool = duaPool(duas)
   if (share.type === 'dua') {
     const dua = pool.find((item) => item.id === share.targetId)
@@ -43,6 +62,13 @@ export function resolveSharedItem(share: Share, duas: Dua[], userCollections: Us
   if (!definition) return null
   const list = getDuasInCollection(definition.id, pool, userCollections)
   return list.length > 0 ? { type: 'collection', id: definition.id, name: definition.name, iconKey: definition.iconKey, duas: list } : null
+}
+
+/** The texts of each kind of share: what the sender \"sent you\" (inbox), what is missing when it cannot be found, and the Sent shares line. */
+export const SHARE_TEXT_KEYS: Record<ShareTarget, { sent: TranslationKey; unavailable: TranslationKey; toPerson: TranslationKey }> = {
+  dua: { sent: 'inbox.sentDua', unavailable: 'inbox.unavailableDua', toPerson: 'sent.toPersonDua' },
+  collection: { sent: 'inbox.sentCollection', unavailable: 'inbox.unavailableCollection', toPerson: 'sent.toPersonCollection' },
+  journal: { sent: 'inbox.sentJournal', unavailable: 'inbox.unavailableJournal', toPerson: 'sent.toPersonJournal' },
 }
 
 export const newestFirst = (a: Share, b: Share) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0)
@@ -60,19 +86,9 @@ export const SENT_STATUS_ORDER: readonly ShareStatus[] = ['pending', 'accepted',
 
 export const findUser = (users: readonly User[], id: string): User | undefined => users.find((user) => user.id === id)
 
-/**
- * A name for a shared collection that is free: "Morning" becomes "Morning (2)", then "(3)", and so on. The
- * suggestion for the name check, kept within `maxLength`.
- */
-export function suggestCollectionName(name: string, userCollections: UserCollection[], maxLength: number): string {
-  const base = normalizeCollectionName(name)
-  for (let n = 2; n < 100; n += 1) {
-    const suffix = ` (${n})`
-    const candidate = `${base.slice(0, Math.max(1, maxLength - suffix.length)).trimEnd()}${suffix}`
-    if (!isCollectionNameTaken(candidate, userCollections)) return candidate
-  }
-  return base
-}
+/** A name for a shared collection that is free: \"Morning\" becomes \"Morning (2)\", and so on (see `suggestFreeName`). */
+export const suggestCollectionName = (name: string, userCollections: UserCollection[], maxLength: number): string =>
+  suggestFreeName(name, getAllCollections(userCollections).map((collection) => collection.name), maxLength)
 
 export interface ReceivedCollection {
   /** The recipient's own collection: a new id, `isUserCreated` and `sharedBy` the sender. */
@@ -98,3 +114,14 @@ export const buildReceivedDua = (dua: Dua, senderId: string): Dua => ({
   ...buildSharedDuaCopy(dua, senderId, createDuaId()),
   isFavorite: false,
 })
+
+/** The recipient's own copy of a shared Dua journal list: a new id and new ids for its lines, `sharedBy` the sender. */
+export function buildReceivedJournalList(item: SharedJournalItem, senderId: string, listId: string, name: string, newDuaId: () => string): JournalList {
+  return {
+    id: listId,
+    name,
+    duas: item.duas.map((dua) => ({ id: newDuaId(), text: dua.text })),
+    sharedBy: senderId,
+    updatedAt: new Date().toISOString(),
+  }
+}
