@@ -13,9 +13,18 @@ interface JournalTextDialogProps {
   /** The text to start from (empty for something new). */
   initialText: string
   placeholder: string
-  maxLength: number
+  /** The most characters the box takes (no limit when left out). */
+  maxLength?: number
   /** A tall, several-line box (a dua) instead of a one-line field (a list name). */
   multiline?: boolean
+  /** Text under the box that explains how to fill it in. */
+  hint?: string
+  /** Rewrites the text as it is typed (e.g. "* " into a bullet point). */
+  format?: (text: string) => string
+  /** Cleans up the text before it is checked and saved. By default extra spaces and line breaks are removed. */
+  normalize?: (text: string) => string
+  /** The words on the Save button, for the cleaned-up text. */
+  getSaveLabel?: (text: string) => string
   /** Returns why the cleaned-up text cannot be used (shown under the box), or null when it is fine. */
   getError?: (text: string) => string | null
   onSave: (text: string) => void
@@ -24,7 +33,7 @@ interface JournalTextDialogProps {
 
 /**
  * The dialog behind "New list", "Rename list", "Add dua" and editing a dua: a title, one text box, Save and Cancel.
- * Extra spaces are cleaned up, and Save stays off while the text is empty or `getError` refuses it.
+ * The text is cleaned up (see `normalize`), and Save stays off while the text is empty or `getError` refuses it.
  */
 export function JournalTextDialog({
   visible,
@@ -33,6 +42,10 @@ export function JournalTextDialog({
   placeholder,
   maxLength,
   multiline = false,
+  hint,
+  format,
+  normalize = normalizeName,
+  getSaveLabel,
   getError,
   onSave,
   onCancel,
@@ -50,7 +63,7 @@ export function JournalTextDialog({
     setSaved(false)
   }, [visible, initialText])
 
-  const clean = normalizeName(text)
+  const clean = normalize(text)
   // after Save the new name is in the lists already, so checking again would call it a duplicate of itself
   const error = clean && !saved ? (getError?.(clean) ?? null) : null
   const canSave = !!clean && !error
@@ -65,7 +78,7 @@ export function JournalTextDialog({
       <Text style={[tw`font-nunito-extrabold text-[20px] leading-[28px]`, { color: c.dialog.title }]}>{title}</Text>
       <TextInput
         value={text}
-        onChangeText={setText}
+        onChangeText={(value) => setText(format ? format(value) : value)}
         maxLength={maxLength}
         placeholder={placeholder}
         placeholderTextColor={c.muted}
@@ -76,14 +89,15 @@ export function JournalTextDialog({
         accessibilityLabel={placeholder}
         style={[
           multiline
-            ? tw`min-h-[110px] rounded-[12px] border px-[12px] py-[10px] mt-[16px] font-nunito text-[14px] leading-[20px]`
+            ? tw`h-[220px] rounded-[12px] border px-[12px] py-[10px] mt-[16px] font-nunito text-[14px] leading-[20px]`
             : tw`h-[44px] rounded-[12px] border px-[12px] mt-[16px] font-nunito text-[14px]`,
           { backgroundColor: c.row, borderColor: error ? c.deleteText : c.inputBorder, color: c.text },
           multiline ? { textAlignVertical: 'top' } : null,
         ]}
       />
+      {hint && <Text style={[tw`font-nunito text-[12px] leading-[17px] mt-[8px]`, { color: c.muted }]}>{hint}</Text>}
       {error && <Text style={[tw`font-nunito text-[12px] leading-[16px] mt-[6px]`, { color: c.deleteText }]}>{error}</Text>}
-      <PillButton label={t('journal.save')} onPress={save} disabled={!canSave} backgroundColor={c.saveBg} textColor={c.saveText} style={tw`mt-[24px]`} />
+      <PillButton label={getSaveLabel?.(clean) ?? t('journal.save')} onPress={save} disabled={!canSave} backgroundColor={c.saveBg} textColor={c.saveText} style={tw`mt-[24px]`} />
       <PillButton label={t('common.cancel')} onPress={onCancel} backgroundColor={c.dialog.keepBg} textColor={c.dialog.keepText} style={tw`mt-[12px]`} />
     </DialogCard>
   )

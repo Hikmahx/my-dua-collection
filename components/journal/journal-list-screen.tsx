@@ -2,6 +2,7 @@ import { DestructiveDialog } from '@/components/collection-edit/destructive-dial
 import { SelectActionBar } from '@/components/collection-edit/select-action-bar'
 import { SelectCircle } from '@/components/collection-edit/select-circle'
 import { ExploreBackdrop } from '@/components/explore/explore-backdrop'
+import { JournalAddDuasDialog } from '@/components/journal/journal-add-duas-dialog'
 import { JournalBottomButton } from '@/components/journal/journal-bottom-button'
 import { JournalHeaderActions } from '@/components/journal/journal-header-actions'
 import { JournalHint } from '@/components/journal/journal-hint'
@@ -31,7 +32,7 @@ const REORDER_ROW_HEIGHT = 64
 /**
  * One list of the Dua journal, as bullet points. The three dots offer Rename list, Add dua, Select duas (a tick circle
  * on every bullet and a Delete bar, like selecting duas in a collection), Copy list (every dua as a bullet point), Share list (kindred and the social apps) and Reorder duas (a
- * grip on every bullet). Tapping a bullet edits it; "Add dua" at the bottom adds one.
+ * grip on every bullet). Tapping a bullet edits it; "Add dua" at the bottom adds one or several at once.
  */
 export function JournalListScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -39,7 +40,7 @@ export function JournalListScreen() {
   const router = useRouter()
   const t = useT()
   const toast = useToast()
-  const { lists, renameList, addDua, editDua, removeDuas, reorderDuas } = useJournal()
+  const { lists, renameList, addDuas, editDua, removeDuas, reorderDuas } = useJournal()
   const list = lists.find((item) => item.id === id)
   const [renaming, setRenaming] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -179,16 +180,12 @@ export function JournalListScreen() {
         onCancel={() => setRenaming(false)}
       />
 
-      <JournalTextDialog
+      <JournalAddDuasDialog
         visible={adding}
-        title={t('journal.addDuaTitle')}
-        initialText=''
-        placeholder={t('journal.duaPlaceholder')}
-        maxLength={MAX_JOURNAL_DUA_LENGTH}
-        multiline
-        onSave={(text) => {
-          addDua(list.id, text)
+        onSave={(texts) => {
+          addDuas(list.id, texts)
           setAdding(false)
+          toast.success(t('journal.duasAdded', { count: texts.length }))
         }}
         onCancel={() => setAdding(false)}
       />

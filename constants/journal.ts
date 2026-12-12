@@ -3,7 +3,7 @@ import type { TranslationKey } from '@/locales'
 /** The most lists the Dua journal can hold. At this number "New list" is disabled and a received list cannot be accepted. */
 export const MAX_JOURNAL_LISTS = 10
 export const MAX_JOURNAL_LIST_NAME_LENGTH = 40
-export const MAX_JOURNAL_DUA_LENGTH = 300
+export const MAX_JOURNAL_DUA_LENGTH = 500
 
 /** One bullet of a list: the user's own words. */
 export interface JournalDua {

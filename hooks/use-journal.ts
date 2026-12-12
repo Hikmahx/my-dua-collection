@@ -3,7 +3,7 @@ import { useT } from '@/hooks/use-t'
 import { createId } from '@/lib/id'
 import { nameJournalList } from '@/lib/journal-utils'
 import {
-  addJournalDua,
+  addJournalDuas,
   addJournalList,
   editJournalDua,
   removeJournalDuas,
@@ -29,7 +29,7 @@ export function useJournal() {
       renameList: (id: string, name: string) => dispatch(renameJournalList({ id, name })),
       removeLists: (ids: string[]) => dispatch(removeJournalLists(ids)),
       reorderLists: (ids: string[]) => dispatch(reorderJournalLists(ids)),
-      addDua: (listId: string, text: string) => dispatch(addJournalDua({ listId, dua: { id: createId('jdua'), text } })),
+      addDuas: (listId: string, texts: string[]) => dispatch(addJournalDuas({ listId, duas: texts.map((text) => ({ id: createId('jdua'), text })) })),
       editDua: (listId: string, duaId: string, text: string) => dispatch(editJournalDua({ listId, duaId, text })),
       removeDuas: (listId: string, duaIds: string[]) => dispatch(removeJournalDuas({ listId, duaIds })),
       reorderDuas: (listId: string, duaIds: string[]) => dispatch(reorderJournalDuas({ listId, duaIds })),

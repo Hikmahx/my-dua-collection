@@ -58,12 +58,12 @@ const journalSlice = createSlice({
     reorderJournalLists(state, action: PayloadAction<string[]>) {
       state.lists = reorderById(state.lists, action.payload)
     },
-    /** A new dua at the end of the list. A blank one is ignored. */
-    addJournalDua(state, action: PayloadAction<{ listId: string; dua: JournalDua }>) {
+    /** New duas at the end of the list, in the order given. Blank ones are ignored. */
+    addJournalDuas(state, action: PayloadAction<{ listId: string; duas: JournalDua[] }>) {
       const list = state.lists.find((item) => item.id === action.payload.listId)
-      const text = cleanDua(action.payload.dua.text)
-      if (!list || !text) return
-      list.duas.push({ id: action.payload.dua.id, text })
+      const duas = action.payload.duas.map(({ id, text }) => ({ id, text: cleanDua(text) })).filter((dua) => dua.text)
+      if (!list || duas.length === 0) return
+      list.duas.push(...duas)
       list.updatedAt = nowIso()
     },
     /** Changes the words of one dua. A blank text is ignored. */
@@ -104,7 +104,7 @@ export const {
   renameJournalList,
   removeJournalLists,
   reorderJournalLists,
-  addJournalDua,
+  addJournalDuas,
   editJournalDua,
   removeJournalDuas,
   reorderJournalDuas,
