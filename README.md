@@ -153,11 +153,12 @@ Users can currently:
   <img src="public/readme/explore.png" width="260" alt="Explore screen with the 3x3 topics grid" />
 </p>
 
-- A 3x3 grid of topics (Ask DuaAI, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
+- A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
 - Search filters the topics by name.
 - Each theme has its own pattern background and icon boxes.
 - While a special occasion is on, one block takes the middle cell with a gold border and a small label ("This season" for Ramadan and Dhul Hijjah, "Special occasion" for the others). It takes the place of the topic it replaces (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or of the last topic when there is none, so the grid always has 9 blocks. With two occasions on at once the title has both names ("Dhul Hijjah & Arafah", "Ramadan & Laylatul Qadr").
-- The topic screens are still to build.
+- The Dua journal tile opens its own screen (`app/(tabs)/explore/dua-journal.tsx`), which is only a "coming soon" frame for now. It replaced the Ask DuaAI chat, which was removed.
+- The other topic screens are still to build.
 
 ---
 
@@ -297,7 +298,8 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [ ] Create, edit and delete collections, and sort duas -->
 <!-- - [ ] Settings screen -->
 - [ ] Explore topic screens and a universal search
-<!-- - [ ] AI chat assistant -->
+<!-- - [ ] AI chat assistant (the Ask DuaAI chat was removed from Explore; its tile is now the Dua journal) -->
+- [ ] Dua journal: the lists and their lines (the screen is only a frame for now)
 <!-- - [x] Image upload and AI generated dua screens (the text reading, the AI and the source check need the backend) -->
 - [ ] Backend for OCR, AI generation and source verification
 <!-- - [ ] Audio recitations (the Dua screen's audio button was replaced by **Save to collection**; the audio button comes back when recitations exist) -->
@@ -308,7 +310,7 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [x] Share cards and the share sheet (kindred, groups, Add by code, apps, save image, copy text); still to check on real devices -->
 <!-- - [x] Toasts (success messages for add dua, collections, PDF export and the share sheet); still to check on real devices -->
 <!-- - [x] Receive shares (pending shares, accept or decline), manage kindred, sent shares and sharing a whole collection; still to check on real devices -->
-- [ ] Privacy policy: write it and publish it as a web page (Apple and Google both ask for a public link once the app has sign-in and a backend), then make the **Privacy policy** row in Settings > About & support open that link. It has to match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, Ask DuaAI questions go to the server, and reminders are made on the phone
+- [ ] Privacy policy: write it and publish it as a web page (Apple and Google both ask for a public link once the app has sign-in and a backend), then make the **Privacy policy** row in Settings > About & support open that link. It has to match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, and reminders are made on the phone
 - [ ] Backend and cloud sync
 
 The full list is in [README_COMPREHENSIVE.md](README_COMPREHENSIVE.md#to-do).

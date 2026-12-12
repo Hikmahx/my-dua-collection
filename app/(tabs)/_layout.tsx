@@ -63,7 +63,7 @@ export default function TabLayout() {
         name='explore'
         options={{
           title: t('tabs.explore'),
-          tabBarHideOnKeyboard: true, // the Ask DuaAI chat has a text box at the bottom
+          tabBarHideOnKeyboard: true, // the Dua journal has text boxes the keyboard must not push the tab bar over
           tabBarIcon: ({ focused, color }) => (
             <ExploreIcon color={color} size={TAB_ICON_SIZE.explore} />
           ),

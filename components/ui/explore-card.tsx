@@ -1,4 +1,4 @@
-import { CollectionIcon, lineIconNativeSize, type LineIconKey } from '@/components/icons/collection-icons'
+import { CollectionIcon, collectionIconNativeSize, type CollectionIconKey } from '@/components/icons/collection-icons'
 import { exploreTheme } from '@/constants/explore-theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
@@ -9,7 +9,7 @@ const LABEL_LINE_HEIGHT = 22
 
 export interface ExploreCardProps {
   label?: string
-  iconKey?: LineIconKey
+  iconKey?: CollectionIconKey
   /** Position in the grid (0-based). Even / odd cells get the two alternating shades. */
   index: number
   columns: number
@@ -70,7 +70,7 @@ export function ExploreCard({
             ]}
           >
             {/* size = the icon's designed size, so every icon looks like it does in Figma */}
-            <CollectionIcon name={iconKey} color={c.icon} size={lineIconNativeSize(iconKey)} />
+            <CollectionIcon name={iconKey} color={c.icon} size={collectionIconNativeSize(iconKey)} />
           </View>
           {/* a slot of at least 2 lines so one-line and two-line labels keep the icons aligned; it grows rather than cutting a long label */}
           <View style={{ minHeight: 2 * LABEL_LINE_HEIGHT + 4, justifyContent: 'flex-start' }}>

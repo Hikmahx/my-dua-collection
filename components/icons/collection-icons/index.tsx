@@ -25,6 +25,13 @@ export const COLLECTION_ICON_KEYS: readonly CollectionIconKey[] = [
   ...LINE_ICON_KEYS,
 ]
 
+/** Width each hand-drawn (non-line) icon was designed at: pass as `size` to render it exactly as designed. */
+const DUA_ICON_NATIVE_SIZE: Record<DuaIconKey, number> = { book: 29, sun: 28, moon: 28, lamp: 28, journal: 28, hands: 25 }
+
+/** The size to render any collection icon at so it looks exactly like the design (see CollectionIcon). */
+export const collectionIconNativeSize = (name: CollectionIconKey) =>
+  isLineIconKey(name) ? lineIconNativeSize(name) : DUA_ICON_NATIVE_SIZE[name]
+
 interface CollectionIconProps {
   name: CollectionIconKey
   color?: string

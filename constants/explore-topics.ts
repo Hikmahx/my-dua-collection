@@ -1,23 +1,39 @@
-import type { LineIconKey } from '@/components/icons/collection-icons'
+import type { CollectionIconKey } from '@/components/icons/collection-icons'
 import type { SpecialBadge, SpecialOccasion } from '@/data'
 import type { AppLanguageCode } from '@/constants/languages'
 import { getContentOverlay, localizeList, perLanguage } from '@/lib/localize'
 import { getLocalizedData } from '@/lib/localized-data'
 import { makeT, type TFunction } from '@/locales'
+import type { Href } from 'expo-router'
 
 /**
  * What opening a topic does:
- *  - 'chat'     the Ask DuaAI chat
+ *  - 'journal'  the Dua journal, which has its own screen (see TOPIC_SCREENS)
  *  - 'names'    the 99 Names of Allah: each row shows the Arabic name on the right
  *  - 'articles' a list of short articles: each row has a chevron
  */
-export type ExploreTopicKind = 'chat' | 'names' | 'articles'
+export type ExploreTopicKind = 'journal' | 'names' | 'articles'
+
+/** The id of the Dua journal topic: its screen takes its title from the topic, so the name lives in one place. */
+export const DUA_JOURNAL_TOPIC_ID = 'dua-journal'
+
+/** The kinds of topic that open their own screen instead of the article list, and the route of each. */
+const TOPIC_SCREENS: Partial<Record<ExploreTopicKind, Href>> = {
+  journal: `/explore/${DUA_JOURNAL_TOPIC_ID}`,
+}
+
+/** True for a topic that has its own screen (the article list is not used for it). */
+export const hasOwnScreen = (topic: ExploreTopic) => topic.kind in TOPIC_SCREENS
+
+/** Where opening a topic goes: its own screen, or the article list of the topic. */
+export const getTopicHref = (topic: ExploreTopic): Href =>
+  TOPIC_SCREENS[topic.kind] ?? { pathname: '/explore/[topic]', params: { topic: topic.id } }
 
 export interface ExploreTopic {
   id: string
   /** The label on the Explore grid. */
   label: string
-  iconKey: LineIconKey
+  iconKey: CollectionIconKey
   kind: ExploreTopicKind
   /** The header of the topic screen, when it differs from the grid label. */
   title?: string
@@ -31,7 +47,7 @@ export interface ExploreTopic {
 
 /** Explore grid, in reading order (3 per row), in English. Alternating cell shades follow this order. */
 export const EXPLORE_TOPICS: ExploreTopic[] = [
-  { id: 'ask-duaai', label: 'Ask DuaAI', iconKey: 'chat-sparkle', kind: 'chat' },
+  { id: DUA_JOURNAL_TOPIC_ID, label: 'Dua journal', iconKey: 'journal', kind: 'journal' },
   {
     id: 'names-of-allah',
     label: 'Names of Allah',

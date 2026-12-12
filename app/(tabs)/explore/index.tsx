@@ -4,7 +4,7 @@ import { ExploreCardsBackground } from '@/components/ui/explore-cards-background
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { SearchField } from '@/components/ui/search-field'
 import { exploreTheme } from '@/constants/explore-theme'
-import type { ExploreTopic } from '@/constants/explore-topics'
+import { getTopicHref, type ExploreTopic } from '@/constants/explore-topics'
 import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useSearch } from '@/hooks/use-search'
@@ -73,11 +73,7 @@ export default function ExploreScreen() {
                     columns={COLUMNS}
                     isLastRow={r === rows - 1}
                     badge={topic?.badge ? t(SPECIAL_BADGE_KEYS[topic.badge]) : undefined}
-                    onPress={() => {
-                      if (!topic) return
-                      if (topic.kind === 'chat') router.push('/explore/ask-duaai')
-                      else router.push({ pathname: '/explore/[topic]', params: { topic: topic.id } })
-                    }}
+                    onPress={() => topic && router.push(getTopicHref(topic))}
                   />
                 )
               })}

@@ -138,7 +138,7 @@ The screen designs are in [README.md](README.md#screens--functionality) (the ima
 The app consists of **5 main screens** accessible via bottom navigation:
 
 1. **Home** - Collections hub with grid/list view
-2. **Explore** - Discovery, search, AI chat, and Islamic tools
+2. **Explore** - Discovery, search, the Dua journal, and Islamic tools
 3. **Tasbih** - Simple counter for dhikr
 4. **Bookmark** - All saved/favorited duas (the Favorites tab)
 5. **Settings** - Settings, notifications, and personal content
@@ -295,7 +295,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 **Primary Purpose:** Discovery, search, and Islamic tools
 
 **Top Section:**
-- **AI Chat:** "Ask anything here" - prominent call-to-action at top
+- **Dua journal:** the first tile of the topics grid (it replaced the Ask DuaAI chat)
 - **Search Bar:** Universal search for duas
 
 **Special Occasion Cards (built):**
@@ -318,16 +318,17 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
 **Current implementation (built):**
 - Header with the "Explore" title and a filter icon that opens the Appearance menu (Dark / Light); Home's menu has the same Appearance section with a Search section above it
 - Search bar with a clear button. It filters the topics by name and shows "No topics found" when nothing matches (it sits on a full-width band in light mode)
-- 3x3 topics grid (defined in `constants/explore-topics.ts`, in reading order): Ask DuaAI, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life. Ask DuaAI is a tile for now instead of the top call-to-action
+- 3x3 topics grid (defined in `constants/explore-topics.ts`, in reading order): Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life. Dua journal is a tile of the grid, in the first cell
 - The grid takes all the remaining height between the search bar and the bottom tab bar. Each row is at least 130 tall (the screen scrolls on short devices), and the grid always shows at least 3 rows, even while searching, so the grid lines and background still fill the screen
 - Cells alternate between two shades (checkerboard): `#043340` at 50% and `#063743` at 70% in dark mode. In light mode the cells frost the pattern behind them with white at 50%
 - Pattern background behind the cells: `assets/images/cards-bg-dark.svg` and `assets/images/cards-bg-light.svg`, switched with the theme
 - Each cell shows its icon in a 56x56 rounded box (translucent teal in dark mode, solid emerald `#066653` with the gold icon in light mode) and the topic name in the Berkshire font
 - Every Explore color for both modes lives in `constants/explore-theme.ts` (including the special block's border, icon box and label)
 - Tapping a topic opens its screen. Explore is a stack inside the tab (`app/(tabs)/explore/`), so these screens keep the tab bar:
-  - **Topic list** (`explore/[topic]`, `components/explore/article-list-screen.tsx`): back arrow, title, a search box and one row per article (title and a one-line preview). Every topic except Ask DuaAI uses it. The Names of Allah rows show the Arabic name on the right; all other rows show a chevron
+  - **Topic list** (`explore/[topic]`, `components/explore/article-list-screen.tsx`): back arrow, title, a search box and one row per article (title and a one-line preview). Every topic except the Dua journal uses it. The Names of Allah rows show the Arabic name on the right; all other rows show a chevron
   - **Article** (`explore/[topic]/[article]`): the title (plus the Arabic name and meaning for a Name of Allah) and the text, drawn with `RichText`
-  - **Ask DuaAI** (`explore/ask-duaai`, `components/chat/`): a chat that is not saved. The messages live in the screen's state, so they are gone when the user leaves. Replies come from `askDuaAI` in `lib/duaai.ts`, which is a placeholder until the AI backend exists. The tab bar hides while the keyboard is open
+  - **Dua journal** (`explore/dua-journal`, `components/journal/journal-screen.tsx`): for now only the screen frame (back arrow, the topic's name as the title, the Explore backdrop) with a "coming soon" line; the lists and their lines are built here next. It replaced the Ask DuaAI chat, which was removed with its code (`components/chat/`, `lib/duaai.ts`, `constants/chat-theme.ts`). The tab bar still hides while the keyboard is open (`tabBarHideOnKeyboard` on the Explore tab) because the journal will have text boxes
+  - **How a topic opens:** `getTopicHref` and `hasOwnScreen` in `constants/explore-topics.ts` are the one place that knows which kinds of topic have their own screen (`TOPIC_SCREENS`: today only `journal`); the grid and `explore/[topic]` both use them, so a new screen is one entry there plus its route file. The grid cells take any collection icon (`CollectionIconKey`), sized with `collectionIconNativeSize` (`components/icons/collection-icons`)
 - The articles are data, not code: `data/explore_articles.json` (the topics) and `data/names_of_allah.json` (the 99 Names), described in `DATA.md`. They are drafts to be reviewed before release
 
 ### Tasbih Screen
@@ -700,9 +701,9 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 
 ### AI Assistant
 
-**Location:** Explore screen (top section)
+**Location:** not on the Explore screen for now. The Ask DuaAI chat was removed and its tile is now the Dua journal; a future assistant starts from scratch
 
-**Chat Interface:**
+**Chat Interface (idea for later):**
 - Conversation history saved
 - "Ask anything here" prominent CTA
 
@@ -1059,6 +1060,8 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   - [x] Search bar that filters the topics
   - [x] 3x3 topics grid that fills the remaining height
   - [x] Light and dark themed cells and background pattern
+  - [x] Dua journal tile and its screen frame (replaced the Ask DuaAI chat)
+  - [ ] Dua journal: the lists and their lines
 - [ ] **Home Screen:**
   - [x] Collections grid view (2, 3 or 4 columns by screen width)
   - [x] Reorder collections by dragging (Reorder in the filter menu), saved on the device
@@ -1119,7 +1122,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
 - [ ] **Source verification agent (backend):** an AI agent that checks the source and reference of every image-scanned and AI-generated dua before it is saved. It must not allow a wrong source: when the Quran reference does not match the Arabic, or the hadith does not exist or is not in that collection, it rejects it and tells the user the **right source** (surah and verse, or the hadith collection and number), which the form can then fill in. Until it exists, the form's source lock ("Are you sure?" when the source of an image or AI dua is changed) is the only guard, and the AI warning tells users to check the source
 - [ ] Authenticate the scan and generate calls (send the user's token) and rate-limit them per user on the backend
 - [ ] **AI Chat Assistant:**
-  <!-- - [x] Chat interface on Explore screen (UI done; replies are a placeholder) -->
+  <!-- - [x] Chat interface on Explore screen (UI done; replies are a placeholder) -- removed: the tile is now the Dua journal -->
   - [ ] Conversation history (the chat is not saved by design)
   - [ ] Suggested prompts
   - [ ] Dua recommendations
@@ -1180,7 +1183,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
   <!-- - [x] Ramadan and Dhul Hijjah countdown pop-up (app open and notification tap) -->
   <!-- - [x] Special occasion cards on Explore screen -->
   - [ ] **Account deletion in the backend and on the web**: make `deleteAccount()` in `lib/auth.ts` really delete the account and its data, and publish a web page where someone can request deletion (Google Play asks for its link in the Data safety form, next to the privacy policy)
-  - [ ] **Privacy policy** (needed before the stores): write it, publish it as a public web page, and make the Privacy policy row in Settings > About & support open that link. It must match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, Ask DuaAI questions go to the server, reminders are made on the phone
+  - [ ] **Privacy policy** (needed before the stores): write it, publish it as a public web page, and make the Privacy policy row in Settings > About & support open that link. It must match what the app does: duas, collections and settings stay on the phone, sign-in collects a name, email and photo, camera and photos are used to scan duas, and reminders are made on the phone
   - [ ] Real articles for the special occasion blocks
   <!-- - [x] Celebration pop-ups on the day itself (Ramadan, Dhul Hijjah, Arafah, Eid) -->
   <!-- - [x] Eid el-Kabir and Day of Arafah blocks and collections, Laylatul Qadr, two occasions at once, 3-day Eid collections -->
