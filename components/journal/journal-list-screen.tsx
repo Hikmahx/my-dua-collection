@@ -71,7 +71,7 @@ export function JournalListScreen() {
     { id: 'add', label: t('journal.addDua'), icon: 'plus', onSelect: () => setAdding(true) },
     ...(duaCount > 0
       ? [
-          { id: 'select', label: t('journal.selectDuas'), icon: 'checkbox-multiple-marked-outline' as const, onSelect: () => setMode('select') },
+          { id: 'select', label: t('journal.deleteDuas'), icon: 'checkbox-multiple-marked-outline' as const, onSelect: () => setMode('select') },
           {
             id: 'copy',
             label: t('journal.copyList'),

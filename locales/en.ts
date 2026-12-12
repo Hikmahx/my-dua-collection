@@ -36,7 +36,7 @@ export const en = {
   'journal.listName': 'List name',
   'journal.nameTaken': 'You already have a list with this name',
   'journal.save': 'Save',
-  'journal.selectLists': 'Select lists',
+  'journal.deleteLists': 'Delete lists',
   'journal.selectListsHint': 'Tap the lists you want to delete',
   'journal.deleteListsButton': ({ count }: { count: number }) =>
     count === 0 ? 'Delete lists' : `Delete ${count} ${count === 1 ? 'list' : 'lists'}`,
@@ -49,7 +49,7 @@ export const en = {
   'journal.deleteListsConfirm': ({ count }: { count: number }) => (count === 1 ? 'Delete list' : 'Delete lists'),
   'journal.keepLists': ({ count }: { count: number }) => (count === 1 ? 'Keep list' : 'Keep lists'),
   'journal.listsDeleted': ({ count }: { count: number }) => (count === 1 ? 'List deleted' : 'Lists deleted'),
-  'journal.selectDuas': 'Select duas',
+  'journal.deleteDuas': 'Delete duas',
   'journal.selectDuasHint': 'Tap the duas you want to delete from this list',
   'journal.deleteDuasButton': ({ count }: { count: number }) =>
     count === 0 ? 'Delete duas' : `Delete ${count} ${count === 1 ? 'dua' : 'duas'}`,
@@ -293,7 +293,7 @@ export const en = {
   'editSheet.addHint': 'Add a new dua to this collection',
   'editSheet.editDua': 'Edit a dua',
   'editSheet.editDuaHint': 'Changes show in every collection the dua is in',
-  'editSheet.select': 'Select duas',
+  'editSheet.select': 'Delete duas',
   'editSheet.selectHint': 'Choose duas to remove from this collection',
   'editSheet.rename': 'Rename collection',
   'editSheet.renameHint': 'Change the name of this collection',

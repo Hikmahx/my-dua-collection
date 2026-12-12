@@ -42,7 +42,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'journal.listName': 'Nom de la liste',
   'journal.nameTaken': 'Vous avez déjà une liste portant ce nom',
   'journal.save': 'Enregistrer',
-  'journal.selectLists': 'Sélectionner des listes',
+  'journal.deleteLists': 'Supprimer des listes',
   'journal.selectListsHint': 'Touchez les listes que vous voulez supprimer',
   'journal.deleteListsButton': ({ count }: { count: number }) =>
     count === 0 ? 'Supprimer des listes' : `Supprimer ${count} ${plural(count, 'liste')}`,
@@ -55,7 +55,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'journal.deleteListsConfirm': ({ count }: { count: number }) => plural(count, 'Supprimer la liste', 'Supprimer les listes'),
   'journal.keepLists': ({ count }: { count: number }) => plural(count, 'Garder la liste', 'Garder les listes'),
   'journal.listsDeleted': ({ count }: { count: number }) => plural(count, 'Liste supprimée', 'Listes supprimées'),
-  'journal.selectDuas': 'Sélectionner des duas',
+  'journal.deleteDuas': 'Supprimer des duas',
   'journal.selectDuasHint': 'Touchez les duas que vous voulez supprimer de cette liste',
   'journal.deleteDuasButton': ({ count }: { count: number }) =>
     count === 0 ? 'Supprimer des duas' : `Supprimer ${count} ${plural(count, 'dua')}`,
@@ -299,7 +299,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'editSheet.addHint': 'Ajouter une nouvelle dua à cette collection',
   'editSheet.editDua': 'Modifier une dua',
   'editSheet.editDuaHint': 'Les changements apparaissent dans toutes les collections contenant la dua',
-  'editSheet.select': 'Sélectionner des duas',
+  'editSheet.select': 'Supprimer des duas',
   'editSheet.selectHint': 'Choisissez des duas à retirer de cette collection',
   'editSheet.rename': 'Renommer la collection',
   'editSheet.renameHint': 'Changer le nom de cette collection',

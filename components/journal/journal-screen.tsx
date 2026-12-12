@@ -55,7 +55,7 @@ export function JournalScreen() {
 
   const menu: FilterMenuOption[] = [
     ...(lists.length > 0
-      ? [{ id: 'select', label: t('journal.selectLists'), icon: 'checkbox-multiple-marked-outline' as const, onSelect: () => setMode('select') }]
+      ? [{ id: 'select', label: t('journal.deleteLists'), icon: 'checkbox-multiple-marked-outline' as const, onSelect: () => setMode('select') }]
       : []),
     ...(lists.length > 1 ? [{ id: 'reorder', label: t('journal.reorderList'), icon: 'swap-vertical' as const, onSelect: () => setMode('reorder') }] : []),
   ]
