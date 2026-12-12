@@ -1,0 +1,113 @@
+import {
+  MAX_JOURNAL_DUA_LENGTH,
+  MAX_JOURNAL_LIST_NAME_LENGTH,
+  MAX_JOURNAL_LISTS,
+  PREMADE_JOURNAL_LISTS,
+  type JournalDua,
+  type JournalList,
+} from '@/constants/journal'
+import { normalizeJournalText } from '@/lib/journal-utils'
+import { reorderById } from '@/lib/list'
+import { nowIso } from '@/lib/sync-meta'
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+
+interface JournalState {
+  /** Every list of the Dua journal, in the order the user arranged them. */
+  lists: JournalList[]
+}
+
+/** The five pre-made, empty lists. Used on first launch only: after that the saved lists are the truth. */
+export const premadeJournalLists = (at: string = nowIso()): JournalList[] =>
+  PREMADE_JOURNAL_LISTS.map(({ id, nameKey }) => ({ id, nameKey, duas: [], updatedAt: at }))
+
+const initialState: JournalState = { lists: premadeJournalLists() }
+
+const cleanName = (name: string) => normalizeJournalText(name).slice(0, MAX_JOURNAL_LIST_NAME_LENGTH).trimEnd()
+const cleanDua = (text: string) => normalizeJournalText(text).slice(0, MAX_JOURNAL_DUA_LENGTH).trimEnd()
+
+const journalSlice = createSlice({
+  name: 'journal',
+  initialState,
+  reducers: {
+    /** Puts back the lists that were saved on the device at launch. */
+    setJournalLists(state, action: PayloadAction<JournalList[]>) {
+      state.lists = action.payload.slice(0, MAX_JOURNAL_LISTS)
+    },
+    /** New list at the end. Ignored when the journal is full (10 lists) or the name is blank. */
+    addJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
+      const name = cleanName(action.payload.name)
+      if (!name || state.lists.length >= MAX_JOURNAL_LISTS) return
+      if (state.lists.some((list) => list.id === action.payload.id)) return
+      state.lists.push({ id: action.payload.id, name, duas: [], updatedAt: nowIso() })
+    },
+    /** Renames a list (a pre-made one too: it keeps the new name from then on). A blank name is ignored. */
+    renameJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
+      const list = state.lists.find((item) => item.id === action.payload.id)
+      const name = cleanName(action.payload.name)
+      if (!list || !name) return
+      list.name = name
+      delete list.nameKey
+      list.updatedAt = nowIso()
+    },
+    /** Deletes the lists with these ids (with all their duas). */
+    removeJournalLists(state, action: PayloadAction<string[]>) {
+      const removed = new Set(action.payload)
+      state.lists = state.lists.filter((list) => !removed.has(list.id))
+    },
+    /** The lists in a new order (`ids` is the whole order). */
+    reorderJournalLists(state, action: PayloadAction<string[]>) {
+      state.lists = reorderById(state.lists, action.payload)
+    },
+    /** A new dua at the end of the list. A blank one is ignored. */
+    addJournalDua(state, action: PayloadAction<{ listId: string; dua: JournalDua }>) {
+      const list = state.lists.find((item) => item.id === action.payload.listId)
+      const text = cleanDua(action.payload.dua.text)
+      if (!list || !text) return
+      list.duas.push({ id: action.payload.dua.id, text })
+      list.updatedAt = nowIso()
+    },
+    /** Changes the words of one dua. A blank text is ignored. */
+    editJournalDua(state, action: PayloadAction<{ listId: string; duaId: string; text: string }>) {
+      const list = state.lists.find((item) => item.id === action.payload.listId)
+      const dua = list?.duas.find((item) => item.id === action.payload.duaId)
+      const text = cleanDua(action.payload.text)
+      if (!list || !dua || !text) return
+      dua.text = text
+      list.updatedAt = nowIso()
+    },
+    removeJournalDuas(state, action: PayloadAction<{ listId: string; duaIds: string[] }>) {
+      const list = state.lists.find((item) => item.id === action.payload.listId)
+      if (!list) return
+      const removed = new Set(action.payload.duaIds)
+      list.duas = list.duas.filter((dua) => !removed.has(dua.id))
+      list.updatedAt = nowIso()
+    },
+    /** The duas of one list in a new order (`duaIds` is the whole order). */
+    reorderJournalDuas(state, action: PayloadAction<{ listId: string; duaIds: string[] }>) {
+      const list = state.lists.find((item) => item.id === action.payload.listId)
+      if (!list) return
+      list.duas = reorderById(list.duas, action.payload.duaIds)
+      list.updatedAt = nowIso()
+    },
+    /** A shared list the user accepted: their own copy (new ids). Ignored when the journal is full. */
+    journalListReceived(state, action: PayloadAction<JournalList>) {
+      if (state.lists.length >= MAX_JOURNAL_LISTS) return
+      if (state.lists.some((list) => list.id === action.payload.id)) return
+      state.lists.push({ ...action.payload, updatedAt: nowIso() })
+    },
+  },
+})
+
+export const {
+  setJournalLists,
+  addJournalList,
+  renameJournalList,
+  removeJournalLists,
+  reorderJournalLists,
+  addJournalDua,
+  editJournalDua,
+  removeJournalDuas,
+  reorderJournalDuas,
+  journalListReceived,
+} = journalSlice.actions
+export default journalSlice.reducer

@@ -1,4 +1,5 @@
 import { data, type Share } from '@/data'
+import { useJournal } from '@/hooks/use-journal'
 import { useSenderId } from '@/hooks/use-kindred'
 import { findUser, getInbox, getSentShares, resolveSharedItem } from '@/lib/shares'
 import type { RootState } from '@/redux/store'
@@ -14,16 +15,17 @@ export function useShareInbox() {
   const shares = useSelector((state: RootState) => state.kindred.shares)
   const duas = useSelector((state: RootState) => state.duas.items)
   const userCollections = useSelector((state: RootState) => state.collections.items)
+  const { lists: journalLists } = useJournal()
 
   return useMemo(
     () => ({
       userId,
       inbox: getInbox(shares, userId),
       sent: getSentShares(shares, userId),
-      resolve: (share: Share) => resolveSharedItem(share, duas, userCollections),
+      resolve: (share: Share) => resolveSharedItem(share, duas, userCollections, journalLists),
       userOf: (id: string) => findUser(data.users, id),
     }),
-    [shares, duas, userCollections, userId],
+    [shares, duas, userCollections, journalLists, userId],
   )
 }
 

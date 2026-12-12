@@ -2,6 +2,7 @@ import { combineReducers } from '@reduxjs/toolkit'
 import collectionsReducer from './collectionsSlice'
 import duasReducer from './duasSlice'
 import exampleReducer from './exampleSlice'
+import journalReducer from './journalSlice'
 import kindredReducer from './kindredSlice'
 import notificationsReducer from './notificationsSlice'
 import settingsReducer from './settingsSlice'
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
   example: exampleReducer,
   duas: duasReducer,
   collections: collectionsReducer,
+  journal: journalReducer,
   kindred: kindredReducer,
   notifications: notificationsReducer,
   settings: settingsReducer,

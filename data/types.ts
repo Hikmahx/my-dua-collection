@@ -62,7 +62,7 @@ export interface UserKindred {
   createdAt: string
 }
 
-export type ShareTarget = 'dua' | 'collection'
+export type ShareTarget = 'dua' | 'collection' | 'journal'
 /** `pending` until the recipient answers. */
 export type ShareStatus = 'pending' | 'accepted' | 'declined'
 
