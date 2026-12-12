@@ -112,8 +112,8 @@ A share is a request. Nothing reaches the recipient's library until they accept.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `id` | string (UUID) | Required | Unique. |
-| `type` | `"dua"` or `"collection"` | Required | |
-| `targetId` | string | Required | The dua `id` or collection `id` that was sent, depending on `type`. |
+| `type` | `"dua"`, `"collection"` or `"journal"` | Required | |
+| `targetId` | string | Required | The dua `id`, collection `id` or Dua journal list `id` that was sent, depending on `type`. |
 | `senderId` | string | Required | A user `id`. |
 | `recipientId` | string | Required | A user `id`, never the same as `senderId`. The recipient does not have to be kindred. |
 | `status` | `"pending"`, `"accepted"` or `"declined"` | Required | |
@@ -144,6 +144,7 @@ In the mock data, `targetId` points to built-in duas and collections, because th
 - On accept, the item is copied into the recipient's library as if they had created it:
   - A shared dua gets a new `id`, `origin: "shared"` and `sharedBy` set to the sender. It goes into a collection the recipient chooses.
   - A shared collection gets a new `id`, `isUserCreated: true` and `sharedBy`, and its duas are copied with it.
+  - A shared Dua journal list gets a new `id`, new ids for its lines and `sharedBy`. A journal holds at most 10 lists: with 10 already, the recipient cannot accept it until they delete one (the share stays pending). A name they already have becomes "Name (2)".
   - If the item was itself shared to the sender, `sharedBy` is the person who sent it on (the direct sender).
   - A copy is its own item: later edits by either person do not reach the other.
 - **Duplicate checks, on accept** (in code in `lib/share-rules.ts`; the Shared with you screen uses them):

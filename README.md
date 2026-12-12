@@ -157,7 +157,7 @@ Users can currently:
 - Search filters the topics by name.
 - Each theme has its own pattern background and icon boxes.
 - While a special occasion is on, one block takes the middle cell with a gold border and a small label ("This season" for Ramadan and Dhul Hijjah, "Special occasion" for the others). It takes the place of the topic it replaces (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or of the last topic when there is none, so the grid always has 9 blocks. With two occasions on at once the title has both names ("Dhul Hijjah & Arafah", "Ramadan & Laylatul Qadr").
-- The Dua journal tile opens its own screen (`app/(tabs)/explore/dua-journal.tsx`), which is only a "coming soon" frame for now. It replaced the Ask DuaAI chat, which was removed.
+- The Dua journal tile opens its own screen (`app/(tabs)/explore/dua-journal.tsx`): up to 10 lists, each a bullet list of the user's own duas, with create, rename, delete, reorder, copy and share. It replaced the Ask DuaAI chat, which was removed.
 - The other topic screens are still to build.
 
 ---
@@ -299,7 +299,7 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 <!-- - [ ] Settings screen -->
 - [ ] Explore topic screens and a universal search
 <!-- - [ ] AI chat assistant (the Ask DuaAI chat was removed from Explore; its tile is now the Dua journal) -->
-- [ ] Dua journal: the lists and their lines (the screen is only a frame for now)
+- [x] Dua journal: up to 10 lists (5 pre-made, empty) with add, rename, edit, delete, reorder, copy and share (shared lists are accepted from Shared with you)
 <!-- - [x] Image upload and AI generated dua screens (the text reading, the AI and the source check need the backend) -->
 - [ ] Backend for OCR, AI generation and source verification
 <!-- - [ ] Audio recitations (the Dua screen's audio button was replaced by **Save to collection**; the audio button comes back when recitations exist) -->

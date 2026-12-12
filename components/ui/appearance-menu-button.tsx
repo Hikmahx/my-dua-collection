@@ -18,6 +18,10 @@ interface AppearanceMenuButtonProps {
   trailingSections?: FilterMenuSection[]
   /** Shows a small gold dot on the icon (a filter in the menu is on). */
   active?: boolean
+  /** Opens the menu from three vertical dots instead of the "tune" icon. */
+  dots?: boolean
+  /** What screen readers call the button, when the default does not fit. */
+  label?: string
 }
 
 /**
@@ -28,6 +32,8 @@ export function AppearanceMenuButton({
   extraSections = [],
   trailingSections = [],
   active = false,
+  dots = false,
+  label,
 }: AppearanceMenuButtonProps) {
   const isDark = useColorScheme() === 'dark'
   const dispatch = useDispatch()
@@ -76,13 +82,13 @@ export function AppearanceMenuButton({
         ref={buttonRef}
         hitSlop={12}
         accessibilityRole='button'
-        accessibilityLabel={extraSections.length > 0 ? t('menu.filtersAndAppearance') : t('appearance.title')}
+        accessibilityLabel={label ?? (extraSections.length > 0 ? t('menu.filtersAndAppearance') : t('appearance.title'))}
         style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
         onPress={openMenu}
       >
         <View>
           <MaterialCommunityIcons
-            name='tune-variant'
+            name={dots ? 'dots-vertical' : 'tune-variant'}
             size={26}
             color={isDark ? themeColors.lightGrayishText : themeColors.darkText}
           />

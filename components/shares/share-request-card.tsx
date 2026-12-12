@@ -6,7 +6,7 @@ import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { shortName } from '@/lib/kindred'
 import { timeAgo } from '@/lib/reminders/format'
-import type { SharedItem } from '@/lib/shares'
+import { SHARE_TEXT_KEYS, type SharedItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import { Text, View } from 'react-native'
 
@@ -26,7 +26,7 @@ export function ShareRequestCard({ share, sender, item, now, onAccept, onDecline
   const c = useSettingsColors()
   const t = useT()
   const name = sender ? shortName(sender) : t('inbox.unknownSender')
-  const action = share.type === 'dua' ? t('inbox.sentDua') : t('inbox.sentCollection')
+  const action = t(SHARE_TEXT_KEYS[share.type].sent)
 
   return (
     <View style={[tw`mx-6 mb-3 rounded-2xl p-4`, { backgroundColor: c.card }]}>

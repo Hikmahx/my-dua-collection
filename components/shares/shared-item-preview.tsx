@@ -5,7 +5,7 @@ import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { TranslationLanguageBadge } from '@/components/ui/translation-language-badge'
 import { formatSourceLine, getShownTranslation } from '@/lib/dua-utils'
-import type { SharedItem } from '@/lib/shares'
+import { SHARE_TEXT_KEYS, type SharedItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import type { RootState } from '@/redux/store'
 import { Text, View } from 'react-native'
@@ -29,17 +29,17 @@ export function SharedItemPreview({ item, type }: SharedItemPreviewProps) {
     return (
       <View style={box}>
         <Text style={[tw`font-nunito text-[13px]`, { color: c.muted }]}>
-          {type === 'dua' ? t('inbox.unavailableDua') : t('inbox.unavailableCollection')}
+          {t(SHARE_TEXT_KEYS[type].unavailable)}
         </Text>
       </View>
     )
   }
 
-  if (item.type === 'collection') {
+  if (item.type === 'journal' || item.type === 'collection') {
     return (
       <View style={[box, tw`flex-row items-center`]}>
         <View style={[tw`w-[44px] h-[44px] rounded-[10px] items-center justify-center mr-3`, { backgroundColor: c.card }]}>
-          <CollectionIcon name={item.iconKey} color={c.accent} size={22} />
+          <CollectionIcon name={item.type === 'journal' ? 'journal' : item.iconKey} color={c.accent} size={22} />
         </View>
         <View style={tw`flex-1`}>
           <Text numberOfLines={1} style={[tw`font-nunito-bold text-[15px]`, { color: c.title }]}>

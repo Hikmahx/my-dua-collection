@@ -137,13 +137,15 @@ export function FilterMenu({
                     : ''
                 }`}
               >
-                <Text
-                  style={tw`px-4 pb-1 text-[10px] uppercase tracking-widest font-nunito-bold ${
-                    isDark ? 'text-light-grayish-text-muted' : 'text-dark-grayish-text'
-                  }`}
-                >
-                  {section.title}
-                </Text>
+                {section.title ? (
+                  <Text
+                    style={tw`px-4 pb-1 text-[10px] uppercase tracking-widest font-nunito-bold ${
+                      isDark ? 'text-light-grayish-text-muted' : 'text-dark-grayish-text'
+                    }`}
+                  >
+                    {section.title}
+                  </Text>
+                ) : null}
 
                 {section.maxHeight ? (
                   <ScrollView

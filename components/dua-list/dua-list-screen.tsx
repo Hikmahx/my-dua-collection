@@ -4,6 +4,7 @@ import ExploreIcon from '@/components/icons/explore-icon'
 import { DuaListRow } from '@/components/dua-list/dua-list-row'
 import { AppearanceMenuButton } from '@/components/ui/appearance-menu-button'
 import { BackButton } from '@/components/ui/back-button'
+import { CancelButton } from '@/components/ui/cancel-button'
 import { DoneButton } from '@/components/ui/done-button'
 import { ReorderableList } from '@/components/ui/reorderable-list'
 import { ScreenHeader } from '@/components/ui/screen-header'
@@ -145,14 +146,7 @@ export function DuaListScreen({
         left={onBack && <BackButton onPress={onBack} color={c.icon} />}
         right={
           selecting ? (
-            <Pressable
-              onPress={selectMode?.onCancel}
-              hitSlop={12}
-              accessibilityRole='button'
-              accessibilityLabel={t('common.cancel')}
-            >
-              <Text style={[tw`font-nunito-semibold text-[13px]`, { color: c.accent }]}>{t('common.cancel')}</Text>
-            </Pressable>
+            <CancelButton onPress={() => selectMode?.onCancel()} color={c.accent} />
           ) : reordering ? (
             <DoneButton onPress={() => setReordering(false)} color={c.accent} />
           ) : (

@@ -27,6 +27,7 @@ import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useCollectionsPersistence } from '@/hooks/use-collections-persistence'
 import { useDuasPersistence } from '@/hooks/use-duas-persistence'
+import { useJournalPersistence } from '@/hooks/use-journal-persistence'
 import { useKindredPersistence } from '@/hooks/use-kindred-persistence'
 import { useNotificationRouting } from '@/hooks/use-notification-routing'
 import { useOccasionPopupPrompt } from '@/hooks/use-occasion-popup-prompt'
@@ -99,6 +100,9 @@ function AppShell() {
   // 4) Restore / save the collections the user made (their names and duas)
   const collectionsReady = useCollectionsPersistence()
 
+  // 4b) Restore / save the lists of the Dua journal
+  const journalReady = useJournalPersistence()
+
   // 5) Restore / save the kindred (people shared with) and the shares sent and received
   const kindredReady = useKindredPersistence()
 
@@ -119,6 +123,7 @@ function AppShell() {
     duasReady &&
     tasbihReady &&
     collectionsReady &&
+    journalReady &&
     kindredReady &&
     notificationsReady &&
     syncReady

@@ -4,6 +4,7 @@ import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { shortName } from '@/lib/kindred'
 import { timeAgo } from '@/lib/reminders/format'
+import { SHARE_TEXT_KEYS } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import type { TranslationKey } from '@/locales'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
@@ -45,7 +46,7 @@ export function SentShareRow({ share, recipient, title, now }: SentShareRowProps
           {title ?? t('sent.unavailable')}
         </Text>
         <Text numberOfLines={1} style={[tw`font-nunito text-[12px] mt-[2px]`, { color: c.muted }]}>
-          {t(share.type === 'dua' ? 'sent.toPersonDua' : 'sent.toPersonCollection', { name: recipientName })} · {when}
+          {t(SHARE_TEXT_KEYS[share.type].toPerson, { name: recipientName })} · {when}
         </Text>
       </View>
       <View style={tw`items-center`}>
