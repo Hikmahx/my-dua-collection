@@ -9,7 +9,7 @@ interface JournalAddDuasDialogProps {
   onCancel: () => void
 }
 
-/** The "Add dua" dialog: one tall box that takes several duas at once, one per bullet point. */
+/** The "Add dua" dialog: one tall box that takes several duas at once, one per line. */
 export function JournalAddDuasDialog({ visible, onSave, onCancel }: JournalAddDuasDialogProps) {
   const t = useT()
 

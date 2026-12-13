@@ -20,7 +20,7 @@ interface JournalTextDialogProps {
   /** Text under the box that explains how to fill it in. */
   hint?: string
   /** Rewrites the text as it is typed (e.g. "* " into a bullet point). */
-  format?: (text: string) => string
+  format?: (text: string, previous: string) => string
   /** Cleans up the text before it is checked and saved. By default extra spaces and line breaks are removed. */
   normalize?: (text: string) => string
   /** The words on the Save button, for the cleaned-up text. */
@@ -78,7 +78,7 @@ export function JournalTextDialog({
       <Text style={[tw`font-nunito-extrabold text-[20px] leading-[28px]`, { color: c.dialog.title }]}>{title}</Text>
       <TextInput
         value={text}
-        onChangeText={(value) => setText(format ? format(value) : value)}
+        onChangeText={(value) => setText(format ? format(value, text) : value)}
         maxLength={maxLength}
         placeholder={placeholder}
         placeholderTextColor={c.muted}

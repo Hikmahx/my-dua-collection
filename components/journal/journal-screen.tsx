@@ -18,6 +18,7 @@ import { useJournalColors } from '@/hooks/use-journal-colors'
 import { useJournalMode } from '@/hooks/use-journal-mode'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
+import { journalCountLabel } from '@/lib/journal-utils'
 import { isNameTaken } from '@/lib/names'
 import tw from '@/lib/tailwind'
 import type { FilterMenuOption } from '@/lib/types'
@@ -70,13 +71,20 @@ export function JournalScreen() {
           onPress={() => (selecting ? toggle(list.id) : open(list))}
           accessibilityRole={selecting ? 'checkbox' : 'button'}
           accessibilityState={selecting ? { checked } : undefined}
-          accessibilityLabel={list.name}
+          accessibilityLabel={`${list.name}, ${t('collection.duaCount', { count: list.duas.length })}`}
           style={({ pressed }) => [tw`flex-1 flex-row items-center`, { opacity: pressed ? 0.7 : 1 }]}
         >
           <Text numberOfLines={1} style={[tw`flex-1 font-nunito text-[16px]`, { color: c.title }]}>
             {list.name}
           </Text>
-          {selecting ? <SelectCircle selected={checked} /> : <Feather name='chevron-right' size={20} color={c.chevron} />}
+          {selecting ? (
+            <SelectCircle selected={checked} />
+          ) : (
+            <>
+              <Text style={[tw`font-nunito text-[14px] ml-[12px] mr-[8px]`, { color: c.muted }]}>{journalCountLabel(list.duas.length)}</Text>
+              <Feather name='chevron-right' size={20} color={c.chevron} />
+            </>
+          )}
         </Pressable>
       </View>
     )
