@@ -54,11 +54,11 @@ The collections on the home grid. An array of `CollectionDef` objects.
 |---|---|---|---|
 | `id` | string | Required | Unique. The same text that duas list in `collection`. Pre-made collections have readable ids (`"Morning"`). A collection made or received later gets a new id. |
 | `name` | string | Required | Shown on the card. For a collection received through a share, this is what the duplicate check compares. |
-| `iconKey` | string | Required | One of `COLLECTION_ICON_KEYS` in `components/icons/collection-icons`. |
+| `iconKey` | string | Required | One of `COLLECTION_ICON_KEYS` in `components/icons/collection-icons` (custom icons and the placeholders in `placeholder-icons.ts`). A collection the user makes gets the icon chosen in the New collection dialog. |
 | `isUserCreated` | boolean | Optional | `true` for a collection the user made or received through a share. Missing means pre-made. |
 | `duaIds` | string[] | Optional | Only on a collection the user made (never empty: a collection is created together with its first dua, and is deleted when its last dua is deleted from the library): the ids of its duas in the order shown. Pre-made collections have none: their duas are the ones that name them in `collection`. Ids of duas that no longer exist are skipped. |
 | `sharedBy` | string | Optional | The id of the user who shared it. Missing when the user made it themselves. |
-| `updatedAt` | date string | Optional | When the user last changed the collection (made, renamed, duas added, removed or reordered). Set by the app; missing on pre-made collections (never synced). See [Sync](#sync). |
+| `updatedAt` | date string | Optional | When the user last changed the collection (made, renamed, icon changed, duas added, removed or reordered). Set by the app; missing on pre-made collections (never synced). See [Sync](#sync). |
 
 ## user.json
 

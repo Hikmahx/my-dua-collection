@@ -49,6 +49,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useScreenInsets } from '@/hooks/use-screen-insets'
 
 
+/** The add-dua form (New and Existing) is at least this share of the screen tall. */
+const FORM_SHEET_FRACTION = 0.9
+
 /**
  * How tall the sheet is for each step: a share of the screen, but never less than the step needs (so on a short
  * screen the choices and the form are not cut off) and never more than the screen under the status bar.
@@ -57,8 +60,8 @@ const SHEET_STEPS = {
   method: { fraction: 0.4, min: 470 },
   upload: { fraction: 0.62, min: 500 },
   ai: { fraction: 0.72, min: 560 },
-  manual: { fraction: 0.8, min: 640 },
-  existing: { fraction: 0.86, min: 700 },
+  manual: { fraction: FORM_SHEET_FRACTION, min: 640 },
+  existing: { fraction: FORM_SHEET_FRACTION, min: 700 },
 } as const
 
 /** Manual form: a dua that is not in the app yet, or duas that already are. */
@@ -188,10 +191,9 @@ export default function AddDuaModal() {
     setSelectedMethod(null)
   }
 
-  /** The collections to save into, or null (with a message shown) when the form cannot be saved yet. */
+  /** The collections to save into, or null (with a message shown) when none is chosen yet. */
   const requireCollections = (): ChosenCollections | null => {
     const chosen = collections.resolve()
-    if (!chosen) return null
     // A dua always belongs to at least one of the user's collections
     if (chosen.isEmpty) {
       Alert.alert(t('addDua.chooseCollectionTitle'), t('addDua.chooseCollectionBody'))
@@ -327,7 +329,7 @@ export default function AddDuaModal() {
         ]}
         onPress={() => router.back()}
       />
-      {/* Half-screen sheet (it moves up with the keyboard) */}
+      {/* Bottom sheet, taller for the form (it moves up with the keyboard) */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         pointerEvents='box-none'

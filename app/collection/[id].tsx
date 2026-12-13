@@ -1,14 +1,15 @@
 import { useLocalizedDuas } from '@/hooks/use-localized-data'
+import { CollectionFormDialog, type CollectionFormValues } from '@/components/collection-edit/collection-form-dialog'
 import { DeleteCollectionDialog } from '@/components/collection-edit/delete-collection-dialog'
 import { EditCollectionSheet } from '@/components/collection-edit/edit-collection-sheet'
 import { EditDuaPicker } from '@/components/collection-edit/edit-dua-picker'
 import { PermanentDeleteDialog } from '@/components/collection-edit/permanent-delete-dialog'
 import { RemoveDuasDialog } from '@/components/collection-edit/remove-duas-dialog'
-import { RenameCollectionDialog } from '@/components/collection-edit/rename-collection-dialog'
 import { SelectActionBar } from '@/components/collection-edit/select-action-bar'
 import { DuaListScreen } from '@/components/dua-list/dua-list-screen'
 import { ExportCollectionModal } from '@/components/export/export-collection-modal'
 import { ShareCollectionSheet } from '@/components/share/share-collection-sheet'
+import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
 import { AFTER_MODAL_CLOSE_MS } from '@/constants/ui'
 import { useCollections } from '@/hooks/use-collections'
 import { useT } from '@/hooks/use-t'
@@ -16,7 +17,7 @@ import { useToast } from '@/hooks/use-toast'
 import { getDuasInCollection, getOnlyHereDuaIds, isEditableCollection, previewDuaDeletion } from '@/lib/collection-utils'
 import { toggleInList } from '@/lib/list'
 import type { FilterMenuOption, FilterMenuSection } from '@/lib/types'
-import { removeDuasFromCollection, renameCollection, reorderCollection } from '@/redux/reducers/collectionsSlice'
+import { removeDuasFromCollection, reorderCollection, updateCollection } from '@/redux/reducers/collectionsSlice'
 import { isBuiltInDuaId, type Dua } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 import { deleteUserCollection, deleteUserDuas, takeDuasOutOfCollection } from '@/redux/thunks'
@@ -40,20 +41,25 @@ export default function CollectionScreen() {
     [allDuas, id, userCollections],
   )
   const liveCollection = find(id)
-  const live = { name: getName(id), duas: liveDuas, editable: isEditableCollection(liveCollection) }
+  const live = {
+    name: getName(id),
+    iconKey: liveCollection?.iconKey ?? NEW_COLLECTION_ICON_KEY,
+    duas: liveDuas,
+    editable: isEditableCollection(liveCollection),
+  }
   // A collection that was just deleted (or emptied) is gone from the store while this screen is still sliding away:
   // keep showing what it had, instead of an empty list titled with the collection's raw id
   const lastSeen = useRef(live)
   useEffect(() => {
     if (liveCollection) lastSeen.current = live
   })
-  const { name, duas, editable } = liveCollection ? live : lastSeen.current
+  const { name, iconKey, duas, editable } = liveCollection ? live : lastSeen.current
   // the duas of this collection that can be edited: the ones the user added (pre-made duas are read only)
   const editableDuas = useMemo(() => duas.filter((dua) => !isBuiltInDuaId(dua.id)), [duas])
   const [exportOpen, setExportOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
 
-  // Edit collection (only for collections the user made): a sheet with Reorder, Add, Select, Rename and Delete
+  // Edit collection (only for collections the user made): a sheet with Reorder, Add, Select, Edit name and icon and Delete
   const [editOpen, setEditOpen] = useState(false)
   const [reordering, setReordering] = useState(false)
   const [selecting, setSelecting] = useState(false)
@@ -165,11 +171,11 @@ export default function CollectionScreen() {
     if (dispatch(deleteUserCollection(id))) leaveDeletedCollection()
   }
 
-  const rename = (newName: string) => {
+  const saveNameAndIcon = (values: CollectionFormValues) => {
     setRenaming(false)
-    if (newName === name) return
-    dispatch(renameCollection({ id, name: newName }))
-    toast.success(t('toast.collectionRenamed'))
+    if (values.name === name && values.iconKey === iconKey) return
+    dispatch(updateCollection({ id, ...values }))
+    toast.success(t('toast.collectionUpdated'))
   }
 
   // The dropdown has one entry for the collection's own editing: Edit collection (the sheet opens once the dropdown
@@ -292,12 +298,10 @@ export default function CollectionScreen() {
             onDelete={deleteCollection}
             onKeep={() => setConfirmingDelete(false)}
           />
-          <RenameCollectionDialog
+          <CollectionFormDialog
             visible={renaming}
-            collectionId={id}
-            currentName={name}
-            userCollections={userCollections}
-            onSave={rename}
+            collection={{ id, name, iconKey }}
+            onSave={saveNameAndIcon}
             onCancel={() => setRenaming(false)}
           />
         </>

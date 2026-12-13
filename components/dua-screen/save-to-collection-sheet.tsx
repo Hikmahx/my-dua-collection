@@ -1,6 +1,6 @@
+import { CollectionFormDialog } from '@/components/collection-edit/collection-form-dialog'
 import { CollectionIcon } from '@/components/icons/collection-icons'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
-import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
 import { collectionChoiceRows } from '@/lib/collection-rows'
 import { useCollectionChoice } from '@/hooks/use-collection-choice'
@@ -26,7 +26,8 @@ interface SaveToCollectionSheetProps {
 
 /**
  * "Save to collection" (opened with the + in the Dua screen's bottom bar), in the style of TikTok's
- * collections sheet: every collection the user made with a tick, and "New collection" at the top.
+ * collections sheet: every collection the user made with a tick, and "New collection" at the top (it opens the
+ * name and icon dialog).
  * Only the user's own collections are listed: the pre-made ones are read only.
  *
  * Ticks are a draft. Nothing changes until "Done"; closing the sheet any other way drops it. A new
@@ -53,7 +54,6 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
 
   const save = () => {
     const chosen = choice.resolve()
-    if (!chosen) return
 
     // A dua the user added has to stay in at least one collection: say so now, before asking to
     // delete a collection that this would leave empty
@@ -94,47 +94,22 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
         keyboardShouldPersistTaps='handled'
         showsVerticalScrollIndicator={false}
       >
-        {/* New collection: first row, like TikTok. It turns into an input when tapped */}
-        {newCollection.creating ? (
-          <NewCollectionInput
-            input={newCollection}
-            placeholder={t('newCollection.placeholder')}
-            placeholderTextColor={c.muted}
-            containerStyle={tw`mb-3`}
-            rowStyle={tw`flex-row items-center`}
-            inputStyle={[
-              tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`,
-              { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title },
-            ]}
-            errorStyle={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}
-            submit={{
-              label: t('newCollection.create'),
-              icon: <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />,
-              style: tw`ml-[10px]`,
-            }}
-            cancel={{
-              label: t('newCollection.cancel'),
-              icon: <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />,
-              style: tw`ml-[8px]`,
-            }}
-          />
-        ) : (
-          <Pressable
-            onPress={newCollection.open}
-            accessibilityRole='button'
-            accessibilityLabel={t('saveToCollection.newCollection')}
-            style={({ pressed }) => [tw`flex-row items-center rounded-xl px-3 py-[10px] mb-2`, { backgroundColor: c.card, opacity: pressed ? 0.7 : 1 }]}
-          >
-            <View style={[tw`w-[44px] h-[44px] rounded-[10px] items-center justify-center mr-3`, { backgroundColor: c.previewBg }]}>
-              <MaterialCommunityIcons name='plus' size={24} color={c.accent} />
-            </View>
-            <Text style={[tw`flex-1 font-nunito-semibold text-[14px]`, { color: c.accent }]}>
-              {t('saveToCollection.newCollection')}
-            </Text>
-          </Pressable>
-        )}
+        {/* New collection: first row, like TikTok. It opens the name and icon dialog */}
+        <Pressable
+          onPress={newCollection.open}
+          accessibilityRole='button'
+          accessibilityLabel={t('saveToCollection.newCollection')}
+          style={({ pressed }) => [tw`flex-row items-center rounded-xl px-3 py-[10px] mb-2`, { backgroundColor: c.card, opacity: pressed ? 0.7 : 1 }]}
+        >
+          <View style={[tw`w-[44px] h-[44px] rounded-[10px] items-center justify-center mr-3`, { backgroundColor: c.previewBg }]}>
+            <MaterialCommunityIcons name='plus' size={24} color={c.accent} />
+          </View>
+          <Text style={[tw`flex-1 font-nunito-semibold text-[14px]`, { color: c.accent }]}>
+            {t('saveToCollection.newCollection')}
+          </Text>
+        </Pressable>
 
-        {rows.length === 0 && !newCollection.creating && (
+        {rows.length === 0 && (
           <Text style={[tw`font-nunito text-[12px] text-center py-4 px-4`, { color: c.muted }]}>{t('saveToCollection.empty')}</Text>
         )}
 
@@ -179,6 +154,9 @@ export function SaveToCollectionSheet({ dua, visible, onClose }: SaveToCollectio
       <View style={tw`px-4 pt-2`}>
         <PillButton label={t('saveToCollection.done')} onPress={save} backgroundColor={c.accent} textColor={c.body} />
       </View>
+
+      {/* inside the sheet's modal: two native modals side by side cannot overlap on iOS */}
+      <CollectionFormDialog {...newCollection.dialogProps} />
     </BottomSheet>
   )
 }

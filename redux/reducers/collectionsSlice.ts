@@ -1,4 +1,5 @@
-import { NEW_COLLECTION_ICON_KEY, type UserCollection } from '@/constants/collections'
+import type { CollectionIconKey } from '@/components/icons/collection-icons'
+import type { UserCollection } from '@/constants/collections'
 import { getAllCollections, isCollectionNameTaken, normalizeCollectionName } from '@/lib/collection-utils'
 import { normalizeOrder } from '@/lib/list'
 import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
@@ -64,12 +65,12 @@ function applyDuaMembership(
     }
     if (!wanted && removeFromOthers) keepDuas(collection, (id) => id !== duaId, at)
   }
-  for (const { id, name } of newCollections) {
+  for (const { id, name, iconKey } of newCollections) {
     if (state.items.some((collection) => collection.id === id)) continue
     state.items.push({
       id,
       name: normalizeCollectionName(name),
-      iconKey: NEW_COLLECTION_ICON_KEY,
+      iconKey,
       isUserCreated: true,
       duaIds: [duaId],
       updatedAt: at,
@@ -101,15 +102,19 @@ const collectionsSlice = createSlice({
       )
     },
     /**
-     * Renames one of the user's collections (Edit collection > Rename collection). A blank name, or one that another
-     * collection (pre-made or the user's) already has, is ignored. Its own name in other capitals is fine.
+     * Changes the name and icon of one of the user's collections (Edit collection > Edit name and icon). A blank name,
+     * or one that another collection (pre-made or the user's) already has, is ignored. Its own name in other
+     * capitals is fine. Nothing is stamped when neither the name nor the icon changed.
      */
-    renameCollection(state, action: PayloadAction<{ id: string; name: string }>) {
+    updateCollection(state, action: PayloadAction<{ id: string; name: string; iconKey: CollectionIconKey }>) {
       const collection = state.items.find((c) => c.id === action.payload.id)
       const name = normalizeCollectionName(action.payload.name)
       if (!collection || !name) return
       if (isCollectionNameTaken(name, state.items.filter((c) => c.id !== collection.id))) return
+      const { iconKey } = action.payload
+      if (collection.name === name && collection.iconKey === iconKey) return
       collection.name = name
+      collection.iconKey = iconKey
       collection.updatedAt = nowIso()
     },
     /**
@@ -213,7 +218,7 @@ export const {
   setCollections,
   setCollectionTombstones,
   setCollectionOrder,
-  renameCollection,
+  updateCollection,
   reorderCollection,
   removeDuasFromCollection,
   pruneMissingDuas,

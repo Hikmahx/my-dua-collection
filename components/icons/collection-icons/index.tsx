@@ -8,8 +8,15 @@ import {
   lineIconNativeSize,
   type LineIconKey,
 } from './line-icons'
+import {
+  isPlaceholderIconKey,
+  PLACEHOLDER_ICON_KEYS,
+  PLACEHOLDER_ICON_NATIVE_SIZE,
+  PLACEHOLDER_ICONS,
+  type PlaceholderIconKey,
+} from './placeholder-icons'
 
-export { LINE_ICON_KEYS, lineIconNativeSize, type LineIconKey }
+export { LINE_ICON_KEYS, lineIconNativeSize, type LineIconKey, type PlaceholderIconKey }
 
 const GOLD = '#C2A462'
 
@@ -17,20 +24,27 @@ export const DUA_ICON_KEYS = ['book', 'sun', 'moon', 'lamp', 'journal', 'hands']
 export type DuaIconKey = (typeof DUA_ICON_KEYS)[number]
 
 /** Every icon a collection (or Explore topic) can use. */
-export type CollectionIconKey = DuaIconKey | LineIconKey
+export type CollectionIconKey = DuaIconKey | LineIconKey | PlaceholderIconKey
 
-/** All selectable icons, in picker order – use this to build the "choose an icon" grid. */
+/**
+ * All selectable icons, in picker order: the custom ones first, then the placeholders (see placeholder-icons.ts).
+ * It builds the "choose an icon" grid, which is 5 x 10 = 50 icons.
+ */
 export const COLLECTION_ICON_KEYS: readonly CollectionIconKey[] = [
   ...DUA_ICON_KEYS,
   ...LINE_ICON_KEYS,
+  ...PLACEHOLDER_ICON_KEYS,
 ]
 
 /** Width each hand-drawn (non-line) icon was designed at: pass as `size` to render it exactly as designed. */
 const DUA_ICON_NATIVE_SIZE: Record<DuaIconKey, number> = { book: 29, sun: 28, moon: 28, lamp: 28, journal: 28, hands: 25 }
 
 /** The size to render any collection icon at so it looks exactly like the design (see CollectionIcon). */
-export const collectionIconNativeSize = (name: CollectionIconKey) =>
-  isLineIconKey(name) ? lineIconNativeSize(name) : DUA_ICON_NATIVE_SIZE[name]
+export const collectionIconNativeSize = (name: CollectionIconKey) => {
+  if (isLineIconKey(name)) return lineIconNativeSize(name)
+  if (isPlaceholderIconKey(name)) return PLACEHOLDER_ICON_NATIVE_SIZE
+  return DUA_ICON_NATIVE_SIZE[name]
+}
 
 interface CollectionIconProps {
   name: CollectionIconKey
@@ -98,6 +112,9 @@ export function CollectionIcon({
 }: CollectionIconProps) {
   if (isLineIconKey(name)) {
     return <LineIcon name={name} color={color} size={size} thickness={thickness} />
+  }
+  if (isPlaceholderIconKey(name)) {
+    return <MaterialCommunityIcons name={PLACEHOLDER_ICONS[name]} size={size} color={color} />
   }
   const props = { color, size, thickness }
   switch (name) {

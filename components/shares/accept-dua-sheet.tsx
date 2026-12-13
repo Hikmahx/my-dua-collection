@@ -1,18 +1,18 @@
+import { CollectionFormDialog } from '@/components/collection-edit/collection-form-dialog'
 import { CollectionIcon } from '@/components/icons/collection-icons'
 import { SharedItemPreview } from '@/components/shares/shared-item-preview'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { ConfirmModal } from '@/components/ui/confirm-modal'
-import { NewCollectionInput } from '@/components/ui/new-collection-input'
 import { PillButton } from '@/components/ui/pill-button'
 import { collectionChoiceRows } from '@/lib/collection-rows'
 import type { Share } from '@/data'
 import { useCollections } from '@/hooks/use-collections'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
-import { useNewCollectionInput } from '@/hooks/use-new-collection-input'
+import { useNewCollectionDialog } from '@/hooks/use-new-collection-dialog'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import { createCollectionId, getDuasInCollection } from '@/lib/collection-utils'
+import { getDuasInCollection } from '@/lib/collection-utils'
 import { findDuplicateDua } from '@/lib/share-rules'
 import { buildReceivedDua } from '@/lib/shares'
 import tw from '@/lib/tailwind'
@@ -67,8 +67,7 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another share is opened
   }, [target?.share.id])
 
-  const newCollection = useNewCollectionInput((name) => {
-    const created = { id: createCollectionId(), name }
+  const newCollection = useNewCollectionDialog((created) => {
     setDraft(created)
     setSelectedId(created.id)
   })
@@ -118,41 +117,19 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
           </View>
         )}
 
-        {newCollection.creating ? (
-          <NewCollectionInput
-            input={newCollection}
-            placeholder={t('newCollection.placeholder')}
-            placeholderTextColor={c.muted}
-            containerStyle={tw`mb-3`}
-            rowStyle={tw`flex-row items-center`}
-            inputStyle={[tw`flex-1 h-[48px] rounded-[12px] border px-[12px] font-nunito text-[14px]`, { backgroundColor: c.field, borderColor: c.fieldBorder, color: c.title }]}
-            errorStyle={[tw`font-nunito text-[11px] mt-[6px]`, { color: c.danger }]}
-            submit={{
-              label: t('newCollection.create'),
-              icon: <MaterialCommunityIcons name='check-circle' size={28} color={c.accent} />,
-              style: tw`ml-[10px]`,
-            }}
-            cancel={{
-              label: t('newCollection.cancel'),
-              icon: <MaterialCommunityIcons name='close-circle-outline' size={28} color={c.muted} />,
-              style: tw`ml-[8px]`,
-            }}
-          />
-        ) : (
-          <Pressable
-            onPress={newCollection.open}
-            accessibilityRole='button'
-            accessibilityLabel={t('saveToCollection.newCollection')}
-            style={({ pressed }) => [tw`flex-row items-center rounded-xl px-3 py-[10px] mb-2`, { backgroundColor: c.card, opacity: pressed ? 0.7 : 1 }]}
-          >
-            <View style={[tw`w-[44px] h-[44px] rounded-[10px] items-center justify-center mr-3`, { backgroundColor: c.previewBg }]}>
-              <MaterialCommunityIcons name='plus' size={24} color={c.accent} />
-            </View>
-            <Text style={[tw`flex-1 font-nunito-semibold text-[14px]`, { color: c.accent }]}>{t('saveToCollection.newCollection')}</Text>
-          </Pressable>
-        )}
+        <Pressable
+          onPress={newCollection.open}
+          accessibilityRole='button'
+          accessibilityLabel={t('saveToCollection.newCollection')}
+          style={({ pressed }) => [tw`flex-row items-center rounded-xl px-3 py-[10px] mb-2`, { backgroundColor: c.card, opacity: pressed ? 0.7 : 1 }]}
+        >
+          <View style={[tw`w-[44px] h-[44px] rounded-[10px] items-center justify-center mr-3`, { backgroundColor: c.previewBg }]}>
+            <MaterialCommunityIcons name='plus' size={24} color={c.accent} />
+          </View>
+          <Text style={[tw`flex-1 font-nunito-semibold text-[14px]`, { color: c.accent }]}>{t('saveToCollection.newCollection')}</Text>
+        </Pressable>
 
-        {rows.length === 0 && !newCollection.creating && (
+        {rows.length === 0 && (
           <Text style={[tw`font-nunito text-[12px] text-center py-4 px-4`, { color: c.muted }]}>{t('inbox.pickNone')}</Text>
         )}
 
@@ -190,6 +167,7 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
       </View>
 
       {/* inside the sheet's modal: two native modals side by side cannot overlap on iOS */}
+      <CollectionFormDialog {...newCollection.dialogProps} />
       <ConfirmModal
         visible={!!duplicateIn}
         title={t('inbox.dupDuaTitle')}

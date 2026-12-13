@@ -1,5 +1,4 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
-import { NEW_COLLECTION_ICON_KEY } from '@/constants/collections'
 import type { TFunction } from '@/locales'
 import type { NewCollectionDraft } from '@/redux/reducers/duasSlice'
 
@@ -29,6 +28,6 @@ export function collectionChoiceRows(
     })),
     ...drafts
       .filter((draft) => !userCollections.some((collection) => collection.id === draft.id))
-      .map((draft) => ({ id: draft.id, name: draft.name, iconKey: NEW_COLLECTION_ICON_KEY, subtitle: t('saveToCollection.newNote') })),
+      .map((draft) => ({ id: draft.id, name: draft.name, iconKey: draft.iconKey, subtitle: t('saveToCollection.newNote') })),
   ]
 }

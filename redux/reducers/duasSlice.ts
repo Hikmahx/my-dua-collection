@@ -1,3 +1,4 @@
+import type { CollectionIconKey } from '@/components/icons/collection-icons'
 import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { data } from '@/data'
 import { normalizeFavoriteOrder } from '@/lib/favorites'
@@ -62,10 +63,11 @@ interface DuasState extends DuasSyncMeta {
   favoriteOrder: string[]
 }
 
-/** A collection the user is making together with a dua: it only exists once the dua is saved. */
+/** A collection the user is making together with a dua (its name and chosen icon): it only exists once the dua is saved. */
 export interface NewCollectionDraft {
   id: string
   name: string
+  iconKey: CollectionIconKey
 }
 
 /**
