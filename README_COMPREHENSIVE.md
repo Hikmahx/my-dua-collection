@@ -15,6 +15,7 @@ A comprehensive Islamic dua management application designed to help Muslims orga
   - [Navigation](#navigation)
 - [Detailed Screen Breakdown](#detailed-screen-breakdown)
   - [Home Screen](#home-screen)
+  - [Search Collections Screen](#search-collections-screen)
   - [Search Screen](#search-screen)
   - [Collection Screen](#collection-screen)
   - [Explore Screen](#explore-screen)
@@ -162,7 +163,7 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
 
 **Layout Components:**
 - **Top Bar:**
-  - Filter icon (top right): opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search Screen](#search-screen)), a **Manage** section (**Reorder**, see below) and the **Appearance** section (Dark / Light) beneath them. The menu is the shared `AppearanceMenuButton`; the Search section is `useSearchMenuSection` (`hooks/use-search-menu-section.ts`), passed as `extraSections` together with the Manage section, and the screen opens once the dropdown has closed (`AFTER_MODAL_CLOSE_MS`). The **Manage** section is `useManageMenuSection` (`hooks/use-manage-menu-section.ts`) and its **Reorder** option is `useReorderMenuOption` (`hooks/use-reorder-menu-option.ts`); the dua lists' menu (Favorites, collections) uses both too
+  - Filter icon (top right): opens a dropdown with a **Search** section (**Search collections**, which opens the [Search Collections Screen](#search-collections-screen), above **Search all duas**, which opens the [Search Screen](#search-screen)), a **Manage** section (**Reorder**, see below) and the **Appearance** section (Dark / Light) beneath them. The menu is the shared `AppearanceMenuButton`; the Search section is `useSearchMenuSection` (`hooks/use-search-menu-section.ts`), passed as `extraSections` together with the Manage section, and a screen opens once the dropdown has closed (`AFTER_MODAL_CLOSE_MS`). The **Manage** section is `useManageMenuSection` (`hooks/use-manage-menu-section.ts`) and its **Reorder** option is `useReorderMenuOption` (`hooks/use-reorder-menu-option.ts`); the dua lists' menu (Favorites, collections) uses both too
   - Grid/List view toggle
 
 - **Tabs/Filters:**
@@ -196,6 +197,12 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
     1. Image Upload
     2. Manual Entry
     3. AI Assistant
+
+### Search Collections Screen
+
+Opened from **Search collections** in the Home filter menu (route `app/search-collections.tsx`, screen `components/search/collection-search-screen.tsx`). A back arrow, the title, a count and a search box that is focused on open, above the same cards as Home (every collection, in the user's order, the special occasion's one first). Typing narrows them by name (`useSearch`); tapping a card opens the collection.
+
+Home and this screen share `useCollectionCards` (order, pinning and dua counts), `useCollectionGrid` (columns and card width) and `CollectionGrid` (`components/ui/collection-grid.tsx`).
 
 ### Search Screen
 
@@ -659,7 +666,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 
 - File names are lowercase with hyphens (`explore-card.tsx`, `theme-colors.ts`). Redux reducer files stay camelCase (`duasSlice.ts`). Route files in `app/` follow Expo Router
 - `components/ui/` holds reusable UI, `components/icons/` holds icons, `constants/` holds static data and theme values, `lib/` holds helpers and storage, `hooks/` holds hooks, `data/` holds the app's data (`data.json` is the entry point; see Data folder)
-- Components used by one feature live in a folder named after it: `components/tasbih/`, `components/share/` (the share sheet and the share card), `components/notifications/` (the permission sheet, time picker, bell and rows) and `lib/reminders/` (what is scheduled and when) and `components/dua-list/` (shared by the Collection and Bookmark screens) and `components/search/` (the Search screen, its filter chips and the multi-select sheet)
+- Components used by one feature live in a folder named after it: `components/tasbih/`, `components/share/` (the share sheet and the share card), `components/notifications/` (the permission sheet, time picker, bell and rows) and `lib/reminders/` (what is scheduled and when) and `components/dua-list/` (shared by the Collection and Bookmark screens) and `components/search/` (the Search and Search collections screens, the filter chips and the multi-select sheet)
 - Screens stay thin: shared pieces (cards, filter menu, tab selector, backgrounds, lists) are separate components
 
 ## Key Features

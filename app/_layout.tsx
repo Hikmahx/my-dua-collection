@@ -164,6 +164,7 @@ function AppShell() {
             <Stack.Screen name='collection/[id]' options={{ headerShown: false }} />
             <Stack.Screen name='dua/[id]' options={{ headerShown: false }} />
             <Stack.Screen name='search' options={{ headerShown: false }} />
+            <Stack.Screen name='search-collections' options={{ headerShown: false }} />
             <Stack.Screen name='profile' options={{ headerShown: false }} />
             <Stack.Screen name='notification-preferences' options={{ headerShown: false }} />
             <Stack.Screen name='app-info' options={{ headerShown: false }} />

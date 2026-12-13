@@ -89,11 +89,12 @@ Users can currently:
 - Tapping a collection opens it.
 - A "+" button opens the add-dua modal. A new dua must go into at least one of *your* collections (pre-made ones are read only and are never listed, and there is no default "General"); a "+" pill at the end of the collection pills turns into a name field to create a new collection. A new collection is only made together with the dua: cancelling or a failed save creates nothing. Transliteration is optional.
 - On a dua's screen, the **+** in the bottom bar opens a **Save to collection** sheet: tick one or more of your collections, or tap **New collection**, then **Done**. Nothing changes until Done, and a collection that would be left with no duas is deleted (after asking), because a collection cannot exist without a dua.
-- The filter icon opens a dropdown with a **Search** section (**Search all duas**, which opens the [Search screen](#search)), a **Manage** section (**Reorder**) and the **Appearance** section (Dark or Light) beneath them.
+- The filter icon opens a dropdown with a **Search** section (**Search collections**, which finds a collection by name, and **Search all duas**, which opens the [Search screen](#search)), a **Manage** section (**Reorder**) and the **Appearance** section (Dark or Light) beneath them.
 
 ### Search
 
-- Opened from **Search all duas** in the Home filter menu. It looks through every dua: built-in, added by you, written by AI, from a picture and shared with you.
+- **Search collections** (in the Home filter menu, above Search all duas) shows the Home collection cards and narrows them by name as you type. Tapping a card opens the collection.
+- **Search all duas** is opened from the same menu. It looks through every dua: built-in, added by you, written by AI, from a picture and shared with you.
 - One search box finds duas by title, transliteration, Arabic, translation, tag, notes, collection name, or surah and hadith name. Every word you type has to match somewhere, so "yunus forgiveness" works even when the two words are in different places.
 - Under it, four dropdown filters: **Collection**, **Tag**, **Source** (surahs in Quran order, then hadith collections) and **Origin**. Each opens a sheet where you can tick several values, with the number of duas next to each; long lists get their own search box. A filter with ticks shows how many (for example "Tag · 2"), and **Clear all** resets them.
 - Within one filter any ticked value matches; across filters a dua must match every filter that has something ticked. The text search works on what is left.
@@ -231,7 +232,7 @@ Users can currently:
 
 - **Data** — the duas live in `data/dua.json` (35 duas, including 18 dhikr and 2 for Eid) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas:v2`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
 - **State** — Redux Toolkit slices for duas, settings and the Tasbih, persisted with AsyncStorage (the Tasbih saves are debounced so fast tapping does not hammer storage).
-- **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection, `search` for searching all duas and `modal` for adding a dua.
+- **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection, `search-collections` for searching the collections, `search` for searching all duas and `modal` for adding a dua.
 - **Shared parts** — one `ScreenHeader`, one `SearchField`, and one list screen (`DuaListScreen`) that both the Collection and Bookmark screens use.
 - **Search and filter** — a single `useSearch` hook for every search box, and `useSourceFilter` for the surah and hadith filter (one menu section with a maximum height: Filter, Surah or Hadith). The Search screen adds `useDuaSearchFilters` (state) over `lib/dua-search.ts` (pure: one definition per filter), and the Home menu's Search section comes from `useSearchMenuSection`.
 - **Screen sizes** — four size classes (`xs` small phones, `sm`, `md`, `lg` tablets) in `lib/responsive.ts`; every font size is scaled by the class (`lib/font-scale.ts`, set up once in the root layout) and `useResponsive()` gives a screen the class and its side margin. On Android the system font size cannot make text bigger than the design (`ANDROID_MAX_FONT_SCALE`). Insets come from `useScreenInsets`, never `useSafeAreaInsets`. See "Screen sizes and Android specifics" in README_COMPREHENSIVE.md.
