@@ -1,47 +1,100 @@
 /**
- * Generates components/icons/collection-icons/line-icons.tsx from the stroke-style SVGs in
- * assets/icons/collection/.
+ * Generates components/icons/collection-icons/line-icons.tsx from the SVGs in assets/icons/collection/.
  *
- * To add a new icon: drop the .svg into assets/icons/collection/, add its file name (no
- * extension) to LINE_ICONS below, then run:  node scripts/generate-line-icons.js
+ * To add a new icon: drop the .svg into assets/icons/collection/, add it to LINE_ICONS below, then run:
+ *   node scripts/generate-line-icons.js
+ *
+ * Two kinds of entry:
+ *  - 'name': drawn with the right line thickness already, used exactly as designed.
+ *  - { name, ink?, weight? }: made to have the same line thickness as the rest (ICON_WEIGHT of its longest side,
+ *    or `weight` for an icon with details too small for that, e.g. the windows of kaaba).
+ *    Stroke-style SVGs have their stroke widths rescaled. SVGs drawn as filled shapes (outlines baked into
+ *    the shapes) need `ink`, the thickness of their lines in SVG units, and get an extra stroke to reach it.
+ *    Plain white background shapes are left out.
  */
 /* global __dirname */
 const fs = require('fs')
 const path = require('path')
+
+/** Line thickness of every icon, as a share of its longest side (the existing icons are 1.8 on 30). */
+const ICON_WEIGHT = 0.06
+
+/** The size (px) an added icon is drawn at where no size is given (Explore cards): like the icons drawn at about 30. */
+const ADDED_ICON_NATIVE_SIZE = 30
 
 const LINE_ICONS = [
   'chat-sparkle',
   'star-pillars',
   'open-book',
   'moon-sparkle',
-  'kaaba',
   'crescent-cup',
   'cupping-cup',
   'heart-check',
   'checklist',
+  { name: 'clean-heart', ink: 20 },
+  { name: 'sujood' },
+  { name: 'muhammad' },
+  { name: 'cloth' },
+  { name: 'tasbih', ink: 29 },
+  { name: 'kaaba', ink: 12, weight: 0.045 },
+  { name: 'mosque' },
+  { name: 'mat' },
+  { name: 'month' },
+  { name: 'dates' },
+  { name: 'family', ink: 20 },
+  { name: 'ram', ink: 16 },
+  { name: 'eye-closed' },
 ]
 
 const root = path.join(__dirname, '..')
 const svgDir = path.join(root, 'assets/icons/collection')
 const outFile = path.join(root, 'components/icons/collection-icons/line-icons.tsx')
 
-const defs = LINE_ICONS.map((name) => {
+const attr = (attrs, name) => (attrs.match(new RegExp(`\\b${name}="([^"]+)"`)) || [])[1]
+const round2 = (n) => Math.round(n * 100) / 100
+const mode = (nums) =>
+  nums.sort((x, y) => nums.filter((n) => n === y).length - nums.filter((n) => n === x).length)[0]
+
+const defs = LINE_ICONS.map((entry) => {
+  const { name, ink, weight = ICON_WEIGHT } = typeof entry === 'string' ? { name: entry } : entry
+  const weigh = typeof entry !== 'string'
   const svg = fs.readFileSync(path.join(svgDir, `${name}.svg`), 'utf8')
-  const [, w, h] = svg.match(/<svg[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"/)
-  const paths = [...svg.matchAll(/<path ([^>]*?)\/>/g)].map(([, attrs]) => ({
-    d: attrs.match(/\bd="([^"]+)"/)[1],
-    sw: (attrs.match(/stroke-width="([\d.]+)"/) || [, '1'])[1],
-    round: attrs.includes('stroke-linecap="round"'),
-  }))
-  return { name, w, h, paths }
+  // the artwork's area: the viewBox (a cropped one is fine), else the width and height
+  const box = svg.match(/viewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number)
+  const [x, y, w, h] = box ?? [0, 0, ...svg.match(/<svg[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"/).slice(1).map(Number)]
+  const target = weight * Math.max(w, h)
+
+  const shapes = [...svg.matchAll(/<(path|line)\s([^>]*?)\/>/g)]
+    .map(([, tag, attrs]) => ({
+      d: (tag === 'path' ? attr(attrs, 'd') : `M${attr(attrs, 'x1')} ${attr(attrs, 'y1')}L${attr(attrs, 'x2')} ${attr(attrs, 'y2')}`).replace(/\s+/g, ' ').trim(),
+      fill: attrs.match(/\bfill="([^"]+)"/)?.[1],
+      sw: Number(attr(attrs, 'stroke-width') || 1),
+      stroked: attrs.includes('stroke='),
+      round: attrs.includes('stroke-linecap="round"'),
+    }))
+    .filter((shape) => !['white', '#fff', '#ffffff'].includes(shape.fill))
+
+  // the stroke width most lines were drawn with: the others are rescaled by the same factor
+  const baseSw = mode(shapes.filter((shape) => shape.stroked).map((shape) => shape.sw))
+  const paths = shapes.map((shape) => {
+    const isFill = shape.fill && shape.fill !== 'none'
+    if (!weigh) return { d: shape.d, sw: shape.sw, round: shape.round }
+    if (isFill) return { d: shape.d, sw: round2(Math.max(0, target - (ink ?? 0))), round: true, fill: true }
+    return { d: shape.d, sw: round2((shape.sw / baseSw) * target), round: shape.round }
+  })
+  // extra canvas so thick strokes at the artwork edges are never clipped
+  const pad = Math.max(1, Math.ceil(Math.max(...paths.map((p) => p.sw)) / 2))
+  // icons drawn as they were designed keep their own size; an added one is drawn at ADDED_ICON_NATIVE_SIZE
+  const native = weigh ? ADDED_ICON_NATIVE_SIZE : Math.max(w, h)
+  return { name, x, y, w, h, native, pad, paths }
 })
 
 const body = defs
   .map(
-    ({ name, w, h, paths }) =>
-      `  '${name}': {\n    w: ${w},\n    h: ${h},\n    paths: [\n` +
+    ({ name, x, y, w, h, native, pad, paths }) =>
+      `  '${name}': {\n    x: ${x},\n    y: ${y},\n    w: ${w},\n    h: ${h},\n    native: ${native},\n    pad: ${pad},\n    paths: [\n` +
       paths
-        .map((p) => `      { d: '${p.d}', sw: ${p.sw}${p.round ? ', round: true' : ''} },\n`)
+        .map((p) => `      { d: '${p.d}', sw: ${p.sw}${p.round ? ', round: true' : ''}${p.fill ? ', fill: true' : ''} },\n`)
         .join('') +
       `    ],\n  },\n`
   )
@@ -53,15 +106,23 @@ import React from 'react'
 import Svg, { Path } from 'react-native-svg'
 
 export const LINE_ICON_KEYS = [
-${LINE_ICONS.map((n) => `  '${n}',`).join('\n')}
+${defs.map(({ name }) => `  '${name}',`).join('\n')}
 ] as const
 
 export type LineIconKey = (typeof LINE_ICON_KEYS)[number]
 
 interface LineIconDef {
+  /** Top left corner of the artwork's area (not 0 when the SVG was cropped). */
+  x: number
+  y: number
   w: number
   h: number
-  paths: { d: string; sw: number; round?: boolean }[]
+  /** Size (px) to draw it at when no size is given. */
+  native: number
+  /** Extra canvas around the artwork so thick strokes at its edges are never clipped. */
+  pad: number
+  /** \`fill\` shapes are filled with the colour; their \`sw\` is an extra stroke that thickens their lines. */
+  paths: { d: string; sw: number; round?: boolean; fill?: boolean }[]
 }
 
 const LINE_ICONS: Record<LineIconKey, LineIconDef> = {
@@ -71,11 +132,7 @@ export const isLineIconKey = (name: string): name is LineIconKey =>
   (LINE_ICON_KEYS as readonly string[]).includes(name)
 
 /** Longest side of the exported SVG, e.g. 30 – pass as \`size\` to render it exactly as designed. */
-export const lineIconNativeSize = (name: LineIconKey) =>
-  Math.max(LINE_ICONS[name].w, LINE_ICONS[name].h)
-
-// Extra canvas so thick strokes at the artwork edges never get clipped
-const PAD = 1
+export const lineIconNativeSize = (name: LineIconKey) => LINE_ICONS[name].native
 
 interface LineIconProps {
   name: LineIconKey
@@ -87,20 +144,21 @@ interface LineIconProps {
 }
 
 export function LineIcon({ name, color, size, thickness = 1 }: LineIconProps) {
-  const { w, h, paths } = LINE_ICONS[name]
+  const { x, y, w, h, pad, paths } = LINE_ICONS[name]
   const scale = size / Math.max(w, h)
   return (
     <Svg
-      width={(w + PAD * 2) * scale}
-      height={(h + PAD * 2) * scale}
-      viewBox={\`\${-PAD} \${-PAD} \${w + PAD * 2} \${h + PAD * 2}\`}
+      width={(w + pad * 2) * scale}
+      height={(h + pad * 2) * scale}
+      viewBox={\`\${x - pad} \${y - pad} \${w + pad * 2} \${h + pad * 2}\`}
       fill='none'
     >
       {paths.map((p, i) => (
         <Path
           key={i}
           d={p.d}
-          stroke={color}
+          fill={p.fill ? color : undefined}
+          stroke={p.sw > 0 ? color : undefined}
           strokeWidth={p.sw * thickness}
           strokeLinecap={p.round ? 'round' : undefined}
           strokeLinejoin={p.round ? 'round' : undefined}

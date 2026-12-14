@@ -57,7 +57,7 @@ export function CollectionIconPicker({ value, onChange }: CollectionIconPickerPr
         ]}
       >
         <Text style={[tw`flex-1 font-nunito text-[14px]`, { color: c.text }]}>{t('collectionForm.iconLabel')}</Text>
-        <CollectionIcon name={value} color={c.saveBg} size={22} />
+        <CollectionIcon name={value} size={22} />
         <Animated.View style={[tw`ml-[10px]`, { transform: [{ rotate }] }]}>
           <MaterialCommunityIcons name='chevron-down' size={24} color={c.muted} />
         </Animated.View>
@@ -88,7 +88,7 @@ interface IconTileProps {
   onPress: () => void
 }
 
-/** One square in the grid. The chosen one has a border and a tick. */
+/** One square in the grid: just the gold icon, like everywhere else. The chosen one has a border and a tick. */
 function IconTile({ iconKey, selected, onPress }: IconTileProps) {
   const c = useCollectionEditColors()
 
@@ -103,14 +103,13 @@ function IconTile({ iconKey, selected, onPress }: IconTileProps) {
           tw`rounded-[14px] items-center justify-center`,
           {
             aspectRatio: 1,
-            backgroundColor: c.dialog.keepBg,
             borderWidth: 2,
             borderColor: selected ? c.saveBg : 'transparent',
             opacity: pressed ? 0.7 : 1,
           },
         ]}
       >
-        <CollectionIcon name={iconKey} color={selected ? c.saveBg : c.dialog.title} size={24} />
+        <CollectionIcon name={iconKey} size={24} />
         {selected && (
           <View
             style={[

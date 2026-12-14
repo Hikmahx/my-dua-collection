@@ -1,4 +1,4 @@
-import { FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons'
+import { Feather, FontAwesome5, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import React from 'react'
 import Svg, { Path } from 'react-native-svg'
 import {
@@ -10,8 +10,8 @@ import {
 } from './line-icons'
 import {
   isPlaceholderIconKey,
-  PLACEHOLDER_ICON_KEYS,
   PLACEHOLDER_ICON_NATIVE_SIZE,
+  PLACEHOLDER_ICON_KEYS,
   PLACEHOLDER_ICONS,
   type PlaceholderIconKey,
 } from './placeholder-icons'
@@ -114,7 +114,10 @@ export function CollectionIcon({
     return <LineIcon name={name} color={color} size={size} thickness={thickness} />
   }
   if (isPlaceholderIconKey(name)) {
-    return <MaterialCommunityIcons name={PLACEHOLDER_ICONS[name]} size={size} color={color} />
+    const glyph = PLACEHOLDER_ICONS[name]
+    if (glyph.set === 'ionicons') return <Ionicons name={glyph.name} size={size} color={color} />
+    if (glyph.set === 'feather') return <Feather name={glyph.name} size={size} color={color} />
+    return <MaterialCommunityIcons name={glyph.name} size={size} color={color} />
   }
   const props = { color, size, thickness }
   switch (name) {
