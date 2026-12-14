@@ -39,8 +39,11 @@ const FeaturedDuaBanner = ({
     // Outer view: shadow only (iOS drops shadows on views that clip their children)
     <View
       onLayout={(e) => {
-        const { width, height } = e.nativeEvent.layout
-        setSize({ width, height })
+        // Only react to real size changes, so other things on the screen
+        // (like the backup reminder) can never make the artwork redraw differently.
+        const width = Math.round(e.nativeEvent.layout.width)
+        const height = Math.round(e.nativeEvent.layout.height)
+        setSize((prev) => (prev.width === width && prev.height === height ? prev : { width, height }))
       }}
       style={[
         tw`w-full bg-dark-emerald`,
@@ -72,8 +75,8 @@ const FeaturedDuaBanner = ({
 
         <View
           style={{
-            width: 200,
-            maxWidth: '66%', // keep text clear of the mosque on narrow phones
+            width: 500,
+            maxWidth: '75%', // keep text clear of the mosque on narrow phones
             paddingLeft: 17,
             paddingTop: 21,
             paddingBottom: 14,

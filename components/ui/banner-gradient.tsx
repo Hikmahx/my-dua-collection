@@ -1,6 +1,6 @@
 import { darkBanner, themeColors } from '@/constants/theme-colors'
 import { useColorScheme } from '@/hooks/use-color-scheme'
-import React from 'react'
+import React, { useId } from 'react'
 import { Defs, LinearGradient, Rect, Stop, Svg, SvgProps } from 'react-native-svg'
 
 const { darkEmerald, softEmerald } = themeColors
@@ -15,6 +15,9 @@ export function BannerGradient(props: SvgProps) {
   const from = isDark ? darkBanner.from : darkEmerald
   const to = isDark ? darkBanner.to : softEmerald
 
+  // Unique id so this gradient can never clash with another SVG on screen
+  const gradientId = `cardGradient${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+
   return (
     <Svg
       width='100%'
@@ -26,7 +29,7 @@ export function BannerGradient(props: SvgProps) {
     >
       <Defs>
         <LinearGradient
-          id='cardGradient'
+          id={gradientId}
           x1='315'
           y1='150'
           x2='-96.4781'
@@ -37,7 +40,7 @@ export function BannerGradient(props: SvgProps) {
           <Stop offset='1' stopColor={to} />
         </LinearGradient>
       </Defs>
-      <Rect width={viewBox.width} height={viewBox.height} fill='url(#cardGradient)' />
+      <Rect width={viewBox.width} height={viewBox.height} fill={`url(#${gradientId})`} />
     </Svg>
   )
 }

@@ -44,7 +44,7 @@ export function SyncBanner() {
       : t('sync.bannerStaleBody', { count: banner.count, date: time.date(banner.since) })
 
   return (
-    <View style={[tw`mb-[22px] rounded-2xl p-4`, { backgroundColor: c.card, borderWidth: 1, borderColor: c.accent }]}>
+    <View style={[tw`mb-[22px] rounded-2xl p-4`, { backgroundColor: c.card }]}>
       <View style={tw`flex-row items-center`}>
         <MaterialCommunityIcons
           name={isGuest ? 'cloud-upload-outline' : 'cloud-alert-outline'}
@@ -65,7 +65,7 @@ export function SyncBanner() {
       <Text style={[tw`font-nunito text-[13px] leading-[19px] mt-[8px]`, { color: c.muted }]}>{body}</Text>
       <GoldButton
         label={isGuest ? t('personal.signIn') : syncing ? t('sync.syncing') : t('sync.syncNow')}
-        onPress={isGuest ? () => router.push('/profile') : () => void actions.syncNow()}
+        onPress={isGuest ? () => router.push('/settings') : () => void actions.syncNow()}
         disabled={syncing}
         style={tw`mt-[14px]`}
       />

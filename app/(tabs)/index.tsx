@@ -106,19 +106,26 @@ export default function HomeScreen() {
             )}
           </View>
 
-          {/* Not backed up (signed in) or worth backing up (guest): see components/sync/sync-banner.tsx */}
-          {!reordering && <SyncBanner />}
-
-          {/* Featured banner */}
-          {featuredDua && (
-            <FeaturedDuaBanner
-              title={featuredDua.title}
-              arabicText={featuredDua.arabicText}
-              translation={getTranslation(featuredDua, language)}
-              reference={formatReference(featuredDua)}
-              artIconKey={bannerIconKey}
-            />
+          {/* Not backed up (signed in) or worth backing up (guest): see components/sync/sync-banner.tsx.
+              Kept in its own wrapper so it can never affect the featured card below it. */}
+          {!reordering && (
+            <View collapsable={false}>
+              <SyncBanner />
+            </View>
           )}
+
+          {/* Featured banner, in its own wrapper so its layout is independent of the backup reminder */}
+          <View collapsable={false}>
+            {featuredDua && (
+              <FeaturedDuaBanner
+                title={featuredDua.title}
+                arabicText={featuredDua.arabicText}
+                translation={getTranslation(featuredDua, language)}
+                reference={formatReference(featuredDua)}
+                artIconKey={bannerIconKey}
+              />
+            )}
+          </View>
 
           {/* Dua Collection section */}
           <View style={tw`flex-row items-center justify-between mt-[34px] ${reordering ? 'mb-[8px]' : 'mb-[30px]'}`}>
@@ -158,20 +165,20 @@ export default function HomeScreen() {
 
       {/* Floating Add Button */}
       {!reordering && (
-      <View style={tw`absolute right-[28px] bottom-[24px]`}>
-        <Pressable
-          onPress={handleAddDua}
-          style={({ pressed }) => [
-            tw`w-[50px] h-[50px] rounded-full bg-dark-emerald items-center justify-center`,
-            {
-              opacity: pressed ? 0.8 : 1,
-            },
-            { boxShadow: '0px 3px 6px rgba(0,0,0,0.25)' },
-          ]}
-        >
-          <Feather name='plus' size={26} color='#F3F3F3' />
-        </Pressable>
-      </View>
+        <View style={tw`absolute right-[28px] bottom-[24px]`}>
+          <Pressable
+            onPress={handleAddDua}
+            style={({ pressed }) => [
+              tw`w-[50px] h-[50px] rounded-full bg-dark-emerald items-center justify-center`,
+              {
+                opacity: pressed ? 0.8 : 1,
+              },
+              { boxShadow: '0px 3px 6px rgba(0,0,0,0.25)' },
+            ]}
+          >
+            <Feather name='plus' size={26} color='#F3F3F3' />
+          </Pressable>
+        </View>
       )}
     </View>
   )
