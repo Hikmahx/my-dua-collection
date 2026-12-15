@@ -1,6 +1,6 @@
 [
   {
-    "id": "ar-rahman",
+    "id": "1",
     "topic": "names-of-allah",
     "title": "Ar-Rahman",
     "arabic": "ٱلرَّحْمَٰنُ",
@@ -9,7 +9,7 @@
     "dua": "Ya Rahman, from Your Throne, You wrote mercy upon Yourself. You were merciful before there was anyone to receive mercy. Embrace every part of me with that mercy: my past with its scars, my present with its needs, my future with its uncertainties."
   },
   {
-    "id": "ar-raheem",
+    "id": "2",
     "topic": "names-of-allah",
     "title": "Ar-Raheem",
     "arabic": "ٱلرَّحِيمُ",
@@ -18,7 +18,7 @@
     "dua": "Ya Raheem, let me taste the mercy You keep for those who return, reward me with the mercy I have yet to know, and raise me to the highest place in Paradise despite my lows."
   },
   {
-    "id": "al-malik",
+    "id": "3",
     "topic": "names-of-allah",
     "title": "Al-Malik",
     "arabic": "ٱلْمَلِكُ",
@@ -27,7 +27,7 @@
     "dua": "Ya Malik, You are the King of everything I know and hold. Remind me that nothing I hold is truly mine, and that every rise and fall belongs to Your decree. Let my gratitude expand with every breath You lend to me."
   },
   {
-    "id": "al-quddus",
+    "id": "4",
     "topic": "names-of-allah",
     "title": "Al-Quddus",
     "arabic": "ٱلْقُدُّوسُ",
@@ -36,7 +36,7 @@
     "dua": "Ya Quddus, purify me inside and out. Cleanse my worship of pride, my heart of resentment, my soul of anything that clouds its way back to You, and make me worthy of the nearness I seek to You."
   },
   {
-    "id": "as-salam",
+    "id": "5",
     "topic": "names-of-allah",
     "title": "As-Salam",
     "arabic": "ٱلسَّلَامُ",
@@ -45,7 +45,7 @@
     "dua": "Ya Salaam, send peace into every storm within my chest. Let Your calm settle where fear once lived, Your safety surround what the world cannot protect. Make me a source of peace for others, until I meet You in the home of peace. And get to hear from You yourself, “Salaam.”"
   },
   {
-    "id": "al-mumin",
+    "id": "6",
     "topic": "names-of-allah",
     "title": "Al-Mu'min",
     "arabic": "ٱلْمُؤْمِنُ",
@@ -54,7 +54,7 @@
     "dua": "Ya Mu’min, Grant me faith that no fear can shake. Secure my heart in Your promise, and guard my soul from every whisper that breeds doubt. Let my trust in You be heavier than any worry that visits me."
   },
   {
-    "id": "al-muhaymin",
+    "id": "7",
     "topic": "names-of-allah",
     "title": "Al-Muhaymin",
     "arabic": "ٱلْمُهَيْمِنُ",
@@ -63,7 +63,7 @@
     "dua": "Ya Muhaymin, the Watchful One Who never sleeps, watch over me in the moments that no one else can. Protect me from what I can and cannot see, and shield me from what I see but cannot change."
   },
   {
-    "id": "al-azeez",
+    "id": "8",
     "topic": "names-of-allah",
     "title": "Al-'Azeez",
     "arabic": "ٱلْعَزِيزُ",
@@ -72,7 +72,7 @@
     "dua": "Ya ‘Azeez, grant me the honor that comes only from You. Let my dignity rest in humility before You. My worth be measured only in worship of You. Protect me from chasing validation from those as fragile as I and make my highest victory, the achievement of Your pleasure."
   },
   {
-    "id": "al-jabbar",
+    "id": "9",
     "topic": "names-of-allah",
     "title": "Al-Jabbar",
     "arabic": "ٱلْجَبَّارُ",
@@ -81,7 +81,7 @@
     "dua": "Ya Jabbaar, mend what their hands have broken. Rebuild the lands they’ve shattered and heal the hearts that tremble for You under their bombs and their boots. Set right the fractures in our ummah, and make every wound a doorway back to You. When You allow us to break let it only be to rebuild us stronger, and when You heal us, let the healing bring us nearer to You."
   },
   {
-    "id": "al-mutakabbir",
+    "id": "10",
     "topic": "names-of-allah",
     "title": "Al-Mutakabbir",
     "arabic": "ٱلْمُتَكَبِّرُ",
@@ -90,7 +90,7 @@
     "dua": "Ya Mutakabbir, You are too glorious for injustice to prevail; too mighty for oppression to last before You. Show the tyrants that no throne stands forever and honor the humble who still call Your name even beneath the rubble. Clothe our people in dignity when the world strips them bare, raise them in rank, and protect them from despair."
   },
   {
-    "id": "al-khaliq",
+    "id": "11",
     "topic": "names-of-allah",
     "title": "Al-Khaliq",
     "arabic": "ٱلْخَالِقُ",
@@ -99,7 +99,7 @@
     "dua": "Ya Khaaliq, You brought me out of nothingness into being. Remind me that my existence itself is a mercy. That every breath, every cell, and every chance is a deliberate act of Your creation."
   },
   {
-    "id": "al-bari",
+    "id": "12",
     "topic": "names-of-allah",
     "title": "Al-Bari'",
     "arabic": "ٱلْبَارِئُ",
@@ -108,7 +108,7 @@
     "dua": "Ya Baari’, the one who perfects what He produces. Repair what I’ve broken within myself. Make me whole again with the same precision by which You fashion all of Your creation."
   },
   {
-    "id": "al-musawwir",
+    "id": "13",
     "topic": "names-of-allah",
     "title": "Al-Musawwir",
     "arabic": "ٱلْمُصَوِّرُ",
@@ -117,7 +117,7 @@
     "dua": "Ya Musawwir, You shaped me in the unseen, gave me form, face, and story. Beautify my character as You’ve beautified my features. Let what You see within me be more pleasing than what others see of me."
   },
   {
-    "id": "al-ghaffar",
+    "id": "14",
     "topic": "names-of-allah",
     "title": "Al-Ghaffar",
     "arabic": "ٱلْغَفَّارُ",
@@ -126,7 +126,7 @@
     "dua": "Ya Ghaffar, for every time I fall and rise again, meet me with another chance. Let my heart grow softer with every repentance, and my view of the door of Your mercy only grow wider. For You have never tired of forgiving me despite my constant sins."
   },
   {
-    "id": "al-qahhaar",
+    "id": "15",
     "topic": "names-of-allah",
     "title": "Al-Qahhaar",
     "arabic": "ٱلْقَهَّارُ",
@@ -135,7 +135,7 @@
     "dua": "Ya Qahhaar, the One who subdues all false powers, subdue every tyrant who raises a hand against the innocent. Break the arrogance of those who spill the blood of Your beloved servants. Let their cruelty be crushed by Your justice. Subdue also arrogance within me, so that I never resemble the oppressor in any form."
   },
   {
-    "id": "al-wahhaab",
+    "id": "16",
     "topic": "names-of-allah",
     "title": "Al-Wahhaab",
     "arabic": "ٱلْوَهَّابُ",
@@ -144,7 +144,7 @@
     "dua": "Ya Wahhaab, the Giver of gifts without reason or limit. Grant me what only love can grant: forgiveness without condition and openings without explanation. Gift me faith that doesn’t falter when I fall and hope that keeps finding You even when I can’t see the way. Let every blessing You bestow lead me back to its source: You and only You."
   },
   {
-    "id": "ar-razzaq",
+    "id": "17",
     "topic": "names-of-allah",
     "title": "Ar-Razzaq",
     "arabic": "ٱلرَّزَّاقُ",
@@ -153,7 +153,7 @@
     "dua": "Ya Razzaaq, You provide for every creature in ways we cannot see. Feed my heart before my hands, and let my trust in Your sustenance outweigh my fear of the future. Provide for me ways that bring me closer to You. And never let what I earn make me forget Who it’s from."
   },
   {
-    "id": "al-fattah",
+    "id": "18",
     "topic": "names-of-allah",
     "title": "Al-Fattah",
     "arabic": "ٱلْفَتَّاحُ",
@@ -162,7 +162,7 @@
     "dua": "Ya Fattaah, Open doors I cannot find and hearts that I cannot reach. Open paths to good where I only see walls, and open my chest to trust whatever You’ve decreed. Let every opening You grant me lead me back to You."
   },
   {
-    "id": "al-alim",
+    "id": "19",
     "topic": "names-of-allah",
     "title": "Al-'Aleem",
     "arabic": "ٱلْعَلِيمُ",
@@ -171,7 +171,7 @@
     "dua": "Ya ‘Aleem, You know what I hide and what I show, what I’ve done and what I will do. Let what You know of me be better than what people know of me, and forgive me for what only You know. Teach me what benefits me, and let what You keep hidden from me always be for my good."
   },
   {
-    "id": "al-qabid",
+    "id": "20",
     "topic": "names-of-allah",
     "title": "Al-Qabid",
     "arabic": "ٱلْقَابِضُ",
@@ -180,7 +180,7 @@
     "dua": "Ya Qaabid, Ya Baasit, when You withhold, let me not lose hope, and when You expand, let me not lose humility. Tighten my path only to redirect me to Yours, and widen it in ways that only increase my gratitude to You. Teach me to find You in both the squeeze and the release and to love You both in the stillness and the flow."
   },
   {
-    "id": "al-basit",
+    "id": "21",
     "topic": "names-of-allah",
     "title": "Al-Basit",
     "arabic": "ٱلْبَاسِطُ",
@@ -189,7 +189,7 @@
     "dua": "Ya Qaabid, Ya Baasit, when You withhold, let me not lose hope, and when You expand, let me not lose humility. Tighten my path only to redirect me to Yours, and widen it in ways that only increase my gratitude to You. Teach me to find You in both the squeeze and the release and to love You both in the stillness and the flow."
   },
   {
-    "id": "al-khafid",
+    "id": "22",
     "topic": "names-of-allah",
     "title": "Al-Khafid",
     "arabic": "ٱلْخَافِضُ",
@@ -197,7 +197,7 @@
     "body": "<p>Al-Khafid lowers whoever He wills, such as the proud and the unjust. It is paired with Ar-Rafi', since He brings down and raises up (56:3).</p>"
   },
   {
-    "id": "ar-rafi",
+    "id": "23",
     "topic": "names-of-allah",
     "title": "Ar-Rafi'",
     "arabic": "ٱلرَّافِعُ",
@@ -205,7 +205,7 @@
     "body": "<p>Ar-Rafi' raises the rank of whoever He wills, through faith and knowledge (58:11). True honor comes from drawing near to Him.</p>"
   },
   {
-    "id": "al-muizz",
+    "id": "24",
     "topic": "names-of-allah",
     "title": "Al-Mu'izz",
     "arabic": "ٱلْمُعِزُّ",
@@ -213,7 +213,7 @@
     "body": "<p>Al-Mu'izz gives honor and strength to whom He wills. Real dignity comes from obedience to Him, not from wealth or status (3:26).</p>"
   },
   {
-    "id": "al-mudhill",
+    "id": "25",
     "topic": "names-of-allah",
     "title": "Al-Mudhill",
     "arabic": "ٱلْمُذِلُّ",
@@ -221,7 +221,7 @@
     "body": "<p>Al-Mudhill humbles those who turn away in arrogance and injustice. Like Al-Qabid, it is best mentioned together with its pair, Al-Mu'izz (3:26).</p>"
   },
   {
-    "id": "as-samee",
+    "id": "26",
     "topic": "names-of-allah",
     "title": "As-Samee'",
     "arabic": "ٱلسَّمِيعُ",
@@ -230,7 +230,7 @@
     "dua": "Ya Samee’, You hear every sound before it’s spoken, and every silence before it finds words. Inspire in me the words that are pleasing to You, make sincere the du’a that I utter between breaths, and even the ones I make loud alongside others. Let me never doubt that You are listening, and never tire of my calling."
   },
   {
-    "id": "al-baseer",
+    "id": "27",
     "topic": "names-of-allah",
     "title": "Al-Baseer",
     "arabic": "ٱلْبَصِيرُ",
@@ -239,7 +239,7 @@
     "dua": "Ya Baseer, You see what no one else sees. Every tear I hide. Every effort unnoticed. Every quiet act of good. Let me find comfort in being seen by You, when I feel invisible to the rest of the world."
   },
   {
-    "id": "al-hakam",
+    "id": "28",
     "topic": "names-of-allah",
     "title": "Al-Hakam",
     "arabic": "ٱلْحَكَمُ",
@@ -248,7 +248,7 @@
     "dua": "Ya Hakam, You are the judge when the courts of men fail. When truth is buried beneath lies, let Your verdict rise, clear, and unstoppable. Judge between us, and those who wrong us without remorse and let us not find ourselves except on the side of the oppressed."
   },
   {
-    "id": "al-adl",
+    "id": "29",
     "topic": "names-of-allah",
     "title": "Al-'Adl",
     "arabic": "ٱلْعَدْلُ",
@@ -257,7 +257,7 @@
     "dua": "Ya ‘Adl, O You whose balance never tips unfairly, when the world feels rigged for cruelty, remind us that You are merely delaying the cruel. And never unjust, even by the weight of a single atom. Make us witnesses to Your justice in this life and part of its fulfillment in the next. And let us love justice ourselves and be purified from oppression within."
   },
   {
-    "id": "al-lateef",
+    "id": "30",
     "topic": "names-of-allah",
     "title": "Al-Lateef",
     "arabic": "ٱللَّطِيفُ",
@@ -266,7 +266,7 @@
     "dua": "Ya Lateef, arrange the details of my life with gentleness. Send kindnesses that I may not notice until I look back, but can still feel at every moment. Let Your subtle care reach the corners of my heart that no words or people could ever touch."
   },
   {
-    "id": "al-khabeer",
+    "id": "31",
     "topic": "names-of-allah",
     "title": "Al-Khabeer",
     "arabic": "ٱلْخَبِيرُ",
@@ -275,7 +275,7 @@
     "dua": "Ya Khabeer, You are fully aware of what’s within me, my fears, my flaws, and my hidden intentions. Purify what You see inside of me until it is pleasing to You, and let nothing inside me here contradict what will be produced when I stand before You there."
   },
   {
-    "id": "al-haleem",
+    "id": "32",
     "topic": "names-of-allah",
     "title": "Al-Haleem",
     "arabic": "ٱلْحَلِيمُ",
@@ -284,7 +284,7 @@
     "dua": "Ya Haleem, You see my mistakes and still give me time to fix them. You watch my slips and still cover them in kindness. Make me forbearing with those around me and quick to forgiveness with those who may wrong me."
   },
   {
-    "id": "al-azeem",
+    "id": "33",
     "topic": "names-of-allah",
     "title": "Al-'Azeem",
     "arabic": "ٱلْعَظِيمُ",
@@ -293,7 +293,7 @@
     "dua": "Ya ‘Adheem, my Lord of Might without measure. Make my reverence for You heavier than any fear of creation. Let my heart bow before You long before my body does. and let my most unstable positions be steadied by my trust in You."
   },
   {
-    "id": "al-ghafur",
+    "id": "34",
     "topic": "names-of-allah",
     "title": "Al-Ghafur",
     "arabic": "ٱلْغَفُورُ",
@@ -302,7 +302,7 @@
     "dua": "Ya Ghafur, forgive me for what I know and what I don’t, what I’ve done and what I still may do, wash away every hidden trace of my wrongdoing, and turn the stains of my past into light on my scrolls. Reach me with Your forgiveness even in the holes that I’ve dug for myself."
   },
   {
-    "id": "ash-shakur",
+    "id": "35",
     "topic": "names-of-allah",
     "title": "Ash-Shakur",
     "arabic": "ٱلشَّكُورُ",
@@ -311,7 +311,7 @@
     "dua": "Ya Shakur, For every small effort I make, reward me beyond measure. Let me never grow tired of thanking You, and let me never forget that gratitude itself is a gift from You. Accept from me what is broken and multiply it until it becomes whole."
   },
   {
-    "id": "al-aliyy",
+    "id": "36",
     "topic": "names-of-allah",
     "title": "Al-'Aliyy",
     "arabic": "ٱلْعَلِيُّ",
@@ -320,7 +320,7 @@
     "dua": "Ya ‘Aliyy, Ya Muta’aaly, raise my heart above resentment and smallness. Lift my gaze towards the higher ways that reach You. And place my hopes in what lasts with You. Let my character rise, even when my status falls, for You are higher than everything that confuses me or defeats me. Lift me above pettiness, above despair, above sin, until my soul finds its peace in Your elevation."
   },
   {
-    "id": "al-kabeer",
+    "id": "37",
     "topic": "names-of-allah",
     "title": "Al-Kabeer",
     "arabic": "ٱلْكَبِيرُ",
@@ -329,7 +329,7 @@
     "dua": "Ya Kabeer, how small I am before You. Let humility settle where arrogance once lived. Remind me that greatness belongs only to You and can only be realized through You. Shut the doors to what diminishes me and guide my devotion to what fills me through You."
   },
   {
-    "id": "al-hafeez",
+    "id": "38",
     "topic": "names-of-allah",
     "title": "Al-Hafeez",
     "arabic": "ٱلْحَفِيظُ",
@@ -338,7 +338,7 @@
     "dua": "Ya Hafeez, preserve my faith through trial and time. Guard my loved ones when they are far away from me. Keep safe the blessings I forgot to thank You for, and protect me, for without You I cannot protect myself."
   },
   {
-    "id": "al-muqit",
+    "id": "39",
     "topic": "names-of-allah",
     "title": "Al-Muqit",
     "arabic": "ٱلْمُقِيتُ",
@@ -346,7 +346,7 @@
     "body": "<p>Al-Muqit is the Sustainer who gives every creature its nourishment and has power over all things (4:85).</p>"
   },
   {
-    "id": "al-haseeb",
+    "id": "40",
     "topic": "names-of-allah",
     "title": "Al-Haseeb",
     "arabic": "ٱلْحَسِيبُ",
@@ -355,7 +355,7 @@
     "dua": "Ya Haseeb, You are enough when proof is hidden and powers abused. Account for every tear that fell unseen, and every cruelty that was silenced by fear. Let Your reckoning come swift for those who harm and ever so gently for those who endure."
   },
   {
-    "id": "al-jaleel",
+    "id": "41",
     "topic": "names-of-allah",
     "title": "Al-Jaleel",
     "arabic": "ٱلْجَلِيلُ",
@@ -364,7 +364,7 @@
     "dua": "Ya Jaleel, fill my heart with reverence that draws me near, not fear that drives me away. Let my awe of You refine me until I stand before You humbled, but never disgraced."
   },
   {
-    "id": "al-kareem",
+    "id": "42",
     "topic": "names-of-allah",
     "title": "Al-Kareem",
     "arabic": "ٱلْكَرِيمُ",
@@ -373,7 +373,7 @@
     "dua": "Ya Kareem, You give beyond what I deserve and grant me honor despite my shortcomings. Let Your generosity flow through me as a reflection of how it flows from You. Make my giving noble and my gratitude constant. When You withhold, remind me that You are still giving even if in ways I may not yet understand."
   },
   {
-    "id": "ar-raqeeb",
+    "id": "43",
     "topic": "names-of-allah",
     "title": "Ar-Raqeeb",
     "arabic": "ٱلرَّقِيبُ",
@@ -382,7 +382,7 @@
     "dua": "Ya Raqeeb, watch over my heart when it drifts and over my thoughts before they turn to deed. Make me mindful of You in secret and in public until awareness of You becomes my protection from slipping."
   },
   {
-    "id": "al-mujeeb",
+    "id": "44",
     "topic": "names-of-allah",
     "title": "Al-Mujeeb",
     "arabic": "ٱلْمُجِيبُ",
@@ -391,7 +391,7 @@
     "dua": "Ya Mujeeb, answer not only what I ask, but what I mean. Give me what I would have prayed for if I knew what was best for me. When I raise my hands to You, fill them only with what draws me closer to You and protect me from ever questioning You or believing that an answer is not possible."
   },
   {
-    "id": "al-waasi",
+    "id": "45",
     "topic": "names-of-allah",
     "title": "Al-Waasi'",
     "arabic": "ٱلْوَاسِعُ",
@@ -400,7 +400,7 @@
     "dua": "Ya Waasi’, expand my heart to hold more gratitude, my patience to endure with more grace, and my vision to see beyond my limits. Let me find expanse in Your vastness when the world around me starts to feel tight."
   },
   {
-    "id": "al-hakeem",
+    "id": "46",
     "topic": "names-of-allah",
     "title": "Al-Hakeem",
     "arabic": "ٱلْحَكِيمُ",
@@ -409,7 +409,7 @@
     "dua": "Ya Hakeem, Your wisdom surrounds what I cannot understand. When I question the purpose, remind me of Your perfection. Grant me the patience to trust Your timing and the insight to see the beauty unfolding in Your decree."
   },
   {
-    "id": "al-wadud",
+    "id": "47",
     "topic": "names-of-allah",
     "title": "Al-Wadud",
     "arabic": "ٱلْوَدُودُ",
@@ -418,7 +418,7 @@
     "dua": "Ya Wadud, love me even after I falter and let Your love reach me through every mercy I overlook. Teach me to love You more than what You give and to find sweetness in every test that draws me closer to Your love. Announce Your love for me in the heavens until I hear that announcement myself in Paradise. Surround me with it in everything around me, and let me feel it deep inside myself."
   },
   {
-    "id": "al-majeed",
+    "id": "48",
     "topic": "names-of-allah",
     "title": "Al-Majeed",
     "arabic": "ٱلْمَجِيدُ",
@@ -427,7 +427,7 @@
     "dua": "Ya Majeed, the Glorious whose greatness humbles glory, honor me by keeping me close. Let my meeting with You there be an extension of my meetings with You here. Make my remembrance of You my greatest title and my servitude to You my highest rank."
   },
   {
-    "id": "al-baith",
+    "id": "49",
     "topic": "names-of-allah",
     "title": "Al-Ba'ith",
     "arabic": "ٱلْبَاعِثُ",
@@ -435,7 +435,7 @@
     "body": "<p>Al-Ba'ith will raise the dead on the Day of Judgment (22:7). He also sent messengers to guide mankind.</p>"
   },
   {
-    "id": "ash-shahid",
+    "id": "50",
     "topic": "names-of-allah",
     "title": "Ash-Shahid",
     "arabic": "ٱلشَّهِيدُ",
@@ -444,7 +444,7 @@
     "dua": "Ya Shaheed, be my witness when my intentions are pure and when they falter let my fear of You set them right. Let me live conscious that You are always truly watching and die as one who lives truthfully under Your sight."
   },
   {
-    "id": "al-haqq",
+    "id": "51",
     "topic": "names-of-allah",
     "title": "Al-Haqq",
     "arabic": "ٱلْحَقُّ",
@@ -453,7 +453,7 @@
     "dua": "Ya Haqq, make Your truth the anchor of my heart and my guiding path to Your light. Let every lie I chase collapse before Your reality, and every truth I seek lead me to Your next promise. Keep me grounded in what endures, and turn my eyes away from what deceives."
   },
   {
-    "id": "al-wakeel",
+    "id": "52",
     "topic": "names-of-allah",
     "title": "Al-Wakeel",
     "arabic": "ٱلْوَكِيلُ",
@@ -462,7 +462,7 @@
     "dua": "Ya Wakeel, I entrust You my every matter, what I seemingly can handle and that which is obviously beyond my control. Take charge of what confuses me and carry what I cannot hold, and make Your plan more beloved to me than my own, for You are enough for me, no matter what else I own."
   },
   {
-    "id": "al-qawiyy",
+    "id": "53",
     "topic": "names-of-allah",
     "title": "Al-Qawiyy",
     "arabic": "ٱلْقَوِيُّ",
@@ -471,7 +471,7 @@
     "dua": "Ya Qawiyy, strengthen me where I am weak and make me firm where I bent too easily. Lift me so that I can lift others without ever believing I lifted myself. When the weight of the world feels heavier than my faith, remind me that Your strength is the only way to see through it. Let me draw strength from Your power, but never be weakened by my pride."
   },
   {
-    "id": "al-mateen",
+    "id": "54",
     "topic": "names-of-allah",
     "title": "Al-Mateen",
     "arabic": "ٱلْمَتِينُ",
@@ -480,7 +480,7 @@
     "dua": "Ya Mateen, make me steady when everything else shakes. Root me in conviction that does not sway with opinion or fear. Let my faith be anchored deep enough so that no loss can uproot it. Keep my footing secure in moments that test my balance."
   },
   {
-    "id": "al-waliyy",
+    "id": "55",
     "topic": "names-of-allah",
     "title": "Al-Waliyy",
     "arabic": "ٱلْوَلِيُّ",
@@ -489,7 +489,7 @@
     "dua": "Ya Waliyy, be my closest friend when the world drifts away. Guard me with the grip that never slips. Guide me gently through what I don’t understand, and let every loss lead me back to You."
   },
   {
-    "id": "al-hameed",
+    "id": "56",
     "topic": "names-of-allah",
     "title": "Al-Hameed",
     "arabic": "ٱلْحَمِيدُ",
@@ -498,7 +498,7 @@
     "dua": "Ya Hameed, You are praised whether or not I remember to say it. Teach me to love You not just for what You give, but for who You are. Let my praise echo in hardship as it does in ease, and let every breath I take be a quiet ‘Thank You.’"
   },
   {
-    "id": "al-muhsi",
+    "id": "57",
     "topic": "names-of-allah",
     "title": "Al-Muhsi",
     "arabic": "ٱلْمُحْصِي",
@@ -506,7 +506,7 @@
     "body": "<p>Al-Muhsi counts and records everything, from the smallest thing to the deeds of every person. Nothing escapes His account.</p>"
   },
   {
-    "id": "al-mubdi",
+    "id": "58",
     "topic": "names-of-allah",
     "title": "Al-Mubdi'",
     "arabic": "ٱلْمُبْدِئُ",
@@ -514,7 +514,7 @@
     "body": "<p>Al-Mubdi' brings creation into being for the first time, with no earlier example (85:13).</p>"
   },
   {
-    "id": "al-muid",
+    "id": "59",
     "topic": "names-of-allah",
     "title": "Al-Mu'id",
     "arabic": "ٱلْمُعِيدُ",
@@ -522,7 +522,7 @@
     "body": "<p>Al-Mu'id will bring creation back after it perishes, as He began it (85:13). The name points to the resurrection.</p>"
   },
   {
-    "id": "al-muhyi",
+    "id": "60",
     "topic": "names-of-allah",
     "title": "Al-Muhyi",
     "arabic": "ٱلْمُحْيِي",
@@ -530,7 +530,7 @@
     "body": "<p>Al-Muhyi gives life, to bodies and also to hearts and dry earth (57:2). Hope can be placed in Him when things seem lifeless.</p>"
   },
   {
-    "id": "al-mumit",
+    "id": "61",
     "topic": "names-of-allah",
     "title": "Al-Mumit",
     "arabic": "ٱلْمُمِيتُ",
@@ -538,7 +538,7 @@
     "body": "<p>Al-Mumit decrees death for every living thing at its appointed time (57:2). It is a reminder to prepare for meeting Him.</p>"
   },
   {
-    "id": "al-hayy",
+    "id": "62",
     "topic": "names-of-allah",
     "title": "Al-Hayy",
     "arabic": "ٱلْحَيُّ",
@@ -547,7 +547,7 @@
     "dua": "Ya Hayy, the Ever-Living, who never fades. Put life into my worship when it starts to fade, and life into my purpose when I start to feel lost again. Let my faith in You stay alive when the world floods me with dying promises and the devil deceives with his deception."
   },
   {
-    "id": "al-qayyum",
+    "id": "63",
     "topic": "names-of-allah",
     "title": "Al-Qayyum",
     "arabic": "ٱلْقَيُّومُ",
@@ -556,7 +556,7 @@
     "dua": "Ya Qayyum, the Sustainer of all that exists, hold me together when I fall apart. Sustain my heart with Your remembrance and my deeds with sincerity. Do not leave me to myself, even for the blink of an eye. Steady me when I swerve with Your guidance, receive me when I return with Your grace."
   },
   {
-    "id": "al-wajid",
+    "id": "64",
     "topic": "names-of-allah",
     "title": "Al-Wajid",
     "arabic": "ٱلْوَاجِدُ",
@@ -564,7 +564,7 @@
     "body": "<p>Al-Wajid finds all that He wills and lacks nothing. He is never in need, and nothing is out of His reach.</p>"
   },
   {
-    "id": "al-maajid",
+    "id": "65",
     "topic": "names-of-allah",
     "title": "Al-Maajid",
     "arabic": "ٱلْمَاجِدُ",
@@ -572,7 +572,7 @@
     "body": "<p>Al-Maajid is the Noble, whose honor and generosity are complete. It is close in meaning to Al-Majid.</p>"
   },
   {
-    "id": "al-wahid",
+    "id": "66",
     "topic": "names-of-allah",
     "title": "Al-Wahid",
     "arabic": "ٱلْوَاحِدُ",
@@ -581,7 +581,7 @@
     "dua": "Ya Waahid, unify my pursuits into a single direction. And when the world pulls me apart, center me in Your Oneness."
   },
   {
-    "id": "al-ahad",
+    "id": "67",
     "topic": "names-of-allah",
     "title": "Al-Ahad",
     "arabic": "ٱلْأَحَدُ",
@@ -590,7 +590,7 @@
     "dua": "Ya Ahad, open my heart to see that nothing compares to You, so that I’m never overly impressed by anyone but You. And I come to love Your Names and Attributes in a way that frees me from all others but You."
   },
   {
-    "id": "as-samad",
+    "id": "68",
     "topic": "names-of-allah",
     "title": "As-Samad",
     "arabic": "ٱلصَّمَدُ",
@@ -599,7 +599,7 @@
     "dua": "Ya Samad, the One who needs nothing while everything needs You, make me whole by depending only on You, fill the hollowness inside of me until no desire within me competes with Your glory."
   },
   {
-    "id": "al-qadir",
+    "id": "69",
     "topic": "names-of-allah",
     "title": "Al-Qadir",
     "arabic": "ٱلْقَادِرُ",
@@ -608,7 +608,7 @@
     "dua": "Ya Qaadir, nothing is beyond Your power. As You part the seas and revive the dead, lift our people from beneath the weight of this world. Show us that no injustice is too deep for You to overturn, and no despair too dark for You to light again."
   },
   {
-    "id": "al-muqtadir",
+    "id": "70",
     "topic": "names-of-allah",
     "title": "Al-Muqtadir",
     "arabic": "ٱلْمُقْتَدِرُ",
@@ -617,7 +617,7 @@
     "dua": "Ya Muqtadir, Your power is perfect, Your execution without flaw. Let those who boast of might see how small they really are. Crush the arrogance that claims control over Your creation, and remind us that even the most helpless among us are upheld by You alone. Grant us strength without cruelty, faith without fatigue, and victory that only humbles us before You, until we dwell in that place where our oppressors can no longer reach us, and only those You love stand before You."
   },
   {
-    "id": "al-muqaddim",
+    "id": "71",
     "topic": "names-of-allah",
     "title": "Al-Muqaddim",
     "arabic": "ٱلْمُقَدِّمُ",
@@ -626,7 +626,7 @@
     "dua": "Ya Muqaddim, Ya Mu’akhir, when You bring me forward, make me fit for the moment; and when You hold me back, make me patient with the waiting. Advance me only when the step will please You and delay me only when the pause will protect me. Wherever I stand in Your decree, let me always feel content that I am never misplaced."
   },
   {
-    "id": "al-muakhkhir",
+    "id": "72",
     "topic": "names-of-allah",
     "title": "Al-Mu'akhkhir",
     "arabic": "ٱلْمُؤَخِّرُ",
@@ -635,7 +635,7 @@
     "dua": "Ya Muqaddim, Ya Mu’akhir, when You bring me forward, make me fit for the moment; and when You hold me back, make me patient with the waiting. Advance me only when the step will please You and delay me only when the pause will protect me. Wherever I stand in Your decree, let me always feel content that I am never misplaced."
   },
   {
-    "id": "al-awwal",
+    "id": "73",
     "topic": "names-of-allah",
     "title": "Al-Awwal",
     "arabic": "ٱلْأَوَّلُ",
@@ -644,7 +644,7 @@
     "dua": "Ya Awwal, You were there before beginnings were written. Before my first breath, You already knew my name. Remind me that nothing starts without You, and that every good I begin is only by Your permission. Let my first step in anything always be toward You."
   },
   {
-    "id": "al-akhir",
+    "id": "74",
     "topic": "names-of-allah",
     "title": "Al-Akhir",
     "arabic": "ٱلْآخِرُ",
@@ -653,7 +653,7 @@
     "dua": "Ya Aakhir, You remain when all else fades. When every name is forgotten, Yours endures. Let my last breath be in Your remembrance, and my last sight be upon Your mercy."
   },
   {
-    "id": "az-zahir",
+    "id": "75",
     "topic": "names-of-allah",
     "title": "Az-Zahir",
     "arabic": "ٱلظَّاهِرُ",
@@ -662,7 +662,7 @@
     "dua": "Ya Zahir, You are evident in every beauty, in the rise of the sun and the appearance of the moon. Let me see Your majesty in all that surrounds me, until everything I witness becomes a door back to You."
   },
   {
-    "id": "al-baatin",
+    "id": "76",
     "topic": "names-of-allah",
     "title": "Al-Baatin",
     "arabic": "ٱلْبَاطِنُ",
@@ -671,7 +671,7 @@
     "dua": "Ya Baatin, You are nearer than my thoughts, closer than my pulse. You know the things I can’t say and forgive the things I can’t hide. Preserve me in the unseen as You do in the open, and let my nearness to You outlast my time on this earth."
   },
   {
-    "id": "al-wali",
+    "id": "77",
     "topic": "names-of-allah",
     "title": "Al-Wali",
     "arabic": "ٱلْوَالِي",
@@ -679,7 +679,7 @@
     "body": "<p>Al-Wali is the Governor who manages the affairs of all creation and is the close ally of the believers.</p>"
   },
   {
-    "id": "al-mutaali",
+    "id": "78",
     "topic": "names-of-allah",
     "title": "Al-Muta'aali",
     "arabic": "ٱلْمُتَعَالِي",
@@ -688,7 +688,7 @@
     "dua": "Ya ‘Aliyy, Ya Muta’aali, raise my heart above resentment and smallness. Lift my gaze towards the higher ways that reach You. And place my hopes in what lasts with You. Let my character rise, even when my status falls, for You are higher than everything that confuses me or defeats me. Lift me above pettiness, above despair, above sin, until my soul finds its peace in Your elevation."
   },
   {
-    "id": "al-barr",
+    "id": "79",
     "topic": "names-of-allah",
     "title": "Al-Barr",
     "arabic": "ٱلْبَرُّ",
@@ -697,7 +697,7 @@
     "dua": "Ya Barr, keep me firm on the grounds of Your goodness. Make my faith steady when my heart trembles. Let me love what brings me to Your stability, and make me patient with what keeps me on its shore."
   },
   {
-    "id": "at-tawwaab",
+    "id": "80",
     "topic": "names-of-allah",
     "title": "At-Tawwaab",
     "arabic": "ٱلتَّوَّابُ",
@@ -706,7 +706,7 @@
     "dua": "Ya Tawwaab, turn towards me so that I may turn back to You. And call me back every time I drift. And accept me every time I return. Make repentance my constant companion and joy and Jannah my reward in finding You again."
   },
   {
-    "id": "al-muntaqim",
+    "id": "81",
     "topic": "names-of-allah",
     "title": "Al-Muntaqim",
     "arabic": "ٱلْمُنْتَقِمُ",
@@ -714,7 +714,7 @@
     "body": "<p>Al-Muntaqim punishes those who persist in wrongdoing, with perfect justice. It refers to fair retribution, not to personal anger.</p>"
   },
   {
-    "id": "al-afuww",
+    "id": "82",
     "topic": "names-of-allah",
     "title": "Al-'Afuww",
     "arabic": "ٱلْعَفُوُّ",
@@ -723,7 +723,7 @@
     "dua": "Ya ‘Afuww, erase what I’ve done in the mercy that only You can grant. Wipe away the traces of every sin that follows me into this night, until I stand before You as if I’ve never fallen. Let my shame become the soil from which sincerity grows and my repentance the rope that pulls me back to You. You love to pardon, so pardon me completely. Forgive what I remember and what I’ve forgotten, what I’ve confessed and what I’ve concealed. Make my record as clean as the day You created me, and my heart lighter than it has ever been before. Let me walk out of this night free of what once chained me, hopeful in what awaits me, and humbled by the Lord who forgives simply because He loves me."
   },
   {
-    "id": "ar-rauf",
+    "id": "83",
     "topic": "names-of-allah",
     "title": "Ar-Ra'uf",
     "arabic": "ٱلرَّءُوفُ",
@@ -732,7 +732,7 @@
     "dua": "Ya Ra’uf, cover me from storms I don’t see coming, mend me before I break, spare me from trials of every kind, let Your mercy reach me in ways I’ll only understand when I finally meet You."
   },
   {
-    "id": "malik-ul-mulk",
+    "id": "84",
     "topic": "names-of-allah",
     "title": "Malik-ul-Mulk",
     "arabic": "مَالِكُ ٱلْمُلْكِ",
@@ -740,7 +740,7 @@
     "body": "<p>Malik-ul-Mulk is the Owner of all sovereignty, who gives authority to whom He wills and takes it from whom He wills (3:26).</p>"
   },
   {
-    "id": "dhul-jalali-wal-ikram",
+    "id": "85",
     "topic": "names-of-allah",
     "title": "Dhul-Jalali wal-Ikram",
     "arabic": "ذُو ٱلْجَلَالِ وَٱلْإِكْرَامِ",
@@ -748,7 +748,7 @@
     "body": "<p>Dhul-Jalali wal-Ikram is the Lord of Majesty and Generosity (55:27). After the salam of the prayer, the Prophet (ﷺ) would say 'Tabarakta ya Dhal-Jalali wal-Ikram'.</p>"
   },
   {
-    "id": "al-muqsit",
+    "id": "86",
     "topic": "names-of-allah",
     "title": "Al-Muqsit",
     "arabic": "ٱلْمُقْسِطُ",
@@ -757,7 +757,7 @@
     "dua": "Ya Muqsit, restore to the victims what was stolen from them and to the weary hearts what hope they lost. Make us people who act with equity and never swerve from accountability."
   },
   {
-    "id": "al-jaami",
+    "id": "87",
     "topic": "names-of-allah",
     "title": "Al-Jaami'",
     "arabic": "ٱلْجَامِعُ",
@@ -766,7 +766,7 @@
     "dua": "Ya Jaami’, gather the pieces of my heart that this world has broken, or perhaps I myself have broken. Unite what distance and time have separated. Bring together my past, my loved ones, and the reward that You promised, until we meet again under the shade of Your throne."
   },
   {
-    "id": "al-ghaniyy",
+    "id": "88",
     "topic": "names-of-allah",
     "title": "Al-Ghaniyy",
     "arabic": "ٱلْغَنِيُّ",
@@ -775,7 +775,7 @@
     "dua": "Ya Ghaniyy, You are free of all need while I am always in need of You. Let me never beg from those as poor as me. Make me rich through contentment, and fill my heart with gratitude instead of grief."
   },
   {
-    "id": "al-mughni",
+    "id": "89",
     "topic": "names-of-allah",
     "title": "Al-Mughni",
     "arabic": "ٱلْمُغْنِي",
@@ -783,7 +783,7 @@
     "body": "<p>Al-Mughni enriches whoever He wills and makes them independent of others. The Prophet (ﷺ) taught that real richness is richness of the soul.</p>"
   },
   {
-    "id": "al-mani",
+    "id": "90",
     "topic": "names-of-allah",
     "title": "Al-Mani'",
     "arabic": "ٱلْمَانِعُ",
@@ -791,7 +791,7 @@
     "body": "<p>Al-Mani' prevents harm and withholds what is not good for His servants. When something is held back, it can be a protection.</p>"
   },
   {
-    "id": "ad-darr",
+    "id": "91",
     "topic": "names-of-allah",
     "title": "Ad-Darr",
     "arabic": "ٱلضَّارُّ",
@@ -799,7 +799,7 @@
     "body": "<p>Ad-Darr is the One by whose permission harm reaches anyone, as a test or a consequence, always with wisdom. It is paired with An-Nafi'.</p>"
   },
   {
-    "id": "an-nafi",
+    "id": "92",
     "topic": "names-of-allah",
     "title": "An-Nafi'",
     "arabic": "ٱلنَّافِعُ",
@@ -807,7 +807,7 @@
     "body": "<p>An-Nafi' brings benefit and good. All the benefit people receive ultimately comes from Him.</p>"
   },
   {
-    "id": "an-nur",
+    "id": "93",
     "topic": "names-of-allah",
     "title": "An-Nur",
     "arabic": "ٱلنُّورُ",
@@ -816,7 +816,7 @@
     "dua": "Ya Nur, light every darkness I carry within, let Your light pour into my heart and onto all of my other limbs until You make me a light, and everything I see reminds me of You."
   },
   {
-    "id": "al-haadi",
+    "id": "94",
     "topic": "names-of-allah",
     "title": "Al-Haadi",
     "arabic": "ٱلْهَادِي",
@@ -825,7 +825,7 @@
     "dua": "Ya Haadi, guide me when my heart forgets the way. Pull me back from every turn that leads me astray. Let Your guidance feel closer than the doubts in my chest and steadier than the voices that confuse me."
   },
   {
-    "id": "al-badi",
+    "id": "95",
     "topic": "names-of-allah",
     "title": "Al-Badi'",
     "arabic": "ٱلْبَدِيعُ",
@@ -833,7 +833,7 @@
     "body": "<p>Al-Badi' is the Incomparable Originator who created the heavens and the earth with no earlier model (2:117).</p>"
   },
   {
-    "id": "al-baqi",
+    "id": "96",
     "topic": "names-of-allah",
     "title": "Al-Baqi",
     "arabic": "ٱلْبَاقِي",
@@ -841,7 +841,7 @@
     "body": "<p>Al-Baqi is the Ever-Surviving, who remains when everything else has passed away (55:26-27).</p>"
   },
   {
-    "id": "al-warith",
+    "id": "97",
     "topic": "names-of-allah",
     "title": "Al-Warith",
     "arabic": "ٱلْوَارِثُ",
@@ -850,7 +850,7 @@
     "dua": "Ya Warith, As everything returns to You, what fades for me remains preserved with You. Keep my deeds when I am gone and let them grow, and preserve my legacy when I’m forgotten, so long as it’s not by You. Inherit my soul with Your pleasure, let only the deeds You love survive me, and reward me for them when I meet You."
   },
   {
-    "id": "ar-rashid",
+    "id": "98",
     "topic": "names-of-allah",
     "title": "Ar-Rashid",
     "arabic": "ٱلرَّشِيدُ",
@@ -859,7 +859,7 @@
     "dua": "Ya Rasheed, teach me to see truth instinctively. Make faith beloved to me. Make righteousness feel natural. And let sin feel heavy on my chest and hated by my every breath. Inspire me with wisdom that protects me even from myself."
   },
   {
-    "id": "as-sabur",
+    "id": "99",
     "topic": "names-of-allah",
     "title": "As-Sabur",
     "arabic": "ٱلصَّبُورُ",

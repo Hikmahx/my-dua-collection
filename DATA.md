@@ -218,7 +218,7 @@ The short articles of the Explore topics (`explore_articles.json`) and the 99 Na
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `id` | string | Required | Unique inside its topic. Readable (`"what-is-tahajjud"`, `"ar-rahman"`). |
+| `id` | string | Required | Unique inside its topic. Readable for articles (`"what-is-tahajjud"`). For the Names of Allah it is the number of the Name, as a string (`"1"` is Ar-Rahman, `"99"` is As-Sabur): the order of the file, one spelling for everyone, so the translation files never have to guess how a Name is spelled. |
 | `topic` | string | Required | The topic it belongs to: an `id` in `constants/explore-topics.ts` (`"tahajjud"`, `"names-of-allah"`, ...). |
 | `title` | string | Required | Shown in the list and at the top of the article. |
 | `arabic` | string | Optional | The Arabic name, with diacritics. Names of Allah only. Shown on the right of the list row. |
@@ -230,4 +230,4 @@ The articles are drafts and should be checked by a knowledgeable reviewer before
 
 ## Translating the data files
 
-These files are the English text. Another app language lists only the fields it translates, by item `id`, in `locales/content/<code>/<same file name>` (for example `locales/content/fr/names_of_allah.json` and `locales/content/es/names_of_allah.json` hold `{ "ar-rahman": { "meaning": "...", "body": "..." } }`). Objects are merged field by field, so `special.json` overlays only `explore.label`, `collection.name`, `countdown.message` and so on. What is not translated stays English. Never translate `id`, `topic`, `arabic`, `arabicText`, `transliteration`, `iconKey`, `duaIds`, dates or the share fields (`type`, `targetId`, `status`). The dua overlay (`dua.json`) holds only the `title` and `info` of pre-made duas; the translation of a dua lives in its own `translations`. Run `npm run check:translations` to list what a language is missing.
+These files are the English text. Another app language lists only the fields it translates, by item `id`, in `locales/content/<code>/<same file name>` (for example `locales/content/fr/names_of_allah.json` and `locales/content/es/names_of_allah.json` hold `{ "1": { "meaning": "...", "body": "..." } }`, keyed by the number of the Name). Objects are merged field by field, so `special.json` overlays only `explore.label`, `collection.name`, `countdown.message` and so on. What is not translated stays English. Never translate `id`, `topic`, `arabic`, `arabicText`, `transliteration`, `iconKey`, `duaIds`, dates or the share fields (`type`, `targetId`, `status`). The dua overlay (`dua.json`) holds only the `title` and `info` of pre-made duas; the translation of a dua lives in its own `translations`. Run `npm run check:translations` to list what a language is missing.
