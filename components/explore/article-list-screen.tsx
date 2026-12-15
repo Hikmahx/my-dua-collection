@@ -9,7 +9,7 @@ import { Colors } from '@/constants/theme'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { useSearch } from '@/hooks/use-search'
 import { useT } from '@/hooks/use-t'
-import { articleSearchFields } from '@/lib/explore-utils'
+import { articleSearchFields, findArticlesByNumber } from '@/lib/explore-utils'
 import tw from '@/lib/tailwind'
 import { useRouter } from 'expo-router'
 import { useExploreContent } from '@/hooks/use-explore-content'
@@ -18,7 +18,8 @@ import { FlatList, Text, View } from 'react-native'
 
 /**
  * A topic's list: back arrow, title, search box and one row per article. The Names of Allah use
- * the same screen; their rows show the Arabic name instead of a chevron (see ArticleRow).
+ * the same screen; their rows show the Arabic name instead of a chevron (see ArticleRow), and their number
+ * only while searching. Typing a number finds that Name.
  */
 export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
   const isDark = useColorScheme() === 'dark'
@@ -27,7 +28,9 @@ export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
   const t = useT()
   const { getArticles } = useExploreContent()
   const articles = useMemo(() => getArticles(topic.id), [topic.id, getArticles])
-  const { query, setQuery, results } = useSearch(articles, articleSearchFields)
+  const { query, setQuery, results: textResults, isSearching } = useSearch(articles, articleSearchFields)
+  const byNumber = findArticlesByNumber(articles, query)
+  const results = byNumber.length > 0 ? byNumber : textResults
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors[isDark ? 'dark' : 'light'].screenBody }}>
@@ -56,6 +59,7 @@ export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
           renderItem={({ item }) => (
             <ArticleRow
               article={item}
+              showNumber={isSearching}
               onPress={() =>
                 router.push({
                   pathname: '/explore/[topic]/[article]',

@@ -47,3 +47,15 @@ export const articleSearchFields = (article: ExploreArticle) => [
   article.arabic,
   getArticlePreview(article),
 ]
+
+/**
+ * A query that is just a number ("12") finds the Name of Allah with that number, since their ids are their numbers.
+ * It is an exact match, so "1" finds Ar-Rahman and not every Name with a 1 in its number. Empty when the query
+ * is not a number or no article has it (then the text search decides).
+ */
+export function findArticlesByNumber(articles: ExploreArticle[], query: string): ExploreArticle[] {
+  const digits = query.trim()
+  if (!/^\d+$/.test(digits)) return []
+  const number = String(Number(digits)) // "012" is 12
+  return articles.filter((article) => article.arabic && article.id === number)
+}
