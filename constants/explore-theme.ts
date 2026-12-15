@@ -25,6 +25,10 @@ export const exploreTheme = {
     arabic: '#D5BD7D', // the Arabic name on the right of a Names of Allah row
     card: 'rgba(4, 51, 64, 0.7)', // behind an article's text
     bodyText: p.lightGrayishText,
+    // Name of Allah screen
+    gold: '#C9AD65',
+    divider: 'rgba(201, 173, 101, 0.3)',
+    duaBox: 'rgba(0, 0, 0, 0.18)',
   },
   light: {
     label: p.darkText,
@@ -44,5 +48,8 @@ export const exploreTheme = {
     arabic: p.darkEmerald,
     card: withAlpha(p.lightBg, 0.9),
     bodyText: p.darkText,
+    gold: p.darkEmerald,
+    divider: withAlpha(p.darkGold, 0.35),
+    duaBox: withAlpha(p.darkEmerald, 0.06),
   },
 } as const

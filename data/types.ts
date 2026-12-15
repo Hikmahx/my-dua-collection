@@ -100,6 +100,8 @@ export interface ExploreArticle {
   meaning?: string
   /** The article, as simple HTML: <p>, <b>, <i>, <ul>/<li> and headings (see lib/rich-text.ts). */
   body: string
+  /** Names of Allah only: the sample dua calling on the name. Some names have none. */
+  dua?: string
 }
 
 /** The label under a special occasion's Explore block: a whole season (Ramadan) or a single occasion (Ashura). */
