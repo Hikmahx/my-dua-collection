@@ -5,15 +5,17 @@
     "title": "Ar-Rahman",
     "arabic": "ٱلرَّحْمَٰنُ",
     "meaning": "The All-Compassionate / The Beneficent",
-    "body": "<p>Ar-Rahman describes Allah's vast, all-embracing mercy, which reaches every creature in this world, believers and non-believers alike. It is the name that opens nearly every surah, in the Bismillah (1:1).</p>"
+    "body": "<p>Ar-Rahman describes Allah's vast, all-embracing mercy, which reaches every creature in this world, believers and non-believers alike. It is the name that opens nearly every surah, in the Bismillah (1:1).</p>",
+    "dua": "Ya Rahman, from Your Throne, You wrote mercy upon Yourself. You were merciful before there was anyone to receive mercy. Embrace every part of me with that mercy: my past with its scars, my present with its needs, my future with its uncertainties."
   },
   {
-    "id": "ar-rahim",
+    "id": "ar-raheem",
     "topic": "names-of-allah",
-    "title": "Ar-Rahim",
+    "title": "Ar-Raheem",
     "arabic": "ٱلرَّحِيمُ",
     "meaning": "The All-Merciful",
-    "body": "<p>Ar-Rahim points to Allah's special, continuous mercy toward the believers, above all on the Day of Judgment. Where Ar-Rahman is mercy for all, Ar-Rahim is mercy given to those who turn to Him.</p>"
+    "body": "<p>Ar-Raheem points to Allah's special, continuous mercy toward the believers, above all on the Day of Judgment. Where Ar-Rahman is mercy for all, Ar-Raheem is mercy given to those who turn to Him.</p>",
+    "dua": "Ya Raheem, let me taste the mercy You keep for those who return, reward me with the mercy I have yet to know, and raise me to the highest place in Paradise despite my lows."
   },
   {
     "id": "al-malik",
@@ -21,15 +23,17 @@
     "title": "Al-Malik",
     "arabic": "ٱلْمَلِكُ",
     "meaning": "The Absolute Ruler / The King",
-    "body": "<p>Allah is the King who owns and rules everything, with no partner and no one above Him. Surah Al-Fatihah calls Him Master of the Day of Judgment (1:4).</p>"
+    "body": "<p>Allah is the King who owns and rules everything, with no partner and no one above Him. Surah Al-Fatihah calls Him Master of the Day of Judgment (1:4).</p>",
+    "dua": "Ya Malik, You are the King of everything I know and hold. Remind me that nothing I hold is truly mine, and that every rise and fall belongs to Your decree. Let my gratitude expand with every breath You lend to me."
   },
   {
     "id": "al-quddus",
     "topic": "names-of-allah",
     "title": "Al-Quddus",
     "arabic": "ٱلْقُدُّوسُ",
-    "meaning": "The Pure One / The Most Holy",
-    "body": "<p>Al-Quddus is the One free from every fault, weakness and resemblance to His creation. He is perfectly pure and holy in His essence and in His actions (59:23).</p>"
+    "meaning": "The Holy",
+    "body": "<p>Al-Quddus is the One free from every fault, weakness and resemblance to His creation. He is perfectly pure and holy in His essence and in His actions (59:23).</p>",
+    "dua": "Ya Quddus, purify me inside and out. Cleanse my worship of pride, my heart of resentment, my soul of anything that clouds its way back to You, and make me worthy of the nearness I seek to You."
   },
   {
     "id": "as-salam",
@@ -37,7 +41,8 @@
     "title": "As-Salam",
     "arabic": "ٱلسَّلَامُ",
     "meaning": "The Source of Peace",
-    "body": "<p>As-Salam means Allah is free from all defects and is the source of all peace and safety. The believers' greeting, 'As-salamu alaykum', is a prayer for His peace (59:23).</p>"
+    "body": "<p>As-Salam means Allah is free from all defects and is the source of all peace and safety. The believers' greeting, 'As-salamu alaykum', is a prayer for His peace (59:23).</p>",
+    "dua": "Ya Salaam, send peace into every storm within my chest. Let Your calm settle where fear once lived, Your safety surround what the world cannot protect. Make me a source of peace for others, until I meet You in the home of peace. And get to hear from You yourself, “Salaam.”"
   },
   {
     "id": "al-mumin",
@@ -45,23 +50,26 @@
     "title": "Al-Mu'min",
     "arabic": "ٱلْمُؤْمِنُ",
     "meaning": "The Inspirer of Faith / The Granter of Security",
-    "body": "<p>Al-Mu'min gives security and keeps His promises. He gives His servants safety from fear and confirms the truth of His messengers (59:23).</p>"
+    "body": "<p>Al-Mu'min gives security and keeps His promises. He gives His servants safety from fear and confirms the truth of His messengers (59:23).</p>",
+    "dua": "Ya Mu’min, Grant me faith that no fear can shake. Secure my heart in Your promise, and guard my soul from every whisper that breeds doubt. Let my trust in You be heavier than any worry that visits me."
   },
   {
     "id": "al-muhaymin",
     "topic": "names-of-allah",
     "title": "Al-Muhaymin",
     "arabic": "ٱلْمُهَيْمِنُ",
-    "meaning": "The Guardian / The Overseer",
-    "body": "<p>Al-Muhaymin is the Guardian who watches over everything and keeps it in His care. Nothing in creation escapes His oversight (59:23).</p>"
+    "meaning": "The Overseeing Protector",
+    "body": "<p>Al-Muhaymin is the Guardian who watches over everything and keeps it in His care. Nothing in creation escapes His oversight (59:23).</p>",
+    "dua": "Ya Muhaymin, the Watchful One Who never sleeps, watch over me in the moments that no one else can. Protect me from what I can and cannot see, and shield me from what I see but cannot change."
   },
   {
-    "id": "al-aziz",
+    "id": "al-azeez",
     "topic": "names-of-allah",
-    "title": "Al-Aziz",
+    "title": "Al-'Azeez",
     "arabic": "ٱلْعَزِيزُ",
-    "meaning": "The Victorious / The Almighty",
-    "body": "<p>Al-Aziz is the Almighty whom nothing can overcome, and who gives honor to whom He wills. All true might and dignity come from Him.</p>"
+    "meaning": "The Almighty",
+    "body": "<p>Al-'Azeez is the Almighty whom nothing can overcome, and who gives honor to whom He wills. All true might and dignity come from Him.</p>",
+    "dua": "Ya ‘Azeez, grant me the honor that comes only from You. Let my dignity rest in humility before You. My worth be measured only in worship of You. Protect me from chasing validation from those as fragile as I and make my highest victory, the achievement of Your pleasure."
   },
   {
     "id": "al-jabbar",
@@ -69,15 +77,17 @@
     "title": "Al-Jabbar",
     "arabic": "ٱلْجَبَّارُ",
     "meaning": "The Compeller",
-    "body": "<p>Al-Jabbar is the One whose will is carried out in all things. It is also understood as the One who mends what is broken, including hearts (59:23).</p>"
+    "body": "<p>Al-Jabbar is the One whose will is carried out in all things. It is also understood as the One who mends what is broken, including hearts (59:23).</p>",
+    "dua": "Ya Jabbaar, mend what their hands have broken. Rebuild the lands they’ve shattered and heal the hearts that tremble for You under their bombs and their boots. Set right the fractures in our ummah, and make every wound a doorway back to You. When You allow us to break let it only be to rebuild us stronger, and when You heal us, let the healing bring us nearer to You."
   },
   {
     "id": "al-mutakabbir",
     "topic": "names-of-allah",
     "title": "Al-Mutakabbir",
     "arabic": "ٱلْمُتَكَبِّرُ",
-    "meaning": "The Supreme",
-    "body": "<p>Al-Mutakabbir is the Supreme, whose greatness is beyond all creation. Pride belongs to Allah alone, because He alone deserves it (59:23).</p>"
+    "meaning": "The Supremely Proud",
+    "body": "<p>Al-Mutakabbir is the Supreme, whose greatness is beyond all creation. Pride belongs to Allah alone, because He alone deserves it (59:23).</p>",
+    "dua": "Ya Mutakabbir, You are too glorious for injustice to prevail; too mighty for oppression to last before You. Show the tyrants that no throne stands forever and honor the humble who still call Your name even beneath the rubble. Clothe our people in dignity when the world strips them bare, raise them in rank, and protect them from despair."
   },
   {
     "id": "al-khaliq",
@@ -85,15 +95,17 @@
     "title": "Al-Khaliq",
     "arabic": "ٱلْخَالِقُ",
     "meaning": "The Creator",
-    "body": "<p>Al-Khaliq is the Creator who brings things into being and measures them with wisdom. Everything other than Allah is His creation (59:24).</p>"
+    "body": "<p>Al-Khaliq is the Creator who brings things into being and measures them with wisdom. Everything other than Allah is His creation (59:24).</p>",
+    "dua": "Ya Khaaliq, You brought me out of nothingness into being. Remind me that my existence itself is a mercy. That every breath, every cell, and every chance is a deliberate act of Your creation."
   },
   {
     "id": "al-bari",
     "topic": "names-of-allah",
     "title": "Al-Bari'",
     "arabic": "ٱلْبَارِئُ",
-    "meaning": "The Maker",
-    "body": "<p>Al-Bari' is the Maker who brings each creature into being, distinct from all others and fitted to its purpose (59:24).</p>"
+    "meaning": "The Producer",
+    "body": "<p>Al-Bari' is the Maker who brings each creature into being, distinct from all others and fitted to its purpose (59:24).</p>",
+    "dua": "Ya Baari’, the one who perfects what He produces. Repair what I’ve broken within myself. Make me whole again with the same precision by which You fashion all of Your creation."
   },
   {
     "id": "al-musawwir",
@@ -101,31 +113,35 @@
     "title": "Al-Musawwir",
     "arabic": "ٱلْمُصَوِّرُ",
     "meaning": "The Fashioner",
-    "body": "<p>Al-Musawwir is the Fashioner who gives each creature its own form and appearance (59:24).</p>"
+    "body": "<p>Al-Musawwir is the Fashioner who gives each creature its own form and appearance (59:24).</p>",
+    "dua": "Ya Musawwir, You shaped me in the unseen, gave me form, face, and story. Beautify my character as You’ve beautified my features. Let what You see within me be more pleasing than what others see of me."
   },
   {
     "id": "al-ghaffar",
     "topic": "names-of-allah",
     "title": "Al-Ghaffar",
     "arabic": "ٱلْغَفَّارُ",
-    "meaning": "The Repeatedly Forgiving",
-    "body": "<p>Al-Ghaffar forgives sins again and again, however often a servant returns to Him. He covers faults and does not expose them.</p>"
+    "meaning": "The Perpetual Forgiver",
+    "body": "<p>Al-Ghaffar forgives sins again and again, however often a servant returns to Him. He covers faults and does not expose them.</p>",
+    "dua": "Ya Ghaffar, for every time I fall and rise again, meet me with another chance. Let my heart grow softer with every repentance, and my view of the door of Your mercy only grow wider. For You have never tired of forgiving me despite my constant sins."
   },
   {
-    "id": "al-qahhar",
+    "id": "al-qahhaar",
     "topic": "names-of-allah",
-    "title": "Al-Qahhar",
+    "title": "Al-Qahhaar",
     "arabic": "ٱلْقَهَّارُ",
     "meaning": "The Subduer",
-    "body": "<p>Al-Qahhar is the One who overpowers everything, so that all creation is subject to His will. Nothing can resist or escape His command (12:39).</p>"
+    "body": "<p>Al-Qahhaar is the One who overpowers everything, so that all creation is subject to His will. Nothing can resist or escape His command (12:39).</p>",
+    "dua": "Ya Qahhaar, the One who subdues all false powers, subdue every tyrant who raises a hand against the innocent. Break the arrogance of those who spill the blood of Your beloved servants. Let their cruelty be crushed by Your justice. Subdue also arrogance within me, so that I never resemble the oppressor in any form."
   },
   {
-    "id": "al-wahhab",
+    "id": "al-wahhaab",
     "topic": "names-of-allah",
-    "title": "Al-Wahhab",
+    "title": "Al-Wahhaab",
     "arabic": "ٱلْوَهَّابُ",
-    "meaning": "The Bestower",
-    "body": "<p>Al-Wahhab gives freely and constantly, without expecting anything in return. The believers call upon Him by this name in their prayers (3:8).</p>"
+    "meaning": "The Bestower of Pure Gifts",
+    "body": "<p>Al-Wahhaab gives freely and constantly, without expecting anything in return. The believers call upon Him by this name in their prayers (3:8).</p>",
+    "dua": "Ya Wahhaab, the Giver of gifts without reason or limit. Grant me what only love can grant: forgiveness without condition and openings without explanation. Gift me faith that doesn’t falter when I fall and hope that keeps finding You even when I can’t see the way. Let every blessing You bestow lead me back to its source: You and only You."
   },
   {
     "id": "ar-razzaq",
@@ -133,7 +149,8 @@
     "title": "Ar-Razzaq",
     "arabic": "ٱلرَّزَّاقُ",
     "meaning": "The Provider",
-    "body": "<p>Ar-Razzaq is the Provider who sustains every creature with what it needs. Provision is in His hand alone, which is why believers ask Him for it (51:58).</p>"
+    "body": "<p>Ar-Razzaq is the Provider who sustains every creature with what it needs. Provision is in His hand alone, which is why believers ask Him for it (51:58).</p>",
+    "dua": "Ya Razzaaq, You provide for every creature in ways we cannot see. Feed my heart before my hands, and let my trust in Your sustenance outweigh my fear of the future. Provide for me ways that bring me closer to You. And never let what I earn make me forget Who it’s from."
   },
   {
     "id": "al-fattah",
@@ -141,15 +158,17 @@
     "title": "Al-Fattah",
     "arabic": "ٱلْفَتَّاحُ",
     "meaning": "The Opener",
-    "body": "<p>Al-Fattah opens the doors of mercy, provision and relief, and also judges between people with truth (34:26). Believers turn to Him when a path seems closed.</p>"
+    "body": "<p>Al-Fattah opens the doors of mercy, provision and relief, and also judges between people with truth (34:26). Believers turn to Him when a path seems closed.</p>",
+    "dua": "Ya Fattaah, Open doors I cannot find and hearts that I cannot reach. Open paths to good where I only see walls, and open my chest to trust whatever You’ve decreed. Let every opening You grant me lead me back to You."
   },
   {
     "id": "al-alim",
     "topic": "names-of-allah",
-    "title": "Al-Alim",
+    "title": "Al-'Aleem",
     "arabic": "ٱلْعَلِيمُ",
     "meaning": "The All-Knowing",
-    "body": "<p>Al-Alim knows everything, seen and unseen, past and future. His knowledge has no beginning and is never lacking or forgotten.</p>"
+    "body": "<p>Al-'Aleem knows everything, seen and unseen, past and future. His knowledge has no beginning and is never lacking or forgotten.</p>",
+    "dua": "Ya ‘Aleem, You know what I hide and what I show, what I’ve done and what I will do. Let what You know of me be better than what people know of me, and forgive me for what only You know. Teach me what benefits me, and let what You keep hidden from me always be for my good."
   },
   {
     "id": "al-qabid",
@@ -157,7 +176,8 @@
     "title": "Al-Qabid",
     "arabic": "ٱلْقَابِضُ",
     "meaning": "The Withholder",
-    "body": "<p>Al-Qabid withholds or tightens provision and other things as He wills, always with wisdom. It is paired with Al-Basit (2:245).</p>"
+    "body": "<p>Al-Qabid withholds or tightens provision and other things as He wills, always with wisdom. It is paired with Al-Basit (2:245).</p>",
+    "dua": "Ya Qaabid, Ya Baasit, when You withhold, let me not lose hope, and when You expand, let me not lose humility. Tighten my path only to redirect me to Yours, and widen it in ways that only increase my gratitude to You. Teach me to find You in both the squeeze and the release and to love You both in the stillness and the flow."
   },
   {
     "id": "al-basit",
@@ -165,7 +185,8 @@
     "title": "Al-Basit",
     "arabic": "ٱلْبَاسِطُ",
     "meaning": "The Extender",
-    "body": "<p>Al-Basit extends and expands provision, means and hearts as He wills. Ease and abundance are both from Him (2:245).</p>"
+    "body": "<p>Al-Basit extends and expands provision, means and hearts as He wills. Ease and abundance are both from Him (2:245).</p>",
+    "dua": "Ya Qaabid, Ya Baasit, when You withhold, let me not lose hope, and when You expand, let me not lose humility. Tighten my path only to redirect me to Yours, and widen it in ways that only increase my gratitude to You. Teach me to find You in both the squeeze and the release and to love You both in the stillness and the flow."
   },
   {
     "id": "al-khafid",
@@ -200,20 +221,22 @@
     "body": "<p>Al-Mudhill humbles those who turn away in arrogance and injustice. Like Al-Qabid, it is best mentioned together with its pair, Al-Mu'izz (3:26).</p>"
   },
   {
-    "id": "as-sami",
+    "id": "as-samee",
     "topic": "names-of-allah",
-    "title": "As-Sami'",
+    "title": "As-Samee'",
     "arabic": "ٱلسَّمِيعُ",
     "meaning": "The All-Hearing",
-    "body": "<p>As-Sami' hears every sound, spoken or silent, and every dua. Nothing is too quiet or too far for Him to hear (42:11).</p>"
+    "body": "<p>As-Samee' hears every sound, spoken or silent, and every dua. Nothing is too quiet or too far for Him to hear (42:11).</p>",
+    "dua": "Ya Samee’, You hear every sound before it’s spoken, and every silence before it finds words. Inspire in me the words that are pleasing to You, make sincere the du’a that I utter between breaths, and even the ones I make loud alongside others. Let me never doubt that You are listening, and never tire of my calling."
   },
   {
-    "id": "al-basir",
+    "id": "al-baseer",
     "topic": "names-of-allah",
-    "title": "Al-Basir",
+    "title": "Al-Baseer",
     "arabic": "ٱلْبَصِيرُ",
     "meaning": "The All-Seeing",
-    "body": "<p>Al-Basir sees everything, including the smallest things in the darkest places. Nothing is hidden from His sight (42:11).</p>"
+    "body": "<p>Al-Baseer sees everything, including the smallest things in the darkest places. Nothing is hidden from His sight (42:11).</p>",
+    "dua": "Ya Baseer, You see what no one else sees. Every tear I hide. Every effort unnoticed. Every quiet act of good. Let me find comfort in being seen by You, when I feel invisible to the rest of the world."
   },
   {
     "id": "al-hakam",
@@ -221,87 +244,98 @@
     "title": "Al-Hakam",
     "arabic": "ٱلْحَكَمُ",
     "meaning": "The Judge",
-    "body": "<p>Al-Hakam is the Judge whose judgment is final and perfectly just. On the Day of Judgment He will settle every dispute.</p>"
+    "body": "<p>Al-Hakam is the Judge whose judgment is final and perfectly just. On the Day of Judgment He will settle every dispute.</p>",
+    "dua": "Ya Hakam, You are the judge when the courts of men fail. When truth is buried beneath lies, let Your verdict rise, clear, and unstoppable. Judge between us, and those who wrong us without remorse and let us not find ourselves except on the side of the oppressed."
   },
   {
     "id": "al-adl",
     "topic": "names-of-allah",
     "title": "Al-'Adl",
     "arabic": "ٱلْعَدْلُ",
-    "meaning": "The Utterly Just",
-    "body": "<p>Al-'Adl is perfectly just and never wrongs anyone, even by the weight of an atom (4:40). Every right will be returned to its owner.</p>"
+    "meaning": "The Just",
+    "body": "<p>Al-'Adl is perfectly just and never wrongs anyone, even by the weight of an atom (4:40). Every right will be returned to its owner.</p>",
+    "dua": "Ya ‘Adl, O You whose balance never tips unfairly, when the world feels rigged for cruelty, remind us that You are merely delaying the cruel. And never unjust, even by the weight of a single atom. Make us witnesses to Your justice in this life and part of its fulfillment in the next. And let us love justice ourselves and be purified from oppression within."
   },
   {
-    "id": "al-latif",
+    "id": "al-lateef",
     "topic": "names-of-allah",
-    "title": "Al-Latif",
+    "title": "Al-Lateef",
     "arabic": "ٱللَّطِيفُ",
-    "meaning": "The Subtle / The Most Gentle",
-    "body": "<p>Al-Latif is the Most Gentle, who knows the finest details and brings about good in subtle ways. He often helps His servants in ways they never expected (67:14).</p>"
+    "meaning": "The Kind",
+    "body": "<p>Al-Lateef is the Most Gentle, who knows the finest details and brings about good in subtle ways. He often helps His servants in ways they never expected (67:14).</p>",
+    "dua": "Ya Lateef, arrange the details of my life with gentleness. Send kindnesses that I may not notice until I look back, but can still feel at every moment. Let Your subtle care reach the corners of my heart that no words or people could ever touch."
   },
   {
-    "id": "al-khabir",
+    "id": "al-khabeer",
     "topic": "names-of-allah",
-    "title": "Al-Khabir",
+    "title": "Al-Khabeer",
     "arabic": "ٱلْخَبِيرُ",
     "meaning": "The All-Aware",
-    "body": "<p>Al-Khabir is aware of the inner reality of all things, including what hearts keep hidden (67:14). Nothing is secret from Him.</p>"
+    "body": "<p>Al-Khabeer is aware of the inner reality of all things, including what hearts keep hidden (67:14). Nothing is secret from Him.</p>",
+    "dua": "Ya Khabeer, You are fully aware of what’s within me, my fears, my flaws, and my hidden intentions. Purify what You see inside of me until it is pleasing to You, and let nothing inside me here contradict what will be produced when I stand before You there."
   },
   {
-    "id": "al-halim",
+    "id": "al-haleem",
     "topic": "names-of-allah",
-    "title": "Al-Halim",
+    "title": "Al-Haleem",
     "arabic": "ٱلْحَلِيمُ",
     "meaning": "The Forbearing",
-    "body": "<p>Al-Halim is the Forbearing, who does not rush to punish. He gives His servants time to repent despite their sins.</p>"
+    "body": "<p>Al-Haleem is the Forbearing, who does not rush to punish. He gives His servants time to repent despite their sins.</p>",
+    "dua": "Ya Haleem, You see my mistakes and still give me time to fix them. You watch my slips and still cover them in kindness. Make me forbearing with those around me and quick to forgiveness with those who may wrong me."
   },
   {
-    "id": "al-azim",
+    "id": "al-azeem",
     "topic": "names-of-allah",
-    "title": "Al-'Azim",
+    "title": "Al-'Azeem",
     "arabic": "ٱلْعَظِيمُ",
     "meaning": "The Magnificent",
-    "body": "<p>Al-'Azim is the Magnificent, whose greatness is beyond what the mind can grasp (2:255). Everything else is small compared to Him.</p>"
+    "body": "<p>Al-'Azeem is the Magnificent, whose greatness is beyond what the mind can grasp (2:255). Everything else is small compared to Him.</p>",
+    "dua": "Ya ‘Adheem, my Lord of Might without measure. Make my reverence for You heavier than any fear of creation. Let my heart bow before You long before my body does. and let my most unstable positions be steadied by my trust in You."
   },
   {
     "id": "al-ghafur",
     "topic": "names-of-allah",
     "title": "Al-Ghafur",
     "arabic": "ٱلْغَفُورُ",
-    "meaning": "The Forgiving",
-    "body": "<p>Al-Ghafur is the Forgiving, who erases sins and protects the sinner from their consequences. No sin is too great for His forgiveness when a servant sincerely returns to Him.</p>"
+    "meaning": "The All-Forgiving",
+    "body": "<p>Al-Ghafur is the Forgiving, who erases sins and protects the sinner from their consequences. No sin is too great for His forgiveness when a servant sincerely returns to Him.</p>",
+    "dua": "Ya Ghafur, forgive me for what I know and what I don’t, what I’ve done and what I still may do, wash away every hidden trace of my wrongdoing, and turn the stains of my past into light on my scrolls. Reach me with Your forgiveness even in the holes that I’ve dug for myself."
   },
   {
     "id": "ash-shakur",
     "topic": "names-of-allah",
     "title": "Ash-Shakur",
     "arabic": "ٱلشَّكُورُ",
-    "meaning": "The Appreciative",
-    "body": "<p>Ash-Shakur appreciates and rewards even small good deeds, many times over (35:30). No good act is ever lost with Him.</p>"
+    "meaning": "The Most Appreciative",
+    "body": "<p>Ash-Shakur appreciates and rewards even small good deeds, many times over (35:30). No good act is ever lost with Him.</p>",
+    "dua": "Ya Shakur, For every small effort I make, reward me beyond measure. Let me never grow tired of thanking You, and let me never forget that gratitude itself is a gift from You. Accept from me what is broken and multiply it until it becomes whole."
   },
   {
     "id": "al-aliyy",
     "topic": "names-of-allah",
     "title": "Al-'Aliyy",
     "arabic": "ٱلْعَلِيُّ",
-    "meaning": "The Most High",
-    "body": "<p>Al-'Aliyy is the Most High, above all creation in rank and power (2:255). Nothing is higher than Him.</p>"
+    "meaning": "The Exalted",
+    "body": "<p>Al-'Aliyy is the Most High, above all creation in rank and power (2:255). Nothing is higher than Him.</p>",
+    "dua": "Ya ‘Aliyy, Ya Muta’aaly, raise my heart above resentment and smallness. Lift my gaze towards the higher ways that reach You. And place my hopes in what lasts with You. Let my character rise, even when my status falls, for You are higher than everything that confuses me or defeats me. Lift me above pettiness, above despair, above sin, until my soul finds its peace in Your elevation."
   },
   {
-    "id": "al-kabir",
+    "id": "al-kabeer",
     "topic": "names-of-allah",
-    "title": "Al-Kabir",
+    "title": "Al-Kabeer",
     "arabic": "ٱلْكَبِيرُ",
-    "meaning": "The Most Great",
-    "body": "<p>Al-Kabir is the Most Great, to whom all greatness belongs (13:9). Everything seems small before His greatness.</p>"
+    "meaning": "The Greatest",
+    "body": "<p>Al-Kabeer is the Most Great, to whom all greatness belongs (13:9). Everything seems small before His greatness.</p>",
+    "dua": "Ya Kabeer, how small I am before You. Let humility settle where arrogance once lived. Remind me that greatness belongs only to You and can only be realized through You. Shut the doors to what diminishes me and guide my devotion to what fills me through You."
   },
   {
-    "id": "al-hafiz",
+    "id": "al-hafeez",
     "topic": "names-of-allah",
-    "title": "Al-Hafiz",
+    "title": "Al-Hafeez",
     "arabic": "ٱلْحَفِيظُ",
     "meaning": "The Preserver",
-    "body": "<p>Al-Hafiz is the Preserver who protects the heavens, the earth and every person by His command (12:64). He also preserves every deed in a record.</p>"
+    "body": "<p>Al-Hafeez is the Preserver who protects the heavens, the earth and every person by His command (12:64). He also preserves every deed in a record.</p>",
+    "dua": "Ya Hafeez, preserve my faith through trial and time. Guard my loved ones when they are far away from me. Keep safe the blessings I forgot to thank You for, and protect me, for without You I cannot protect myself."
   },
   {
     "id": "al-muqit",
@@ -312,76 +346,85 @@
     "body": "<p>Al-Muqit is the Sustainer who gives every creature its nourishment and has power over all things (4:85).</p>"
   },
   {
-    "id": "al-hasib",
+    "id": "al-haseeb",
     "topic": "names-of-allah",
-    "title": "Al-Hasib",
+    "title": "Al-Haseeb",
     "arabic": "ٱلْحَسِيبُ",
     "meaning": "The Reckoner",
-    "body": "<p>Al-Hasib is the Reckoner who is enough for His servant and who also takes account of every deed (4:86). Believers find comfort in knowing He is sufficient for them.</p>"
+    "body": "<p>Al-Haseeb is the Reckoner who is enough for His servant and who also takes account of every deed (4:86). Believers find comfort in knowing He is sufficient for them.</p>",
+    "dua": "Ya Haseeb, You are enough when proof is hidden and powers abused. Account for every tear that fell unseen, and every cruelty that was silenced by fear. Let Your reckoning come swift for those who harm and ever so gently for those who endure."
   },
   {
-    "id": "al-jalil",
+    "id": "al-jaleel",
     "topic": "names-of-allah",
-    "title": "Al-Jalil",
+    "title": "Al-Jaleel",
     "arabic": "ٱلْجَلِيلُ",
     "meaning": "The Majestic",
-    "body": "<p>Al-Jalil is the Majestic, who possesses every attribute of greatness. It is the name behind 'Dhul-Jalal' in Surah Ar-Rahman (55:27).</p>"
+    "body": "<p>Al-Jaleel is the Majestic, who possesses every attribute of greatness. It is the name behind 'Dhul-Jalal' in Surah Ar-Rahman (55:27).</p>",
+    "dua": "Ya Jaleel, fill my heart with reverence that draws me near, not fear that drives me away. Let my awe of You refine me until I stand before You humbled, but never disgraced."
   },
   {
-    "id": "al-karim",
+    "id": "al-kareem",
     "topic": "names-of-allah",
-    "title": "Al-Karim",
+    "title": "Al-Kareem",
     "arabic": "ٱلْكَرِيمُ",
     "meaning": "The Generous",
-    "body": "<p>Al-Karim is the Generous, who gives beyond what is asked and honors His servants (82:6). His generosity never runs out.</p>"
+    "body": "<p>Al-Kareem is the Generous, who gives beyond what is asked and honors His servants (82:6). His generosity never runs out.</p>",
+    "dua": "Ya Kareem, You give beyond what I deserve and grant me honor despite my shortcomings. Let Your generosity flow through me as a reflection of how it flows from You. Make my giving noble and my gratitude constant. When You withhold, remind me that You are still giving even if in ways I may not yet understand."
   },
   {
-    "id": "ar-raqib",
+    "id": "ar-raqeeb",
     "topic": "names-of-allah",
-    "title": "Ar-Raqib",
+    "title": "Ar-Raqeeb",
     "arabic": "ٱلرَّقِيبُ",
-    "meaning": "The Watchful",
-    "body": "<p>Ar-Raqib is always watching over everything, so nothing is lost on Him (4:1). Remembering this brings mindfulness in private and in public.</p>"
+    "meaning": "The Ever-Watchful",
+    "body": "<p>Ar-Raqeeb is always watching over everything, so nothing is lost on Him (4:1). Remembering this brings mindfulness in private and in public.</p>",
+    "dua": "Ya Raqeeb, watch over my heart when it drifts and over my thoughts before they turn to deed. Make me mindful of You in secret and in public until awareness of You becomes my protection from slipping."
   },
   {
-    "id": "al-mujib",
+    "id": "al-mujeeb",
     "topic": "names-of-allah",
-    "title": "Al-Mujib",
+    "title": "Al-Mujeeb",
     "arabic": "ٱلْمُجِيبُ",
-    "meaning": "The Responsive One",
-    "body": "<p>Al-Mujib answers the call of those who ask Him (11:61). He answers in the way and at the time that is best for His servant.</p>"
+    "meaning": "The Responsive",
+    "body": "<p>Al-Mujeeb answers the call of those who ask Him (11:61). He answers in the way and at the time that is best for His servant.</p>",
+    "dua": "Ya Mujeeb, answer not only what I ask, but what I mean. Give me what I would have prayed for if I knew what was best for me. When I raise my hands to You, fill them only with what draws me closer to You and protect me from ever questioning You or believing that an answer is not possible."
   },
   {
-    "id": "al-wasi",
+    "id": "al-waasi",
     "topic": "names-of-allah",
-    "title": "Al-Wasi'",
+    "title": "Al-Waasi'",
     "arabic": "ٱلْوَاسِعُ",
-    "meaning": "The All-Encompassing",
-    "body": "<p>Al-Wasi' is the All-Encompassing, whose knowledge, mercy and provision have no limit (2:115).</p>"
+    "meaning": "The Vast",
+    "body": "<p>Al-Waasi' is the All-Encompassing, whose knowledge, mercy and provision have no limit (2:115).</p>",
+    "dua": "Ya Waasi’, expand my heart to hold more gratitude, my patience to endure with more grace, and my vision to see beyond my limits. Let me find expanse in Your vastness when the world around me starts to feel tight."
   },
   {
-    "id": "al-hakim",
+    "id": "al-hakeem",
     "topic": "names-of-allah",
-    "title": "Al-Hakim",
+    "title": "Al-Hakeem",
     "arabic": "ٱلْحَكِيمُ",
     "meaning": "The All-Wise",
-    "body": "<p>Al-Hakim is perfectly wise in everything He creates and commands. Nothing He does is without purpose, even when we cannot see the reason.</p>"
+    "body": "<p>Al-Hakeem is perfectly wise in everything He creates and commands. Nothing He does is without purpose, even when we cannot see the reason.</p>",
+    "dua": "Ya Hakeem, Your wisdom surrounds what I cannot understand. When I question the purpose, remind me of Your perfection. Grant me the patience to trust Your timing and the insight to see the beauty unfolding in Your decree."
   },
   {
     "id": "al-wadud",
     "topic": "names-of-allah",
     "title": "Al-Wadud",
     "arabic": "ٱلْوَدُودُ",
-    "meaning": "The Loving",
-    "body": "<p>Al-Wadud is the Loving, who loves His righteous servants and is loved by them. It appears beside Al-Ghafur in Surah Al-Buruj (85:14).</p>"
+    "meaning": "The Most Loving",
+    "body": "<p>Al-Wadud is the Loving, who loves His righteous servants and is loved by them. It appears beside Al-Ghafur in Surah Al-Buruj (85:14).</p>",
+    "dua": "Ya Wadud, love me even after I falter and let Your love reach me through every mercy I overlook. Teach me to love You more than what You give and to find sweetness in every test that draws me closer to Your love. Announce Your love for me in the heavens until I hear that announcement myself in Paradise. Surround me with it in everything around me, and let me feel it deep inside myself."
   },
   {
-    "id": "al-majid",
+    "id": "al-majeed",
     "topic": "names-of-allah",
-    "title": "Al-Majid",
+    "title": "Al-Majeed",
     "arabic": "ٱلْمَجِيدُ",
     "meaning": "The Glorious",
-    "body": "<p>Al-Majid is the Glorious, whose majesty and generosity are boundless (85:15). It is found in the salawat said in the tashahhud, 'innaka hamidun majid'.</p>"
+    "body": "<p>Al-Majeed is the Glorious, whose majesty and generosity are boundless (85:15). It is found in the salawat said in the tashahhud, 'innaka hamidun majid'.</p>",
+    "dua": "Ya Majeed, the Glorious whose greatness humbles glory, honor me by keeping me close. Let my meeting with You there be an extension of my meetings with You here. Make my remembrance of You my greatest title and my servitude to You my highest rank."
   },
   {
     "id": "al-baith",
@@ -397,7 +440,8 @@
     "title": "Ash-Shahid",
     "arabic": "ٱلشَّهِيدُ",
     "meaning": "The Witness",
-    "body": "<p>Ash-Shahid is the Witness who is present at everything and aware of all that happens (5:117). Nothing is done without His seeing and knowing it.</p>"
+    "body": "<p>Ash-Shahid is the Witness who is present at everything and aware of all that happens (5:117). Nothing is done without His seeing and knowing it.</p>",
+    "dua": "Ya Shaheed, be my witness when my intentions are pure and when they falter let my fear of You set them right. Let me live conscious that You are always truly watching and die as one who lives truthfully under Your sight."
   },
   {
     "id": "al-haqq",
@@ -405,47 +449,53 @@
     "title": "Al-Haqq",
     "arabic": "ٱلْحَقُّ",
     "meaning": "The Truth",
-    "body": "<p>Al-Haqq is the Truth, whose existence and promises are real and certain (22:6). Everything besides Him depends on Him.</p>"
+    "body": "<p>Al-Haqq is the Truth, whose existence and promises are real and certain (22:6). Everything besides Him depends on Him.</p>",
+    "dua": "Ya Haqq, make Your truth the anchor of my heart and my guiding path to Your light. Let every lie I chase collapse before Your reality, and every truth I seek lead me to Your next promise. Keep me grounded in what endures, and turn my eyes away from what deceives."
   },
   {
-    "id": "al-wakil",
+    "id": "al-wakeel",
     "topic": "names-of-allah",
-    "title": "Al-Wakil",
+    "title": "Al-Wakeel",
     "arabic": "ٱلْوَكِيلُ",
-    "meaning": "The Trustee / The Disposer of Affairs",
-    "body": "<p>Al-Wakil is the Trustee to whom affairs can be handed over with full confidence. 'Hasbunallahu wa ni'mal-wakil' (3:173) is said when facing fear or difficulty.</p>"
+    "meaning": "The Ultimate Trustee",
+    "body": "<p>Al-Wakeel is the Trustee to whom affairs can be handed over with full confidence. 'Hasbunallahu wa ni'mal-wakil' (3:173) is said when facing fear or difficulty.</p>",
+    "dua": "Ya Wakeel, I entrust You my every matter, what I seemingly can handle and that which is obviously beyond my control. Take charge of what confuses me and carry what I cannot hold, and make Your plan more beloved to me than my own, for You are enough for me, no matter what else I own."
   },
   {
     "id": "al-qawiyy",
     "topic": "names-of-allah",
     "title": "Al-Qawiyy",
     "arabic": "ٱلْقَوِيُّ",
-    "meaning": "The All-Strong",
-    "body": "<p>Al-Qawiyy is the All-Strong, whose power never weakens or tires (22:40). Every strength creatures have is from Him.</p>"
+    "meaning": "The Possessor of all Strength",
+    "body": "<p>Al-Qawiyy is the All-Strong, whose power never weakens or tires (22:40). Every strength creatures have is from Him.</p>",
+    "dua": "Ya Qawiyy, strengthen me where I am weak and make me firm where I bent too easily. Lift me so that I can lift others without ever believing I lifted myself. When the weight of the world feels heavier than my faith, remind me that Your strength is the only way to see through it. Let me draw strength from Your power, but never be weakened by my pride."
   },
   {
-    "id": "al-matin",
+    "id": "al-mateen",
     "topic": "names-of-allah",
-    "title": "Al-Matin",
+    "title": "Al-Mateen",
     "arabic": "ٱلْمَتِينُ",
-    "meaning": "The Firm",
-    "body": "<p>Al-Matin is the Firm, whose strength is steady and unshakable (51:58). Nothing can wear Him down.</p>"
+    "meaning": "The Invincible",
+    "body": "<p>Al-Mateen is the Firm, whose strength is steady and unshakable (51:58). Nothing can wear Him down.</p>",
+    "dua": "Ya Mateen, make me steady when everything else shakes. Root me in conviction that does not sway with opinion or fear. Let my faith be anchored deep enough so that no loss can uproot it. Keep my footing secure in moments that test my balance."
   },
   {
     "id": "al-waliyy",
     "topic": "names-of-allah",
     "title": "Al-Waliyy",
     "arabic": "ٱلْوَلِيُّ",
-    "meaning": "The Protecting Friend",
-    "body": "<p>Al-Waliyy is the Protecting Friend who supports the believers and brings them out of darkness into light (2:257).</p>"
+    "meaning": "The Protective Friend",
+    "body": "<p>Al-Waliyy is the Protecting Friend who supports the believers and brings them out of darkness into light (2:257).</p>",
+    "dua": "Ya Waliyy, be my closest friend when the world drifts away. Guard me with the grip that never slips. Guide me gently through what I don’t understand, and let every loss lead me back to You."
   },
   {
-    "id": "al-hamid",
+    "id": "al-hameed",
     "topic": "names-of-allah",
-    "title": "Al-Hamid",
+    "title": "Al-Hameed",
     "arabic": "ٱلْحَمِيدُ",
     "meaning": "The Praiseworthy",
-    "body": "<p>Al-Hamid is the Praiseworthy, deserving of praise for who He is, whether or not anyone praises Him (31:26). Every blessing a person has is a reason to praise Him.</p>"
+    "body": "<p>Al-Hameed is the Praiseworthy, deserving of praise for who He is, whether or not anyone praises Him (31:26). Every blessing a person has is a reason to praise Him.</p>",
+    "dua": "Ya Hameed, You are praised whether or not I remember to say it. Teach me to love You not just for what You give, but for who You are. Let my praise echo in hardship as it does in ease, and let every breath I take be a quiet ‘Thank You.’"
   },
   {
     "id": "al-muhsi",
@@ -493,15 +543,17 @@
     "title": "Al-Hayy",
     "arabic": "ٱلْحَيُّ",
     "meaning": "The Ever-Living",
-    "body": "<p>Al-Hayy is the Ever-Living, whose life has no beginning or end and who never sleeps or tires (2:255). Everything else lives only by His will.</p>"
+    "body": "<p>Al-Hayy is the Ever-Living, whose life has no beginning or end and who never sleeps or tires (2:255). Everything else lives only by His will.</p>",
+    "dua": "Ya Hayy, the Ever-Living, who never fades. Put life into my worship when it starts to fade, and life into my purpose when I start to feel lost again. Let my faith in You stay alive when the world floods me with dying promises and the devil deceives with his deception."
   },
   {
     "id": "al-qayyum",
     "topic": "names-of-allah",
     "title": "Al-Qayyum",
     "arabic": "ٱلْقَيُّومُ",
-    "meaning": "The Self-Subsisting Sustainer",
-    "body": "<p>Al-Qayyum is the Self-Subsisting, who needs nothing and sustains everything else (2:255). It is often joined with Al-Hayy in dua.</p>"
+    "meaning": "The Ever-Sustaining",
+    "body": "<p>Al-Qayyum is the Self-Subsisting, who needs nothing and sustains everything else (2:255). It is often joined with Al-Hayy in dua.</p>",
+    "dua": "Ya Qayyum, the Sustainer of all that exists, hold me together when I fall apart. Sustain my heart with Your remembrance and my deeds with sincerity. Do not leave me to myself, even for the blink of an eye. Steady me when I swerve with Your guidance, receive me when I return with Your grace."
   },
   {
     "id": "al-wajid",
@@ -524,24 +576,27 @@
     "topic": "names-of-allah",
     "title": "Al-Wahid",
     "arabic": "ٱلْوَاحِدُ",
-    "meaning": "The Unique",
-    "body": "<p>Al-Wahid is the One, who has no partner, equal or rival (12:39). It is the heart of tawhid.</p>"
+    "meaning": "The Singular in His Being",
+    "body": "<p>Al-Wahid is the One, who has no partner, equal or rival (12:39). It is the heart of tawhid.</p>",
+    "dua": "Ya Waahid, unify my pursuits into a single direction. And when the world pulls me apart, center me in Your Oneness."
   },
   {
     "id": "al-ahad",
     "topic": "names-of-allah",
     "title": "Al-Ahad",
     "arabic": "ٱلْأَحَدُ",
-    "meaning": "The One",
-    "body": "<p>Al-Ahad is the Absolute One, unique and without any like Him. Surah Al-Ikhlas begins with it (112:1).</p>"
+    "meaning": "The Singular in His Attributes",
+    "body": "<p>Al-Ahad is the Absolute One, unique and without any like Him. Surah Al-Ikhlas begins with it (112:1).</p>",
+    "dua": "Ya Ahad, open my heart to see that nothing compares to You, so that I’m never overly impressed by anyone but You. And I come to love Your Names and Attributes in a way that frees me from all others but You."
   },
   {
     "id": "as-samad",
     "topic": "names-of-allah",
     "title": "As-Samad",
     "arabic": "ٱلصَّمَدُ",
-    "meaning": "The Eternal / The Self-Sufficient",
-    "body": "<p>As-Samad is the Eternal Refuge, who needs no one while everyone needs Him (112:2). People turn to Him for every need.</p>"
+    "meaning": "The Supreme Refuge",
+    "body": "<p>As-Samad is the Eternal Refuge, who needs no one while everyone needs Him (112:2). People turn to Him for every need.</p>",
+    "dua": "Ya Samad, the One who needs nothing while everything needs You, make me whole by depending only on You, fill the hollowness inside of me until no desire within me competes with Your glory."
   },
   {
     "id": "al-qadir",
@@ -549,23 +604,26 @@
     "title": "Al-Qadir",
     "arabic": "ٱلْقَادِرُ",
     "meaning": "The All-Able",
-    "body": "<p>Al-Qadir has power over all things and is never incapable of anything (2:20). What He wills comes to be.</p>"
+    "body": "<p>Al-Qadir has power over all things and is never incapable of anything (2:20). What He wills comes to be.</p>",
+    "dua": "Ya Qaadir, nothing is beyond Your power. As You part the seas and revive the dead, lift our people from beneath the weight of this world. Show us that no injustice is too deep for You to overturn, and no despair too dark for You to light again."
   },
   {
     "id": "al-muqtadir",
     "topic": "names-of-allah",
     "title": "Al-Muqtadir",
     "arabic": "ٱلْمُقْتَدِرُ",
-    "meaning": "The All-Powerful",
-    "body": "<p>Al-Muqtadir is the All-Powerful, whose power is complete and cannot be prevented (54:42).</p>"
+    "meaning": "The Perfect in Power",
+    "body": "<p>Al-Muqtadir is the All-Powerful, whose power is complete and cannot be prevented (54:42).</p>",
+    "dua": "Ya Muqtadir, Your power is perfect, Your execution without flaw. Let those who boast of might see how small they really are. Crush the arrogance that claims control over Your creation, and remind us that even the most helpless among us are upheld by You alone. Grant us strength without cruelty, faith without fatigue, and victory that only humbles us before You, until we dwell in that place where our oppressors can no longer reach us, and only those You love stand before You."
   },
   {
     "id": "al-muqaddim",
     "topic": "names-of-allah",
     "title": "Al-Muqaddim",
     "arabic": "ٱلْمُقَدِّمُ",
-    "meaning": "The Expediter",
-    "body": "<p>Al-Muqaddim brings forward whoever and whatever He wills, such as a person, a moment or a matter. He places things in the order His wisdom requires.</p>"
+    "meaning": "The Advancer",
+    "body": "<p>Al-Muqaddim brings forward whoever and whatever He wills, such as a person, a moment or a matter. He places things in the order His wisdom requires.</p>",
+    "dua": "Ya Muqaddim, Ya Mu’akhir, when You bring me forward, make me fit for the moment; and when You hold me back, make me patient with the waiting. Advance me only when the step will please You and delay me only when the pause will protect me. Wherever I stand in Your decree, let me always feel content that I am never misplaced."
   },
   {
     "id": "al-muakhkhir",
@@ -573,7 +631,8 @@
     "title": "Al-Mu'akhkhir",
     "arabic": "ٱلْمُؤَخِّرُ",
     "meaning": "The Delayer",
-    "body": "<p>Al-Mu'akhkhir delays whatever He wills, whether a matter, a punishment or the answer to a dua, always with wisdom. It is paired with Al-Muqaddim.</p>"
+    "body": "<p>Al-Mu'akhkhir delays whatever He wills, whether a matter, a punishment or the answer to a dua, always with wisdom. It is paired with Al-Muqaddim.</p>",
+    "dua": "Ya Muqaddim, Ya Mu’akhir, when You bring me forward, make me fit for the moment; and when You hold me back, make me patient with the waiting. Advance me only when the step will please You and delay me only when the pause will protect me. Wherever I stand in Your decree, let me always feel content that I am never misplaced."
   },
   {
     "id": "al-awwal",
@@ -581,7 +640,8 @@
     "title": "Al-Awwal",
     "arabic": "ٱلْأَوَّلُ",
     "meaning": "The First",
-    "body": "<p>Al-Awwal is the First, before whom there was nothing (57:3). Everything else has a beginning, but He does not.</p>"
+    "body": "<p>Al-Awwal is the First, before whom there was nothing (57:3). Everything else has a beginning, but He does not.</p>",
+    "dua": "Ya Awwal, You were there before beginnings were written. Before my first breath, You already knew my name. Remind me that nothing starts without You, and that every good I begin is only by Your permission. Let my first step in anything always be toward You."
   },
   {
     "id": "al-akhir",
@@ -589,7 +649,8 @@
     "title": "Al-Akhir",
     "arabic": "ٱلْآخِرُ",
     "meaning": "The Last",
-    "body": "<p>Al-Akhir is the Last, who remains after everything has ended (57:3).</p>"
+    "body": "<p>Al-Akhir is the Last, who remains after everything has ended (57:3).</p>",
+    "dua": "Ya Aakhir, You remain when all else fades. When every name is forgotten, Yours endures. Let my last breath be in Your remembrance, and my last sight be upon Your mercy."
   },
   {
     "id": "az-zahir",
@@ -597,15 +658,17 @@
     "title": "Az-Zahir",
     "arabic": "ٱلظَّاهِرُ",
     "meaning": "The Manifest",
-    "body": "<p>Az-Zahir is the Manifest, above all things and clear in His signs (57:3). His existence is evident throughout creation.</p>"
+    "body": "<p>Az-Zahir is the Manifest, above all things and clear in His signs (57:3). His existence is evident throughout creation.</p>",
+    "dua": "Ya Zahir, You are evident in every beauty, in the rise of the sun and the appearance of the moon. Let me see Your majesty in all that surrounds me, until everything I witness becomes a door back to You."
   },
   {
-    "id": "al-batin",
+    "id": "al-baatin",
     "topic": "names-of-allah",
-    "title": "Al-Batin",
+    "title": "Al-Baatin",
     "arabic": "ٱلْبَاطِنُ",
     "meaning": "The Hidden",
-    "body": "<p>Al-Batin is the Hidden, who knows the innermost secrets of every heart (57:3).</p>"
+    "body": "<p>Al-Baatin is the Hidden, who knows the innermost secrets of every heart (57:3).</p>",
+    "dua": "Ya Baatin, You are nearer than my thoughts, closer than my pulse. You know the things I can’t say and forgive the things I can’t hide. Preserve me in the unseen as You do in the open, and let my nearness to You outlast my time on this earth."
   },
   {
     "id": "al-wali",
@@ -618,26 +681,29 @@
   {
     "id": "al-mutaali",
     "topic": "names-of-allah",
-    "title": "Al-Muta'ali",
+    "title": "Al-Muta'aali",
     "arabic": "ٱلْمُتَعَالِي",
-    "meaning": "The Self Exalted",
-    "body": "<p>Al-Muta'ali is the Self-Exalted, far above any imperfection and above every description creation can give (13:9).</p>"
+    "meaning": "The Supremely-Exalted",
+    "body": "<p>Al-Muta'ali is the Self-Exalted, far above any imperfection and above every description creation can give (13:9).</p>",
+    "dua": "Ya ‘Aliyy, Ya Muta’aali, raise my heart above resentment and smallness. Lift my gaze towards the higher ways that reach You. And place my hopes in what lasts with You. Let my character rise, even when my status falls, for You are higher than everything that confuses me or defeats me. Lift me above pettiness, above despair, above sin, until my soul finds its peace in Your elevation."
   },
   {
     "id": "al-barr",
     "topic": "names-of-allah",
     "title": "Al-Barr",
     "arabic": "ٱلْبَرُّ",
-    "meaning": "The Source of Goodness",
-    "body": "<p>Al-Barr is the Source of Goodness, kind and generous to all His creatures (52:28). In that verse He is mentioned together with Ar-Rahim.</p>"
+    "meaning": "The Source of All Good",
+    "body": "<p>Al-Barr is the Source of Goodness, kind and generous to all His creatures (52:28). In that verse He is mentioned together with Ar-Rahim.</p>",
+    "dua": "Ya Barr, keep me firm on the grounds of Your goodness. Make my faith steady when my heart trembles. Let me love what brings me to Your stability, and make me patient with what keeps me on its shore."
   },
   {
-    "id": "at-tawwab",
+    "id": "at-tawwaab",
     "topic": "names-of-allah",
-    "title": "At-Tawwab",
+    "title": "At-Tawwaab",
     "arabic": "ٱلتَّوَّابُ",
-    "meaning": "The Ever-Returning",
-    "body": "<p>At-Tawwab turns toward His servants in mercy again and again and accepts their repentance. He also inspires them to repent.</p>"
+    "meaning": "The Acceptor of Repentance",
+    "body": "<p>At-Tawwaab turns toward His servants in mercy again and again and accepts their repentance. He also inspires them to repent.</p>",
+    "dua": "Ya Tawwaab, turn towards me so that I may turn back to You. And call me back every time I drift. And accept me every time I return. Make repentance my constant companion and joy and Jannah my reward in finding You again."
   },
   {
     "id": "al-muntaqim",
@@ -653,15 +719,17 @@
     "title": "Al-'Afuww",
     "arabic": "ٱلْعَفُوُّ",
     "meaning": "The Pardoner",
-    "body": "<p>Al-'Afuww pardons sins and wipes them away completely. The Prophet (ﷺ) taught 'A'ishah to ask for it on Laylat al-Qadr: 'Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni'.</p>"
+    "body": "<p>Al-'Afuww pardons sins and wipes them away completely. The Prophet (ﷺ) taught 'A'ishah to ask for it on Laylat al-Qadr: 'Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni'.</p>",
+    "dua": "Ya ‘Afuww, erase what I’ve done in the mercy that only You can grant. Wipe away the traces of every sin that follows me into this night, until I stand before You as if I’ve never fallen. Let my shame become the soil from which sincerity grows and my repentance the rope that pulls me back to You. You love to pardon, so pardon me completely. Forgive what I remember and what I’ve forgotten, what I’ve confessed and what I’ve concealed. Make my record as clean as the day You created me, and my heart lighter than it has ever been before. Let me walk out of this night free of what once chained me, hopeful in what awaits me, and humbled by the Lord who forgives simply because He loves me."
   },
   {
     "id": "ar-rauf",
     "topic": "names-of-allah",
     "title": "Ar-Ra'uf",
     "arabic": "ٱلرَّءُوفُ",
-    "meaning": "The Compassionate",
-    "body": "<p>Ar-Ra'uf is the Compassionate, whose tenderness is gentle and protective (2:143). He spares His servants from hardship.</p>"
+    "meaning": "The Tenderly Merciful",
+    "body": "<p>Ar-Ra'uf is the Compassionate, whose tenderness is gentle and protective (2:143). He spares His servants from hardship.</p>",
+    "dua": "Ya Ra’uf, cover me from storms I don’t see coming, mend me before I break, spare me from trials of every kind, let Your mercy reach me in ways I’ll only understand when I finally meet You."
   },
   {
     "id": "malik-ul-mulk",
@@ -685,23 +753,26 @@
     "title": "Al-Muqsit",
     "arabic": "ٱلْمُقْسِطُ",
     "meaning": "The Equitable",
-    "body": "<p>Al-Muqsit is the Equitable, who gives each their due with complete fairness. He loves those who act justly (5:42).</p>"
+    "body": "<p>Al-Muqsit is the Equitable, who gives each their due with complete fairness. He loves those who act justly (5:42).</p>",
+    "dua": "Ya Muqsit, restore to the victims what was stolen from them and to the weary hearts what hope they lost. Make us people who act with equity and never swerve from accountability."
   },
   {
-    "id": "al-jami",
+    "id": "al-jaami",
     "topic": "names-of-allah",
-    "title": "Al-Jami'",
+    "title": "Al-Jaami'",
     "arabic": "ٱلْجَامِعُ",
     "meaning": "The Gatherer",
-    "body": "<p>Al-Jami' will gather all people on the Day of Judgment, with no doubt about it (3:9). He also brings together what is scattered.</p>"
+    "body": "<p>Al-Jami' will gather all people on the Day of Judgment, with no doubt about it (3:9). He also brings together what is scattered.</p>",
+    "dua": "Ya Jaami’, gather the pieces of my heart that this world has broken, or perhaps I myself have broken. Unite what distance and time have separated. Bring together my past, my loved ones, and the reward that You promised, until we meet again under the shade of Your throne."
   },
   {
-    "id": "al-ghani",
+    "id": "al-ghaniyy",
     "topic": "names-of-allah",
-    "title": "Al-Ghani",
+    "title": "Al-Ghaniyy",
     "arabic": "ٱلْغَنِيُّ",
     "meaning": "The Self-Sufficient",
-    "body": "<p>Al-Ghani is the Self-Sufficient, in need of nothing, while all creation needs Him (47:38). Our worship adds nothing to Him.</p>"
+    "body": "<p>Al-Ghaniyy is the Self-Sufficient, in need of nothing, while all creation needs Him (47:38). Our worship adds nothing to Him.</p>",
+    "dua": "Ya Ghaniyy, You are free of all need while I am always in need of You. Let me never beg from those as poor as me. Make me rich through contentment, and fill my heart with gratitude instead of grief."
   },
   {
     "id": "al-mughni",
@@ -741,15 +812,17 @@
     "title": "An-Nur",
     "arabic": "ٱلنُّورُ",
     "meaning": "The Light",
-    "body": "<p>An-Nur is the Light, who gives light to the heavens and the earth and guides hearts to faith (24:35).</p>"
+    "body": "<p>An-Nur is the Light, who gives light to the heavens and the earth and guides hearts to faith (24:35).</p>",
+    "dua": "Ya Nur, light every darkness I carry within, let Your light pour into my heart and onto all of my other limbs until You make me a light, and everything I see reminds me of You."
   },
   {
-    "id": "al-hadi",
+    "id": "al-haadi",
     "topic": "names-of-allah",
-    "title": "Al-Hadi",
+    "title": "Al-Haadi",
     "arabic": "ٱلْهَادِي",
     "meaning": "The Guide",
-    "body": "<p>Al-Hadi is the Guide who shows the way to the truth and helps whom He wills to follow it (25:31). We ask Him in every prayer: 'Guide us to the straight path' (1:6).</p>"
+    "body": "<p>Al-Hadi is the Guide who shows the way to the truth and helps whom He wills to follow it (25:31). We ask Him in every prayer: 'Guide us to the straight path' (1:6).</p>",
+    "dua": "Ya Haadi, guide me when my heart forgets the way. Pull me back from every turn that leads me astray. Let Your guidance feel closer than the doubts in my chest and steadier than the voices that confuse me."
   },
   {
     "id": "al-badi",
@@ -773,22 +846,25 @@
     "title": "Al-Warith",
     "arabic": "ٱلْوَارِثُ",
     "meaning": "The Inheritor",
-    "body": "<p>Al-Warith is the Inheritor to whom everything returns after creation passes away (15:23). All we have is a loan from Him.</p>"
+    "body": "<p>Al-Warith is the Inheritor to whom everything returns after creation passes away (15:23). All we have is a loan from Him.</p>",
+    "dua": "Ya Warith, As everything returns to You, what fades for me remains preserved with You. Keep my deeds when I am gone and let them grow, and preserve my legacy when I’m forgotten, so long as it’s not by You. Inherit my soul with Your pleasure, let only the deeds You love survive me, and reward me for them when I meet You."
   },
   {
     "id": "ar-rashid",
     "topic": "names-of-allah",
     "title": "Ar-Rashid",
     "arabic": "ٱلرَّشِيدُ",
-    "meaning": "The Guide to the Right Path",
-    "body": "<p>Ar-Rashid directs all affairs with perfect wisdom, and everything He ordains leads to a right end.</p>"
+    "meaning": "The Director",
+    "body": "<p>Ar-Rashid directs all affairs with perfect wisdom, and everything He ordains leads to a right end.</p>",
+    "dua": "Ya Rasheed, teach me to see truth instinctively. Make faith beloved to me. Make righteousness feel natural. And let sin feel heavy on my chest and hated by my every breath. Inspire me with wisdom that protects me even from myself."
   },
   {
     "id": "as-sabur",
     "topic": "names-of-allah",
     "title": "As-Sabur",
     "arabic": "ٱلصَّبُورُ",
-    "meaning": "The Patient",
-    "body": "<p>As-Sabur is the Patient, who does not hasten to punish. He gives time to those who wrong themselves, so that they may return.</p>"
+    "meaning": "The All-Patient",
+    "body": "<p>As-Sabur is the Patient, who does not hasten to punish. He gives time to those who wrong themselves, so that they may return.</p>",
+    "dua": "Ya Sabur, teach me the patience that doesn’t expire. Make me calm when delay tests me and grateful even as I wait. Grant me patience over my desires, and through my trials and upon the deeds that will protect me from the Fire."
   }
 ]
