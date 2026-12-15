@@ -3,7 +3,7 @@ import { useTasbihFeedback } from '@/hooks/use-tasbih-feedback'
 import { getDuaRepeat } from '@/lib/dua-utils'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import { useEffect, useRef, useState } from 'react'
-import { FlatList, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
+import type { FlatList } from 'react-native'
 
 /**
  * The logic of the Dua screen: which dua is showing, and the counter that counts down from the
@@ -11,10 +11,9 @@ import { FlatList, useWindowDimensions, type NativeScrollEvent, type NativeSynth
  * - Swiping to another dua starts its counter again, with no confirmation.
  * - When the counter reaches 0 the next dua slides in by itself, except on the last dua, where
  *   it just stays at 0.
- * - The list is a pager, so you can't swipe back from the first dua or forward from the last.
+ * - The list is a `HorizontalPager`, so you can't swipe back from the first dua or forward from the last.
  */
 export function useDuaPager(duas: Dua[], initialIndex: number) {
-  const { width } = useWindowDimensions()
   const listRef = useRef<FlatList<Dua>>(null)
   const [index, setIndex] = useState(initialIndex)
   const [taps, setTaps] = useState(0)
@@ -59,11 +58,10 @@ export function useDuaPager(duas: Dua[], initialIndex: number) {
     }
   }
 
-  /** The user finished a swipe. */
-  const onSwipeEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const next = Math.round(event.nativeEvent.contentOffset.x / width)
+  /** The user finished a swipe and landed on dua number `next`. */
+  const onSwipeEnd = (next: number) => {
     if (next !== indexRef.current) showDua(next)
   }
 
-  return { listRef, width, index, dua, repeat, remaining, tap, onSwipeEnd }
+  return { listRef, index, dua, repeat, remaining, tap, onSwipeEnd }
 }

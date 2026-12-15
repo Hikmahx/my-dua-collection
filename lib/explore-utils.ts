@@ -1,4 +1,4 @@
-import { getExploreTopic } from '@/constants/explore-topics'
+import { getExploreTopic, type ExploreTopic } from '@/constants/explore-topics'
 import type { ExploreArticle } from '@/data'
 import type { AppLanguageCode } from '@/constants/languages'
 import { getLocalizedData } from '@/lib/localized-data'
@@ -15,8 +15,12 @@ export function getArticlesOfTopic(topicId: string, language?: AppLanguageCode):
   return exploreArticles.filter((article) => sources.includes(article.topic))
 }
 
-export function findArticle(topicId: string, articleId: string, language?: AppLanguageCode): ExploreArticle | undefined {
-  return getArticlesOfTopic(topicId, language).find((article) => article.id === articleId)
+/**
+ * The header of an article's page: a Name of Allah by its number ("12. Al Bari'"; only the Names have an Arabic name, and
+ * their list is the 99 in order), any other article by the title of its topic.
+ */
+export function getArticleHeading(topic: ExploreTopic, article: ExploreArticle, position: number): string {
+  return article.arabic ? `${position}. ${article.title.replace('-', ' ')}` : (topic.title ?? topic.label)
 }
 
 // keyed by the article itself: each language has its own article objects, so the languages never share an entry

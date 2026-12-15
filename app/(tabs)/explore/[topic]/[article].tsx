@@ -1,17 +1,16 @@
-import { ArticleScreen } from '@/components/explore/article-screen'
-import { NameScreen } from '@/components/explore/name-screen'
+import { ArticlePager } from '@/components/explore/article-pager'
 import { useExploreContent } from '@/hooks/use-explore-content'
 import { useLocalSearchParams } from 'expo-router'
+import { useMemo } from 'react'
 
-/** One article of a topic. */
+/** One article of a topic, opened in a pager: swipe to the topic's next or previous article. */
 export default function ArticleRoute() {
   const { topic: topicId, article: articleId } = useLocalSearchParams<{ topic: string; article: string }>()
-  const { getTopic, findArticle } = useExploreContent()
+  const { getTopic, getArticles } = useExploreContent()
   const topic = getTopic(topicId)
-  const article = topic ? findArticle(topic.id, articleId) : undefined
+  const articles = useMemo(() => (topicId ? getArticles(topicId) : []), [topicId, getArticles])
+  const initialIndex = articles.findIndex((article) => article.id === articleId)
 
-  if (!topic || !article) return null
-  // only the Names of Allah have an Arabic name
-  if (article.arabic) return <NameScreen name={article} />
-  return <ArticleScreen topic={topic} article={article} />
+  if (!topic || initialIndex < 0) return null
+  return <ArticlePager topic={topic} articles={articles} initialIndex={initialIndex} />
 }

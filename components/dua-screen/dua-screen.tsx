@@ -6,6 +6,7 @@ import { DuaProgressBar } from '@/components/dua-screen/dua-progress-bar'
 import { DuaSidebar } from '@/components/dua-screen/dua-sidebar'
 import { SaveToCollectionSheet } from '@/components/dua-screen/save-to-collection-sheet'
 import { BackButton } from '@/components/ui/back-button'
+import { HorizontalPager } from '@/components/ui/horizontal-pager'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { useCollections } from '@/hooks/use-collections'
 import { useDuaPager } from '@/hooks/use-dua-pager'
@@ -14,7 +15,7 @@ import { getUserCollectionIdsOfDua } from '@/lib/collection-utils'
 import { toggleFavorite, type Dua } from '@/redux/reducers/duasSlice'
 import { Feather } from '@expo/vector-icons'
 import { useState } from 'react'
-import { FlatList, Pressable, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useDispatch } from 'react-redux'
 
 interface DuaScreenProps {
@@ -42,7 +43,7 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
   const c = useDuaScreenColors()
   const dispatch = useDispatch()
   const t = useT()
-  const { listRef, width, index, dua, repeat, remaining, tap, onSwipeEnd } = useDuaPager(duas, initialIndex)
+  const { listRef, index, dua, repeat, remaining, tap, onSwipeEnd } = useDuaPager(duas, initialIndex)
   const [modal, setModal] = useState<DuaModalKind | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [saveSheetOpen, setSaveSheetOpen] = useState(false)
@@ -68,19 +69,13 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
       />
       <DuaProgressBar progress={(index + 1) / duas.length} />
 
-      <FlatList
-        ref={listRef}
+      <HorizontalPager
+        listRef={listRef}
         data={duas}
         keyExtractor={(item) => item.id}
-        horizontal
-        pagingEnabled // one dua per swipe; also stops you swiping before the first or after the last
-        bounces={false}
-        overScrollMode='never'
-        showsHorizontalScrollIndicator={false}
-        initialScrollIndex={initialIndex}
-        getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
-        onMomentumScrollEnd={onSwipeEnd}
-        renderItem={({ item, index: position }) => (
+        initialIndex={initialIndex}
+        onPageChange={onSwipeEnd}
+        renderPage={(item, position, width) => (
           <DuaPage
             dua={item}
             position={position + 1}
