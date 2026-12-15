@@ -228,6 +228,10 @@ The short articles of the Explore topics (`explore_articles.json`) and the 99 Na
 
 The articles are drafts and should be checked by a knowledgeable reviewer before release.
 
+### Themes of the Names
+
+Which Names belong to which theme (the badges that filter the Names list) is not in `names_of_allah.json`. It lives in `constants/name-themes.ts` as a record from theme id to the numbers of its Names (`{ istighfar: ['14', '34', '80', '82'], ... }`), so the data file and its translations stay untouched and a theme can be reviewed in one place. A Name can be in several themes or in none. The label of each theme is `names.theme.<id>` in `locales/en.ts`, `fr.ts` and `es.ts`. The tagging is a judgment call and should be checked by a knowledgeable reviewer before release.
+
 ## Translating the data files
 
 These files are the English text. Another app language lists only the fields it translates, by item `id`, in `locales/content/<code>/<same file name>` (for example `locales/content/fr/names_of_allah.json` and `locales/content/es/names_of_allah.json` hold `{ "1": { "meaning": "...", "body": "..." } }`, keyed by the number of the Name). Objects are merged field by field, so `special.json` overlays only `explore.label`, `collection.name`, `countdown.message` and so on. What is not translated stays English. Never translate `id`, `topic`, `arabic`, `arabicText`, `transliteration`, `iconKey`, `duaIds`, dates or the share fields (`type`, `targetId`, `status`). The dua overlay (`dua.json`) holds only the `title` and `info` of pre-made duas; the translation of a dua lives in its own `translations`. Run `npm run check:translations` to list what a language is missing.
