@@ -23,7 +23,7 @@ export const exploreTheme = {
     rowPreview: '#A2B5B8',
     chevron: '#7F9CA3',
     arabic: '#D5BD7D', // the Arabic name on the right of a Names of Allah row
-    card: 'rgba(4, 51, 64, 0.7)', // behind an article's text
+    card: 'rgba(4, 51, 64, 0.9)', // behind an article's text
     bodyText: p.lightGrayishText,
     // Name of Allah screen
     gold: '#C9AD65',

@@ -222,6 +222,7 @@ The short articles of the Explore topics (`explore_articles.json`) and the 99 Na
 | `topic` | string | Required | The topic it belongs to: an `id` in `constants/explore-topics.ts` (`"tahajjud"`, `"names-of-allah"`, ...). |
 | `title` | string | Required | Shown in the list and at the top of the article. |
 | `arabic` | string | Optional | The Arabic name, with diacritics. Names of Allah only. Shown on the right of the list row. |
+| `dua` | string | Optional | Sample dua, Names of Allah only, from Yaqeen Institute's “The Name I Need” series. English only for now. |
 | `meaning` | string | Optional | Short meaning, shown as the list preview. Names of Allah only. Other articles preview their first lines. |
 | `body` | string | Required | The article as simple HTML (`<p>`, `<b>`, `<i>`, `<ul>`, `<li>`, headings). Parsed by `lib/rich-text.ts`, so nothing else is rendered. |
 

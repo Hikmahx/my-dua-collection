@@ -154,6 +154,7 @@ Users can currently:
   <img src="public/readme/explore.png" width="260" alt="Explore screen with the 3x3 topics grid" />
 </p>
 
+- Each Name of Allah opens its own screen: the Arabic name in an arch, its meaning and explanation, and a sample dua with a **Source** button (Yaqeen Institute). Names without a sample dua show only the explanation.
 - A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
 - Search filters the topics by name.
 - Each theme has its own pattern background and icon boxes.
