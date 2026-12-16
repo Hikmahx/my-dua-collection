@@ -33,7 +33,7 @@ The built-in duas. An array of `Dua` objects without `isFavorite`.
 | `collection` | string[] | Required | Ids of the pre-made collections the dua belongs to (one or more for built-in duas, except the two Eid duas, which are only in the special collections of `special.json`). Each should match a collection `id`. A dua the user adds has `[]`: the user's collections list it in their own `duaIds` instead. |
 | `source` | `"quran"` or `"hadith"` | Optional | Use it together with `reference`. |
 | `reference` | string | Optional | Quran: `"21:87"` or `"11:39-42"`. Hadith: `"Muslim 596"`. Use it together with `source`. |
-| `info` | string (HTML) | Optional | Written in the rich editor. Only shown as formatted text. |
+| `info` | string (HTML) | Optional | Written in the rich editor. Shown as formatted text in the **Insight** box under the translation on the Dua screen. A dua with no `info` (or one with no text in it) has no Insight box. |
 | `tags` | string[] | Required for built-in duas | 1 to 5 lowercase words people search by (at most 24 characters each, no duplicates), e.g. `["forgiveness", "istighfar"]`. Every built-in dua has them. A dua the user adds needs at least one to be saved. Optional in the type only for duas saved before tags existed. Search matches them. |
 | `repeat` | number | Optional | How many times the dua is recited, a whole number of 1 or more. Missing means 1. |
 | `audioUrl` | string | Optional | Reserved for audio recitations. Nothing reads it yet: the Dua screen's audio button was replaced by the **Save to collection** button. No built-in dua has one. |

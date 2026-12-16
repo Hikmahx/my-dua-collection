@@ -11,7 +11,7 @@ const BAR_HEIGHT = 80
 const COUNTER_SIZE = 94
 
 // Where each icon is centred, as a share of the screen width (measured on the design)
-const ICON_POSITIONS = { save: 8, heart: 28.3, share: 75.7, info: 89.3 }
+const ICON_POSITIONS = { save: 8, heart: 28.3, share: 75.7, copy: 89.3 }
 
 interface DuaBottomBarProps {
   /** What the counter shows: the taps still to go, and how far along the arc is. */
@@ -25,7 +25,8 @@ interface DuaBottomBarProps {
   onSave: () => void
   onToggleFavorite: () => void
   onShare: () => void
-  onInfo: () => void
+  /** Copies the dua as text. */
+  onCopy: () => void
 }
 
 function BarIcon({
@@ -61,7 +62,7 @@ function BarIcon({
 }
 
 /**
- * The bottom bar: save-to-collection (+) and favorite on the left, share and info on the right, and the counter in
+ * The bottom bar: save-to-collection (+) and favorite on the left, share and copy on the right, and the counter in
  * the middle, sitting half over the bar. The counter counts down to 0 for this dua. The icons sit at
  * fixed shares of the width, so they stay where the design has them on any screen.
  */
@@ -74,7 +75,7 @@ export function DuaBottomBar({
   onSave,
   onToggleFavorite,
   onShare,
-  onInfo,
+  onCopy,
 }: DuaBottomBarProps) {
   const t = useT()
   const c = useDuaScreenColors()
@@ -110,8 +111,8 @@ export function DuaBottomBar({
           <BarIcon position={ICON_POSITIONS.share} label={t('common.share')} onPress={onShare}>
             <Feather name='share-2' size={24} color={c.icon} />
           </BarIcon>
-          <BarIcon position={ICON_POSITIONS.info} label={t('bar.virtue')} onPress={onInfo}>
-            <Feather name='info' size={24} color={c.icon} />
+          <BarIcon position={ICON_POSITIONS.copy} label={t('bar.copy')} onPress={onCopy}>
+            <Feather name='copy' size={24} color={c.icon} />
           </BarIcon>
         </View>
       </View>

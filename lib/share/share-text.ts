@@ -3,8 +3,8 @@ import { formatSourceLine, getTranslation } from '@/lib/dua-utils'
 import type { Dua } from '@/redux/reducers/duasSlice'
 
 /**
- * The dua as plain text, for "Copy text": the same parts the card shows (so the switches of the card
- * editor apply), then the app's name (and link, once there is one).
+ * The dua as plain text, for the Dua screen's copy button: the parts the card shows that `options` switches on (the
+ * button uses DEFAULT_CARD_OPTIONS, so all of them), then the app's name (and link, once there is one).
  */
 export function buildShareText(dua: Dua, language: string, options: CardOptions): string {
   const parts = [dua.title, dua.arabicText]

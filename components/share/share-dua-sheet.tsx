@@ -20,7 +20,7 @@ interface ShareDuaSheetProps {
 /**
  * The Share sheet of the Dua screen (laid out like Instagram's share sheet). The first screen picks who to send the
  * dua to (your kindred, a group, or someone by their user code) and has the row of
- * actions and apps: Save image, Copy text, Card, WhatsApp, Instagram, Facebook, X, Telegram, Messenger and More.
+ * actions and apps: Save image, Card, WhatsApp, Instagram, Facebook, X, Telegram, Messenger and More.
  * Everything that is sent as a picture uses the card, which the second screen ("Card") lets the person restyle.
  * The card that is photographed is drawn off screen at a fixed size, so the picture looks the same on every phone.
  */

@@ -1,14 +1,15 @@
 import { useT } from '@/hooks/use-t'
 import { DuaBottomBar } from '@/components/dua-screen/dua-bottom-bar'
-import { DuaModals, type DuaModalKind } from '@/components/dua-screen/dua-modals'
 import { DuaPage } from '@/components/dua-screen/dua-page'
 import { DuaProgressBar } from '@/components/dua-screen/dua-progress-bar'
 import { DuaSidebar } from '@/components/dua-screen/dua-sidebar'
 import { SaveToCollectionSheet } from '@/components/dua-screen/save-to-collection-sheet'
+import { ShareDuaSheet } from '@/components/share/share-dua-sheet'
 import { BackButton } from '@/components/ui/back-button'
 import { HorizontalPager } from '@/components/ui/horizontal-pager'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { useCollections } from '@/hooks/use-collections'
+import { useCopyDua } from '@/hooks/use-copy-dua'
 import { useDuaPager } from '@/hooks/use-dua-pager'
 import { useDuaScreenColors } from '@/hooks/use-dua-screen-colors'
 import { getUserCollectionIdsOfDua } from '@/lib/collection-utils'
@@ -31,7 +32,7 @@ interface DuaScreenProps {
  * One dua at a time, full screen. Swipe to the next or previous dua, tap the counter to count
  * down the repeats (the next dua slides in when it reaches 0). The + in the bottom bar opens the
  * "Save to collection" sheet, the kebab icon opens a sidebar with the Appearance and Language
- * settings, and share and info open dialogs.
+ * settings, share opens the share sheet and copy puts the dua's text on the clipboard.
  */
 export function DuaScreen(props: DuaScreenProps) {
   // The pager needs a dua to show, so an empty list renders nothing
@@ -44,11 +45,12 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
   const dispatch = useDispatch()
   const t = useT()
   const { listRef, index, dua, repeat, remaining, tap, onSwipeEnd } = useDuaPager(duas, initialIndex)
-  const [modal, setModal] = useState<DuaModalKind | null>(null)
+  const [shareOpen, setShareOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [saveSheetOpen, setSaveSheetOpen] = useState(false)
   const { userCollections } = useCollections()
   const isSaved = getUserCollectionIdsOfDua(dua.id, userCollections).length > 0
+  const copyDua = useCopyDua(dua)
 
   return (
     <View style={{ flex: 1, backgroundColor: c.body }}>
@@ -81,7 +83,6 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
             position={position + 1}
             total={duas.length}
             width={width}
-            onOpenVirtue={() => setModal('info')}
           />
         )}
       />
@@ -94,11 +95,11 @@ function DuaScreenContent({ title, duas, initialIndex, onBack }: DuaScreenProps)
         isSaved={isSaved}
         onSave={() => setSaveSheetOpen(true)}
         onToggleFavorite={() => dispatch(toggleFavorite(dua.id))}
-        onShare={() => setModal('share')}
-        onInfo={() => setModal('info')}
+        onShare={() => setShareOpen(true)}
+        onCopy={copyDua}
       />
 
-      <DuaModals kind={modal} dua={dua} onClose={() => setModal(null)} />
+      <ShareDuaSheet visible={shareOpen} dua={dua} onClose={() => setShareOpen(false)} />
       <DuaSidebar visible={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <SaveToCollectionSheet dua={dua} visible={saveSheetOpen} onClose={() => setSaveSheetOpen(false)} />
     </View>

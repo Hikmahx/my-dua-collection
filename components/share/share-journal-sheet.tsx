@@ -15,7 +15,7 @@ interface ShareJournalSheetProps {
 
 /**
  * The Share sheet of a Dua journal list: the same sheet as a dua's (kindred, groups, a user code), but its bottom row
- * has only the social apps and More, which send the list as text. Copy text, Save image and Card are left out: a list
+ * has only the social apps and More, which send the list as text. Save image and Card are left out: a list
  * has no picture. The person who receives it needs room for it (a journal holds 10 lists): that is checked when they accept.
  */
 export function ShareJournalSheet({ visible, list, onClose }: ShareJournalSheetProps) {

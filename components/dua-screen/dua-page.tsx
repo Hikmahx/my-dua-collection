@@ -1,4 +1,4 @@
-import { useT } from '@/hooks/use-t'
+import { DuaInsight } from '@/components/dua-screen/dua-insight'
 import { ArabicText } from '@/components/ui/arabic-text'
 import { useDuaScreenColors } from '@/hooks/use-dua-screen-colors'
 import { TranslationLanguageBadge } from '@/components/ui/translation-language-badge'
@@ -6,7 +6,7 @@ import { formatSourceLine, getShownTranslation, isTranslationInOtherLanguage } f
 import tw from '@/lib/tailwind'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
-import { Pressable, ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { useSelector } from 'react-redux'
 
 interface DuaPageProps {
@@ -15,13 +15,11 @@ interface DuaPageProps {
   position: number
   total: number
   width: number
-  onOpenVirtue: () => void
 }
 
-/** One dua, full page: pill, title, source, Arabic, transliteration, translation, "View Dua Virtue". */
-export function DuaPage({ dua, position, total, width, onOpenVirtue }: DuaPageProps) {
+/** One dua, full page: pill, title, source, Arabic, transliteration, translation and the Insight box (when it has info). */
+export function DuaPage({ dua, position, total, width }: DuaPageProps) {
   const c = useDuaScreenColors()
-  const t = useT()
   const { fontSizes, translationLanguage: language, showTransliteration } = useSelector((state: RootState) => state.settings)
   const source = formatSourceLine(dua)
   const translation = getShownTranslation(dua, language)
@@ -77,16 +75,7 @@ export function DuaPage({ dua, position, total, width, onOpenVirtue }: DuaPagePr
         {translation.text}
       </Text>
 
-      <Pressable
-        onPress={onOpenVirtue}
-        accessibilityRole='button'
-        style={({ pressed }) => [
-          tw`self-start mt-[24px] h-[32px] px-[14px] rounded-full justify-center`,
-          { backgroundColor: c.button, opacity: pressed ? 0.85 : 1 },
-        ]}
-      >
-        <Text style={[tw`font-nunito-semibold text-[12px]`, { color: c.buttonText }]}>{t('duaPage.viewVirtue')}</Text>
-      </Pressable>
+      <DuaInsight info={dua.info} />
     </ScrollView>
   )
 }

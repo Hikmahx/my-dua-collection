@@ -7,7 +7,6 @@ import {
 import { CARD_THEMES } from '@/constants/share-theme'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import { copyText } from '@/lib/clipboard'
 import { formatSourceLine } from '@/lib/dua-utils'
 import { getCardContent } from '@/lib/share/card-layout'
 import {
@@ -18,10 +17,7 @@ import {
 } from '@/lib/share/capture-card'
 import { shareImageToApp } from '@/lib/share/social-share'
 import type { SocialTarget } from '@/lib/share/social-targets'
-import {
-  buildShareCaption,
-  buildShareText,
-} from '@/lib/share/share-text'
+import { buildShareCaption } from '@/lib/share/share-text'
 import type { Dua } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo, useRef, useState } from 'react'
@@ -36,9 +32,9 @@ interface ShareResult {
 
 /**
  * The card of a dua and everything that can be done with it: its look (theme and what is shown),
- * and the actions of the share sheet: save the picture, copy the text, send the picture to an app
+ * and the actions of the share sheet: save the picture, send the picture to an app
  * or to the system share sheet. `busy` is the action that is running (the picture takes a moment). What
- * happened (saved, copied, a problem) is shown as a toast.
+ * happened (saved, a problem) is shown as a toast.
  */
 export function useShareCard(dua: Dua) {
   const t = useT()
@@ -91,12 +87,6 @@ export function useShareCard(dua: Dua) {
         return result === 'saved'
           ? { kind: 'success', message: t('share.status.saved') }
           : { kind: 'error', message: t('share.status.denied') }
-      }),
-
-    copyText: () =>
-      run('copy', async () => {
-        await copyText(buildShareText(dua, language, options))
-        return { kind: 'success', message: t('share.status.copied') }
       }),
 
     /** The picture to one app (WhatsApp, Instagram, ...). */

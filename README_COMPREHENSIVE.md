@@ -106,7 +106,7 @@ Users should be able to:
 - **Sharing & Export:**
   - Generate beautiful dua cards with Arabic text, translation, transliteration, and app watermark. Done: see [Share Features](#share-features)
   - Share to social media and messaging apps (WhatsApp, Instagram, Facebook, X, Telegram, Messenger, and any other app through the system share sheet)
-  - Save the card as an image or copy the text
+  - Save the card as an image; copy the dua's text with the copy icon on the Dua screen
   - Share with your **kindred** (people you share duas with, in groups such as Family, Friends, Mosque and Classmates), or with someone by their user code. Done, including receiving (accept or decline), Manage kindred, Sent shares and sharing a whole collection: see [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred)
   - Print entire collections (from the share sheet that opens after a PDF export)
   - Download collections in PDF format with source and background for each dua (with customizable options). Done: see [PDF export](#pdf-export)
@@ -487,15 +487,11 @@ Both methods end in the **same form as Manual**, filled in like an autofill (`ap
      - Some duas (morning/evening adhkar) have preset, fixed counters (+/- doesn't show)
      - Others have preset counters that can be adjusted by user (saved & updatable)
    - **Save to collection (+):** Opens the [Save to collection sheet](#save-to-collection-sheet) (it replaced the audio button; audio comes back with recitations)
-   - **Share Icon:** Opens the [share sheet](#share-features): send the dua to your kindred, or share its card to any app, save it as an image or copy the text
+   - **Share Icon:** Opens the [share sheet](#share-features): send the dua to your kindred, or share its card to any app, or save it as an image
    - **Bookmark Icon:** Save to favorites
    - **Collections:** the + is drawn in the accent color when the dua is in one of the user's collections
-   - **Context & Commentary Icon (ℹ️):** Opens overlay with:
-     - "When to recite" (occasions/timing)
-     - Historical context
-     - References (Hadith, Quran, scholarly sources)
-     - Scholarly commentary
-     - Benefits/virtues of this dua
+   - **Copy Icon:** Copies the dua as text (title, Arabic, transliteration, translation in the chosen language, source and the app's name) and shows a "Text copied" toast (`useCopyDua`)
+   - **Insight box:** under the translation, shows the dua's `info` (rich text) with a thin accent line on the left (`DuaInsight`). A dua with no `info` has no box. There is no "View Dua Virtue" button or virtue dialog any more
 
 4. **User Actions (for created duas only):**
    - Edit button
@@ -790,7 +786,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 ### Smart Reminders
 
 **Daily Reminders (built):**
-- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas. The notification shows the dua's title and the start of its translation, and tapping it opens that dua.
+- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas. The notification shows the dua's title and the start of its transliteration (the title alone when the dua has none), and tapping it opens that dua.
 - Still to do: choose a specific collection or a random dua, and a notification preview.
 
 **Ramadan-Specific Reminders (not built):**
@@ -907,7 +903,7 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 | Search field | Filters your kindred by name or email. In "Add by code" it takes the user code instead. |
 | Groups icon (right of the search) | Switches the middle between **kindred** and **groups**. Tapping a group picks it (a tick) and so everyone in it; tap again to let them go. A group is picked by itself: picking Friends does not mark Classmates, even when someone is in both. Tapping a person in the kindred view takes them out of a picked group, or adds them on their own. |
 | Middle grid | Three columns, scrolls up and down. First cell is **Add by code**; below it your kindred A-Z (people found by code and not saved show with "One-off"). Tap to pick. |
-| Bottom row | Scrolls sideways: **Save image**, **Copy text**, **Card**, then **WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Once someone is picked, the row is replaced by **Send to 1 group**, **Send to 3 people** or **Send to 2 groups and 1 person**. |
+| Bottom row | Scrolls sideways: **Save image**, **Card**, then **WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Once someone is picked, the row is replaced by **Send to 1 group**, **Send to 3 people** or **Send to 2 groups and 1 person**. |
 
 **Who can be sent to kindred.** Every dua (built in or not), and every collection the user made that has duas. A dua's sheet is the kindred picker plus the bottom row (picture, text, apps); a collection's sheet is the kindred picker only, and only collections the user made can be shared (`isEditableCollection`).
 
@@ -917,10 +913,11 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 |---|---|
 | WhatsApp, Instagram, Facebook, X, Telegram, Messenger | The **card picture** goes to that app (the app opens with the picture ready; X also gets a short caption). Done with `react-native-share`, which needs a development build. Where it is not available (Expo Go) or the app is not installed, the system share sheet opens instead, so it still works. See `lib/share/social-share.ts`. |
 | Save image | The card is saved to the device's photos (`expo-media-library`; it only asks for permission to add pictures, never to read them). |
-| Copy text | Copies the dua as text: title, Arabic, transliteration, translation, source, and the app's name (the card's switches apply). |
 | Card | Opens the card editor (below). |
 | More | The system share sheet with the card picture: any other messaging app, Messages, AirDrop, Nearby Share, Files... |
 | Send to kindred | Pick people (or a group, or someone by code) and tap **Send**. One share is created per person (see [Flow: shares](#flow-shares)), and a toast says who got it (and who already had it waiting). |
+
+**Copy text** is not in the share sheet: the copy icon in the Dua screen's bottom bar does it (`hooks/use-copy-dua.ts`, which uses `buildShareText` with every part switched on).
 
 **Beautiful Card Generator** (`components/share/share-card.tsx`)
 
@@ -930,7 +927,7 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 - Three styles, **Emerald** (the brand gradient), **Night** and **Cream** (`constants/share-theme.ts`). The card keeps its own colors in light and dark mode, because it is a picture people send around.
 - At least 4:5 (the Instagram portrait shape); a long dua makes it taller and its text a little smaller (`getCardTextScale` in `lib/share/card-layout.ts`).
 - The picture is always taken from a copy of the card drawn **off screen at 360 px wide** and saved at **1080 px wide** (`CARD_EXPORT_WIDTH`), so it looks the same on every phone, whatever size the preview is.
-- The **Card** screen shows a preview and lets the person change the style and switch the transliteration, translation and source on or off (a part the dua does not have is not offered). These choices apply to every action in the sheet, including Copy text.
+- The **Card** screen shows a preview and lets the person change the style and switch the transliteration, translation and source on or off (a part the dua does not have is not offered). These choices apply to every action in the sheet (the copy icon of the Dua screen always copies everything the dua has).
 
 **Add by code** (the "Flow: user code" below) is built into the sheet: tap the dashed **+ Add by code** cell, type the code in the search field and tap **Find**.
 

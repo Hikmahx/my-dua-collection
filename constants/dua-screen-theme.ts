@@ -15,8 +15,11 @@ export const duaScreenTheme = {
     title: p.lightBg,
     text: p.lightBg,
     muted: '#A2B5B8', // the source line
-    button: '#337567', // "View Dua Virtue"
-    buttonText: p.lightBg,
+    // the Insight box under the translation
+    insightBg: '#05242E',
+    insightBorder: p.brightGold,
+    insightTitle: p.lightBg,
+    insightText: '#C9D8DA',
     bar: Colors.dark.headerSurface, // bottom bar
     icon: p.lightBg,
     favorite: '#E5484D',
@@ -39,8 +42,10 @@ export const duaScreenTheme = {
     title: p.darkText,
     text: p.darkText,
     muted: '#6F7A74',
-    button: p.darkEmerald,
-    buttonText: p.lightBg,
+    insightBg: '#E9F1EE',
+    insightBorder: p.darkEmerald,
+    insightTitle: p.darkText,
+    insightText: '#3F4B46',
     bar: Colors.light.headerSurface,
     icon: p.darkText,
     favorite: '#E5484D',

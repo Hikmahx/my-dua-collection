@@ -89,6 +89,7 @@ Users can currently:
 - Tapping a collection opens it.
 - A "+" button opens the add-dua modal. A new dua must go into at least one of *your* collections (pre-made ones are read only and are never listed, and there is no default "General"); a "+" pill at the end of the collection pills opens the New collection dialog (a name and an icon) to create a new collection. A new collection is only made together with the dua: cancelling or a failed save creates nothing. Transliteration is optional.
 - On a dua's screen, the **+** in the bottom bar opens a **Save to collection** sheet: tick one or more of your collections, or tap **New collection**, then **Done**. Nothing changes until Done, and a collection that would be left with no duas is deleted (after asking), because a collection cannot exist without a dua.
+- A dua's screen shows the title, source, Arabic, transliteration and translation, and under them an **Insight** box with the dua's `info` (a thin accent line on its left). A dua with no `info` has no box. The bottom bar has **+** (save to collection), the heart (favorite), the counter, **share** and **copy** (puts the dua's text on the clipboard and shows a "Text copied" toast).
 - The filter icon opens a dropdown with a **Search** section (**Search collections**, which finds a collection by name, and **Search all duas**, which opens the [Search screen](#search)), a **Manage** section (**Reorder**) and the **Appearance** section (Dark or Light) beneath them.
 
 ### Search
@@ -185,7 +186,7 @@ Users can currently:
 
 ### Share
 
-- The share icon on a dua opens a sheet like Instagram's: search with a **groups** icon at the top, your kindred in a scrolling grid, and a row at the bottom that scrolls sideways with **Save image, Copy text, Card, WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Every dua, and every collection you made, can be sent to kindred.
+- The share icon on a dua opens a sheet like Instagram's: search with a **groups** icon at the top, your kindred in a scrolling grid, and a row at the bottom that scrolls sideways with **Save image, Card, WhatsApp, Instagram, Facebook, X, Telegram, Messenger** and **More**. Every dua, and every collection you made, can be sent to kindred.
 - Pick people (or a whole group) and tap **Send**: each gets a pending share. Not in your list yet? **Add by code**: type their user code (`bg 7k3m` works), confirm who it is, and choose **Save as kindred?** (Yes keeps them, No is a one-off share).
 - The **card** is a picture at least 4:5, in three styles (Emerald, Night, Cream), with the Arabic in your chosen font, the app's watermark, and switches for transliteration, translation and source. The **Card** button shows a preview.
 - A whole **collection** can be sent to your kindred too: **Share collection** in the menu of the Collection screen (only for collections you made) opens a sheet with the kindred picker only. The picture, copied text and app buttons are for a single dua; a collection has none of them.
