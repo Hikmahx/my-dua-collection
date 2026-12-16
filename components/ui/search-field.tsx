@@ -3,7 +3,6 @@ import { themeColors as p } from '@/constants/theme-colors'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import tw from '@/lib/tailwind'
 import { Feather } from '@expo/vector-icons'
-import type { ReactNode } from 'react'
 import { Pressable, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native'
 
 const searchTheme = {
@@ -34,8 +33,6 @@ interface SearchFieldProps {
   returnKeyType?: TextInputProps['returnKeyType']
   /** The keyboard's search / go button. */
   onSubmitEditing?: () => void
-  /** Something at the right end of the bar, after the clear button (e.g. a filter button). */
-  trailing?: ReactNode
   style?: StyleProp<ViewStyle>
 }
 
@@ -49,7 +46,6 @@ export function SearchField({
   maxLength,
   returnKeyType = 'search',
   onSubmitEditing,
-  trailing,
   style,
 }: SearchFieldProps) {
   const isDark = useColorScheme() === 'dark'
@@ -82,7 +78,6 @@ export function SearchField({
           <Feather name='x' size={16} color={c.placeholder} />
         </Pressable>
       )}
-      {trailing}
     </View>
   )
 }

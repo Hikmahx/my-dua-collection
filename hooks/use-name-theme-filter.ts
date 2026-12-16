@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from 'react'
 
 /**
  * The theme filter of the Names of Allah list: which one theme is chosen (or none), and the Names that
- * belong to it. Choosing the chosen theme again clears it. With none chosen it passes every article
+ * belong to it. Choosing the chosen theme again clears it, like the "All" chip does. With none chosen it passes every article
  * through, so a topic without themes is not affected.
  */
 export function useNameThemeFilter(articles: ExploreArticle[]) {
