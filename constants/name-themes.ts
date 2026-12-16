@@ -9,12 +9,12 @@
  */
 export const NAME_THEMES = {
   istighfar: ['14', '34', '80', '82'], // Al-Ghaffar, Al-Ghafur, At-Tawwaab, Al-'Afuww
+  gratitude: ['35', '56'], // Ash-Shakur, Al-Hameed
   mercy: ['1', '2', '79', '83'], // Ar-Rahman, Ar-Raheem, Al-Barr, Ar-Ra'uf
   rizq: ['16', '17', '18', '21', '39', '42', '45', '89'], // Al-Wahhaab, Ar-Razzaq, Al-Fattah, Al-Basit, Al-Muqit, Al-Kareem, Al-Waasi', Al-Mughni
   protection: ['5', '6', '7', '38', '52', '55', '68'], // As-Salam, Al-Mu'min, Al-Muhaymin, Al-Hafeez, Al-Wakeel, Al-Waliyy, As-Samad
   guidance: ['93', '94', '98'], // An-Nur, Al-Haadi, Ar-Rashid
   jannah: ['5', '49', '59', '60', '87', '97'], // As-Salam, Al-Ba'ith, Al-Mu'id, Al-Muhyi, Al-Jaami', Al-Warith
-  gratitude: ['35', '56'], // Ash-Shakur, Al-Hameed
   love: ['35', '47'], // Ash-Shakur, Al-Wadud
   closeness: ['26', '44', '55'], // As-Samee', Al-Mujeeb, Al-Waliyy
   patience: ['32', '99'], // Al-Haleem, As-Sabur
@@ -29,6 +29,9 @@ export type NameThemeId = keyof typeof NAME_THEMES
 
 /** The theme ids, in the order of the badges. */
 export const NAME_THEME_IDS = Object.keys(NAME_THEMES) as NameThemeId[]
+
+/** Whether a value (a route param, say) is the id of a theme. */
+export const isNameThemeId = (value: unknown): value is NameThemeId => typeof value === 'string' && value in NAME_THEMES
 
 /** The other way round: the themes of each Name, built once from NAME_THEMES. */
 const themesByName = new Map<string, NameThemeId[]>()

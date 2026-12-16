@@ -69,7 +69,7 @@ export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
               onPress={() =>
                 router.push({
                   pathname: '/explore/[topic]/[article]',
-                  params: { topic: topic.id, article: item.id },
+                  params: { topic: topic.id, article: item.id, ...(themes.selected && { theme: themes.selected }) },
                 })
               }
             />

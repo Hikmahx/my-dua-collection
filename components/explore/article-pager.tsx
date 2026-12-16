@@ -36,7 +36,7 @@ export function ArticlePager({ topic, articles, initialIndex }: ArticlePagerProp
   return (
     <View style={{ flex: 1, backgroundColor: Colors[scheme].screenBody }}>
       <ScreenHeader
-        title={getArticleHeading(topic, current, index + 1)}
+        title={getArticleHeading(topic, current)}
         bottomPadding={24}
         left={<BackButton onPress={() => router.back()} color={exploreTheme[scheme].backIcon} />}
       />

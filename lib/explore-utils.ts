@@ -17,11 +17,11 @@ export function getArticlesOfTopic(topicId: string, language?: AppLanguageCode):
 }
 
 /**
- * The header of an article's page: a Name of Allah by its number ("12. Al Bari'"; only the Names have an Arabic name, and
- * their list is the 99 in order), any other article by the title of its topic.
+ * The header of an article's page: a Name of Allah by its number ("12. Al Bari'"; only the Names have an Arabic name,
+ * and their `id` is their number), any other article by the title of its topic.
  */
-export function getArticleHeading(topic: ExploreTopic, article: ExploreArticle, position: number): string {
-  return article.arabic ? `${position}. ${article.title.replace('-', ' ')}` : (topic.title ?? topic.label)
+export function getArticleHeading(topic: ExploreTopic, article: ExploreArticle): string {
+  return article.arabic ? `${article.id}. ${article.title.replace('-', ' ')}` : (topic.title ?? topic.label)
 }
 
 // keyed by the article itself: each language has its own article objects, so the languages never share an entry

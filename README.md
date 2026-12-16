@@ -158,7 +158,7 @@ Users can currently:
 - Filter the Names by theme: a row of theme chips under the search box scrolls sideways: **All**, then 15 themes (Istighfar, Mercy, Rizq, Protection, Guidance, Jannah, Gratitude, Love, Closeness, Patience, Wisdom, Justice, Power, Elevation, Creativity). Tap one to see only the Names in that theme (one theme at a time: tapping another switches to it), tap it again or **All** to remove the filter. The chosen chip is highlighted and kept in view, the chips are smaller on phones under 400 wide, and search works inside the filtered list.
 - The numbers of the Names show only while you search or filter.
 - Each Name of Allah opens its own screen: the Arabic name in an arch, its meaning and explanation, and a sample dua with a **Source** button (Yaqeen Institute). Names without a sample dua show only the explanation.
-- Swipe from side to side to move to the next or previous Name of Allah, or the next or previous article of any other topic. The header follows the page you are on.
+- Swipe from side to side to move to the next or previous Name of Allah, or the next or previous article of any other topic. The header follows the page you are on. Opened from a theme filter, swiping stays within that theme's Names.
 - A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
 - Search filters the topics by name.
 - Each theme has its own pattern background and icon boxes.
