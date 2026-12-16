@@ -61,8 +61,8 @@ export function findArticlesByNumber(articles: ExploreArticle[], query: string):
   return articles.filter((article) => article.arabic && article.id === number)
 }
 
-/** The Names that have at least one of the themes. No themes ticked means no filter: every Name. */
-export function filterByThemes(articles: ExploreArticle[], themes: NameThemeId[]): ExploreArticle[] {
-  if (themes.length === 0) return articles
-  return articles.filter((article) => getNameThemes(article.id).some((theme) => themes.includes(theme)))
+/** The Names in the chosen theme. No theme chosen (`null`) means no filter: every Name. */
+export function filterByTheme(articles: ExploreArticle[], theme: NameThemeId | null): ExploreArticle[] {
+  if (theme === null) return articles
+  return articles.filter((article) => getNameThemes(article.id).includes(theme))
 }

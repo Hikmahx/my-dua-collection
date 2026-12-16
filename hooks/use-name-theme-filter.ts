@@ -1,21 +1,19 @@
 import type { NameThemeId } from '@/constants/name-themes'
 import type { ExploreArticle } from '@/data'
-import { filterByThemes } from '@/lib/explore-utils'
+import { filterByTheme } from '@/lib/explore-utils'
 import { useCallback, useMemo, useState } from 'react'
 
 /**
- * The theme filter of the Names of Allah list: which themes are ticked, and the Names that have any of
- * them. With none ticked it passes every article through, so a topic without themes is not affected.
+ * The theme filter of the Names of Allah list: which one theme is chosen (or none), and the Names that
+ * belong to it. Choosing the chosen theme again clears it. With none chosen it passes every article
+ * through, so a topic without themes is not affected.
  */
 export function useNameThemeFilter(articles: ExploreArticle[]) {
-  const [selected, setSelected] = useState<NameThemeId[]>([])
+  const [selected, setSelected] = useState<NameThemeId | null>(null)
 
-  const toggle = useCallback(
-    (theme: NameThemeId) => setSelected((current) => (current.includes(theme) ? current.filter((id) => id !== theme) : [...current, theme])),
-    [],
-  )
-  const clear = useCallback(() => setSelected([]), [])
-  const filtered = useMemo(() => filterByThemes(articles, selected), [articles, selected])
+  const select = useCallback((theme: NameThemeId) => setSelected((current) => (current === theme ? null : theme)), [])
+  const clear = useCallback(() => setSelected(null), [])
+  const filtered = useMemo(() => filterByTheme(articles, selected), [articles, selected])
 
-  return { selected, toggle, clear, filtered, isFiltering: selected.length > 0 }
+  return { selected, select, clear, filtered, isFiltering: selected !== null }
 }

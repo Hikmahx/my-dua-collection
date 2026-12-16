@@ -155,7 +155,7 @@ Users can currently:
 </p>
 
 - Search the Names by transliteration, Arabic, meaning or number (type "12" to jump to the 12th Name).
-- Filter the Names by theme: the sliders button at the end of the search bar opens 15 theme badges (Istighfar, Mercy, Rizq, Protection, Guidance, Jannah, Gratitude, Love, Closeness, Patience, Wisdom, Justice, Power, Elevation, Creativity). Tap one or several to see the Names that have any of them, tap again to untick, or **Clear**. The button shows how many are ticked, and search works inside the filtered list.
+- Filter the Names by theme: the sliders button at the end of the search bar opens 15 theme badges (Istighfar, Mercy, Rizq, Protection, Guidance, Jannah, Gratitude, Love, Closeness, Patience, Wisdom, Justice, Power, Elevation, Creativity). Tap one to see only the Names in that theme (one theme at a time: tapping another switches to it), tap it again or **Clear** to remove the filter. The button lights up with a dot while a theme is chosen, and search works inside the filtered list.
 - The numbers of the Names show only while you search or filter.
 - Each Name of Allah opens its own screen: the Arabic name in an arch, its meaning and explanation, and a sample dua with a **Source** button (Yaqeen Institute). Names without a sample dua show only the explanation.
 - Swipe from side to side to move to the next or previous Name of Allah, or the next or previous article of any other topic. The header follows the page you are on.

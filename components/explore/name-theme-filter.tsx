@@ -9,60 +9,54 @@ import { Pressable, Text, View } from 'react-native'
 const useExploreColors = () => exploreTheme[useColorScheme() === 'dark' ? 'dark' : 'light']
 
 interface NameThemeFilterButtonProps {
-  /** How many themes are ticked. Shown on the button. */
-  count: number
+  /** The chosen theme, if any. The button lights up and shows a dot while one is chosen. */
+  selected: NameThemeId | null
   open: boolean
   onPress: () => void
 }
 
 /** The button at the end of the search bar that opens and closes the theme panel. */
-export function NameThemeFilterButton({ count, open, onPress }: NameThemeFilterButtonProps) {
+export function NameThemeFilterButton({ selected, open, onPress }: NameThemeFilterButtonProps) {
   const c = useExploreColors()
   const t = useT()
+  const filtering = selected !== null
 
   return (
     <Pressable
       onPress={onPress}
       hitSlop={8}
       accessibilityRole='button'
-      accessibilityLabel={count > 0 ? `${t('explore.filter')}, ${count}` : t('explore.filter')}
+      accessibilityLabel={filtering ? `${t('explore.filter')}, ${t(`names.theme.${selected}`)}` : t('explore.filter')}
       accessibilityState={{ expanded: open }}
       style={tw`ml-[12px]`}
     >
-      <Feather name='sliders' size={18} color={open || count > 0 ? c.gold : c.icon} />
-      {count > 0 && (
-        <View
-          style={[
-            tw`absolute -top-[6px] -right-[8px] min-w-[14px] h-[14px] rounded-full items-center justify-center px-[3px]`,
-            { backgroundColor: c.badgeActiveBg },
-          ]}
-        >
-          <Text style={[tw`font-nunito-semibold text-[9px]`, { color: c.badgeActiveText }]}>{count}</Text>
-        </View>
+      <Feather name='sliders' size={18} color={open || filtering ? c.gold : c.icon} />
+      {filtering && (
+        <View style={[tw`absolute -top-[3px] -right-[4px] w-[8px] h-[8px] rounded-full`, { backgroundColor: c.badgeActiveBg }]} />
       )}
     </Pressable>
   )
 }
 
 interface NameThemeFilterPanelProps {
-  selected: NameThemeId[]
-  onToggle: (theme: NameThemeId) => void
+  selected: NameThemeId | null
+  onSelect: (theme: NameThemeId) => void
   onClear: () => void
 }
 
-/** Every theme as a badge, wrapped over a few lines. Tap to tick or untick; "Clear" unticks all. */
-export function NameThemeFilterPanel({ selected, onToggle, onClear }: NameThemeFilterPanelProps) {
+/** Every theme as a badge, wrapped over a few lines. One can be chosen at a time: tap another to switch, tap the chosen one or "Clear" to unchoose. */
+export function NameThemeFilterPanel({ selected, onSelect, onClear }: NameThemeFilterPanelProps) {
   const c = useExploreColors()
   const t = useT()
 
   return (
     <View style={tw`flex-row flex-wrap items-center mx-[16px] mt-[14px]`}>
       {NAME_THEME_IDS.map((theme) => {
-        const active = selected.includes(theme)
+        const active = selected === theme
         return (
           <Pressable
             key={theme}
-            onPress={() => onToggle(theme)}
+            onPress={() => onSelect(theme)}
             accessibilityRole='button'
             accessibilityState={{ selected: active }}
             style={[
@@ -76,7 +70,7 @@ export function NameThemeFilterPanel({ selected, onToggle, onClear }: NameThemeF
           </Pressable>
         )
       })}
-      {selected.length > 0 && (
+      {selected !== null && (
         <Pressable onPress={onClear} hitSlop={8} accessibilityRole='button' style={tw`px-[8px] mb-[8px]`}>
           <Text style={[tw`font-nunito-semibold text-[13px]`, { color: c.gold }]}>{t('search.clear')}</Text>
         </Pressable>
