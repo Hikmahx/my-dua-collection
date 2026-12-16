@@ -786,7 +786,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 ### Smart Reminders
 
 **Daily Reminders (built):**
-- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas. The notification shows the dua's title and the start of its transliteration (the title alone when the dua has none), and tapping it opens that dua.
+- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas, except on **Fridays**, when it is always the salawat (`FRIDAY_DUA_ID` in `constants/reminder-config.ts`; `duaOfTheDay` in `lib/reminders/build-reminders.ts`). The notification shows the dua's title and the start of its transliteration (the title alone when the dua has none), and tapping it opens that dua.
 - Still to do: choose a specific collection or a random dua, and a notification preview.
 
 **Ramadan-Specific Reminders (not built):**

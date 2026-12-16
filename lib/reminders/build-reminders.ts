@@ -1,6 +1,8 @@
 import {
   DAILY_WINDOW_DAYS,
   EVENING_TIME,
+  FRIDAY,
+  FRIDAY_DUA_ID,
   MAX_SCHEDULED,
   MORNING_TIME,
   SPECIAL_HORIZON_DAYS,
@@ -55,6 +57,15 @@ const dayAt = (date: Date, days: number, time: { hour: number; minute: number })
 /** A whole number for each calendar day, so the daily dua changes every day and is the same however often this runs. */
 const dayNumber = (date: Date) => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000)
 
+/** The dua of a day: the salawat on Fridays, otherwise one per day in turn. */
+function duaOfTheDay(date: Date, duas: readonly ReminderDua[]): ReminderDua | undefined {
+  if (date.getDay() === FRIDAY) {
+    const friday = duas.find((dua) => dua.id === FRIDAY_DUA_ID)
+    if (friday) return friday
+  }
+  return duas.length > 0 ? duas[dayNumber(date) % duas.length] : undefined
+}
+
 /** The first `max` characters, cut at a word, with an ellipsis. */
 function shorten(text: string, max: number): string {
   const clean = text.replace(/\s+/g, ' ').trim()
@@ -68,7 +79,7 @@ function dailyReminders({ now, settings, duas, t }: BuildInput): ReminderSpec[] 
   for (let offset = 0; offset <= DAILY_WINDOW_DAYS && specs.length < DAILY_WINDOW_DAYS; offset++) {
     const fireAt = dayAt(now, offset, settings.dailyTime)
     if (fireAt <= now) continue
-    const dua = duas.length > 0 ? duas[dayNumber(fireAt) % duas.length] : undefined
+    const dua = duaOfTheDay(fireAt, duas)
     const body = dua
       ? [dua.title, shorten(dua.translation, 110)].filter(Boolean).join(': ')
       : t('reminder.daily.fallback')

@@ -14,6 +14,11 @@ export const EVENING_TIME = { hour: 17, minute: 0 } as const
 /** The daily reminder is scheduled this many days ahead, each day with its own dua, and topped up whenever the app opens. */
 export const DAILY_WINDOW_DAYS = 14
 
+/** On Fridays the daily dua is always this one (the salawat). If it is not in the library, the usual rotation is used. */
+export const FRIDAY_DUA_ID = 'dhikr-salawat'
+/** `Date.getDay()` of Friday. */
+export const FRIDAY = 5
+
 /** Special reminders are scheduled this far ahead. It must reach the 100 days before Ramadan. */
 export const SPECIAL_HORIZON_DAYS = 130
 
