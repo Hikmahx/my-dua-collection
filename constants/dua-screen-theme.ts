@@ -8,7 +8,7 @@ import { themeColors as p } from '@/constants/theme-colors'
 export const duaScreenTheme = {
   dark: {
     header: Colors.dark.headerSurface,
-    body: '#083541',
+    body: '#042B36',
     track: '#00202D', // progress bar track
     accent: p.brightGold, // progress bar and the "4/11" pill
     pillText: Colors.dark.headerSurface,
