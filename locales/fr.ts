@@ -33,6 +33,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'explore.sourceMessage': 'Invocations de la série « The Name I Need ».',
   'explore.noResults': 'Aucun résultat',
   'explore.searchNamed': 'Rechercher {label}',
+  'explore.filter': 'Filtrer par thème',
   'names.theme.istighfar': 'Istighfar',
   'names.theme.mercy': 'Miséricorde',
   'names.theme.rizq': 'Rizq',

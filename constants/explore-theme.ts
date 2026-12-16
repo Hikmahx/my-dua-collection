@@ -29,6 +29,10 @@ export const exploreTheme = {
     gold: '#C9AD65',
     divider: 'rgba(201, 173, 101, 0.3)',
     duaBox: 'rgba(0, 0, 0, 0.18)',
+    // theme filter on the Names list: a badge, and the badge when ticked
+    badgeBg: 'rgba(255, 255, 255, 0.05)',
+    badgeActiveBg: '#C9AD65',
+    badgeActiveText: p.darkEmerald,
   },
   light: {
     label: p.darkText,
@@ -51,5 +55,8 @@ export const exploreTheme = {
     gold: p.darkEmerald,
     divider: withAlpha(p.darkGold, 0.35),
     duaBox: withAlpha(p.darkEmerald, 0.06),
+    badgeBg: withAlpha(p.lightBg, 0.5),
+    badgeActiveBg: p.darkEmerald,
+    badgeActiveText: p.lightBg,
   },
 } as const

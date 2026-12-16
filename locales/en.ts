@@ -27,6 +27,7 @@ export const en = {
   'explore.sourceMessage': 'Duas from the series “The Name I Need”.',
   'explore.noResults': 'Nothing found',
   'explore.searchNamed': 'Search {label}',
+  'explore.filter': 'Filter by theme',
   'names.theme.istighfar': 'Istighfar',
   'names.theme.mercy': 'Mercy',
   'names.theme.rizq': 'Rizq',

@@ -1,4 +1,5 @@
 import { getExploreTopic, type ExploreTopic } from '@/constants/explore-topics'
+import { getNameThemes, type NameThemeId } from '@/constants/name-themes'
 import type { ExploreArticle } from '@/data'
 import type { AppLanguageCode } from '@/constants/languages'
 import { getLocalizedData } from '@/lib/localized-data'
@@ -58,4 +59,10 @@ export function findArticlesByNumber(articles: ExploreArticle[], query: string):
   if (!/^\d+$/.test(digits)) return []
   const number = String(Number(digits)) // "012" is 12
   return articles.filter((article) => article.arabic && article.id === number)
+}
+
+/** The Names that have at least one of the themes. No themes ticked means no filter: every Name. */
+export function filterByThemes(articles: ExploreArticle[], themes: NameThemeId[]): ExploreArticle[] {
+  if (themes.length === 0) return articles
+  return articles.filter((article) => getNameThemes(article.id).some((theme) => themes.includes(theme)))
 }

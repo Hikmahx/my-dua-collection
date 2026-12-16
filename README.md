@@ -154,7 +154,9 @@ Users can currently:
   <img src="public/readme/explore.png" width="260" alt="Explore screen with the 3x3 topics grid" />
 </p>
 
-- Search the Names by transliteration, Arabic, meaning or number (type "12" to jump to the 12th Name). The numbers show only while you search.
+- Search the Names by transliteration, Arabic, meaning or number (type "12" to jump to the 12th Name).
+- Filter the Names by theme: the sliders button at the end of the search bar opens 15 theme badges (Istighfar, Mercy, Rizq, Protection, Guidance, Jannah, Gratitude, Love, Closeness, Patience, Wisdom, Justice, Power, Elevation, Creativity). Tap one or several to see the Names that have any of them, tap again to untick, or **Clear**. The button shows how many are ticked, and search works inside the filtered list.
+- The numbers of the Names show only while you search or filter.
 - Each Name of Allah opens its own screen: the Arabic name in an arch, its meaning and explanation, and a sample dua with a **Source** button (Yaqeen Institute). Names without a sample dua show only the explanation.
 - Swipe from side to side to move to the next or previous Name of Allah, or the next or previous article of any other topic. The header follows the page you are on.
 - A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
