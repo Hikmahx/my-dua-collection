@@ -81,7 +81,7 @@ Users can currently:
   <img src="public/readme/home.png" width="260" alt="Home screen with the featured dua and the collections grid" />
 </p>
 
-- Featured dua banner with the Arabic, translation and reference. It shows the same dua of the day as the daily reminder (the full salawat on Fridays), or the next one in the rotation when that dua's Arabic is too short or too long for the card (12 to 65 Arabic letters, `constants/daily-dua-config.ts`).
+- Featured dua banner with the Arabic, translation and reference. It shows the same dua of the day as the daily reminder (the full salawat on Fridays), or the next one in the rotation when that dua's Arabic is too short or too long for the card (10 to 65 Arabic letters (I made research and the shortest quranic dua is 10 letter), `constants/daily-dua-config.ts`).
 - Tabs: All, My Collections and Pre-made.
 - Collections grid (2 columns on phones, 3 or 4 on larger screens) with an icon and the dua count on every card.
 - **Reorder** (in the filter icon's dropdown, under **Manage**): arrange the collections your way. The tabs go away so every collection is shown; press and hold any card, drag it to a new place, then tap **Done**. The grid scrolls by itself near the top and bottom of the screen, and each move is saved right away (the order is kept on the device). A collection pinned for a special occasion stays first and cannot be moved or pushed down.
@@ -264,7 +264,7 @@ You need Node.js and either the Expo Go app on your phone or an iOS simulator or
 git clone https://github.com/Hikmahx/my-dua-collection.git
 cd my-dua-collection
 npm install
-npx expo start
+npx expo start -c --go
 ```
 
 Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with Expo Go.
