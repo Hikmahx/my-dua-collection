@@ -9,16 +9,22 @@ import {
 import type { HijriAdjustment } from '@/lib/islamic-season'
 import { isEidDay } from '@/lib/special-occasions'
 
-/** What the dua of the day needs of a dua: its id and the collections it is in. */
+/** What the dua of the day needs of a dua: its id, the collections it is in, and its source and reference. */
 export interface DailyDuaCandidate {
   id: string
   collection: readonly string[]
+  source?: string
+  reference?: string
 }
 
 const DAILY_COLLECTIONS = new Set(DAILY_DUA_COLLECTION_IDS)
 
-/** Whether a dua is in one of the collections the dua of the day may come from (`DAILY_DUA_COLLECTION_IDS`). */
-export const isDailyDuaCandidate = (dua: DailyDuaCandidate): boolean => dua.collection.some((id) => DAILY_COLLECTIONS.has(id))
+/**
+ * Whether a dua may be the dua of the day: it has both a source and a reference (so what is shown can be traced), and it
+ * is in one of the collections the dua of the day may come from (`DAILY_DUA_COLLECTION_IDS`).
+ */
+export const isDailyDuaCandidate = (dua: DailyDuaCandidate): boolean =>
+  Boolean(dua.source?.trim() && dua.reference?.trim()) && dua.collection.some((id) => DAILY_COLLECTIONS.has(id))
 
 /** Arabic letters only: no diacritics, tatweel, spaces, digits or punctuation. */
 const ARABIC_LETTER = /[\u0621-\u063A\u0641-\u064A\u0671]/g
@@ -50,8 +56,8 @@ export interface DuaOfTheDayOptions<T> {
 
 /**
  * The dua of a day: the takbir on the days of Eid, the salawat on Fridays (Eid wins), otherwise one per day in turn.
- * The fixed duas are looked up in all the duas, whatever their collections. The rotation only has the duas in the
- * collections of `DAILY_DUA_COLLECTION_IDS`.
+ * The fixed duas are looked up in all the duas, whatever their collections, source or reference. The rotation only has
+ * the duas that pass `isDailyDuaCandidate`.
  *
  * With `isEligible`, a dua that does not qualify is skipped and the next one in the rotation is used, so the answer
  * only differs from the unfiltered one on the days the unfiltered dua does not qualify. Returns undefined when no dua

@@ -43,6 +43,8 @@ export function useReminderScheduling(enabled: boolean) {
         title: dua.title,
         translation: getTranslation(dua, translationLanguage),
         collection: dua.collection,
+        source: dua.source,
+        reference: dua.reference,
       })),
     [duas, translationLanguage],
   )
