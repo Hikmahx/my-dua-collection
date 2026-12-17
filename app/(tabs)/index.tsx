@@ -1,5 +1,6 @@
 import { useLocalizedDuas } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
+import { useToday } from '@/hooks/use-today'
 import { useScreenInsets } from '@/hooks/use-screen-insets'
 import { useResponsive } from '@/hooks/use-responsive'
 import { NotificationBell } from '@/components/notifications/notification-bell'
@@ -20,6 +21,7 @@ import { useReorderMenuOption } from '@/hooks/use-reorder-menu-option'
 import { useSpecialOccasions } from '@/hooks/use-special-occasions'
 import { useSearchMenuSection } from '@/hooks/use-search-menu-section'
 import { useColorScheme } from '@/hooks/use-color-scheme'
+import { featuredDuaOfTheDay } from '@/lib/daily-dua'
 import { formatReference, getTranslation } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
 import { setCollectionOrder } from '@/redux/reducers/collectionsSlice'
@@ -30,8 +32,6 @@ import { useCallback, useMemo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useDispatch, useSelector } from 'react-redux'
-
-const FEATURED_DUA_ID = '1'
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme()
@@ -51,7 +51,9 @@ export default function HomeScreen() {
 
   const duas = useLocalizedDuas()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
-  const featuredDua = duas.find((d) => d.id === FEATURED_DUA_ID)
+  // the dua of the day (the same one as the daily reminder), or the next one that is a good length for the banner
+  const today = useToday()
+  const featuredDua = useMemo(() => featuredDuaOfTheDay(new Date(), duas), [duas, today])
   // The collections of the special occasions that are on (Ramadan, Dhul Hijjah...) are pinned to the first place: they
   // always come first, and while reordering they cannot be dragged and nothing can be dropped before them.
   const { cards, pinned, pinnedIds } = useCollectionCards()

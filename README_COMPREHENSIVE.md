@@ -176,6 +176,7 @@ Opened from these screens (no bottom bar): the **Search** screen, from **Search 
   - Always remains at top-left position, also while reordering: it cannot be dragged and no collection can be dropped before it (the ids come from `useSpecialOccasions` and go to `orderCollections` and the `lockedCount` of `ReorderableGrid`)
   - A gold border and a pin icon (`pinned` on `CollectionCard`) show its priority status. While reordering, the hint says which collection stays first
   - While a special occasion is on, the featured dua banner shows the occasion's icon instead of the mosque (`artIconKey` on `FeaturedDuaBanner`)
+- **Featured dua banner:** shows the dua of the day, the same one as the daily reminder (see [Smart Reminders](#smart-reminders)). Its Arabic must have `FEATURED_MIN_ARABIC_LETTERS` to `FEATURED_MAX_ARABIC_LETTERS` letters (12 to 65, in `constants/daily-dua-config.ts`; only letters count, not diacritics, spaces or punctuation, `arabicLetterCount` in `lib/daily-dua.ts`), so it is never too short or too long for the card. The maximum is the length of the full salawat, the Friday dua. When the dua of the day does not fit, the banner uses the next dua in the rotation that does (`featuredDuaOfTheDay`), so the reminder is unchanged. It changes at midnight (`useToday`). If no dua fits, the banner is hidden
   - User can reorganize other collections but this stays fixed
 
 - **Collections Grid/List:**
@@ -559,7 +560,7 @@ export interface Dua {
 - **Notification bell:** a plain bell with a red badge on its corner (a ring in the screen's colour, "9+" from ten); the number is centred by hand.
 - **Sounds:** the tasbih tap and target sounds are short synthesized sounds in `assets/sounds/` (a soft wooden tick and a two-note chime).
 
-- **Data source:** duas load from `data/dua.json` (35 duas: 15 general duas, 18 dhikr in the Dhikr collection and 2 Eid duas that are in no collection of their own). The built-in duas are always read from `dua.json`, so adding or editing them needs no cache reset. The copy saved on the device (`duas:v2` in AsyncStorage, `lib/duas-storage.ts`) is `{ favoriteIds, userDuas }`: the ids of every favorite dua, and the duas the user added (without `isFavorite`). A dua is treated as built-in when its id is in `dua.json`, whatever its `origin` says, so it is never saved twice. Saved data for a built-in id is ignored, so the built-in text always wins. `duas:v1` (the whole array) is converted once on the first launch after the update and then removed.
+- **Data source:** duas load from `data/dua.json` (36 duas: 15 general duas, 19 dhikr in the Dhikr collection and 2 Eid duas that are in no collection of their own). The built-in duas are always read from `dua.json`, so adding or editing them needs no cache reset. The copy saved on the device (`duas:v2` in AsyncStorage, `lib/duas-storage.ts`) is `{ favoriteIds, userDuas }`: the ids of every favorite dua, and the duas the user added (without `isFavorite`). A dua is treated as built-in when its id is in `dua.json`, whatever its `origin` says, so it is never saved twice. Saved data for a built-in id is ignored, so the built-in text always wins. `duas:v1` (the whole array) is converted once on the first launch after the update and then removed.
 
 ### Collection Properties
 
@@ -786,7 +787,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 ### Smart Reminders
 
 **Daily Reminders (built):**
-- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas, except on **Fridays**, when it is always the salawat (`FRIDAY_DUA_ID` in `constants/reminder-config.ts`; `duaOfTheDay` in `lib/reminders/build-reminders.ts`). The notification shows the dua's title and the start of its transliteration (the title alone when the dua has none), and tapping it opens that dua.
+- One reminder a day at a time the user picks (8:00 AM until they change it), each day about a different dua, rotating through the user's duas, except on **Fridays**, when it is always the full salawat, `dhikr-salawat-ibrahimiyyah` (`FRIDAY_DUA_ID` in `constants/daily-dua-config.ts`; the short `dhikr-salawat` is a separate dua). `duaOfTheDay` in `lib/daily-dua.ts` picks the dua and is shared with the Home banner, which only adds a length check. The notification shows the dua's title and the start of its transliteration (the title alone when the dua has none), and tapping it opens that dua.
 - Still to do: choose a specific collection or a random dua, and a notification preview.
 
 **Ramadan-Specific Reminders (not built):**

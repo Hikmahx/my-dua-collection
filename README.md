@@ -81,7 +81,7 @@ Users can currently:
   <img src="public/readme/home.png" width="260" alt="Home screen with the featured dua and the collections grid" />
 </p>
 
-- Featured dua banner with the Arabic, translation and Quran reference.
+- Featured dua banner with the Arabic, translation and reference. It shows the same dua of the day as the daily reminder (the full salawat on Fridays), or the next one in the rotation when that dua's Arabic is too short or too long for the card (12 to 65 Arabic letters, `constants/daily-dua-config.ts`).
 - Tabs: All, My Collections and Pre-made.
 - Collections grid (2 columns on phones, 3 or 4 on larger screens) with an icon and the dua count on every card.
 - **Reorder** (in the filter icon's dropdown, under **Manage**): arrange the collections your way. The tabs go away so every collection is shown; press and hold any card, drag it to a new place, then tap **Done**. The grid scrolls by itself near the top and bottom of the screen, and each move is saved right away (the order is kept on the device). A collection pinned for a special occasion stays first and cannot be moved or pushed down.
@@ -209,7 +209,7 @@ Users can currently:
 
 - **Settings > Notification preferences** has the daily reminder with a time picker, the Special reminders toggle, a banner to allow notifications, and a button that sends a test notification. The same toggles are on the Settings tab.
 - Turning a reminder on first explains why the app wants to send notifications, then asks the system. If the answer is no, a message offers **Open settings**.
-- The **daily reminder** is about a different dua each day, and on **Fridays** always the salawat (`dhikr-salawat`, set in `FRIDAY_DUA_ID` in `constants/reminder-config.ts`); tapping it opens that dua. **Special reminders** (one toggle) are the Ramadan countdown, "Ramadan Mubarak", the odd nights of the last ten of Ramadan, Eid, Dhul Hijjah, Arafah and Ashura countdowns, the Islamic new year, Mawlid and Isra and Mi'raj, at most one a day. They follow the Hijri date adjustment in Settings.
+- The **daily reminder** is about a different dua each day, and on **Fridays** always the full salawat (`dhikr-salawat-ibrahimiyyah`, set in `FRIDAY_DUA_ID` in `constants/daily-dua-config.ts`; the short form `dhikr-salawat` is a separate dua); tapping it opens that dua. **Special reminders** (one toggle) are the Ramadan countdown, "Ramadan Mubarak", the odd nights of the last ten of Ramadan, Eid, Dhul Hijjah, Arafah and Ashura countdowns, the Islamic new year, Mawlid and Isra and Mi'raj, at most one a day. They follow the Hijri date adjustment in Settings.
 - **Pop-ups:** on the Ramadan and Dhul Hijjah countdown days, a pop-up ("Ramadan is near, 7 days until Ramadan") opens when the app opens, even with notifications off, once for each day. On the day itself (Ramadan, Dhul Hijjah, Arafah, Eid) a celebration pop-up ("Eid Mubarak!") opens the same way. Tapping the notification of such a day opens the same pop-up. **Explore Related Topics** goes to Explore, **Not now** closes it.
 - The **bell** on the Home header opens the notification centre: what has been sent, newest first, with the number unread on the bell. Tap one to open its dua, or mark all as read or clear them.
 - Everything is scheduled on the phone (`expo-notifications`), so it works offline. The daily reminders are scheduled two weeks ahead and topped up whenever the app opens. Use a development build to test (Expo Go on Android no longer includes `expo-notifications`, so reminders are switched off there and nothing is logged); see [Smart Reminders](README_COMPREHENSIVE.md#smart-reminders).
@@ -236,7 +236,7 @@ Users can currently:
 
 ## Architecture
 
-- **Data** — the duas live in `data/dua.json` (35 duas, including 18 dhikr and 2 for Eid) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas:v2`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
+- **Data** — the duas live in `data/dua.json` (36 duas, including 19 dhikr and 2 for Eid) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas:v2`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
 - **State** — Redux Toolkit slices for duas, settings and the Tasbih, persisted with AsyncStorage (the Tasbih saves are debounced so fast tapping does not hammer storage).
 - **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection, `search-collections` for searching the collections, `search` for searching all duas and `modal` for adding a dua.
 - **Shared parts** — one `ScreenHeader`, one `SearchField`, and one list screen (`DuaListScreen`) that both the Collection and Bookmark screens use.

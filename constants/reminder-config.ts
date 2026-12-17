@@ -1,6 +1,7 @@
 /**
  * Settings for the reminders (local notifications): when they are sent, how far ahead they are scheduled, and the
- * limits. The texts are in locales/en.ts (`reminder.*`), what is sent and when is built in lib/reminders/.
+ * limits. The texts are in locales/en.ts (`reminder.*`), what is sent and when is built in lib/reminders/. Which dua the
+ * daily reminder is about is in constants/daily-dua-config.ts (the same dua of the day the Home banner uses).
  */
 
 /** The time of the daily reminder before the user picks one. */
@@ -13,11 +14,6 @@ export const EVENING_TIME = { hour: 17, minute: 0 } as const
 
 /** The daily reminder is scheduled this many days ahead, each day with its own dua, and topped up whenever the app opens. */
 export const DAILY_WINDOW_DAYS = 14
-
-/** On Fridays the daily dua is always this one (the salawat). If it is not in the library, the usual rotation is used. */
-export const FRIDAY_DUA_ID = 'dhikr-salawat'
-/** `Date.getDay()` of Friday. */
-export const FRIDAY = 5
 
 /** Special reminders are scheduled this far ahead. It must reach the 100 days before Ramadan. */
 export const SPECIAL_HORIZON_DAYS = 130

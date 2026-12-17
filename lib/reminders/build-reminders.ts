@@ -1,12 +1,11 @@
 import {
   DAILY_WINDOW_DAYS,
   EVENING_TIME,
-  FRIDAY,
-  FRIDAY_DUA_ID,
   MAX_SCHEDULED,
   MORNING_TIME,
   SPECIAL_HORIZON_DAYS,
 } from '@/constants/reminder-config'
+import { duaOfTheDay } from '@/lib/daily-dua'
 import {
   adjustedHijri,
   daysUntilHijriDate,
@@ -53,18 +52,6 @@ const pad = (value: number) => String(value).padStart(2, '0')
 const dayKey = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 const dayAt = (date: Date, days: number, time: { hour: number; minute: number }) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, time.hour, time.minute)
-
-/** A whole number for each calendar day, so the daily dua changes every day and is the same however often this runs. */
-const dayNumber = (date: Date) => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000)
-
-/** The dua of a day: the salawat on Fridays, otherwise one per day in turn. */
-function duaOfTheDay(date: Date, duas: readonly ReminderDua[]): ReminderDua | undefined {
-  if (date.getDay() === FRIDAY) {
-    const friday = duas.find((dua) => dua.id === FRIDAY_DUA_ID)
-    if (friday) return friday
-  }
-  return duas.length > 0 ? duas[dayNumber(date) % duas.length] : undefined
-}
 
 /** The first `max` characters, cut at a word, with an ellipsis. */
 function shorten(text: string, max: number): string {

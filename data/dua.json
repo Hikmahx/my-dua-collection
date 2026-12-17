@@ -511,7 +511,29 @@
     ],
     "origin": "builtin",
     "iconPath": "@/assets/icons/collection/heart-check.svg",
-    "repeat": 1
+    "repeat": 10
+  },
+  {
+    "id": "dhikr-salawat-ibrahimiyyah",
+    "title": "Salawat Ibrahimiyyah",
+    "arabicText": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid",
+    "translations": {
+      "en": "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious."
+    },
+    "collection": [
+      "Dhikr"
+    ],
+    "tags": [
+      "salawat",
+      "blessings",
+      "friday"
+    ],
+    "source": "hadith",
+    "reference": "Bukhari 3370",
+    "origin": "builtin",
+    "iconPath": "@/assets/icons/collection/heart-check.svg",
+    "repeat": 10
   },
   {
     "id": "dhikr-hasbunallah",
