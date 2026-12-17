@@ -37,7 +37,13 @@ export function useReminderScheduling(enabled: boolean) {
 
   // only what the daily reminder shows of a dua, and only worked out when the duas or the language change
   const reminderDuas = useMemo(
-    () => duas.map((dua) => ({ id: dua.id, title: dua.title, translation: getTranslation(dua, translationLanguage) })),
+    () =>
+      duas.map((dua) => ({
+        id: dua.id,
+        title: dua.title,
+        translation: getTranslation(dua, translationLanguage),
+        collection: dua.collection,
+      })),
     [duas, translationLanguage],
   )
 

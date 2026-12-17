@@ -5,7 +5,7 @@ import {
   MORNING_TIME,
   SPECIAL_HORIZON_DAYS,
 } from '@/constants/reminder-config'
-import { duaOfTheDay } from '@/lib/daily-dua'
+import { duaOfTheDay, type DailyDuaCandidate } from '@/lib/daily-dua'
 import {
   adjustedHijri,
   daysUntilHijriDate,
@@ -26,8 +26,7 @@ export interface ReminderSettings {
 }
 
 /** What a daily reminder needs of a dua. */
-export interface ReminderDua {
-  id: string
+export interface ReminderDua extends DailyDuaCandidate {
   title: string
   /** The translation in the user's language (may be empty). */
   translation: string

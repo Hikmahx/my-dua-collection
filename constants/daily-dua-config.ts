@@ -3,6 +3,20 @@
  * the featured banner on Home (app/(tabs)/index.tsx). The picking itself is in lib/daily-dua.ts.
  */
 
+/**
+ * The collections the dua of the day may come from (collection ids, not display names; ids are in data/collection.json).
+ * A dua is eligible when it is in at least one of them. It is an allowlist on purpose: a collection added later (death,
+ * travel, daily life...) is never picked until it is listed here.
+ */
+export const DAILY_DUA_COLLECTION_IDS: readonly string[] = [
+  'Quranic',
+  'Dhikr',
+  'Morning',
+  'Evening',
+  'Night', // shown as "Tahajjud"
+  'Prayer', // shown as "After Prayer"
+]
+
 /** On Fridays the dua of the day is always this one (the full salawat). If it is not in the library, the usual rotation is used. */
 export const FRIDAY_DUA_ID = 'dhikr-salawat-ibrahimiyyah'
 /** `Date.getDay()` of Friday. */

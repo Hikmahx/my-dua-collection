@@ -1,9 +1,21 @@
 import {
+  DAILY_DUA_COLLECTION_IDS,
   FEATURED_MAX_ARABIC_LETTERS,
   FEATURED_MIN_ARABIC_LETTERS,
   FRIDAY,
   FRIDAY_DUA_ID,
 } from '@/constants/daily-dua-config'
+
+/** What the dua of the day needs of a dua: its id and the collections it is in. */
+export interface DailyDuaCandidate {
+  id: string
+  collection: readonly string[]
+}
+
+const DAILY_COLLECTIONS = new Set(DAILY_DUA_COLLECTION_IDS)
+
+/** Whether a dua is in one of the collections the dua of the day may come from (`DAILY_DUA_COLLECTION_IDS`). */
+export const isDailyDuaCandidate = (dua: DailyDuaCandidate): boolean => dua.collection.some((id) => DAILY_COLLECTIONS.has(id))
 
 /** Arabic letters only: no diacritics, tatweel, spaces, digits or punctuation. */
 const ARABIC_LETTER = /[\u0621-\u063A\u0641-\u064A\u0671]/g
@@ -21,17 +33,19 @@ export const fitsFeaturedBanner = (dua: { arabicText: string }): boolean => {
 const dayNumber = (date: Date) => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000)
 
 /**
- * The dua of a day: the salawat on Fridays, otherwise one per day in turn.
+ * The dua of a day: the salawat on Fridays, otherwise one per day in turn. Only duas in the collections of
+ * `DAILY_DUA_COLLECTION_IDS` take part, so the rotation never reaches the others.
  *
  * With `isEligible`, a dua that does not qualify is skipped and the next one in the rotation is used, so the answer
  * only differs from the unfiltered one on the days the unfiltered dua does not qualify. Returns undefined when no dua
  * is eligible.
  */
-export function duaOfTheDay<T extends { id: string }>(
+export function duaOfTheDay<T extends DailyDuaCandidate>(
   date: Date,
-  duas: readonly T[],
+  allDuas: readonly T[],
   isEligible: (dua: T) => boolean = () => true,
 ): T | undefined {
+  const duas = allDuas.filter(isDailyDuaCandidate)
   if (date.getDay() === FRIDAY) {
     const friday = duas.find((dua) => dua.id === FRIDAY_DUA_ID)
     if (friday) return friday
@@ -45,5 +59,5 @@ export function duaOfTheDay<T extends { id: string }>(
 }
 
 /** The dua the featured banner shows on a day: the dua of the day, or the next one in the rotation that fits the banner. */
-export const featuredDuaOfTheDay = <T extends { id: string; arabicText: string }>(date: Date, duas: readonly T[]) =>
+export const featuredDuaOfTheDay = <T extends DailyDuaCandidate & { arabicText: string }>(date: Date, duas: readonly T[]) =>
   duaOfTheDay(date, duas, fitsFeaturedBanner)
