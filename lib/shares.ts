@@ -64,6 +64,9 @@ export function resolveSharedItem(
   return list.length > 0 ? { type: 'collection', id: definition.id, name: definition.name, iconKey: definition.iconKey, duas: list } : null
 }
 
+/** The dua's title or the collection's or list's name, or null when it cannot be found. */
+export const sharedItemTitle = (item: SharedItem | null): string | null => (!item ? null : item.type === 'dua' ? item.dua.title : item.name)
+
 /** The texts of each kind of share: what the sender \"sent you\" (inbox), what is missing when it cannot be found, and the Sent shares line. */
 export const SHARE_TEXT_KEYS: Record<ShareTarget, { sent: TranslationKey; unavailable: TranslationKey; toPerson: TranslationKey }> = {
   dua: { sent: 'inbox.sentDua', unavailable: 'inbox.unavailableDua', toPerson: 'sent.toPersonDua' },

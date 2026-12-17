@@ -1,6 +1,8 @@
 import { data, type Share } from '@/data'
 import { useJournal } from '@/hooks/use-journal'
 import { useSenderId } from '@/hooks/use-kindred'
+import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
+import { useProfile } from '@/hooks/use-profile'
 import { findUser, getInbox, getSentShares, resolveSharedItem } from '@/lib/shares'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
@@ -27,6 +29,12 @@ export function useShareInbox() {
     }),
     [shares, duas, userCollections, journalLists, userId],
   )
+}
+
+/** True when sharing needs a signed-in user and this one is not signed in (see REQUIRE_SIGN_IN_TO_SHARE): the share screens and notifications stay empty. */
+export function useSharingBlocked(): boolean {
+  const profile = useProfile()
+  return REQUIRE_SIGN_IN_TO_SHARE && !profile.isSignedIn
 }
 
 /** How many shares are waiting for an answer: the badge on the inbox button. */

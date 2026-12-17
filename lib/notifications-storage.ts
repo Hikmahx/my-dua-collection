@@ -64,6 +64,8 @@ export function sanitizeNotificationsState(value: unknown): Partial<Notification
   const schedule = sanitizeSchedule(saved.schedule)
   if (schedule) result.schedule = schedule
   if (isDateText(saved.lastCheckedAt)) result.lastCheckedAt = saved.lastCheckedAt
+  if (Array.isArray(saved.readShareEvents)) result.readShareEvents = [...new Set(saved.readShareEvents.filter(isText))]
+  if (isDateText(saved.shareEventsClearedAt)) result.shareEventsClearedAt = saved.shareEventsClearedAt
   return result
 }
 

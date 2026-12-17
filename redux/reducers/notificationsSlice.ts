@@ -23,9 +23,13 @@ export interface NotificationsState {
   schedule: StoredReminder[]
   /** The last time the app moved due reminders into the centre (ISO date), to know what was sent since. */
   lastCheckedAt: string | null
+  /** The ids of the share notifications the user has opened (see lib/share-notifications.ts; the shares are not copied here). */
+  readShareEvents: string[]
+  /** Clear all hides the share notifications up to this time (ISO date). */
+  shareEventsClearedAt: string | null
 }
 
-const initialState: NotificationsState = { items: [], schedule: [], lastCheckedAt: null }
+const initialState: NotificationsState = { items: [], schedule: [], lastCheckedAt: null, readShareEvents: [], shareEventsClearedAt: null }
 
 const notificationsSlice = createSlice({
   name: 'notifications',
@@ -76,8 +80,15 @@ const notificationsSlice = createSlice({
     allNotificationsRead(state) {
       for (const item of state.items) item.read = true
     },
-    notificationsCleared(state) {
+    /** Share notifications are marked read by their id (`ShareEvent.id`). */
+    shareEventsRead(state, action: PayloadAction<string[]>) {
+      state.readShareEvents = [...new Set([...state.readShareEvents, ...action.payload])]
+    },
+    /** Clear all: empties the reminders and hides the share notifications so far (`now`, an ISO date). */
+    notificationsCleared(state, action: PayloadAction<string>) {
       state.items = []
+      state.readShareEvents = []
+      state.shareEventsClearedAt = action.payload
     },
     /** Puts the saved notifications back on launch. */
     hydrateNotifications(state, action: PayloadAction<Partial<NotificationsState>>) {
@@ -91,6 +102,7 @@ export const {
   remindersDelivered,
   notificationRead,
   allNotificationsRead,
+  shareEventsRead,
   notificationsCleared,
   hydrateNotifications,
 } = notificationsSlice.actions
