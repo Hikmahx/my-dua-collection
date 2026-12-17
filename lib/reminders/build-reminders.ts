@@ -65,7 +65,7 @@ function dailyReminders({ now, settings, duas, t }: BuildInput): ReminderSpec[] 
   for (let offset = 0; offset <= DAILY_WINDOW_DAYS && specs.length < DAILY_WINDOW_DAYS; offset++) {
     const fireAt = dayAt(now, offset, settings.dailyTime)
     if (fireAt <= now) continue
-    const dua = duaOfTheDay(fireAt, duas)
+    const dua = duaOfTheDay(fireAt, duas, { adjustment: settings.hijriAdjustment })
     const body = dua
       ? [dua.title, shorten(dua.translation, 110)].filter(Boolean).join(': ')
       : t('reminder.daily.fallback')

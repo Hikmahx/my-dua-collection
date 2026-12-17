@@ -17,6 +17,8 @@ export const DAILY_DUA_COLLECTION_IDS: readonly string[] = [
   'Prayer', // shown as "After Prayer"
 ]
 
+/** On each of the days of Eid (Eid el-Fitr and Eid el-Adha, 3 days each) the dua of the day is always this one (the takbir). It wins over Friday. If it is not in the library, Friday's dua or the usual rotation is used. */
+export const EID_DUA_ID = 'eid-takbir'
 /** On Fridays the dua of the day is always this one (the full salawat). If it is not in the library, the usual rotation is used. */
 export const FRIDAY_DUA_ID = 'dhikr-salawat-ibrahimiyyah'
 /** `Date.getDay()` of Friday. */

@@ -1,6 +1,6 @@
 import { specialBlock, type ExploreTopic } from '@/constants/explore-topics'
 import { data, type SpecialBadge, type SpecialCollection, type SpecialOccasion } from '@/data'
-import { adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment } from '@/lib/islamic-season'
+import { adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment, type IslamicOccasion } from '@/lib/islamic-season'
 import { REMINDER_TARGETS } from '@/lib/reminders/targets'
 import type { TFunction, TranslationKey } from '@/locales'
 
@@ -58,6 +58,18 @@ export function getActiveOccasions(
   const rank = (occasion: SpecialOccasion) => (isInWindow(occasion, date, adjustment) ? -1 : daysUntilStart(occasion, date, adjustment))
   return occasions.filter((occasion) => isOccasionOn(occasion, date, adjustment)).sort((a, b) => rank(a) - rank(b))
 }
+
+/** The occasions that are an Eid (their `celebration` is the day of Eid). */
+const EID_OCCASIONS: readonly IslamicOccasion[] = ['eidAlFitr', 'eidAlAdha']
+
+/**
+ * True on every day of Eid: the 3 days of Eid el-Fitr and the 3 days of Eid el-Adha. The days are the windows of the two
+ * Eid occasions in data/special.json, so they are set in one place only and follow the Hijri date adjustment.
+ */
+export const isEidDay = (date: Date, adjustment: HijriAdjustment = 0): boolean =>
+  SPECIAL_OCCASIONS.some(
+    (occasion) => !!occasion.celebration && EID_OCCASIONS.includes(occasion.celebration.occasion) && isInWindow(occasion, date, adjustment),
+  )
 
 /** The icon of an occasion: its collection's, or its Explore block's when it has no collection. */
 export const getOccasionIconKey = (occasion: SpecialOccasion) => occasion.collection?.iconKey ?? occasion.explore.iconKey

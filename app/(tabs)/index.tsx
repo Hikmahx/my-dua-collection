@@ -51,9 +51,10 @@ export default function HomeScreen() {
 
   const duas = useLocalizedDuas()
   const language = useSelector((state: RootState) => state.settings.translationLanguage)
-  // the dua of the day (the same one as the daily reminder), or the next one that is a good length for the banner
+  // the dua of the day (the same one as the daily reminder: the takbir on Eid, the salawat on Fridays), or the next one that is a good length for the banner
   const today = useToday()
-  const featuredDua = useMemo(() => featuredDuaOfTheDay(new Date(), duas), [duas, today])
+  const hijriAdjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
+  const featuredDua = useMemo(() => featuredDuaOfTheDay(new Date(), duas, hijriAdjustment), [duas, today, hijriAdjustment])
   // The collections of the special occasions that are on (Ramadan, Dhul Hijjah...) are pinned to the first place: they
   // always come first, and while reordering they cannot be dragged and nothing can be dropped before them.
   const { cards, pinned, pinnedIds } = useCollectionCards()
