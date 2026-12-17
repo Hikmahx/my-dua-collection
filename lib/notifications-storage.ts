@@ -1,3 +1,4 @@
+import { isShownInCentre } from '@/constants/reminder-config'
 import type { ReminderKind, StoredReminder } from '@/lib/reminders/types'
 import type { NotificationItem, NotificationsState } from '@/redux/reducers/notificationsSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -17,6 +18,7 @@ function sanitizeItems(value: unknown): NotificationItem[] | null {
     if (!entry || typeof entry !== 'object') continue
     const item = entry as Record<string, unknown>
     if (!isText(item.id) || seen.has(item.id) || !isKind(item.kind)) continue
+    if (!isShownInCentre(item.kind)) continue // also drops the ones saved before the daily dua was left out
     if (!isText(item.title) || typeof item.body !== 'string' || !isDateText(item.createdAt)) continue
     seen.add(item.id)
     items.push({

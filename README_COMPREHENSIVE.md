@@ -833,9 +833,9 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 - Sound and vibration are not settings: notifications use the phone's own sound and vibration.
 
 **Notification centre (built):**
-- A bell with the number of unread notifications on the Home header, and a row in Settings. It lists the reminders that have been sent, newest first, kept on the device (the last 100).
+- A bell with the number of unread notifications on the Home header, and a row in Settings. It lists the reminders that have been sent, newest first, kept on the device (the last 100). The daily dua reminder is not listed: it is still sent as a phone notification, but the kinds in `KINDS_NOT_IN_CENTRE` (`constants/reminder-config.ts`; `isShownInCentre` is checked when a reminder is delivered and when the saved list is loaded, so old daily items disappear too) stay out, so the centre only holds the special days and, later, shares.
 - A reminder goes into the centre when its time has passed and the app next opens (or at once if the app is open when it arrives), so it is there even if the notification was swiped away.
-- Tapping an item marks it read and, for the daily reminder, opens that dua. **Mark all as read** and **Clear all** are in the header.
+- Tapping an item marks it read and, for an item about a dua, opens that dua (none do now that the daily reminder is not listed). **Mark all as read** and **Clear all** are in the header.
 - Notifications about a share wait for the share inbox, which is not built yet.
 - Tapping a Ramadan or Dhul Hijjah countdown notification opens the countdown pop-up instead (see [Special Occasions](#special-occasions)).
 

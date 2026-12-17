@@ -17,7 +17,8 @@ import { useDispatch, useSelector } from 'react-redux'
 
 /**
  * The notification centre: the reminders that have been sent, newest first, kept on the device. Tapping one marks it
- * read and, when it is about a dua (the daily reminder), opens that dua.
+ * read and, when it is about a dua, opens that dua. The daily dua reminder is not listed here (`KINDS_NOT_IN_CENTRE`
+ * in constants/reminder-config.ts), only the special days and the like.
  */
 export default function NotificationsScreen() {
   const c = useSettingsColors()

@@ -1,4 +1,4 @@
-import { MAX_CENTRE_ITEMS, MAX_DELIVERY_GAP_DAYS } from '@/constants/reminder-config'
+import { isShownInCentre, MAX_CENTRE_ITEMS, MAX_DELIVERY_GAP_DAYS } from '@/constants/reminder-config'
 import type { ReminderKind, StoredReminder } from '@/lib/reminders/types'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
@@ -53,6 +53,7 @@ const notificationsSlice = createSlice({
       if (!trusted) return
 
       for (const reminder of due) {
+        if (!isShownInCentre(reminder.kind)) continue // sent as a notification, but not listed (see KINDS_NOT_IN_CENTRE)
         if (reminder.fireAt <= (last as string)) continue
         if (state.items.some((item) => item.id === reminder.id)) continue
         state.items.push({

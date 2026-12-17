@@ -4,6 +4,8 @@
  * daily reminder is about is in constants/daily-dua-config.ts (the same dua of the day the Home banner uses).
  */
 
+import type { ReminderKind } from '@/lib/reminders/types'
+
 /** The time of the daily reminder before the user picks one. */
 export const DEFAULT_DAILY_REMINDER_TIME = { hour: 8, minute: 0 } as const
 
@@ -30,6 +32,15 @@ export const MAX_DELIVERY_GAP_DAYS = 14
 
 /** The notification centre keeps this many (the oldest are dropped). */
 export const MAX_CENTRE_ITEMS = 100
+
+/**
+ * Reminders of these kinds are still sent as phone notifications but never listed in the notification centre. The daily
+ * dua is one a day, so it would bury the special days, the shares and the like that the centre is for.
+ */
+export const KINDS_NOT_IN_CENTRE: readonly ReminderKind[] = ['daily']
+
+/** Whether a reminder of this kind is listed in the notification centre. */
+export const isShownInCentre = (kind: ReminderKind): boolean => !KINDS_NOT_IN_CENTRE.includes(kind)
 
 /** Android notification channels (the user can change each in the phone's settings). */
 export const CHANNEL_DAILY = 'daily'
