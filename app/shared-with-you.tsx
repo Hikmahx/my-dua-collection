@@ -3,13 +3,11 @@ import { ShareRequestCard } from '@/components/shares/share-request-card'
 import { SignInNotice } from '@/components/shares/sign-in-notice'
 import { BackButton } from '@/components/ui/back-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
-import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
 import { useAcceptCollection } from '@/hooks/use-accept-collection'
 import { useAcceptJournalList } from '@/hooks/use-accept-journal-list'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
-import { useProfile } from '@/hooks/use-profile'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
-import { useShareInbox } from '@/hooks/use-share-inbox'
+import { useShareInbox, useSharingBlocked } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import type { Share } from '@/data'
@@ -29,14 +27,13 @@ export default function SharedWithYouScreen() {
   const t = useT()
   const router = useRouter()
   const toast = useToast()
-  const profile = useProfile()
   const actions = useKindredActions()
   const { inbox, resolve, userOf } = useShareInbox()
   const [acceptingDua, setAcceptingDua] = useState<AcceptingDua | null>(null)
   const collection = useAcceptCollection()
   const journal = useAcceptJournalList()
   const now = new Date()
-  const blocked = REQUIRE_SIGN_IN_TO_SHARE && !profile.isSignedIn
+  const blocked = useSharingBlocked()
 
   const accept = (share: Share) => {
     const item = resolve(share)

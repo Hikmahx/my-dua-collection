@@ -2,13 +2,11 @@ import { SentShareRow, STATUS_LABELS } from '@/components/shares/sent-share-row'
 import { SignInNotice } from '@/components/shares/sign-in-notice'
 import { BackButton } from '@/components/ui/back-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
-import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
 import type { Share, ShareStatus } from '@/data'
-import { useProfile } from '@/hooks/use-profile'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
-import { useShareInbox } from '@/hooks/use-share-inbox'
+import { useSharingBlocked, useShareInbox } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
-import { SENT_STATUS_ORDER } from '@/lib/shares'
+import { SENT_STATUS_ORDER, sharedItemTitle } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
@@ -20,10 +18,9 @@ export default function SentSharesScreen() {
   const c = useSettingsColors()
   const t = useT()
   const router = useRouter()
-  const profile = useProfile()
   const { sent, resolve, userOf } = useShareInbox()
   const now = new Date()
-  const blocked = REQUIRE_SIGN_IN_TO_SHARE && !profile.isSignedIn
+  const blocked = useSharingBlocked()
 
   const sections = useMemo(
     () =>
@@ -33,11 +30,7 @@ export default function SentSharesScreen() {
     [sent],
   )
 
-  const titleOf = (share: Share) => {
-    const item = resolve(share)
-    if (!item) return null
-    return item.type === 'dua' ? item.dua.title : item.name
-  }
+  const titleOf = (share: Share) => sharedItemTitle(resolve(share))
 
   return (
     <View style={{ flex: 1, backgroundColor: c.body }}>

@@ -141,6 +141,7 @@ In the mock data, `targetId` points to built-in duas and collections, because th
 - Only what the user made can be sent to kindred: a dua that is not built in (`origin` is not `builtin`) and a collection with `isUserCreated`. Built-in duas and pre-made collections are in every copy of the app, so they can only be shared outside it (picture, text, apps).
 - The sender picks kindred in the share sheet's grid, a group, or someone by code. One `Share` is created per person, with `status: "pending"` (someone who already has the same item waiting from the sender is skipped). The rules are in code in `lib/kindred.ts` (`buildShares`).
 - The recipient accepts or declines. A declined share changes nothing in their library.
+- **Notifications:** the recipient gets a notification in the notification centre for every share sent to them, and the sender gets one when the recipient accepts (not when they decline). They are worked out from `shares.json` rows (`lib/share-notifications.ts`), nothing is stored for them besides which were opened.
 - On accept, the item is copied into the recipient's library as if they had created it:
   - A shared dua gets a new `id`, `origin: "shared"` and `sharedBy` set to the sender. It goes into a collection the recipient chooses.
   - A shared collection gets a new `id`, `isUserCreated: true` and `sharedBy`, and its duas are copied with it.

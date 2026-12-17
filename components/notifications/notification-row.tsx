@@ -1,29 +1,30 @@
+import type { CentreEntry, CentreKind } from '@/hooks/use-notification-centre'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { timeAgo } from '@/lib/reminders/format'
-import type { ReminderKind } from '@/lib/reminders/types'
 import tw from '@/lib/tailwind'
-import type { NotificationItem } from '@/redux/reducers/notificationsSlice'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import type { ComponentProps } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>['name']
 
-const ICONS: Record<ReminderKind, IconName> = {
+const ICONS: Record<CentreKind, IconName> = {
   daily: 'book-open-variant',
   countdown: 'timer-sand',
   occasion: 'star-crescent',
   night: 'moon-waning-crescent',
+  shareReceived: 'inbox-arrow-down-outline',
+  shareAccepted: 'check-circle-outline',
 }
 
 interface NotificationRowProps {
-  item: NotificationItem
+  item: CentreEntry
   now: Date
   onPress: () => void
 }
 
-/** One notification of the centre: a round icon, title, text and how long ago, with a dot while it is unread. */
+/** One entry of the centre (a reminder or a share): a round icon, title, text and how long ago, with a dot while it is unread. */
 export function NotificationRow({ item, now, onPress }: NotificationRowProps) {
   const c = useSettingsColors()
   const t = useT()
