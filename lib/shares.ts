@@ -87,6 +87,23 @@ export const getSentShares = (shares: readonly Share[], userId: string): Share[]
 /** The order the Sent shares view lists the answers in. */
 export const SENT_STATUS_ORDER: readonly ShareStatus[] = ['pending', 'accepted', 'declined']
 
+/** When a sent share last changed, which is the date Sent shares shows for it: when it was answered, or sent while it is pending. */
+const lastChange = (share: Share) => share.respondedAt ?? share.createdAt
+
+/**
+ * Sent shares by answer, in the order of `SENT_STATUS_ORDER`: the latest `perStatus` of each, newest first by the date
+ * shown. Empty groups are left out. Older shares are not deleted, they just are not listed.
+ */
+export function groupSentShares(sent: readonly Share[], perStatus: number): { status: ShareStatus; data: Share[] }[] {
+  return SENT_STATUS_ORDER.map((status) => ({
+    status,
+    data: sent
+      .filter((share) => share.status === status)
+      .sort((a, b) => (lastChange(a) < lastChange(b) ? 1 : lastChange(a) > lastChange(b) ? -1 : 0))
+      .slice(0, perStatus),
+  })).filter((group) => group.data.length > 0)
+}
+
 export const findUser = (users: readonly User[], id: string): User | undefined => users.find((user) => user.id === id)
 
 /** A name for a shared collection that is free: \"Morning\" becomes \"Morning (2)\", and so on (see `suggestFreeName`). */

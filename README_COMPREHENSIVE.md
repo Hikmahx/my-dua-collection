@@ -969,7 +969,7 @@ Three screens, all reading and writing the `kindred` slice (so they work with th
 |---|---|---|
 | Shared with you | `app/shared-with-you.tsx` | The pending shares for the user, newest first. Each card has the sender (avatar, name and last initial), what was sent (a dua shows title, Arabic, translation and source; a collection shows its icon, name and size), and **Accept** / **Decline**. A share whose item can no longer be found can only be declined. |
 | Manage kindred | `app/kindred.tsx` | The kindred A to Z with their groups. Tapping one opens a sheet to change groups (saved with **Save**) or **Remove from kindred**. The **+** opens **Add by code** (same lookup and 10-a-minute limit as the share sheet, then groups, then **Save as kindred**; someone already kindred is not added twice). Removing a kindred does not touch shares. |
-| Sent shares | `app/sent-shares.tsx` | Everything the user sent, in sections Pending, Accepted and Declined, with who and when. |
+| Sent shares | `app/sent-shares.tsx` | What the user sent, in sections Pending, Accepted and Declined, with who and when. Each section shows only the latest `SENT_SHARES_PER_STATUS` (10, in `constants/share-config.ts`), newest first by the date shown (`groupSentShares` in `lib/shares.ts`); older shares stay in the `kindred` slice but are not listed. |
 
 **Where they open from.** **Settings > Sharing** (all three, right after Notifications; the inbox row's subtitle counts the pending shares, `usePendingShareCount`), and icons in the inbox header for Manage kindred and Sent shares. If `REQUIRE_SIGN_IN_TO_SHARE` is `true` and nobody is signed in, the three screens (and the share sheet) show a message with a **Sign in** button instead.
 

@@ -200,7 +200,7 @@ Users can currently:
 - **Shared with you** opens from **Settings > Sharing** (right after Notifications; its subtitle says how many are waiting).
 - Each pending share shows who sent it, a preview and **Accept** / **Decline**. Decline changes nothing in your library. Accepting a **dua** asks for a collection (one of yours, or a new one) and checks whether that collection already holds a dua with the same source and reference (choose another collection, or add it anyway). Accepting a **collection** checks its name; on a duplicate you pick another name (`Morning (2)` is suggested) and keep both.
 - **Manage kindred** (Settings > Sharing, or the people icon in the inbox): your kindred A to Z with their groups. Tap one to change their groups or remove them; the **+** adds someone by their user code.
-- **Sent shares** lists what you sent, grouped as Pending, Accepted and Declined.
+- **Sent shares** lists what you sent, grouped as Pending, Accepted and Declined, the latest 10 of each (`SENT_SHARES_PER_STATUS` in `constants/share-config.ts`), so the list never grows into a year of history. Older shares are kept, just not listed.
 - Everything reads and writes the `kindred` slice (saved on the device), so it works with the dummy data in `data/`. Try it as the sample user: two shares are waiting (the collection `Dhikr` from Maryam, and the dua `Upon Waking` from Omar). See [Receiving shares](README_COMPREHENSIVE.md#receiving-shares-and-managing-kindred).
 
 ---

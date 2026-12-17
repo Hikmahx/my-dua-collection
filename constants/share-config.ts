@@ -29,6 +29,9 @@ export const CARD_MIN_HEIGHT_RATIO = 1.25
  */
 export const REQUIRE_SIGN_IN_TO_SHARE = false
 
+/** Sent shares shows at most this many of each answer (Pending, Accepted, Declined), the latest ones, so the list never grows into a year of history. */
+export const SENT_SHARES_PER_STATUS = 10
+
 /** A tweet is at most 280 characters, so the text sent to X is cut to this. */
 export const X_MAX_LENGTH = 280
 

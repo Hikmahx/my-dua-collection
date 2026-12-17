@@ -2,18 +2,19 @@ import { SentShareRow, STATUS_LABELS } from '@/components/shares/sent-share-row'
 import { SignInNotice } from '@/components/shares/sign-in-notice'
 import { BackButton } from '@/components/ui/back-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
-import type { Share, ShareStatus } from '@/data'
+import { SENT_SHARES_PER_STATUS } from '@/constants/share-config'
+import type { Share } from '@/data'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useSharingBlocked, useShareInbox } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
-import { SENT_STATUS_ORDER, sharedItemTitle } from '@/lib/shares'
+import { groupSentShares, sharedItemTitle } from '@/lib/shares'
 import tw from '@/lib/tailwind'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { useMemo } from 'react'
 import { SectionList, Text, View } from 'react-native'
 
-/** Sent shares: everything the user sent, grouped by answer (pending, accepted, declined), newest first. */
+/** Sent shares: what the user sent, grouped by answer (pending, accepted, declined), the latest `SENT_SHARES_PER_STATUS` of each, newest first. */
 export default function SentSharesScreen() {
   const c = useSettingsColors()
   const t = useT()
@@ -22,13 +23,7 @@ export default function SentSharesScreen() {
   const now = new Date()
   const blocked = useSharingBlocked()
 
-  const sections = useMemo(
-    () =>
-      SENT_STATUS_ORDER.map((status: ShareStatus) => ({ status, data: sent.filter((share) => share.status === status) })).filter(
-        (section) => section.data.length > 0,
-      ),
-    [sent],
-  )
+  const sections = useMemo(() => groupSentShares(sent, SENT_SHARES_PER_STATUS), [sent])
 
   const titleOf = (share: Share) => sharedItemTitle(resolve(share))
 
