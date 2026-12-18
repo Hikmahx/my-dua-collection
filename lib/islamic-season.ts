@@ -85,7 +85,7 @@ export interface IslamicSeason {
 }
 
 /** The date `days` from `date`, at noon (so a daylight saving change never moves it to another day). */
-const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12)
+export const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12)
 
 const midnight = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
 

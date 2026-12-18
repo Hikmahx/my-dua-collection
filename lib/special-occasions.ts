@@ -1,6 +1,6 @@
 import { specialBlock, type ExploreTopic } from '@/constants/explore-topics'
 import { data, type SpecialBadge, type SpecialCollection, type SpecialOccasion } from '@/data'
-import { adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment, type IslamicOccasion } from '@/lib/islamic-season'
+import { addDays, adjustedHijri, daysUntilHijriDate, occasionOf, type HijriAdjustment, type IslamicOccasion } from '@/lib/islamic-season'
 import { REMINDER_TARGETS } from '@/lib/reminders/targets'
 import type { TFunction, TranslationKey } from '@/locales'
 
@@ -57,6 +57,44 @@ export function getActiveOccasions(
 ): SpecialOccasion[] {
   const rank = (occasion: SpecialOccasion) => (isInWindow(occasion, date, adjustment) ? -1 : daysUntilStart(occasion, date, adjustment))
   return occasions.filter((occasion) => isOccasionOn(occasion, date, adjustment)).sort((a, b) => rank(a) - rank(b))
+}
+
+/** One line of the occasions calendar: when an occasion is on (or next on), from its first day to its last. */
+export interface UpcomingOccasion {
+  occasion: SpecialOccasion
+  /** It is on today. */
+  isOn: boolean
+  /** Days until it starts: 0 when it is on today. */
+  daysUntil: number
+  /** Its first and last day, as local dates at noon. While it is on, these are the days of the occasion that is on now. */
+  startsOn: Date
+  endsOn: Date
+}
+
+/**
+ * Every occasion once, at the date it is next on (or is on now), the ones on now first, then by what comes next. A
+ * Hijri year is about 354 days, so this is the next 12 months. The dates follow the Hijri date adjustment. A window
+ * that runs to the 30th ends on the 29th in a 29-day month. `leadDays` is not used here: it only decides when the app
+ * starts showing an occasion, not when it is.
+ */
+export function getUpcomingOccasions(
+  date: Date = new Date(),
+  adjustment: HijriAdjustment = 0,
+  occasions: readonly SpecialOccasion[] = SPECIAL_OCCASIONS,
+): UpcomingOccasion[] {
+  const today = adjustedHijri(date, adjustment)
+  return occasions
+    .map((occasion) => {
+      const { fromDay, toDay } = occasion.window
+      const isOn = isInWindow(occasion, date, adjustment)
+      const daysUntil = isOn ? 0 : daysUntilStart(occasion, date, adjustment)
+      const startsOn = addDays(date, isOn ? fromDay - today.day : daysUntil)
+      const lastDay = addDays(startsOn, toDay - fromDay)
+      // a 29-day month has no 30th: that day is the 1st of the next month, so the window ends the day before
+      const endsOn = adjustedHijri(lastDay, adjustment).month === occasion.window.month ? lastDay : addDays(lastDay, -1)
+      return { occasion, isOn, daysUntil, startsOn, endsOn }
+    })
+    .sort((a, b) => a.daysUntil - b.daysUntil)
 }
 
 /** The occasions that are an Eid (their `celebration` is the day of Eid). */

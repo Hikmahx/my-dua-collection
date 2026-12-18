@@ -6,6 +6,7 @@ import { HIJRI_ADJUSTMENTS, isHijriAdjustment, type HijriAdjustment } from '@/li
 import type { TranslationKey } from '@/locales'
 import { setHijriAdjustment } from '@/redux/reducers/settingsSlice'
 import type { RootState } from '@/redux/store'
+import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
@@ -18,12 +19,13 @@ const LABELS: Record<HijriAdjustment, { label: TranslationKey; hint: Translation
 /**
  * "Hijri date adjustment": lets the user move the Islamic date a day either way to match their own moon sighting
  * (the calendar the app follows, Umm al-Qura, can differ by a day). It changes the date shown in the app and the
- * days of Ramadan and Eid (lib/islamic-season.ts).
+ * days of Ramadan and Eid (lib/islamic-season.ts). It also links to the Special occasions calendar.
  */
 export function HijriSettings({ variant }: { variant?: SettingsVariant }) {
   const t = useT()
   const dispatch = useDispatch()
   const adjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
+  const router = useRouter()
   const [open, setOpen] = useState(false)
 
   const options = HIJRI_ADJUSTMENTS.map((value) => ({
@@ -40,6 +42,12 @@ export function HijriSettings({ variant }: { variant?: SettingsVariant }) {
           title={t('hijri.adjustment')}
           subtitle={t(LABELS[adjustment].label)}
           onPress={() => setOpen(true)}
+        />
+        <SettingsRow
+          icon='calendar-month-outline'
+          title={t('calendar.title')}
+          subtitle={t('calendar.subtitle')}
+          onPress={() => router.push('/special-occasions')}
         />
       </SettingsGroup>
 

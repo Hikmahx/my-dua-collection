@@ -1,5 +1,6 @@
 import { useAppLanguage } from '@/hooks/use-localized-data'
 import { useT } from '@/hooks/use-t'
+import { formatDate } from '@/lib/format-date'
 import { getRelativeTime } from '@/lib/sync-status'
 import { useCallback } from 'react'
 
@@ -11,11 +12,7 @@ export function useSyncTimeText() {
   const t = useT()
   const language = useAppLanguage()
 
-  const date = useCallback(
-    (iso: string) =>
-      new Date(iso).toLocaleDateString(language, { day: 'numeric', month: 'short', year: 'numeric' }),
-    [language],
-  )
+  const date = useCallback((iso: string) => formatDate(new Date(iso), language), [language])
 
   const when = useCallback(
     (iso: string) => {
