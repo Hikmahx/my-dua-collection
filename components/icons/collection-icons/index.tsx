@@ -26,15 +26,18 @@ export type DuaIconKey = (typeof DUA_ICON_KEYS)[number]
 /** Every icon a collection (or Explore topic) can use. */
 export type CollectionIconKey = DuaIconKey | LineIconKey | PlaceholderIconKey
 
+/** Icons made for one special occasion (data/special.json). They are drawn like any other, but not offered in the picker. */
+const OCCASION_ONLY_ICON_KEYS: readonly CollectionIconKey[] = ['arabic-six']
+
 /**
  * All selectable icons, in picker order: the custom ones first, then the placeholders (see placeholder-icons.ts).
- * It builds the "choose an icon" grid, which is 5 x 10 = 50 icons.
+ * It builds the "choose an icon" grid, which is 5 x 10 = 50 icons, so the occasion-only icons are left out.
  */
 export const COLLECTION_ICON_KEYS: readonly CollectionIconKey[] = [
   ...DUA_ICON_KEYS,
   ...LINE_ICON_KEYS,
   ...PLACEHOLDER_ICON_KEYS,
-]
+].filter((key) => !OCCASION_ONLY_ICON_KEYS.includes(key))
 
 /** Width each hand-drawn (non-line) icon was designed at: pass as `size` to render it exactly as designed. */
 const DUA_ICON_NATIVE_SIZE: Record<DuaIconKey, number> = { book: 29, sun: 28, moon: 28, lamp: 28, journal: 28, hands: 25 }

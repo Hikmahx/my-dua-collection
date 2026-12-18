@@ -58,6 +58,14 @@
       "name": "Aïd el-Fitr"
     }
   },
+  "six-days-shawwal": {
+    "explore": {
+      "label": "6 jours de Shawwal"
+    },
+    "collection": {
+      "name": "6 jours de Shawwal"
+    }
+  },
   "mawlid": {
     "explore": {
       "label": "Mawlid"

@@ -603,11 +603,11 @@ export interface Dua {
 
 All collection icons live in one library, because the same icons are reused in several places: collection covers, the Explore topics, and the collection icon picker.
 
-- **Source SVGs:** `assets/icons/collection/`. File names describe what the icon shows (lowercase, hyphens, no "icon" suffix): `book`, `sun`, `moon`, `lamp`, `journal`, `hands`, `chat-sparkle`, `star-pillars`, `open-book`, `moon-sparkle`, `crescent-cup`, `cupping-cup`, `heart-check`, `checklist`, `family`, `ram`, `eye-closed`, `clean-heart`, `sujood`, `muhammad`, `cloth`, `tasbih`, `kaaba`, `mosque`, `mat`, `month`, `dates`
+- **Source SVGs:** `assets/icons/collection/`. File names describe what the icon shows (lowercase, hyphens, no "icon" suffix): `book`, `sun`, `moon`, `lamp`, `journal`, `hands`, `chat-sparkle`, `star-pillars`, `open-book`, `moon-sparkle`, `crescent-cup`, `cupping-cup`, `heart-check`, `checklist`, `family`, `ram`, `eye-closed`, `clean-heart`, `sujood`, `muhammad`, `cloth`, `tasbih`, `kaaba`, `mosque`, `mat`, `month`, `dates`, `arabic-six`
 - **Rendering:** `components/icons/collection-icons/` (TSX). The SVGs are drawn as `react-native-svg` components so the color and size follow the theme, which a plain `.svg` file cannot do
 - **Rule:** the SVG is the source of truth and the TSX is generated from it. To add an icon, drop the `.svg` into `assets/icons/collection/`, add it to `scripts/generate-line-icons.js`, then run `node scripts/generate-line-icons.js` (this rebuilds `line-icons.tsx`). The first six icons (`book`, `sun`, `moon`, `lamp`, `journal`, `hands`) are drawn directly in `collection-icons/index.tsx`
 - **Line thickness:** every icon has the same line thickness, `ICON_WEIGHT` (6% of its longest side, set in the generator). An icon that is already drawn with that thickness is listed by name. Any other is listed as `{ name }`, and the generator rescales its strokes to `ICON_WEIGHT`. An SVG drawn as filled shapes (the outline is part of the shape, e.g. `clean-heart`, `tasbih`) also needs `ink`, the thickness of its lines in SVG units, so the generator can add the missing thickness as an outline; `weight` lowers the thickness for an icon with tiny details (`kaaba`). White background shapes in the SVG are ignored. Added icons are drawn at 30 px where no size is given (the Explore cards), whatever size their SVG was drawn at (`ADDED_ICON_NATIVE_SIZE` in the generator)
-- **Picker:** `COLLECTION_ICON_KEYS` lists every selectable icon, in order (the custom ones, then the placeholders), for the "choose an icon" grid
+- **Picker:** `COLLECTION_ICON_KEYS` lists every selectable icon, in order (the custom ones, then the placeholders), for the "choose an icon" grid. Icons made for one occasion are left out (`OCCASION_ONLY_ICON_KEYS` in `collection-icons/index.tsx`): `arabic-six` (٦, the Explore icon of the 6 Days of Shawwal, drawn from the outline of DejaVu Sans Bold's glyph) is drawn like the others but is not offered to users, so the grid stays at 50
 - **Placeholders:** the icons that are not drawn yet are outline stand-ins from `@expo/vector-icons` (mostly Ionicons `-outline`), listed in `components/icons/collection-icons/placeholder-icons.ts`. Their line thickness is fixed by the icon font, so it only roughly matches the custom icons. The picker is 5 x 10 = 50 icons: 27 custom + 23 placeholders. To swap one for a custom icon, add the SVG under the same key and delete that key from `PLACEHOLDER_ICONS`; collections that already use the key pick up the new artwork. Each new custom icon with a new name should take one placeholder out, to keep the grid at 50
 
 **Collection icon picker.** `CollectionIconPicker` (`components/ui/collection-icon-picker.tsx`) is an accordion row inside `CollectionFormDialog`: the label "Collection icon", the chosen icon and a chevron at the far end. Tapping the row opens the 5-column grid and turns the chevron up; tapping again closes it. The chosen icon has a border and a tick. It is saved as `iconKey` on the collection (a new collection starts with `NEW_COLLECTION_ICON_KEY`).
@@ -742,7 +742,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 
 ### Special Occasions
 
-**Built:** Ramadan, Laylatul Qadr, Eid el-Fitr, Dhul Hijjah, the Day of Arafah, Eid el-Kabir (Eid al-Adha), Ashura, Mawlid, Isra and Mi'raj and the Islamic new year change things for the days they are on, and nothing at all on any other day.
+**Built:** Ramadan, Laylatul Qadr, Eid el-Fitr, Dhul Hijjah, the Day of Arafah, Eid el-Kabir (Eid al-Adha), the six days of Shawwal, Ashura, Mawlid, Isra and Mi'raj and the Islamic new year change things for the days they are on, and nothing at all on any other day.
 
 | Where | What changes |
 |---|---|
@@ -760,6 +760,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 | Dhul Hijjah | 1 to 10 Dhul Hijjah | Yes |
 | Day of Arafah | 9 Dhul Hijjah | Yes |
 | Eid el-Kabir | 10 to 12 Dhul Hijjah | Yes (3 days) |
+| 6 Days of Shawwal | 4 to 30 Shawwal (`leadDays` 0; it starts after the 3 days of Eid el-Fitr so the two never overlap) | Yes: the same duas and `moon-sparkle` icon as Ramadan. Its Explore icon is `arabic-six`, the Arabic numeral ٦ |
 | Ashura | 9 and 10 Muharram | No (a fast, no dua of its own) |
 | Mawlid, Isra and Mi'raj, Islamic New Year | their day | Yes |
 

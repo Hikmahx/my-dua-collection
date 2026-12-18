@@ -44,6 +44,7 @@ const LINE_ICONS = [
   { name: 'family', ink: 20 },
   { name: 'ram', ink: 16 },
   { name: 'eye-closed' },
+  { name: 'arabic-six' },
 ]
 
 const root = path.join(__dirname, '..')

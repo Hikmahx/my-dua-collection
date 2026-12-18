@@ -25,6 +25,7 @@ export const LINE_ICON_KEYS = [
   'family',
   'ram',
   'eye-closed',
+  'arabic-six',
 ] as const
 
 export type LineIconKey = (typeof LINE_ICON_KEYS)[number]
@@ -349,6 +350,17 @@ const LINE_ICONS: Record<LineIconKey, LineIconDef> = {
       { d: 'M12.49 12.31L11.91 16.06', sw: 1.8, round: true },
       { d: 'M17.51 12.31L18.09 16.06', sw: 1.8, round: true },
       { d: 'M24.85 9.03L27.18 11.77', sw: 1.8, round: true },
+    ],
+  },
+  'arabic-six': {
+    x: 0,
+    y: 0,
+    w: 97,
+    h: 112,
+    native: 30,
+    pad: 4,
+    paths: [
+      { d: 'M78 6Q78 28.46 80.85 55.62Q83.08 76.92 90.62 106Q90.62 106 62.15 106Q55.92 82.38 53.23 55.62Q51 33.77 50.92 27.38Q43.54 29.54 32.62 29.54Q18.85 29.54 6 25.69Q6 25.69 6 6Q19.85 9.85 32.62 9.85Q62.15 9.85 78 6Z', sw: 6.72, round: true },
     ],
   },
 }

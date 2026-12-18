@@ -210,6 +210,38 @@
     }
   },
   {
+    "id": "six-days-shawwal",
+    "window": {
+      "month": 10,
+      "fromDay": 4,
+      "toDay": 30
+    },
+    "leadDays": 0,
+    "badge": "season",
+    "replacesTopicId": "ramadan-fasting",
+    "explore": {
+      "id": "six-days-shawwal",
+      "label": "6 Days of Shawwal",
+      "iconKey": "arabic-six",
+      "kind": "articles",
+      "articlesTopic": "ramadan-fasting"
+    },
+    "collection": {
+      "id": "special-six-days-shawwal",
+      "name": "6 Days of Shawwal",
+      "iconKey": "moon-sparkle",
+      "duaIds": [
+        "15",
+        "14",
+        "1",
+        "7",
+        "dhikr-astaghfirullah",
+        "dhikr-astaghfirullah-azeem",
+        "dhikr-rabbi-ghfir-li"
+      ]
+    }
+  },
+  {
     "id": "mawlid",
     "window": {
       "month": 3,
