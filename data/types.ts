@@ -91,8 +91,16 @@ export interface Share {
  */
 export interface ExploreArticle {
   id: string
-  /** The Explore topic it belongs to (an `id` in constants/explore-topics.ts). */
+  /**
+   * The Explore topic it belongs to: an `id` in constants/explore-topics.ts, or the id of a special occasion
+   * (data/special.json) or of a pool shared by several occasions (`eid`) when the article is written for them.
+   */
   topic: string
+  /**
+   * Other topics that list this article too, so one article can be in a regular topic and in the occasions it is
+   * about (the voluntary fasts are in Ramadan & fasting, 6 Days of Shawwal and Ashura). Same ids as `topic`. Optional.
+   */
+  alsoIn?: string[]
   title: string
   /** The Arabic name. Only the Names of Allah have it; it is shown on the right of the list row. */
   arabic?: string

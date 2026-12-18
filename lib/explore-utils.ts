@@ -6,14 +6,18 @@ import { getLocalizedData } from '@/lib/localized-data'
 import { parseRichText } from '@/lib/rich-text'
 
 /**
- * The articles of a topic, in the order of the data file. The Names of Allah have their own file. A special
- * occasion's block lists the articles of the topic (or topics) it names in `articlesTopic`.
+ * The articles of a topic. A special occasion's block lists the articles of the topic (or topics) it names in
+ * `articlesTopic`: first the ones that belong to those topics (`topic`, in the order the topics are named), then the
+ * ones shared into them (`alsoIn`), each group in the order of the data file. An article is listed once even when it is
+ * in two of the topics (as when Dhul Hijjah and Arafah are on together). The Names of Allah have their own file.
  */
 export function getArticlesOfTopic(topicId: string, language?: AppLanguageCode): ExploreArticle[] {
   const sources = [getExploreTopic(topicId, language)?.articlesTopic ?? topicId].flat()
   const { namesOfAllah, exploreArticles } = getLocalizedData(language)
   if (sources.includes('names-of-allah')) return namesOfAllah
-  return exploreArticles.filter((article) => sources.includes(article.topic))
+  const own = sources.flatMap((source) => exploreArticles.filter((article) => article.topic === source))
+  const shared = exploreArticles.filter((article) => article.alsoIn?.some((id) => sources.includes(id)))
+  return [...new Set([...own, ...shared])]
 }
 
 /**

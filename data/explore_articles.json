@@ -44,6 +44,9 @@
   {
     "id": "miswak-cleanliness",
     "topic": "sunnah",
+    "alsoIn": [
+      "eid"
+    ],
     "title": "Miswak and cleanliness",
     "body": "<p>The Prophet (ﷺ) said that if it were not hard on his Ummah, he would have commanded them to use the miswak before every prayer.</p><p>It is a simple Sunnah: use it when making wudu, before prayer, on waking up and before reciting the Quran. A toothbrush also fulfils the aim of keeping the mouth clean.</p>"
   },
@@ -62,6 +65,9 @@
   {
     "id": "what-hajj-umrah",
     "topic": "hajj-umrah",
+    "alsoIn": [
+      "dhul-hijjah"
+    ],
     "title": "What are Hajj and Umrah?",
     "body": "<p>Hajj is the pilgrimage to Makkah and one of the five pillars of Islam. It is obligatory once in a lifetime for every Muslim who is able to make the journey (3:97), and it takes place on fixed days in Dhul Hijjah.</p><p>Umrah is a shorter, voluntary pilgrimage that can be done at any time of the year. It is not a replacement for Hajj.</p>"
   },
@@ -74,12 +80,19 @@
   {
     "id": "steps-of-hajj",
     "topic": "hajj-umrah",
+    "alsoIn": [
+      "dhul-hijjah"
+    ],
     "title": "The main steps of Hajj",
     "body": "<ul><li>8th of Dhul Hijjah: go to Mina in ihram.</li><li>9th: stand at Arafah, the heart of Hajj.</li><li>9th night: stay at Muzdalifah.</li><li>10th: stone Jamrat al-Aqabah, offer the sacrifice, shave or trim, and make Tawaf al-Ifadah and Sa'i.</li><li>11th to 13th: stone the jamarat in Mina.</li><li>Farewell Tawaf before leaving Makkah.</li></ul><p>The details differ by type of Hajj, so learn them with a trusted guide.</p>"
   },
   {
     "id": "day-of-arafah",
     "topic": "hajj-umrah",
+    "alsoIn": [
+      "dhul-hijjah",
+      "arafah"
+    ],
     "title": "The Day of Arafah",
     "body": "<p>The Day of Arafah, the 9th of Dhul Hijjah, is the most important day of Hajj. The Prophet (ﷺ) said, 'Hajj is Arafah.'</p><p>Pilgrims stand in dua and dhikr from after noon until sunset. For those who are not on Hajj, fasting this day is highly recommended, and it is reported to expiate the sins of the previous year and the coming year.</p>"
   },
@@ -92,30 +105,49 @@
   {
     "id": "why-fast-ramadan",
     "topic": "ramadan-fasting",
+    "alsoIn": [
+      "ramadan"
+    ],
     "title": "Why we fast in Ramadan",
     "body": "<p>Fasting in Ramadan is one of the five pillars of Islam. Allah prescribed it so that believers may attain taqwa, or God-consciousness (2:183), and Ramadan is the month in which the Quran was revealed (2:185).</p><p>The fast is from dawn (Fajr) to sunset (Maghrib), without food, drink or marital relations, together with guarding the tongue and the heart.</p>"
   },
   {
     "id": "suhoor-iftar",
     "topic": "ramadan-fasting",
+    "alsoIn": [
+      "ramadan",
+      "six-days-shawwal",
+      "ashura"
+    ],
     "title": "Suhoor and Iftar",
     "body": "<p>The Prophet (ﷺ) said there is blessing in suhoor, the pre-dawn meal. Even a few dates or a sip of water counts.</p><p>He would break his fast with fresh dates, or dry dates, or water. When breaking the fast, you can say <i>Dhahaba az-zama'u wabtallatil-'uruq wa thabatal-ajru insha Allah</i>. It means: the thirst is gone, the veins are moist, and the reward is confirmed, if Allah wills.</p>"
   },
   {
     "id": "laylat-al-qadr",
     "topic": "ramadan-fasting",
+    "alsoIn": [
+      "ramadan",
+      "laylatul-qadr"
+    ],
     "title": "Laylat al-Qadr",
     "body": "<p>Laylat al-Qadr, the Night of Power, is better than a thousand months (97:3). It falls in the last ten nights of Ramadan, and the Prophet (ﷺ) told us to look for it in the odd nights.</p><p>Spend these nights in prayer, Quran and dua. 'A'ishah was taught to say: <i>Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni</i> (O Allah, You are the Pardoner and You love to pardon, so pardon me).</p>"
   },
   {
     "id": "voluntary-fasts",
     "topic": "ramadan-fasting",
+    "alsoIn": [
+      "six-days-shawwal",
+      "ashura"
+    ],
     "title": "Voluntary fasts",
     "body": "<ul><li><b>Mondays and Thursdays.</b></li><li><b>The white days:</b> the 13th, 14th and 15th of each lunar month.</li><li><b>Arafah:</b> the 9th of Dhul Hijjah, for those not on Hajj.</li><li><b>Ashura:</b> the 10th of Muharram, ideally with the 9th or 11th.</li><li><b>Six days of Shawwal</b> after Ramadan.</li></ul>"
   },
   {
     "id": "excused-from-fasting",
     "topic": "ramadan-fasting",
+    "alsoIn": [
+      "ramadan"
+    ],
     "title": "Who may miss a fast?",
     "body": "<p>Allah does not intend hardship for the believers (2:185). A traveler or a sick person may miss fasts and make them up later (2:184).</p><p>Women on their period or in postnatal bleeding must not fast and make the days up later. Others, such as pregnant or nursing women and the elderly, have rulings that depend on the case, so ask a trusted scholar.</p>"
   },
@@ -208,5 +240,152 @@
     "topic": "habits-life",
     "title": "Gratitude and patience",
     "body": "<p>The Prophet (ﷺ) said that the affair of the believer is amazing: if good comes, they are grateful, and that is good for them. If hardship comes, they are patient, and that is good for them.</p><p>Gratitude (shukr) and patience (sabr) turn every situation into a chance for reward. A simple habit is to end each day by naming a few blessings.</p>"
+  },
+  {
+    "id": "taraweeh-qiyam-ramadan",
+    "topic": "ramadan",
+    "title": "Taraweeh and night prayer",
+    "body": "<p>The Prophet (ﷺ) said that whoever stands in prayer during Ramadan out of faith and hoping for reward will have their past sins forgiven.</p><p>This night prayer is called Taraweeh when it is prayed in congregation after Isha. There is no single fixed number: 'A'ishah reported that the Prophet (ﷺ) did not pray more than eleven rakahs, and Muslims have also prayed twenty since the time of 'Umar. Follow your mosque, and focus on praying calmly and with presence of heart.</p>"
+  },
+  {
+    "id": "quran-in-ramadan",
+    "topic": "ramadan",
+    "title": "The Quran in Ramadan",
+    "body": "<p>Ramadan is the month in which the Quran was revealed (2:185), and Jibril would review the Quran with the Prophet (ﷺ) every night of Ramadan.</p><ul><li>Set a daily portion. About one juz a day completes the Quran in the month.</li><li>Read with understanding: even a little of the meaning is worth it.</li><li>Listen to it in Taraweeh, at home or on the way to work.</li><li>If you cannot finish, do not give up. Steady reading is what counts.</li></ul>"
+  },
+  {
+    "id": "generosity-in-ramadan",
+    "topic": "ramadan",
+    "title": "Charity and generosity in Ramadan",
+    "body": "<p>Ibn 'Abbas reported that the Prophet (ﷺ) was the most generous of people, and he was at his most generous in Ramadan.</p><p>He also said that whoever gives a fasting person something to break their fast earns the same reward, without reducing the reward of the one who fasted. Even a date or a drink of water counts.</p>"
+  },
+  {
+    "id": "seeking-laylatul-qadr",
+    "topic": "laylatul-qadr",
+    "title": "Looking for the Night of Power",
+    "body": "<p>The Prophet (ﷺ) told us to look for Laylat al-Qadr in the last ten nights of Ramadan, especially the odd ones: the 21st, 23rd, 25th, 27th and 29th. A night begins at Maghrib, so the 21st night starts at sunset on the 20th day of fasting.</p><p>Its exact night is not told to us. This is a mercy, because it keeps the believer in worship through all ten nights. In these nights the Prophet (ﷺ) would stay up in worship and wake his family.</p>"
+  },
+  {
+    "id": "worship-laylatul-qadr",
+    "topic": "laylatul-qadr",
+    "title": "What to do on Laylatul Qadr",
+    "body": "<p>The Prophet (ﷺ) said that whoever stands in prayer on Laylat al-Qadr out of faith and hoping for reward will have their past sins forgiven.</p><ul><li>Pray the night prayer with long, calm rakahs.</li><li>Recite the Quran and reflect on it.</li><li>Make a lot of dua: ask for forgiveness, guidance and the good of this life and the next.</li><li>Say <i>Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni</i>.</li><li>Consider I'tikaf, staying in the mosque for worship, as the Prophet (ﷺ) did in these days.</li></ul>"
+  },
+  {
+    "id": "six-days-of-shawwal",
+    "topic": "six-days-shawwal",
+    "title": "The six days of Shawwal",
+    "body": "<p>The Prophet (ﷺ) said that whoever fasts Ramadan and then follows it with six days of Shawwal, it is as if they fasted the whole year.</p><p>Scholars explain this by the reward of ten for each good deed: thirty days of Ramadan count as three hundred, and six days count as sixty, which makes about a year. It is a Sunnah, not an obligation.</p>"
+  },
+  {
+    "id": "how-to-fast-shawwal",
+    "topic": "six-days-shawwal",
+    "title": "How to fast the six days",
+    "body": "<ul><li>Start from the 2nd of Shawwal. The 1st is Eid, and fasting on Eid is forbidden.</li><li>Fast them one after another or spread them through the month. Both are accepted, as long as you finish before Shawwal ends.</li><li>Eat suhoor and make your intention, as with any fast.</li><li>If you owe days from Ramadan, scholars differ on whether to make them up first or fast the six days first. Many recommend making up the missed days first. Ask a trusted scholar if this applies to you.</li></ul>"
+  },
+  {
+    "id": "ramadan-to-shawwal",
+    "topic": "six-days-shawwal",
+    "alsoIn": [
+      "ramadan"
+    ],
+    "title": "From Ramadan to Shawwal",
+    "body": "<p>Some of the early scholars said that one sign a good deed was accepted is another good deed after it. Shawwal is the chance to keep the habits of Ramadan going while they are fresh.</p><p>The Prophet (ﷺ) said that the deeds most beloved to Allah are the most regular, even if small. Keep a daily portion of Quran, a few rakahs at night and your charity, and let the six days of Shawwal carry the fasting forward.</p>"
+  },
+  {
+    "id": "what-is-ashura",
+    "topic": "ashura",
+    "title": "What is Ashura?",
+    "body": "<p>Ashura is the 10th of Muharram, the first month of the Islamic year. The Prophet (ﷺ) found the Jews of Madinah fasting on this day because Allah saved Musa and his people from Pharaoh on it. He said that the Muslims have more right to Musa than they do, and he fasted it and told the Muslims to fast it.</p><p>Before Ramadan was prescribed, fasting Ashura was the main fast. Today it is a highly encouraged voluntary fast.</p>"
+  },
+  {
+    "id": "fasting-ashura",
+    "topic": "ashura",
+    "title": "Fasting on Ashura",
+    "body": "<p>The Prophet (ﷺ) said that fasting the day of Ashura, he hoped from Allah, would expiate the sins of the previous year. Scholars understand this as minor sins.</p><ul><li>The best way is to fast the 9th and the 10th. In his last year the Prophet (ﷺ) said that if he lived to the next year he would fast the 9th as well.</li><li>You can also fast the 10th with the 11th.</li><li>Many scholars accept fasting the 10th alone, but others prefer to add another day.</li></ul>"
+  },
+  {
+    "id": "lessons-of-ashura",
+    "topic": "ashura",
+    "title": "Lessons from Ashura",
+    "body": "<p>Ashura reminds us that Allah helps the believers when all seems lost. Musa and his people stood at the sea with Pharaoh's army behind them. Musa said, 'My Lord is with me, and He will guide me,' and Allah told him to strike the sea with his staff, and it parted (26:61-67).</p><p>Fasting on this day is a way to thank Allah for that mercy and to renew our trust in Him.</p>"
+  },
+  {
+    "id": "best-ten-days",
+    "topic": "dhul-hijjah",
+    "title": "The best ten days of the year",
+    "body": "<p>The Prophet (ﷺ) said that no deeds are more beloved to Allah than righteous deeds done in these ten days, meaning the first ten days of Dhul Hijjah. The Companions asked, 'Not even jihad?' He said, 'Not even jihad, except a man who goes out with his life and wealth and returns with nothing.'</p><p>Allah swears by 'ten nights' (89:2), which many scholars understand to be these days. Add a little more in prayer, Quran, charity and dhikr, and stay away from sins.</p>"
+  },
+  {
+    "id": "fasting-dhul-hijjah",
+    "topic": "dhul-hijjah",
+    "title": "Fasting in Dhul Hijjah",
+    "body": "<p>Fasting is one of the righteous deeds of these days. Many scholars recommend fasting the first nine days, because of the virtue of deeds in them and a report that the Prophet (ﷺ) fasted the nine days of Dhul Hijjah.</p><ul><li>Fast as many of the nine days as you can, even if it is only a few.</li><li>The 9th, the Day of Arafah, is the most important of them.</li><li>Do not fast on the 10th, the day of Eid, or on the Days of Tashreeq (the 11th to the 13th).</li></ul>"
+  },
+  {
+    "id": "takbir-dhul-hijjah",
+    "topic": "dhul-hijjah",
+    "title": "Takbir and dhikr in the ten days",
+    "body": "<p>The Prophet (ﷺ) said that there are no days greater to Allah, or in which deeds are more loved by Him, than these ten, so increase in tahlil (<i>La ilaha illallah</i>), takbir (<i>Allahu akbar</i>) and tahmid (<i>Alhamdulillah</i>).</p><p>From the 1st of Dhul Hijjah it is Sunnah to say the takbir aloud: at home, in the mosque and in the street. A common wording is <i>Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar wa lillahil-hamd</i>. Scholars differ on exactly when to say it after the prayers, so follow your local practice.</p>"
+  },
+  {
+    "id": "before-the-sacrifice",
+    "topic": "dhul-hijjah",
+    "title": "If you plan to offer a sacrifice",
+    "body": "<p>The Prophet (ﷺ) said that whoever intends to offer a sacrifice should not remove anything from their hair or nails once Dhul Hijjah begins, until they have sacrificed.</p><p>This applies from the sighting of the new moon until the sacrifice is offered. It is not the ihram of Hajj: everything else, such as normal clothes, stays permitted.</p>"
+  },
+  {
+    "id": "fasting-arafah",
+    "topic": "arafah",
+    "title": "Fasting on the Day of Arafah",
+    "body": "<p>The Prophet (ﷺ) was asked about fasting the Day of Arafah and said that it expiates the sins of the previous year and the coming year. It is one of the most rewarding voluntary fasts.</p><p>This is for those who are not on Hajj. Pilgrims standing at Arafah are not encouraged to fast, so that they have strength for dua and worship.</p><p>Scholars differ on whether to follow your own moon sighting or the day the pilgrims stand at Arafah. Follow the guidance of your local mosque.</p>"
+  },
+  {
+    "id": "dua-on-arafah",
+    "topic": "arafah",
+    "title": "Dua on the Day of Arafah",
+    "body": "<p>The Prophet (ﷺ) said that the best dua is the dua of the Day of Arafah, and the best of what he and the prophets before him said is: <i>La ilaha illallah wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir</i>.</p><p>He also said that there is no day on which Allah frees more of His servants from the Fire than the Day of Arafah.</p><ul><li>Praise Allah and send blessings on the Prophet (ﷺ) before you ask.</li><li>Ask for forgiveness, guidance and the good of this life and the next.</li><li>Use the hours from the afternoon until sunset, and make dua for others too.</li></ul>"
+  },
+  {
+    "id": "sunnah-of-eid-day",
+    "topic": "eid",
+    "title": "The Sunnah of Eid day",
+    "body": "<ul><li>Take a bath (ghusl) and wear your best clothes.</li><li>Say the takbir on the way to the prayer.</li><li>Go to the prayer by one route and return by another, as the Prophet (ﷺ) did.</li><li>Greet one another. The Companions would say <i>Taqabbal Allahu minna wa minkum</i> (may Allah accept it from us and from you).</li><li>Do not fast on the day of Eid. It is a day of eating and joy.</li><li>Visit family, forgive, share gifts and remember those who have less.</li></ul>"
+  },
+  {
+    "id": "eid-prayer",
+    "topic": "eid",
+    "title": "The Eid prayer",
+    "body": "<p>The Eid prayer is two rakahs prayed in congregation after the sun has risen, with no adhan or iqamah and with extra takbirs. The khutbah comes after the prayer, not before it as on Friday.</p><p>The Prophet (ﷺ) encouraged women to attend too, and even those who cannot pray join in the dua and the takbir. Scholars describe the Eid prayer as either a strongly emphasised Sunnah or an obligation, so make every effort to be there. The number of extra takbirs differs slightly by school, so follow your imam.</p>"
+  },
+  {
+    "id": "why-eid-al-fitr",
+    "topic": "eid-al-fitr",
+    "title": "Why we celebrate Eid el-Fitr",
+    "body": "<p>Eid el-Fitr, on the 1st of Shawwal, marks the end of Ramadan. Anas reported that the people of Madinah had two days of play, and the Prophet (ﷺ) told them that Allah had replaced them with two better days: the day of Fitr and the day of Adha.</p><p>It is a day to thank Allah for helping us fast and pray, and to hope that our worship was accepted. Allah tells us to complete the fasting period and to glorify Him for guiding us (2:185), which is why the takbir is said from the night of Eid until the prayer begins.</p><p>Before leaving for the prayer, the Prophet (ﷺ) would eat an odd number of dates.</p>"
+  },
+  {
+    "id": "zakat-al-fitr",
+    "topic": "eid-al-fitr",
+    "title": "Zakat al-Fitr",
+    "body": "<p>Zakat al-Fitr is a small charity due from every Muslim at the end of Ramadan, for themselves and for those they support. It purifies the fasting person from slips and feeds the poor.</p><ul><li>The Prophet (ﷺ) set it at one sa' of staple food, roughly 2 to 3 kg depending on the food.</li><li>Give it before the Eid prayer. It may be given a day or two earlier. If it is given after the prayer, it counts only as ordinary charity.</li><li>Scholars differ on whether the cash value is accepted: many do today, others keep to food. Follow your local scholars.</li></ul>"
+  },
+  {
+    "id": "story-of-eid-al-adha",
+    "topic": "eid-al-adha",
+    "title": "The story behind Eid el-Kabir",
+    "body": "<p>Eid el-Kabir, also called Eid al-Adha, remembers the obedience of Ibrahim (peace be upon him) and his son Ismail. Ibrahim saw in a dream that he was to sacrifice his son. Both submitted to Allah's command, and Allah called out to Ibrahim that he had fulfilled the vision and ransomed his son with a great sacrifice (37:102-107).</p><p>Many scholars say that the great sacrifice was a ram, which is why an animal is sacrificed each year. The meat and blood do not reach Allah. What reaches Him is our taqwa (22:37).</p><p>On this Eid the Prophet (ﷺ) would not eat until he returned from the prayer, and then he ate from his sacrifice.</p>"
+  },
+  {
+    "id": "udhiyah-qurbani",
+    "topic": "eid-al-adha",
+    "title": "The Udhiyah (Qurbani)",
+    "body": "<p>The udhiyah is the sacrifice of an animal after the Eid prayer, from the 10th of Dhul Hijjah until the end of the Days of Tashreeq. Scholars differ on whether it ends on the 12th or the 13th. The Prophet (ﷺ) sacrificed two horned rams himself.</p><ul><li>The animal is a sheep, goat, cow or camel of the age scholars require (roughly: sheep 6 months to a year, goat 1 year, cow 2 years, camel 5 years).</li><li>It must be free of clear defects: obvious blindness, sickness, lameness or extreme thinness.</li><li>Sacrifice it after the Eid prayer. An animal slaughtered before it is only ordinary meat.</li><li>Say <i>Bismillah, Allahu akbar</i>. Eat from it, and give to relatives and the poor.</li></ul>"
+  },
+  {
+    "id": "days-of-tashreeq",
+    "topic": "eid-al-adha",
+    "title": "The Days of Tashreeq",
+    "body": "<p>The 11th, 12th and 13th of Dhul Hijjah are the Days of Tashreeq. The Prophet (ﷺ) said that they are days of eating, drinking and remembering Allah.</p><ul><li>Do not fast on these days, with a limited exception for pilgrims who could not offer a sacrifice.</li><li>Say the takbir after the prayers and throughout the day.</li><li>Eat with family and neighbours, and give to those in need.</li></ul>"
   }
 ]

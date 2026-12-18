@@ -39,7 +39,7 @@ export interface ExploreTopic {
   title?: string
   /** Placeholder of the search box on the topic screen. */
   searchPlaceholder?: string
-  /** The topic (or topics) whose articles it lists, for a special occasion's block (see data/special.json). Default: its own id. */
+  /** The topic (or topics) whose articles it lists, for a special occasion's block (see data/special.json): the occasion's own id, plus any shared pool such as `eid` or another occasion's id. Default: its own id. */
   articlesTopic?: string | string[]
   /** Set on the special occasion's block while it is on (see lib/special-occasions.ts): it is shown highlighted with this label. */
   badge?: SpecialBadge

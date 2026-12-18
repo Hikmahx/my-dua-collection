@@ -21,7 +21,7 @@
       "label": "Ramadan",
       "iconKey": "crescent-cup",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting"
+      "articlesTopic": "ramadan"
     },
     "collection": {
       "id": "special-ramadan",
@@ -53,7 +53,7 @@
       "label": "Laylatul Qadr",
       "iconKey": "moon-sparkle",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting"
+      "articlesTopic": "laylatul-qadr"
     },
     "collection": {
       "id": "special-laylatul-qadr",
@@ -87,7 +87,7 @@
       "label": "Dhul Hijjah",
       "iconKey": "kaaba",
       "kind": "articles",
-      "articlesTopic": "hajj-umrah"
+      "articlesTopic": "dhul-hijjah"
     },
     "collection": {
       "id": "special-dhul-hijjah",
@@ -120,7 +120,10 @@
       "label": "Arafah",
       "iconKey": "heart-check",
       "kind": "articles",
-      "articlesTopic": "hajj-umrah"
+      "articlesTopic": [
+        "arafah",
+        "dhul-hijjah"
+      ]
     },
     "collection": {
       "id": "special-arafah",
@@ -151,7 +154,10 @@
       "label": "Eid el-Kabir",
       "iconKey": "star-pillars",
       "kind": "articles",
-      "articlesTopic": "sunnah"
+      "articlesTopic": [
+        "eid-al-adha",
+        "eid"
+      ]
     },
     "collection": {
       "id": "special-eid-al-adha",
@@ -177,7 +183,7 @@
       "label": "Ashura",
       "iconKey": "crescent-cup",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting"
+      "articlesTopic": "ashura"
     }
   },
   {
@@ -197,7 +203,10 @@
       "label": "Eid el-Fitr",
       "iconKey": "star-pillars",
       "kind": "articles",
-      "articlesTopic": "sunnah"
+      "articlesTopic": [
+        "eid-al-fitr",
+        "eid"
+      ]
     },
     "collection": {
       "id": "special-eid-al-fitr",
@@ -224,7 +233,7 @@
       "label": "6 Days of Shawwal",
       "iconKey": "arabic-six",
       "kind": "articles",
-      "articlesTopic": "ramadan-fasting"
+      "articlesTopic": "six-days-shawwal"
     },
     "collection": {
       "id": "special-six-days-shawwal",
