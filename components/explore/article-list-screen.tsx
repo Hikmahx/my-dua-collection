@@ -13,7 +13,7 @@ import { useSearch } from '@/hooks/use-search'
 import { useT } from '@/hooks/use-t'
 import { articleSearchFields, findArticlesByNumber } from '@/lib/explore-utils'
 import tw from '@/lib/tailwind'
-import { useRouter } from 'expo-router'
+import { useRouter, type Href } from 'expo-router'
 import { useExploreContent } from '@/hooks/use-explore-content'
 import { useMemo } from 'react'
 import { FlatList, Text, View } from 'react-native'
@@ -24,7 +24,7 @@ import { FlatList, Text, View } from 'react-native'
  * only while searching or filtering. Typing a number finds that Name. The Names also have a theme filter (a row
  * of chips under the search box); it narrows the list before the text search runs.
  */
-export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
+export function ArticleListScreen({ topic, section = 'explore' }: { topic: ExploreTopic; section?: 'explore' | 'occasion' }) {
   const isDark = useColorScheme() === 'dark'
   const c = exploreTheme[isDark ? 'dark' : 'light']
   const router = useRouter()
@@ -68,9 +68,10 @@ export function ArticleListScreen({ topic }: { topic: ExploreTopic }) {
               showNumber={isSearching || themes.isFiltering}
               onPress={() =>
                 router.push({
-                  pathname: '/explore/[topic]/[article]',
+                  // 'occasion' = opened from Special occasions: stays in the root stack, never touches the Explore tab
+                  pathname: (section === 'occasion' ? '/occasion/[topic]/[article]' : '/explore/[topic]/[article]') as '/explore/[topic]/[article]',
                   params: { topic: topic.id, article: item.id, ...(themes.selected && { theme: themes.selected }) },
-                })
+                } as Href)
               }
             />
           )}

@@ -2,7 +2,7 @@ import { SettingsGroup } from '@/components/settings/settings-group'
 import { SettingsRow } from '@/components/settings/settings-row'
 import { BackButton } from '@/components/ui/back-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
-import { getTopicHref } from '@/constants/explore-topics'
+import { hasOwnScreen, getTopicHref } from '@/constants/explore-topics'
 import { useAppLanguage } from '@/hooks/use-localized-data'
 import { useOccasionCalendar, type OccasionCalendarEntry } from '@/hooks/use-occasion-calendar'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
@@ -49,7 +49,13 @@ export default function SpecialOccasionsScreen() {
               control={
                 <Text style={[tw`font-nunito-bold text-[12px]`, { color: entry.isOn ? c.accent : c.muted }]}>{countdown(entry)}</Text>
               }
-              onPress={() => router.push(getTopicHref(entry.occasion.explore))}
+              onPress={() =>
+                router.push(
+                  hasOwnScreen(entry.occasion.explore)
+                    ? getTopicHref(entry.occasion.explore)
+                    : { pathname: '/occasion/[topic]', params: { topic: entry.occasion.explore.id } },
+                )
+              }
             />
           ))}
         </SettingsGroup>

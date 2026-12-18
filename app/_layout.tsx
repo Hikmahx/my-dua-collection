@@ -174,6 +174,8 @@ function AppShell() {
             <Stack.Screen name='sent-shares' options={{ headerShown: false }} />
             <Stack.Screen name='special-occasions' options={{ headerShown: false }} />
             <Stack.Screen name='kindred' options={{ headerShown: false }} />
+            <Stack.Screen name='occasion/[topic]/index' options={{ headerShown: false }} />
+            <Stack.Screen name='occasion/[topic]/[article]' options={{ headerShown: false }} />
             <Stack.Screen
               name='occasion-popup'
               options={{
