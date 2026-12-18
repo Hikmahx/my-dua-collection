@@ -54,7 +54,7 @@ export const EXPLORE_TOPICS: ExploreTopic[] = [
     iconKey: 'star-pillars',
     kind: 'names',
     title: '99 Names of Allah',
-    searchPlaceholder: 'Search by name, meaning or number',
+    searchPlaceholder: 'Name, meaning or number',
   },
   { id: 'sunnah', label: 'Sunnah', iconKey: 'open-book', kind: 'articles', searchPlaceholder: 'Search sunnah' },
   { id: 'tahajjud', label: 'Tahajjud', iconKey: 'moon-sparkle', kind: 'articles', searchPlaceholder: 'Search tahajjud' },
