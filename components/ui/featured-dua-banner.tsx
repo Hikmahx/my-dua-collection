@@ -80,6 +80,7 @@ const FeaturedDuaBanner = ({
             paddingLeft: 17,
             paddingTop: 21,
             paddingBottom: 14,
+            flexGrow: 1, // fills the card, so the reference below can sit at the bottom of a short dua too
           }}
         >
           <View style={tw`flex-row items-center gap-2 mb-2.5`}>
@@ -98,10 +99,11 @@ const FeaturedDuaBanner = ({
           >
             {translation}
           </Text>
+          {/* marginTop auto pushes the reference to the bottom of the card; paddingTop keeps a gap when the dua is long */}
           {reference ? (
-            <Text style={tw`text-white font-berkshire opacity-90 text-[7px] mt-1`}>
-              {reference}
-            </Text>
+            <View style={{ marginTop: 'auto', paddingTop: 4 }}>
+              <Text style={tw`text-white font-berkshire opacity-90 text-[7px]`}>{reference}</Text>
+            </View>
           ) : null}
 
           {onMoreInfo && (
