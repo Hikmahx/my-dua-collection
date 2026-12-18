@@ -65,29 +65,5 @@
     "collection": {
       "name": "6 jours de Shawwal"
     }
-  },
-  "mawlid": {
-    "explore": {
-      "label": "Mawlid"
-    },
-    "collection": {
-      "name": "Mawlid"
-    }
-  },
-  "isra-miraj": {
-    "explore": {
-      "label": "Isra et Mi’raj"
-    },
-    "collection": {
-      "name": "Isra et Mi’raj"
-    }
-  },
-  "islamic-new-year": {
-    "explore": {
-      "label": "Nouvel An islamique"
-    },
-    "collection": {
-      "name": "Nouvel An islamique"
-    }
   }
 }

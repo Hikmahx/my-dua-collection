@@ -742,7 +742,7 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 
 ### Special Occasions
 
-**Built:** Ramadan, Laylatul Qadr, Eid el-Fitr, Dhul Hijjah, the Day of Arafah, Eid el-Kabir (Eid al-Adha), the six days of Shawwal, Ashura, Mawlid, Isra and Mi'raj and the Islamic new year change things for the days they are on, and nothing at all on any other day.
+**Built:** Ramadan, Laylatul Qadr, Eid el-Fitr, Dhul Hijjah, the Day of Arafah, Eid el-Kabir (Eid al-Adha), the six days of Shawwal and Ashura change things for the days they are on, and nothing at all on any other day.
 
 | Where | What changes |
 |---|---|
@@ -762,7 +762,6 @@ A screen that crashes while drawing shows a fallback (`components/ui/error-fallb
 | Eid el-Kabir | 10 to 12 Dhul Hijjah | Yes (3 days) |
 | 6 Days of Shawwal | 4 to 30 Shawwal (`leadDays` 0; it starts after the 3 days of Eid el-Fitr so the two never overlap) | Yes: the same duas and `moon-sparkle` icon as Ramadan. Its Explore icon is `arabic-six`, the Arabic numeral ٦ |
 | Ashura | 9 and 10 Muharram | No (a fast, no dua of its own) |
-| Mawlid, Isra and Mi'raj, Islamic New Year | their day | Yes |
 
 **Overlaps:** at most two occasions are on at once (Dhul Hijjah with Arafah or with Eid el-Kabir, Ramadan with Laylatul Qadr). Explore has **one** block, so with two on its title joins both names, the season first (`special.json` lists the season before its day) and its icon is the first one's: on 9 Dhul Hijjah "Dhul Hijjah & Arafah", on 10 Dhul Hijjah "Dhul Hijjah & Eid el-Kabir", from 21 Ramadan "Ramadan & Laylatul Qadr". It opens the articles of both occasions (the same topic is listed once). Home pins one collection: **the one of the occasion that starts latest** of the two (Arafah over Dhul Hijjah, Eid el-Kabir over Dhul Hijjah, Laylatul Qadr over Ramadan). If that occasion has no collection, the other one's is used.
 
