@@ -27,6 +27,14 @@
     "title": "Les prières de la Sunna qui accompagnent les cinq prières quotidiennes",
     "body": "<p>Le Prophète (ﷺ) a dit que quiconque prie douze rakahs par jour, en dehors des prières obligatoires, se verra bâtir une maison au Paradis.</p><p>Selon Tirmidhi, ce sont :</p><ul><li>2 avant Fajr</li><li>4 avant Dhuhr et 2 après</li><li>2 après Maghrib</li><li>2 après Isha</li></ul><p>Les deux avant Fajr sont particulièrement recommandées.</p>"
   },
+  "salat-ad-duha": {
+    "title": "La prière de Duha",
+    "body": "<p>La Duha est une prière surérogatoire que l’on accomplit en milieu de matinée, après le lever du soleil et avant Dhuhr. Le Prophète (ﷺ) a conseillé à Abu Hurairah de prier deux rakahs de Duha (Bukhari et Muslim).</p><p>Il a aussi dit qu’une aumône est due chaque matin pour chaque articulation du corps, et que deux rakahs de Duha suffisent à l’acquitter (Muslim).</p><ul><li>Horaire : de 15 à 20 minutes environ après le lever du soleil jusqu’à peu avant Dhuhr, lorsque le soleil atteint son zénith. Le meilleur moment est plus tard dans la matinée, quand la journée s’est réchauffée.</li><li>Rakahs : deux au minimum. ‘A’ishah a rapporté que le Prophète (ﷺ) en priait quatre et ajoutait ce qu’Allah voulait (Muslim). Beaucoup en prient deux, quatre ou huit, par séries de deux.</li></ul>"
+  },
+  "salat-al-ishraq": {
+    "title": "La prière d’Ishraq",
+    "body": "<p>L’Ishraq est une prière de deux rakahs après le lever du soleil. Elle est liée à un récit rapporté par Tirmidhi : celui qui prie Fajr en groupe, reste assis à invoquer Allah jusqu’au lever du soleil, puis prie deux rakahs, recevra une récompense semblable à celle d’un Hajj et d’une Omra complets. Les savants divergent sur la solidité de ce récit, bien que beaucoup l’acceptent.</p><ul><li>Restez assis après Fajr en rappelant Allah.</li><li>Attendez que le soleil se soit élevé, environ 15 à 20 minutes après son lever. Ne priez pas pendant que le soleil se lève, car c’est un moment interdit.</li><li>Priez deux rakahs.</li></ul><p>Beaucoup de savants considèrent l’Ishraq comme le début de la Duha ; vous pouvez donc aussi le prier comme votre Duha. Ils divergent sur ce point, et les deux rakahs après le lever du soleil sont bonnes dans tous les cas.</p>"
+  },
   "miswak-cleanliness": {
     "title": "Le miswak et la propreté",
     "body": "<p>Le Prophète (ﷺ) a dit que si cela n’était pas pénible pour sa Oumma, il leur aurait ordonné d’utiliser le miswak avant chaque prière.</p><p>C’est une Sunna simple : utilisez-le lors du wudu, avant la prière, au réveil et avant de réciter le Coran. Une brosse à dents remplit aussi le but de garder la bouche propre.</p>"
@@ -38,6 +46,10 @@
   "sunnah-greeting-kindness": {
     "title": "Répandre le salam et la bienveillance",
     "body": "<p>Le Prophète (ﷺ) a demandé aux croyants de répandre la salutation du salam entre eux. Dire <i>As-salamu alaykum</i> est une dua pour la paix, et y répondre est une obligation.</p><p>Il a aussi dit que sourire à son frère est une aumône. Les petites bontés font partie de la Sunna.</p>"
+  },
+  "hijamah": {
+    "title": "La Hijama (ventouses) dans la Sunna",
+    "body": "<p>La Hijama, ou ventouses, est un soin traditionnel où l’on pose des ventouses sur la peau pour attirer le sang à la surface. Elle se fait en ventouses sèches, avec aspiration seule, ou en ventouses humides, où de petites incisions laissent s’écouler un peu de sang.</p><p><b>Dans la Sunna</b></p><p>Il est rapporté que le Prophète (ﷺ) a dit que le meilleur des remèdes que vous utilisez est la ventouse. Il est aussi rapporté qu’il s’est fait pratiquer des ventouses. C’est un soin recommandé, mais il ne remplace pas une consultation médicale lorsque vous êtes malade.</p><p><b>Les meilleurs jours</b></p><p>Un récit rapporté dans Tirmidhi mentionne les 17, 19 et 21 du mois lunaire comme de bons jours pour les ventouses. Les savants divergent sur la solidité de ce récit. De nombreux praticiens préfèrent ces jours, ainsi que le matin à jeun, par simple préférence.</p><p><b>Avant et après</b></p><ul><li>Choisissez un praticien qualifié qui utilise du matériel propre et à usage unique.</li><li>Évitez un repas copieux avant la séance.</li><li>Buvez de l’eau et reposez-vous ensuite.</li><li>Gardez la zone propre et couverte selon les conseils reçus.</li><li>Évitez les efforts intenses pour le reste de la journée.</li></ul><p><b>Quand l’éviter</b></p><p>Parlez-en d’abord à votre médecin si vous prenez des anticoagulants, si vous êtes anémique ou enceinte, si vous avez un trouble de la coagulation ou une maladie grave, ou une tension basse. Ne faites pas de hijama sur une peau abîmée ou infectée. Cet article donne des informations générales et ne constitue pas un avis médical.</p>"
   },
   "what-hajj-umrah": {
     "title": "Que sont le Hajj et l’Omra ?",
@@ -79,25 +91,25 @@
     "title": "Qui peut manquer un jour de jeûne ?",
     "body": "<p>Allah ne veut pas de gêne pour les croyants (2:185). Un voyageur ou un malade peut manquer des jours de jeûne et les rattraper plus tard (2:184).</p><p>Les femmes pendant leurs règles ou leur sang postnatal ne doivent pas jeûner et rattrapent les jours plus tard. D’autres, comme les femmes enceintes ou allaitantes et les personnes âgées, relèvent de règles qui dépendent du cas : demandez à un savant de confiance.</p>"
   },
-  "what-is-hijamah": {
-    "title": "Qu’est-ce que la Hijama ?",
-    "body": "<p>La Hijama, ou ventouses, est une pratique traditionnelle où l’on pose des ventouses sur la peau pour attirer le sang à la surface. Elle se fait en ventouses sèches, avec aspiration seule, ou en ventouses humides, où de petites incisions laissent s’écouler un peu de sang.</p><p>Elle est utilisée depuis des siècles et elle est mentionnée dans les conseils du Prophète sur les soins.</p>"
+  "what-is-dua": {
+    "title": "Qu’est-ce que la dua et pourquoi elle compte",
+    "body": "<p>La dua (en arabe : دُعَاء) consiste à invoquer Allah et à Lui demander. Le Prophète (ﷺ) a dit que la dua est l’adoration elle-même (rapporté par Tirmidhi et Abu Dawud).</p><p>Allah nous dit de L’invoquer et qu’Il répondra (40:60), et qu’Il est proche et répond à celui qui L’appelle (2:186).</p><p>Vous pouvez faire dua pour tout, petit ou grand, dans n’importe quelle langue et à tout moment. La dua montre que vous dépendez d’Allah seul.</p>"
   },
-  "hijamah-in-sunnah": {
-    "title": "La Hijama dans la Sunna",
-    "body": "<p>Il est rapporté que le Prophète (ﷺ) a dit que le meilleur des remèdes que vous utilisez est la ventouse. Il est aussi rapporté qu’il s’est fait pratiquer des ventouses.</p><p>La Hijama est un traitement recommandé dans la Sunna, mais elle ne remplace pas une consultation médicale lorsque vous êtes malade.</p>"
+  "etiquette-of-dua": {
+    "title": "Les bonnes manières de la dua",
+    "body": "<p>Ces règles aident votre dua à venir du cœur. Elles sont tirées du Coran et de la Sunna.</p><ul><li>Soyez sincère. Demandez à Allah seul, avec humilité et à voix basse (7:55).</li><li>Soyez certain qu’Allah répondra. Le Prophète (ﷺ) a dit d’invoquer Allah en étant sûr d’être exaucé.</li><li>Ne dites pas <i>si Tu veux</i>. Demandez avec détermination, car rien n’est trop grand pour qu’Allah l’accorde.</li><li>Soyez persévérant et répétez votre dua. Le Prophète (ﷺ) répétait souvent sa dua trois fois.</li><li>Veillez à ce que vos revenus et votre nourriture soient licites. Le Prophète (ﷺ) a évoqué un homme qui lève les mains vers le ciel alors que sa nourriture et sa boisson sont illicites, et a demandé comment il serait exaucé (Muslim).</li><li>Ne demandez rien de coupable, ni la rupture des liens de parenté.</li></ul>"
   },
-  "best-days-hijamah": {
-    "title": "Les meilleurs jours pour la Hijama",
-    "body": "<p>Un récit rapporté dans Tirmidhi mentionne les 17, 19 et 21 du mois lunaire comme de bons jours pour les ventouses. Les savants divergent sur la solidité de ce récit.</p><p>De nombreux praticiens préfèrent ces jours, ainsi que le matin à jeun, par simple préférence.</p>"
+  "best-times-for-dua": {
+    "title": "Les meilleurs moments pour la dua",
+    "body": "<p>La dua est la bienvenue à tout moment, mais certains moments sont particulièrement porteurs d’espoir.</p><ul><li>Le dernier tiers de la nuit, quand Allah descend au ciel le plus proche et demande qui L’invoque (Bukhari et Muslim).</li><li>Entre l’adhan et l’iqama.</li><li>En sujood. Le Prophète (ﷺ) a dit que le serviteur est le plus proche de son Seigneur en prosternation ; faites-y beaucoup de dua (Muslim).</li><li>Après les prières obligatoires.</li><li>La dernière heure du vendredi. Beaucoup de savants disent qu’il s’agit du moment qui précède Maghrib.</li><li>Pendant le jeûne et au moment de le rompre.</li><li>Le jour d’Arafah.</li><li>En voyage ou lorsque l’on est victime d’une injustice.</li></ul><p>Les savants divergent sur la solidité de certains de ces récits, mais chacun est un bon moment pour demander.</p>"
   },
-  "before-after-hijamah": {
-    "title": "Avant et après la Hijama",
-    "body": "<ul><li>Choisissez un praticien qualifié qui utilise du matériel propre et à usage unique.</li><li>Évitez un repas copieux avant la séance.</li><li>Buvez de l’eau et reposez-vous ensuite.</li><li>Gardez la zone propre et couverte selon les conseils reçus.</li><li>Évitez les efforts intenses pour le reste de la journée.</li></ul>"
+  "when-dua-seems-unanswered": {
+    "title": "Quand votre dua semble sans réponse",
+    "body": "<p>Aucune dua sincère n’est perdue. Le Prophète (ﷺ) a dit que lorsqu’un musulman demande à Allah quelque chose qui ne contient ni péché ni rupture des liens de parenté, Allah lui accorde l’une de trois choses : sa demande est exaucée, elle lui est mise de côté pour l’au-delà, ou un mal équivalent est détourné de lui (Ahmad).</p><p>Il a aussi mis en garde contre le découragement : votre dua est exaucée tant que vous ne vous impatientez pas en disant : <i>J’ai fait dua, mais je n’ai pas été exaucé</i> (Bukhari et Muslim).</p><ul><li>Continuez à demander et gardez votre espoir en Allah.</li><li>Demandez à Allah de choisir ce qui est meilleur pour vous.</li><li>Accompagnez votre dua d’efforts, d’istighfar et de bonnes actions.</li></ul>"
   },
-  "who-should-avoid-hijamah": {
-    "title": "Quand éviter la Hijama",
-    "body": "<p>Parlez-en d’abord à votre médecin si vous prenez des anticoagulants, si vous êtes anémique ou enceinte, si vous avez un trouble de la coagulation ou une maladie grave, ou une tension basse.</p><p>Ne faites pas de hijama sur une peau abîmée ou infectée. Cet article donne des informations générales et ne constitue pas un avis médical.</p>"
+  "how-to-make-dua": {
+    "title": "Une manière simple de faire dua",
+    "body": "<p>Vous n’avez pas besoin de mots particuliers, mais cet ordre suit la Sunna et se retient facilement.</p><ul><li>Commencez par louer Allah, par exemple avec <i>Alhamdulillah</i>, et priez sur le Prophète (ﷺ).</li><li>Invoquez Allah par les Noms qui correspondent à votre besoin, comme Ar-Razzaq lorsque vous demandez une subsistance (7:180). Le thème Noms d’Allah les présente.</li><li>Tournez-vous vers la qibla si vous le pouvez et levez les mains.</li><li>Demandez clairement ce dont vous avez besoin, avec vos propres mots et dans votre langue. Vous pouvez aussi utiliser les duas du Coran et de la Sunna.</li><li>Répétez votre demande trois fois si vous le souhaitez.</li><li>Terminez en priant sur le Prophète (ﷺ) et en disant <i>Amin</i>.</li></ul>"
   },
   "what-is-tawakkul": {
     "title": "Qu’est-ce que le Tawakkul ?",

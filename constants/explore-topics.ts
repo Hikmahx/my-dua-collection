@@ -73,7 +73,13 @@ export const EXPLORE_TOPICS: ExploreTopic[] = [
     title: 'Ramadan & Fasting',
     searchPlaceholder: 'Search fasting',
   },
-  { id: 'hijamah', label: 'Hijamah', iconKey: 'cupping-cup', kind: 'articles', searchPlaceholder: 'Search hijamah' },
+  {
+    id: 'how-when-dua',
+    label: 'How & when to make Dua',
+    iconKey: 'hands',
+    kind: 'articles',
+    searchPlaceholder: 'Search dua',
+  },
   {
     id: 'tawakkul-yaqeen',
     label: 'Tawakkul & Yaqeen',

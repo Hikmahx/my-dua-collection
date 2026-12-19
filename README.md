@@ -160,7 +160,7 @@ Users can currently:
 - The numbers of the Names show only while you search or filter.
 - Each Name of Allah opens its own screen: the Arabic name in an arch, its meaning and explanation, and a sample dua with a **Source** button (Yaqeen Institute). Names without a sample dua show only the explanation.
 - Swipe from side to side to move to the next or previous Name of Allah, or the next or previous article of any other topic. The header follows the page you are on. Opened from a theme filter, swiping stays within that theme's Names.
-- A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, Hijamah, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar.
+- A 3x3 grid of topics (Dua journal, Names of Allah, Sunnah, Tahajjud, Hajj & Umrah, Ramadan & other fasting, How & when to make Dua, Tawakkul & Yaqeen, Habits and Life) that fills the space between the search bar and the tab bar. Sunnah also holds the Duha and Ishraq prayers, and Habits and Life holds the Hijamah articles.
 - Search filters the topics by name.
 - Each theme has its own pattern background and icon boxes.
 - While a special occasion is on, one block takes the middle cell with a gold border and a small label ("This season" for Ramadan and Dhul Hijjah, "Special occasion" for the others). It takes the place of the topic it replaces (Ramadan replaces "Ramadan & other fasting", Dhul Hijjah replaces "Hajj & Umrah"), or of the last topic when there is none, so the grid always has 9 blocks. With two occasions on at once the title has both names ("Dhul Hijjah & Arafah", "Ramadan & Laylatul Qadr").

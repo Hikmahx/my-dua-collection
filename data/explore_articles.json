@@ -42,6 +42,18 @@
     "body": "<p>The Prophet (ﷺ) said that whoever prays twelve rakahs a day, other than the obligatory prayers, will have a house built for them in Paradise.</p><p>As listed in Tirmidhi, these are:</p><ul><li>2 before Fajr</li><li>4 before Dhuhr and 2 after</li><li>2 after Maghrib</li><li>2 after Isha</li></ul><p>The two before Fajr are especially emphasized.</p>"
   },
   {
+    "id": "salat-ad-duha",
+    "topic": "sunnah",
+    "title": "The Duha prayer",
+    "body": "<p>Duha is a voluntary prayer prayed in the forenoon, after the sun has risen and before Dhuhr. The Prophet (ﷺ) advised Abu Hurairah to pray two rakahs of Duha (Bukhari and Muslim).</p><p>He also said that charity is due every morning for each joint of the body, and that two rakahs of Duha are enough to cover it (Muslim).</p><ul><li>Time: from about 15 to 20 minutes after sunrise until shortly before Dhuhr, when the sun reaches its height. The best time is later in the morning, when the day has warmed up.</li><li>Rakahs: two at least. 'A'ishah reported that the Prophet (ﷺ) prayed four and added as much as Allah willed (Muslim). Many people pray two, four or eight, in sets of two.</li></ul>"
+  },
+  {
+    "id": "salat-al-ishraq",
+    "topic": "sunnah",
+    "title": "The Ishraq prayer",
+    "body": "<p>Ishraq is a prayer of two rakahs after the sun has risen. It is linked to a report in Tirmidhi: whoever prays Fajr in congregation, stays seated remembering Allah until the sun rises, then prays two rakahs, will have a reward like that of a complete Hajj and Umrah. Scholars differ on how strong this report is, though many accept it.</p><ul><li>Stay seated after Fajr, remembering Allah.</li><li>Wait until the sun has risen, about 15 to 20 minutes after sunrise. Do not pray while the sun is rising, as that is a forbidden time.</li><li>Pray two rakahs.</li></ul><p>Many scholars see Ishraq as the early part of Duha, so you can also pray it as your Duha. They differ on this, and the two rakahs after sunrise are good either way.</p>"
+  },
+  {
     "id": "miswak-cleanliness",
     "topic": "sunnah",
     "alsoIn": [
@@ -61,6 +73,12 @@
     "topic": "sunnah",
     "title": "Spreading salam and kindness",
     "body": "<p>The Prophet (ﷺ) told the believers to spread the greeting of salam among themselves. Saying <i>As-salamu alaykum</i> is a dua for peace, and replying is an obligation.</p><p>He also said that smiling at your brother is an act of charity. Small kindnesses are part of the Sunnah.</p>"
+  },
+  {
+    "id": "hijamah",
+    "topic": "sunnah",
+    "title": "Hijamah (cupping) in the Sunnah",
+    "body": "<p>Hijamah, or cupping, is a traditional treatment in which cups are placed on the skin to draw blood to the surface. It is done as dry cupping, with suction only, or wet cupping, where small cuts let a little blood out.</p><p><b>In the Sunnah</b></p><p>The Prophet (ﷺ) is reported to have said that the best of the remedies you use is cupping. He is also reported to have had himself cupped. It is a recommended treatment, but it does not replace seeing a doctor when you are ill.</p><p><b>Best days</b></p><p>A narration reported in Tirmidhi mentions the 17th, 19th and 21st of the lunar month as good days for cupping. Scholars differ on how strong this report is. Many practitioners prefer these days, and the morning on an empty stomach, as a matter of preference.</p><p><b>Before and after</b></p><ul><li>Choose a qualified practitioner who uses clean, single-use equipment.</li><li>Avoid a heavy meal before the session.</li><li>Drink water and rest afterwards.</li><li>Keep the area clean and covered as advised.</li><li>Avoid hard exercise for the rest of the day.</li></ul><p><b>When to avoid it</b></p><p>Talk to your doctor first if you take blood thinners, are anemic, are pregnant, have a bleeding disorder or a serious illness, or have low blood pressure. Do not do hijamah on broken or infected skin. This article is general information, not medical advice.</p>"
   },
   {
     "id": "what-hajj-umrah",
@@ -152,34 +170,34 @@
     "body": "<p>Allah does not intend hardship for the believers (2:185). A traveler or a sick person may miss fasts and make them up later (2:184).</p><p>Women on their period or in postnatal bleeding must not fast and make the days up later. Others, such as pregnant or nursing women and the elderly, have rulings that depend on the case, so ask a trusted scholar.</p>"
   },
   {
-    "id": "what-is-hijamah",
-    "topic": "hijamah",
-    "title": "What is Hijamah?",
-    "body": "<p>Hijamah, or cupping, is a traditional practice in which cups are placed on the skin to draw blood to the surface. It is done as dry cupping, with suction only, or wet cupping, where small cuts are made to let a little blood out.</p><p>It has been used for centuries, and it is mentioned in the Prophet's guidance on treatment.</p>"
+    "id": "what-is-dua",
+    "topic": "how-when-dua",
+    "title": "What is Dua and why it matters",
+    "body": "<p>Dua (Arabic: دُعَاء) means calling upon Allah and asking Him. The Prophet (ﷺ) said that dua is worship itself (reported in Tirmidhi and Abu Dawud).</p><p>Allah tells us to call upon Him and He will respond (40:60), and that He is near and answers the one who calls (2:186).</p><p>You can make dua for anything, big or small, in any language and at any time. Dua shows that you depend on Allah alone.</p>"
   },
   {
-    "id": "hijamah-in-sunnah",
-    "topic": "hijamah",
-    "title": "Hijamah in the Sunnah",
-    "body": "<p>The Prophet (ﷺ) is reported to have said that the best of the remedies you use is cupping. He is also reported to have had himself cupped.</p><p>Hijamah is a recommended treatment in the Sunnah, but it is not a replacement for seeing a doctor when you are ill.</p>"
+    "id": "etiquette-of-dua",
+    "topic": "how-when-dua",
+    "title": "The etiquette of making Dua",
+    "body": "<p>These manners help your dua come from the heart. They are taken from the Quran and the Sunnah.</p><ul><li>Be sincere. Ask Allah alone, with humility and in a low voice (7:55).</li><li>Be certain that Allah will answer. The Prophet (ﷺ) said to call upon Allah while sure of an answer.</li><li>Do not say <i>if You will</i>. Ask with determination, because nothing is too great for Allah to give.</li><li>Be persistent and repeat your dua. The Prophet (ﷺ) often repeated his dua three times.</li><li>Keep your earnings and food halal. The Prophet (ﷺ) spoke of a man who lifts his hands to the sky, but whose food and drink are unlawful, and asked how his dua could be answered (Muslim).</li><li>Do not ask for anything sinful, or for family ties to be cut.</li></ul>"
   },
   {
-    "id": "best-days-hijamah",
-    "topic": "hijamah",
-    "title": "Best days for Hijamah",
-    "body": "<p>A narration reported in Tirmidhi mentions the 17th, 19th and 21st of the lunar month as good days for cupping. Scholars differ on how strong this report is.</p><p>Many practitioners prefer these days, and the morning on an empty stomach, as a matter of preference.</p>"
+    "id": "best-times-for-dua",
+    "topic": "how-when-dua",
+    "title": "Best times for Dua",
+    "body": "<p>Dua is welcome at any time, but some moments are especially hopeful.</p><ul><li>The last third of the night, when Allah descends to the lowest heaven and asks who is calling upon Him (Bukhari and Muslim).</li><li>Between the adhan and the iqamah.</li><li>In sujood. The Prophet (ﷺ) said the servant is closest to their Lord in sujood, so make much dua there (Muslim).</li><li>After the obligatory prayers.</li><li>The last hour of Friday. Many scholars say this is the time before Maghrib.</li><li>While fasting, and when breaking the fast.</li><li>On the Day of Arafah.</li><li>When you are travelling or have been wronged.</li></ul><p>Scholars differ on how strong some of these reports are, but each one is a good moment to ask.</p>"
   },
   {
-    "id": "before-after-hijamah",
-    "topic": "hijamah",
-    "title": "Before and after Hijamah",
-    "body": "<ul><li>Choose a qualified practitioner who uses clean, single-use equipment.</li><li>Avoid a heavy meal before the session.</li><li>Drink water and rest afterwards.</li><li>Keep the area clean and covered as advised.</li><li>Avoid hard exercise for the rest of the day.</li></ul>"
+    "id": "when-dua-seems-unanswered",
+    "topic": "how-when-dua",
+    "title": "When your Dua seems unanswered",
+    "body": "<p>No sincere dua is wasted. The Prophet (ﷺ) said that when a Muslim asks Allah for something that has no sin or cutting of family ties in it, Allah gives them one of three things: the request is granted, it is saved for them in the Hereafter, or an equal harm is kept away from them (Ahmad).</p><p>He also warned against giving up: your dua is answered as long as you do not grow impatient and say, <i>I made dua but it was not answered</i> (Bukhari and Muslim).</p><ul><li>Keep asking, and keep your hope in Allah.</li><li>Ask Allah to choose what is best for you.</li><li>Pair your dua with effort, istighfar and good deeds.</li></ul>"
   },
   {
-    "id": "who-should-avoid-hijamah",
-    "topic": "hijamah",
-    "title": "When to avoid Hijamah",
-    "body": "<p>Talk to your doctor first if you take blood thinners, are anemic, are pregnant, have a bleeding disorder or a serious illness, or have low blood pressure.</p><p>Do not do hijamah on broken or infected skin. This article is general information, not medical advice.</p>"
+    "id": "how-to-make-dua",
+    "topic": "how-when-dua",
+    "title": "A simple way to make Dua",
+    "body": "<p>You do not need special words, but this order follows the Sunnah and is easy to remember.</p><ul><li>Begin by praising Allah, for example <i>Alhamdulillah</i>, and send blessings on the Prophet (ﷺ).</li><li>Call on Allah by the Names that fit your need, such as Ar-Razzaq when you ask for provision (7:180). The Names of Allah topic lists them.</li><li>Face the qibla if you can, and raise your hands.</li><li>Ask clearly for what you need, in your own words and language. You can also use the duas of the Quran and the Sunnah.</li><li>Repeat your request three times if you wish.</li><li>End by sending blessings on the Prophet (ﷺ) and saying <i>Ameen</i>.</li></ul>"
   },
   {
     "id": "what-is-tawakkul",
