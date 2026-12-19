@@ -496,19 +496,22 @@
   },
   {
     "id": "dhikr-salawat",
-    "title": "Allahumma salli 'ala Muhammad",
-    "arabicText": "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",
-    "transliteration": "Allahumma salli 'ala Muhammad",
+    "title": "Salawat Dhikr",
+    "arabicText": "اَللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَّعَلَىٰ اٰلِ مُحَمَّدٍ",
+    "transliteration": "Allahumma salli 'ala Muhammad wa 'ala ali Muhammad",
     "translations": {
-      "en": "O Allah, send blessings upon Muhammad"
+      "en": "O Allah, send blessings upon Muhammad and upon the family of Muhammad."
     },
     "collection": [
       "Dhikr"
     ],
     "tags": [
       "salawat",
-      "blessings"
+      "blessings",
+      "friday"
     ],
+    "source": "hadith",
+    "reference": "Muslim 408",
     "origin": "builtin",
     "iconPath": "@/assets/icons/collection/heart-check.svg",
     "repeat": 10
