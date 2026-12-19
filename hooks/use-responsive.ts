@@ -9,5 +9,12 @@ import { useWindowDimensions } from 'react-native'
 export function useResponsive() {
   const { width } = useWindowDimensions()
   const breakpoint = getBreakpoint(width)
-  return { width, breakpoint, isXs: breakpoint === 'xs', textScale: getTextScale(width), sideMargin: getSideMargin(width) }
+  return {
+    width,
+    breakpoint,
+    isXs: breakpoint === 'xs',
+    /** `xs` and `sm`: phones under 420 wide. Use it for "a bit smaller on small phones" tweaks. */
+    isCompact: breakpoint === 'xs' || breakpoint === 'sm',
+    textScale: getTextScale(width), sideMargin: getSideMargin(width),
+  }
 }

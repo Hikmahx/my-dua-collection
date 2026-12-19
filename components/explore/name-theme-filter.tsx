@@ -31,8 +31,8 @@ interface ThemeChipProps {
 /** One chip of the row. Both the "All" chip and the theme chips are drawn by this. */
 function ThemeChip({ label, active, onPress, onLayoutX }: ThemeChipProps) {
   const c = useExploreColors()
-  const { breakpoint } = useResponsive()
-  const size = CHIP_SIZE[breakpoint === 'xs' || breakpoint === 'sm' ? 'compact' : 'regular']
+  const { isCompact } = useResponsive()
+  const size = CHIP_SIZE[isCompact ? 'compact' : 'regular']
 
   return (
     <Pressable

@@ -2,6 +2,7 @@ import { useT } from '@/hooks/use-t'
 import { CollectionIcon, type CollectionIconKey } from '@/components/icons/collection-icons'
 import FeaturedBannerHandsIcon from '@/components/icons/featured-banner-hands-icon'
 import { ArabicText } from '@/components/ui/arabic-text'
+import { useResponsive } from '@/hooks/use-responsive'
 import { themeColors } from '@/constants/theme-colors'
 import tw from '@/lib/tailwind'
 import React, { useState } from 'react'
@@ -21,6 +22,8 @@ interface FeaturedDuaBannerProps {
 }
 
 const RADIUS = 22
+/** The dua title's font size: a little smaller on small phones (`isCompact`, see hooks/use-responsive.ts). */
+const TITLE_FONT_SIZE = { regular: 12, compact: 9 } as const
 
 const FeaturedDuaBanner = ({
   title,
@@ -34,6 +37,7 @@ const FeaturedDuaBanner = ({
   // The artwork is sized from the measured card, so it always spans the full width.
   const [size, setSize] = useState({ width: 0, height: 150 })
   const t = useT()
+  const { isCompact } = useResponsive()
 
   return (
     // Outer view: shadow only (iOS drops shadows on views that clip their children)
@@ -85,7 +89,9 @@ const FeaturedDuaBanner = ({
         >
           <View style={tw`flex-row items-center gap-2 mb-2.5`}>
             <FeaturedBannerHandsIcon size={16} color='white' />
-            <Text style={tw`text-white font-nunito text-[12px]`}>{title}</Text>
+            <Text style={[tw`text-white font-nunito flex-1`, { fontSize: TITLE_FONT_SIZE[isCompact ? 'compact' : 'regular'] }]}>
+              {title}
+            </Text>
           </View>
 
           <ArabicText size={20} color='white' style={{ lineHeight: 27, textAlign: 'left', paddingTop: 8}}>

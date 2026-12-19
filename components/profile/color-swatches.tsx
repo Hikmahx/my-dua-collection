@@ -2,8 +2,11 @@ import { useSettingsColors } from '@/hooks/use-settings-colors'
 import tw from '@/lib/tailwind'
 import { Pressable, Text, View } from 'react-native'
 
-const SWATCH = 26
-const RING = 3
+/** The most a swatch grows to (ring included), and the space between swatches. */
+const MAX_SWATCH = 34
+const GAP = 6
+/** The color circle's share of the ring's inside, so a gap is left around it. */
+const CIRCLE_SHARE = '86%'
 
 interface ColorSwatchesProps {
   label: string
@@ -12,7 +15,10 @@ interface ColorSwatchesProps {
   onChange: (color: string) => void
 }
 
-/** A label and a row of round color choices; the chosen one has a ring. */
+/**
+ * A label and a row of round color choices; the chosen one has a ring. The swatches always stay on one line:
+ * they share the width and shrink on narrow screens (up to MAX_SWATCH wide, so on wide screens nothing changes).
+ */
 export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesProps) {
   const c = useSettingsColors()
   // a color that is not in the palette (e.g. one from the backend) still shows, as the chosen one
@@ -21,8 +27,8 @@ export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesP
   return (
     <View style={tw`mt-4`}>
       <Text style={[tw`font-nunito-semibold text-[13px] mb-2`, { color: c.title }]}>{label}</Text>
-      <View style={tw`flex-row flex-wrap`}>
-        {options.map((color) => {
+      <View style={tw`flex-row`}>
+        {options.map((color, index) => {
           const selected = color.toUpperCase() === value.toUpperCase()
           return (
             <Pressable
@@ -33,22 +39,22 @@ export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesP
               accessibilityLabel={`${label} ${color}`}
               accessibilityState={{ selected }}
               style={{
-                width: SWATCH + RING * 2 + 2,
-                height: SWATCH + RING * 2 + 2,
+                flex: 1,
+                maxWidth: MAX_SWATCH,
+                aspectRatio: 1,
                 borderRadius: 99,
                 borderWidth: 2,
                 borderColor: selected ? c.accent : 'transparent',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginRight: 6,
-                marginBottom: 6,
+                marginRight: index === options.length - 1 ? 0 : GAP,
               }}
             >
               <View
                 style={{
-                  width: SWATCH,
-                  height: SWATCH,
-                  borderRadius: SWATCH / 2,
+                  width: CIRCLE_SHARE,
+                  aspectRatio: 1,
+                  borderRadius: 99,
                   backgroundColor: color,
                   borderWidth: 1,
                   borderColor: c.fieldBorder, // so white and cream stay visible
