@@ -19,15 +19,15 @@ export const DAILY_DUA_COLLECTION_IDS: readonly string[] = [
 
 /** On each of the days of Eid (Eid el-Fitr and Eid el-Adha, 3 days each) the dua of the day is always this one (the takbir). It wins over Friday. If it is not in the library, Friday's dua or the usual rotation is used. */
 export const EID_DUA_ID = 'eid-takbir'
-/** On Fridays the dua of the day is always this one (the full salawat). If it is not in the library, the usual rotation is used. */
-export const FRIDAY_DUA_ID = 'dhikr-salawat-ibrahimiyyah'
+/** On Fridays the dua of the day is always this one (the short salawat). If it is not in the library, the usual rotation is used. */
+export const FRIDAY_DUA_ID = 'dhikr-salawat'
 /** `Date.getDay()` of Friday. */
 export const FRIDAY = 5
 
 /**
  * The banner only shows a dua whose Arabic has between these many letters (diacritics, spaces and punctuation are not
- * counted), so it is never too short or too long for the card. The maximum is the length of the Friday dua above
- * (65 letters), the longest text the banner has to hold. Raise it only after checking the banner on a small phone.
+ * counted), so it is never too short or too long for the card. The maximum is 50 letters, so the banner never has to
+ * hold more than a short line of Arabic (the Friday dua is 14). Raise it only after checking the banner on a small phone.
  */
 export const FEATURED_MIN_ARABIC_LETTERS = 10
-export const FEATURED_MAX_ARABIC_LETTERS = 65
+export const FEATURED_MAX_ARABIC_LETTERS = 35

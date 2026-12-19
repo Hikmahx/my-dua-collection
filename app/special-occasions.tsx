@@ -8,7 +8,7 @@ import { useOccasionCalendar, type OccasionCalendarEntry } from '@/hooks/use-occ
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
 import { formatDate } from '@/lib/format-date'
-import { formatHijri } from '@/lib/hijri'
+// import { formatHijri } from '@/lib/hijri'
 import tw from '@/lib/tailwind'
 import { useRouter } from 'expo-router'
 import { ScrollView, Text, View } from 'react-native'
@@ -44,7 +44,7 @@ export default function SpecialOccasionsScreen() {
               key={entry.occasion.id}
               icon={entry.occasion.badge === 'season' ? 'calendar-range' : 'calendar-star'}
               title={entry.occasion.explore.label}
-              subtitle={`${formatHijri(entry.hijriStart)}\n${dates(entry)}`}
+              subtitle={`${dates(entry)}`}
               chevron
               control={
                 <Text style={[tw`font-nunito-bold text-[12px]`, { color: entry.isOn ? c.accent : c.muted }]}>{countdown(entry)}</Text>
