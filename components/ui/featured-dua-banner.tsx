@@ -76,7 +76,7 @@ const FeaturedDuaBanner = ({
         <View
           style={{
             width: 500,
-            maxWidth: '75%', // keep text clear of the mosque on narrow phones
+            maxWidth: '73%', // keep text clear of the mosque on narrow phones
             paddingLeft: 17,
             paddingTop: 21,
             paddingBottom: 14,
@@ -84,16 +84,16 @@ const FeaturedDuaBanner = ({
           }}
         >
           <View style={tw`flex-row items-center gap-2 mb-2.5`}>
-            <FeaturedBannerHandsIcon size={20} color='white' />
-            <Text style={tw`text-white font-nunito text-[14px]`}>{title}</Text>
+            <FeaturedBannerHandsIcon size={16} color='white' />
+            <Text style={tw`text-white font-nunito text-[12px]`}>{title}</Text>
           </View>
 
-          <ArabicText size={15} color='white' style={{ lineHeight: 26, textAlign: 'left' }}>
+          <ArabicText size={20} color='white' style={{ lineHeight: 27, textAlign: 'left', paddingTop: 8}}>
             {arabicText}
           </ArabicText>
           <Text
             style={[
-              tw`text-white font-nunito opacity-90 text-[10px] mt-0.5`,
+              tw`text-white font-nunito opacity-90 text-[10px] my-1`,
               { lineHeight: 14 },
             ]}
           >
