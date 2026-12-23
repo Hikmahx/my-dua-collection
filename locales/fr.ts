@@ -244,6 +244,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'tasbih.customTarget': 'Objectif personnalisé',
   'common.ok': 'OK',
   'profile.title': 'Détails du profil',
+  'profile.requestFailed': 'Une erreur s’est produite. Veuillez réessayer.',
   'profile.avatar': 'Avatar',
   'profile.details': 'Détails',
   'profile.firstName': 'Prénom',

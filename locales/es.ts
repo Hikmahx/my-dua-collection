@@ -244,6 +244,7 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'tasbih.customTarget': 'Meta personalizada',
   'common.ok': 'OK',
   'profile.title': 'Datos del perfil',
+  'profile.requestFailed': 'Algo salió mal. Inténtalo de nuevo.',
   'profile.avatar': 'Avatar',
   'profile.details': 'Datos',
   'profile.firstName': 'Nombre',

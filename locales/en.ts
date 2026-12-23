@@ -238,6 +238,7 @@ export const en = {
   'tasbih.customTarget': 'Custom target',
   'common.ok': 'OK',
   'profile.title': 'Profile details',
+  'profile.requestFailed': 'Something went wrong. Please try again.',
   'profile.avatar': 'Avatar',
   'profile.details': 'Details',
   'profile.firstName': 'First name',
