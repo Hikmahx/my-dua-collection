@@ -13,7 +13,7 @@ function sanitizeUser(value: unknown): User | null {
   const user = value as Record<string, unknown>
   const validProvider = AUTH_PROVIDER_IDS.some((id) => id === user.authProvider)
   if (!isText(user.id) || !isText(user.userCode) || !isText(user.firstName) || !validProvider) return null
-  if (!isText(user.providerUserId) || !isText(user.createdAt) || !isText(user.updatedAt)) return null
+  if (!isText(user.createdAt) || !isText(user.updatedAt)) return null
 
   return {
     id: user.id,
@@ -23,7 +23,6 @@ function sanitizeUser(value: unknown): User | null {
     ...(isText(user.email) ? { email: user.email } : {}),
     avatar: sanitizeAvatar(user.avatar),
     authProvider: user.authProvider as User['authProvider'],
-    providerUserId: user.providerUserId,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   }

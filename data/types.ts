@@ -29,8 +29,6 @@ export interface User {
   /** The customizable avatar (see constants/avatar-config.ts). */
   avatar: AvatarConfig
   authProvider: AuthProvider
-  /** The id Google / Facebook / Apple gave this person. */
-  providerUserId: string
   createdAt: string
   updatedAt: string
 }

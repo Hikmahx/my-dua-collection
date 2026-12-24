@@ -75,7 +75,6 @@ People who signed in with Google, Facebook or Apple. An array of `User` objects.
 | `avatar.gender` | `"male"` or `"female"` | Required | |
 | `avatar.skin`, `avatar.hair`, `avatar.shirt`, `avatar.cap`, `avatar.hijab` | string (`#RRGGBB`) | Required | `cap` shows on the male avatar and `hijab` on the female one, but both are always stored. |
 | `authProvider` | `"google"`, `"facebook"` or `"apple"` | Required | Apple is only offered on iOS. |
-| `providerUserId` | string | Required | The id Google, Facebook or Apple gave this person. |
 | `createdAt` | date string | Required | |
 | `updatedAt` | date string | Required | Not earlier than `createdAt`. |
 
