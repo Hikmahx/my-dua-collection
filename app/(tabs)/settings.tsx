@@ -30,6 +30,7 @@ import { useSelector } from 'react-redux'
 export default function SettingsScreen() {
   const c = useSettingsColors()
   const profile = useProfile()
+  const userCode = useSelector((state: RootState) => state.user.currentUser?.userCode)
   const t = useT()
   const adjustment = useSelector((state: RootState) => state.settings.hijriAdjustment)
   const day = useToday()
@@ -46,7 +47,7 @@ export default function SettingsScreen() {
           name={profile.fullName}
           avatar={profile.avatar}
           dateLine={today}
-          connectedWith={profile.providerLabel}
+          userCode={userCode}
         />
 
         <View style={tw`pt-6`}>
