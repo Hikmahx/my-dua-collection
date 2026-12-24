@@ -1,5 +1,6 @@
+import { watchSignOut } from '@/lib/auth'
 import { loadUser, saveUser } from '@/lib/user-storage'
-import { hydrateUser } from '@/redux/reducers/userSlice'
+import { hydrateUser, signedOut } from '@/redux/reducers/userSlice'
 import type { RootState } from '@/redux/store'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -26,6 +27,13 @@ export function useUserPersistence(): boolean {
       active = false
     }
   }, [dispatch])
+
+  // a saved user without a session (expired or revoked) is signed out
+  const signedIn = !!user.currentUser
+  useEffect(() => {
+    if (!ready || !signedIn) return
+    return watchSignOut(() => dispatch(signedOut()))
+  }, [ready, signedIn, dispatch])
 
   useEffect(() => {
     if (!ready) return

@@ -112,6 +112,9 @@ function AppShell() {
   // 7) Restore / save the sync choices (automatic, Wi-Fi only) and when the library was last synced
   const syncReady = useSyncPersistence()
 
+  // 7b) Restore who is signed in (or the guest profile), and save every later change
+  const userReady = useUserPersistence()
+
   // Duas and collections are saved separately: once both are loaded, collections forget dua ids that no longer exist
   useEffect(() => {
     if (duasReady && collectionsReady) dispatch(cleanUpCollections())
@@ -126,7 +129,8 @@ function AppShell() {
     journalReady &&
     kindredReady &&
     notificationsReady &&
-    syncReady
+    syncReady &&
+    userReady
 
   // 8) Back up the library by itself while signed in (when the app opens, after changes, when the internet returns)
   useAutoSync(ready)

@@ -2,6 +2,7 @@ import { useT } from '@/hooks/use-t'
 import { getSignInProviders } from '@/constants/auth-config'
 import type { AuthProvider } from '@/data/types'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
+import { SignInCancelled } from '@/lib/auth'
 import tw from '@/lib/tailwind'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useState } from 'react'
@@ -27,8 +28,9 @@ export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
     try {
       await onSignIn(provider)
       onSignedIn?.()
-    } catch {
-      setError(t('signIn.failed'))
+    } catch (failure) {
+      console.error(failure)
+      if (!(failure instanceof SignInCancelled)) setError(t('signIn.failed'))
     } finally {
       setBusy(null)
     }

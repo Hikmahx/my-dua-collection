@@ -381,6 +381,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
    - Profile details (name and avatar). Without signing in, the app starts as **Guest**: the name shows as "Guest" with the default avatar until the user changes it, and any change is saved on this device only. Signing out goes back to the guest profile
 
    - **Delete account** (built, signed in only): under Sign out on the profile screen. A confirmation says what is deleted (the account, the user code, and the kindred and shares) and that it cannot be undone. The duas and collections on the phone stay. On confirm, `useUserActions().deleteAccount` calls `deleteAccount()` in `lib/auth.ts`, then signs out and shows "Your account was deleted". If the request throws, it shows "Could not delete your account" and keeps the user signed in. `deleteAccount()` is a **placeholder** until the backend exists (the backend deletes the user, the user code, the kindred links and the shares, and revokes the Google, Facebook or Apple sign-in). Apple requires this inside the app; Google Play also asks for a web page where a user can request deletion, which goes with the privacy policy (see the To Do list)
+   - **Accounts are real:** sign in, sign out, profile edits, user code reset and account deletion use Supabase Auth (`lib/auth.ts`) and the account API (`lib/api.ts`). Sync, kindred and shares are not on the server yet. See "Sign-in" in [README.md](README.md).
 
 2. **Islamic Calendar:**
    - Today's date in Islamic calendar

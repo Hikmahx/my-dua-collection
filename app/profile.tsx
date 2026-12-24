@@ -75,14 +75,20 @@ function ProfileEditor({ profile }: { profile: Profile }) {
     [navigation, changed],
   )
 
-  const save = () => {
+  const save = async () => {
     if (!changed || hasErrors(errors)) return
-    actions.saveProfile({
+    const saving = actions.saveProfile({
       firstName: cleanName(draft.firstName),
       lastName: cleanName(draft.lastName) || undefined,
       email: emailEditable ? draft.email.trim() : undefined,
       avatar: draft.avatar,
     })
+    try {
+      await saving
+    } catch {
+      toast.error(t('profile.requestFailed'))
+      return
+    }
     allowLeave.current = true
     router.back()
   }
@@ -202,7 +208,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
         confirmLabel={t('profile.signOut')}
         onConfirm={() => {
           setConfirm(null)
-          actions.signOut()
+          actions.signOut().catch(() => toast.error(t('profile.requestFailed')))
         }}
         onCancel={() => setConfirm(null)}
       />
@@ -229,7 +235,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
         confirmLabel={t('profile.resetCode')}
         onConfirm={() => {
           setConfirm(null)
-          actions.resetUserCode()
+          actions.resetUserCode().catch(() => toast.error(t('profile.requestFailed')))
         }}
         onCancel={() => setConfirm(null)}
       />

@@ -278,6 +278,17 @@ Then press `i` (iOS simulator), `a` (Android emulator) or scan the QR code with 
 
 ---
 
+### Sign-in (Google, Facebook, Apple)
+
+Sign-in uses Supabase Auth, and the profile is kept by the [dua-api](https://github.com/Hikmahx/dua-api) backend.
+
+1. Copy `.env.example` to `.env` and fill it in.
+2. In Supabase, turn on the providers and add `myduacollection://auth-callback` under Redirect URLs.
+3. Run `npm install`, then build a development build (`npx expo run:ios` or `run:android`). Expo Go will not work for sign-in.
+4. Start the backend with `uvicorn app.main:app --reload --host 0.0.0.0`.
+
+Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Sync, kindred and sharing are still placeholders.
+
 ## Built With
 
 - [React Native](https://reactnative.dev/) - Mobile framework

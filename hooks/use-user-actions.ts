@@ -1,6 +1,5 @@
-import { deleteAccount, signInWithProvider } from '@/lib/auth'
-import { generateUniqueUserCode } from '@/lib/user-code'
-import { data, type AuthProvider } from '@/data'
+import { deleteAccount, resetAccountCode, signInWithProvider, signOut, updateAccount } from '@/lib/auth'
+import type { AuthProvider } from '@/data/types'
 import {
   setUserCode,
   signedIn,
@@ -13,39 +12,46 @@ import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
 
 /**
- * Everything the profile screens do to the user, in one place. Today each one changes the state
- * on this device; with a backend, each becomes a request here and the screens stay the same.
+ * Everything the profile screens do to the user, in one place. A signed-in user's changes go to the server first,
+ * and throw when that fails. A guest's changes stay on this device.
  */
 export function useUserActions() {
   const dispatch = useDispatch()
   const store = useStore<RootState>()
 
-  return useMemo(
-    () => ({
-      saveProfile: (changes: Omit<ProfileChanges, 'updatedAt'>) =>
-        dispatch(updateProfile({ ...changes, updatedAt: new Date().toISOString() })),
+  return useMemo(() => {
+    const currentUser = () => store.getState().user.currentUser
+
+    return {
+      saveProfile: async (changes: Omit<ProfileChanges, 'updatedAt'>) => {
+        const user = currentUser()
+        if (user) dispatch(signedIn(await updateAccount(user.id, changes)))
+        else dispatch(updateProfile({ ...changes, updatedAt: new Date().toISOString() }))
+      },
 
       signIn: async (provider: AuthProvider) => {
         dispatch(signedIn(await signInWithProvider(provider)))
       },
 
-      signOut: () => dispatch(signedOut()),
-
-      /** Deletes the account (the backend), then signs out. Throws when the deletion failed, and then nothing changes. */
-      deleteAccount: async () => {
-        await deleteAccount()
+      signOut: async () => {
+        await signOut()
         dispatch(signedOut())
       },
 
-      /** Gives the signed-in user a new code. The backend will check that nobody has it. */
-      resetUserCode: () => {
-        const user = store.getState().user.currentUser
+      /** Throws when the deletion failed, and then nothing changes. */
+      deleteAccount: async () => {
+        const user = currentUser()
         if (!user) return
-        const taken = (code: string) => data.users.some((other) => other.userCode === code)
-        const code = generateUniqueUserCode(user.firstName, user.lastName, taken)
-        dispatch(setUserCode({ code, updatedAt: new Date().toISOString() }))
+        await deleteAccount(user.id)
+        dispatch(signedOut())
       },
-    }),
-    [dispatch, store],
-  )
+
+      resetUserCode: async () => {
+        const user = currentUser()
+        if (!user) return
+        const { userCode } = await resetAccountCode(user.id)
+        dispatch(setUserCode({ code: userCode, updatedAt: new Date().toISOString() }))
+      },
+    }
+  }, [dispatch, store])
 }
