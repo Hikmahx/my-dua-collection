@@ -18,7 +18,7 @@ export interface Profile {
   provider?: AuthProvider
   /** e.g. 'Google' */
   providerLabel?: string
-  /** In stored form, e.g. 'BG7K3M'. Only when signed in. */
+  /** In stored form, e.g. 'BG7K3M9A'. Only when signed in. */
   userCode?: string
 }
 

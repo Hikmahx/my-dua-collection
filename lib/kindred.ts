@@ -112,7 +112,7 @@ export type CodeLookup =
 
 /**
  * Finds the user a typed code belongs to. Case, spaces and hyphens do not matter ('bg 7k3m' finds
- * BG7K3M). Text that cannot be a code, and the user's own code, are answered without looking anything up.
+ * BG7K3M9A). Text that cannot be a code, and the user's own code, are answered without looking anything up.
  */
 export function findUserByCode(users: User[], input: string, selfId: string): CodeLookup {
   const code = parseUserCodeInput(input)

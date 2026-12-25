@@ -19,7 +19,7 @@ export type AuthProvider = (typeof AUTH_PROVIDER_IDS)[number]
 /** Someone who signed in with Google, Facebook or Apple. user.json */
 export interface User {
   id: string
-  /** What other people type to find this user, e.g. 'BG7K3M' (shown as 'BG-7K3M'). See lib/user-code.ts. */
+  /** What other people type to find this user, e.g. 'BG7K3M9A' (shown as 'BG-7K3M9A'). See lib/user-code.ts. */
   userCode: string
   /** Missing when the provider did not give one (Facebook can leave it out; Apple can give a private relay address). */
   email?: string

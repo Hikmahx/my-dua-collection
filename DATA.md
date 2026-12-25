@@ -67,7 +67,7 @@ People who signed in with Google, Facebook or Apple. An array of `User` objects.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `id` | string (UUID) | Required | Unique. This is what kindred, favorites and shares point to. |
-| `userCode` | string | Required | Unique, 6 characters without the hyphen (`"BG7K3M"`). See [User code](#user-code). |
+| `userCode` | string | Required | Unique, 8 characters without the hyphen (`"BG7K3M9A"`). See [User code](#user-code). |
 | `email` | string | Optional | Missing when the provider did not give one (Facebook can leave it out; Apple can give a private relay address). Searchable in the share sheet. |
 | `firstName` | string | Required | |
 | `lastName` | string | Optional | Missing when the provider gave a single name. |
@@ -129,10 +129,10 @@ In the mock data, `targetId` points to built-in duas and collections, because th
 
 ### User code
 
-- **Format:** two initials, then 4 random characters, shown as `BG-7K3M` and stored as `BG7K3M`. The random part uses the letters A-Z except I, L and O, and the digits 2-9 (31 characters), so there are about 923,000 codes per pair of initials.
-- **Fallback:** `UU` replaces the initials when the last name is missing or a name does not start with a Latin letter (`UU-3E4R`). Accents are ignored (`É` counts as `E`).
+- **Format:** two initials, then 6 random characters, shown as `BG-7K3M9A` and stored as `BG7K3M9A`. The random part uses the letters A-Z except I, L and O, and the digits 2-9 (31 characters), so there are about 887 million codes per pair of initials.
+- **Fallback:** `UU` replaces the initials when the last name is missing or a name does not start with a Latin letter (`UU-3E4R7T`). Accents are ignored (`É` counts as `E`).
 - **Generated** once by the backend, at first sign-in. It checks that the code is free and tries again if it is not. A name change never changes the code.
-- **Typing:** case, spaces and hyphens or dashes are ignored, so `bg 7k3m` finds `BG7K3M`. A text that cannot be a code is rejected without a request.
+- **Typing:** case, spaces and hyphens or dashes are ignored, so `bg 7k3m9a` finds `BG7K3M9A`. A text that cannot be a code is rejected without a request.
 - **Confirmation:** a found user shows the avatar and first name plus last initial. When nobody has the code, the app says: "No user with that code. Check it and try again."
 - **Abuse:** about 10 lookups a minute per user, and a user's own code is ignored.
 - **Reset:** a user can get a new code. The old code stops working at once. Kindred and shares use `id`, so they are not affected.

@@ -10,7 +10,7 @@ import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import { shortName, type CodeLookup } from '@/lib/kindred'
 import tw from '@/lib/tailwind'
-import { parseUserCodeInput } from '@/lib/user-code'
+import { parseUserCodeInput, USER_CODE_INPUT_MAX_LENGTH, USER_CODE_TEXT_PARAMS } from '@/lib/user-code'
 import type { TranslationKey } from '@/locales'
 import { useEffect, useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
@@ -79,23 +79,23 @@ export function AddKindredSheet({ visible, onClose }: { visible: boolean; onClos
         {step.name === 'enter' && (
           <>
             <Text style={[title, { color: c.text }]}>{t('kindred.add')}</Text>
-            <Text style={[body, { color: c.muted }]}>{t('share.codeHint')}</Text>
+            <Text style={[body, { color: c.muted }]}>{t('share.codeHint', USER_CODE_TEXT_PARAMS)}</Text>
             <TextInput
               value={code}
               onChangeText={setCode}
               autoCapitalize='characters'
               autoCorrect={false}
-              maxLength={12}
+              maxLength={USER_CODE_INPUT_MAX_LENGTH}
               returnKeyType='go'
               onSubmitEditing={find}
-              placeholder={t('share.searchCode')}
+              placeholder={t('share.searchCode', USER_CODE_TEXT_PARAMS)}
               placeholderTextColor={c.muted}
-              accessibilityLabel={t('share.searchCode')}
+              accessibilityLabel={t('share.searchCode', USER_CODE_TEXT_PARAMS)}
               style={[tw`self-stretch h-[46px] rounded-[12px] border px-[14px] mt-[16px] font-nunito text-[15px]`, { backgroundColor: c.chipBg, borderColor: c.rowBorder, color: c.text }]}
             />
             {step.problem ? (
               <Text accessibilityLiveRegion='polite' style={[tw`font-nunito-semibold text-[13px] leading-[19px] text-center mt-[12px]`, { color: c.danger }]}>
-                {t(PROBLEM_TEXT[step.problem])}
+                {t(PROBLEM_TEXT[step.problem], USER_CODE_TEXT_PARAMS)}
               </Text>
             ) : null}
             <View style={tw`self-stretch mt-[16px]`}>

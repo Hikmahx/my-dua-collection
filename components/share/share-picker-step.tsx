@@ -7,6 +7,7 @@ import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import type { SharePicker } from '@/hooks/use-share-picker'
 import tw from '@/lib/tailwind'
+import { USER_CODE_INPUT_MAX_LENGTH, USER_CODE_TEXT_PARAMS } from '@/lib/user-code'
 import { Ionicons } from '@expo/vector-icons'
 import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
@@ -59,9 +60,9 @@ export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, o
         <SearchField
           value={picker.query}
           onChangeText={picker.setQuery}
-          placeholder={inCodeMode ? t('share.searchCode') : t('share.searchKindred')}
+          placeholder={inCodeMode ? t('share.searchCode', USER_CODE_TEXT_PARAMS) : t('share.searchKindred')}
           autoCapitalize={inCodeMode ? 'characters' : undefined}
-          maxLength={inCodeMode ? 12 : undefined}
+          maxLength={inCodeMode ? USER_CODE_INPUT_MAX_LENGTH : undefined}
           returnKeyType={inCodeMode ? 'go' : 'search'}
           onSubmitEditing={inCodeMode ? picker.findByCode : undefined}
           style={tw`flex-1`}

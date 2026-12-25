@@ -8,6 +8,7 @@ import type { SharePicker } from '@/hooks/use-share-picker'
 import type { TranslationKey } from '@/locales'
 import { shortName } from '@/lib/kindred'
 import tw from '@/lib/tailwind'
+import { USER_CODE_TEXT_PARAMS } from '@/lib/user-code'
 import { ScrollView, Text, View } from 'react-native'
 
 const PROBLEM_TEXT: Record<string, TranslationKey> = {
@@ -33,10 +34,10 @@ export function CodeFlow({ picker }: { picker: SharePicker }) {
     <ScrollView keyboardShouldPersistTaps='handled' contentContainerStyle={tw`px-[24px] pt-[20px] pb-[16px] items-center`}>
       {step.name === 'enter' && (
         <>
-          <Text style={[body, { color: c.muted }]}>{t('share.codeHint')}</Text>
+          <Text style={[body, { color: c.muted }]}>{t('share.codeHint', USER_CODE_TEXT_PARAMS)}</Text>
           {step.problem ? (
             <Text accessibilityLiveRegion='polite' style={[tw`font-nunito-semibold text-[13px] leading-[19px] text-center mt-[14px]`, { color: c.danger }]}>
-              {t(PROBLEM_TEXT[step.problem])}
+              {t(PROBLEM_TEXT[step.problem], USER_CODE_TEXT_PARAMS)}
             </Text>
           ) : null}
           <View style={tw`self-stretch mt-[18px]`}>

@@ -10,7 +10,7 @@ import { Pressable, Text, View } from 'react-native'
 const COPIED_MS = 1600
 
 interface UserCodeCardProps {
-  /** In stored form, e.g. 'BG7K3M'. Shown as 'BG-7K3M'. */
+  /** In stored form, e.g. 'BG7K3M9A'. Shown as 'BG-7K3M9A'. */
   code: string
   /** The user tapped "Reset code" (the screen asks them to confirm). */
   onReset: () => void
