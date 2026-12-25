@@ -276,6 +276,7 @@ export const en = {
   'signIn.failed': 'Could not sign in. Please try again.',
   'signIn.continueWith': 'Continue with {provider}',
   'avatar.underCap': 'Under-cap',
+  'avatar.niqab': 'Niqab',
   'avatar.surprise': 'Surprise me',
   'avatar.choose': 'Choose your avatar',
   'avatar.set': 'Set as avatar',

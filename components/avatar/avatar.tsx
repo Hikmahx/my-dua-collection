@@ -4,6 +4,7 @@ import {
   CAP_PARTS,
   HIJAB_GRADIENT_FACTORS,
   HIJAB_PARTS,
+  NIQAB_PARTS,
   type AvatarPart,
 } from '@/components/avatar/avatar-parts'
 import type { AvatarConfig } from '@/constants/avatar-config'
@@ -27,7 +28,7 @@ interface AvatarProps {
 export function Avatar({ config, size = 66 }: AvatarProps) {
   const gradientId = `hijab-${useId()}`
   const colors = { skin: config.skin, hair: config.hair, shirt: config.shirt, cap: config.cap, hijab: config.hijab }
-  const parts = config.gender === 'female' ? [...BODY_PARTS, ...HIJAB_PARTS, ...(config.undercap ? UNDERCAP_PARTS : [])] : [...BODY_PARTS, ...CAP_PARTS]
+  const parts = config.gender === 'female' ? [...BODY_PARTS, ...HIJAB_PARTS, ...(config.undercap && !config.niqab ? UNDERCAP_PARTS : []), ...(config.niqab ? NIQAB_PARTS : [])] : [...BODY_PARTS, ...CAP_PARTS]
 
   const fillOf = (part: AvatarPart) => {
     if (part.gradient) return `url(#${gradientId})`

@@ -9,6 +9,7 @@ export interface AvatarConfig {
   cap: string // shown on the male avatar
   hijab: string // shown on the female avatar
   undercap?: boolean // female only: an under-cap (in the cap color) below the hijab
+  niqab?: boolean // female only: a face cover in the hijab color
 }
 
 export const DEFAULT_AVATAR: AvatarConfig = {

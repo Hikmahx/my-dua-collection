@@ -282,6 +282,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'signIn.failed': 'Connexion impossible. Veuillez réessayer.',
   'signIn.continueWith': 'Continuer avec {provider}',
   'avatar.underCap': 'Sous-capuchon',
+  'avatar.niqab': 'Niqab',
   'avatar.surprise': 'Surprenez-moi',
   'avatar.choose': 'Choisissez votre avatar',
   'avatar.set': 'Utiliser cet avatar',

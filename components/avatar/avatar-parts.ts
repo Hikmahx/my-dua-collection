@@ -62,3 +62,14 @@ export const HIJAB_GRADIENT_FACTORS = [1, 1.1, 1.18] as const
 export const UNDERCAP_PARTS: AvatarPart[] = [
   { d: 'M33.45 4.95C33.45 4.95 34.45 6.26 35.79 8.30Q33.45 7.70 30.96 8.30C32.37 6.26 33.45 4.95 33.45 4.95Z', role: 'cap' },
 ]
+
+// Female only, optional: the niqab, drawn over the hijab in a slightly deeper shade of it
+export const NIQAB_PARTS: AvatarPart[] = [
+  // the whole face opening, covered
+  { d: 'M33.45 4.95C33.45 4.95 41.07 14.91 42.33 22.51C42.33 22.51 39.87 34.01 33.45 34.01C27.02 34.01 24.25 22.51 24.25 22.51C25.34 14.87 33.45 4.95 33.45 4.95Z', role: 'hijab', factor: 0.86 },
+  // the eye slit, from hijab edge to hijab edge (right half darker, like the face)
+  { d: 'M24.25 22.51C24.57 20.23 25.52 17.76 26.69 15.40L39.87 15.40C41.01 17.76 41.95 20.24 42.33 22.51Z', role: 'skin' },
+  { d: 'M33.45 15.4L39.87 15.40C41.01 17.76 41.95 20.24 42.33 22.51L33.45 22.51Z', role: 'skin', factor: 0.9 },
+  // the lower part
+  { d: 'M24.3 20.5Q33.45 23.1 42.4 20.5V42.5C42.4 45.4 40.4 47.4 37.4 47.4H29.3C26.3 47.4 24.3 45.4 24.3 42.5Z', role: 'hijab', factor: 0.86 },
+]

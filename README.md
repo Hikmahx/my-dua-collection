@@ -291,7 +291,7 @@ Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. 
 
 ### Avatar
 
-On Profile details, tap the avatar to open the picker (`components/profile/avatar-picker-modal.tsx`). Colors are in `constants/avatar-config.ts`. Under-cap needs a `dua-api` that accepts `avatar.undercap`.
+On Profile details, tap the avatar to open the picker (`components/profile/avatar-picker-modal.tsx`). Colors are in `constants/avatar-config.ts`. The female avatar can also wear a niqab, which hides the under-cap. Both need a `dua-api` that accepts `avatar.niqab` and `avatar.undercap`.
 
 ## Built With
 

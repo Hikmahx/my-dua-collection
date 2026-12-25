@@ -282,6 +282,7 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'signIn.failed': 'No se pudo iniciar sesión. Inténtalo de nuevo.',
   'signIn.continueWith': 'Continuar con {provider}',
   'avatar.underCap': 'Gorro interior',
+  'avatar.niqab': 'Niqab',
   'avatar.surprise': 'Sorpréndeme',
   'avatar.choose': 'Elige tu avatar',
   'avatar.set': 'Usar este avatar',
