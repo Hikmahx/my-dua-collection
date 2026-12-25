@@ -1,5 +1,8 @@
 export type AvatarGender = 'male' | 'female'
 
+export const BEARD_STYLES = ['stubble', 'fade', 'goatee', 'full', 'long'] as const
+export type BeardStyle = (typeof BEARD_STYLES)[number]
+
 /** What the user can change about their avatar. Colors are '#RRGGBB'. */
 export interface AvatarConfig {
   gender: AvatarGender
@@ -8,8 +11,10 @@ export interface AvatarConfig {
   shirt: string
   cap: string // shown on the male avatar
   hijab: string // shown on the female avatar
-  undercap?: boolean // female only: an under-cap (in the cap color) below the hijab
+  undercap?: boolean // female only: an undercap (in the cap color) below the hijab
   niqab?: boolean // female only: a face cover in the hijab color
+  beard?: BeardStyle | 'none' // male only, in the hair color
+  moustache?: boolean // male only, in the hair color
 }
 
 export const DEFAULT_AVATAR: AvatarConfig = {

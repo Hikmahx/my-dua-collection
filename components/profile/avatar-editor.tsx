@@ -6,6 +6,7 @@ import { ToggleSwitch } from '@/components/settings/toggle-switch'
 import {
   AVATAR_COLOR_FIELDS,
   AVATAR_PALETTES,
+  BEARD_STYLES,
   type AvatarColorKey,
   type AvatarConfig,
   type AvatarGender,
@@ -29,11 +30,14 @@ interface AvatarEditorProps {
   onChange: (next: AvatarConfig) => void
 }
 
-/** The on / off extras of the female avatar. */
-const FEMALE_TOGGLES = [
-  { key: 'undercap', label: 'avatar.underCap' },
-  { key: 'niqab', label: 'avatar.niqab' },
+/** The on / off extras of each avatar. */
+const TOGGLES = [
+  { key: 'undercap', label: 'avatar.undercap', gender: 'female' },
+  { key: 'niqab', label: 'avatar.niqab', gender: 'female' },
+  { key: 'moustache', label: 'avatar.moustache', gender: 'male' },
 ] as const
+
+const BEARD_OPTIONS = ['none', ...BEARD_STYLES] as const
 
 const randomOf = <T,>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)]
 
@@ -51,7 +55,7 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
     { id: 'male', label: t('avatar.male') },
     { id: 'female', label: t('avatar.female') },
   ]
-  // the female cap color belongs to the under-cap, so it only shows when that is on
+  // the female cap color belongs to the undercap, so it only shows when that is on
   const fields = AVATAR_COLOR_FIELDS.filter(
     (field) => !field.gender || field.gender === value.gender || (field.key === 'cap' && value.undercap && !value.niqab),
   )
@@ -79,9 +83,35 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
         accessibilityLabel={t('avatar.gender')}
       />
 
-      {female &&
-        // the niqab covers the under-cap, so its switch is hidden then
-        FEMALE_TOGGLES.filter(({ key }) => !(key === 'undercap' && value.niqab)).map(({ key, label }) => (
+      {!female && (
+        <View style={tw`mt-3`}>
+          <Text style={[tw`font-nunito-semibold text-[14px] mb-1`, { color: c.title }]}>{t('avatar.beard')}</Text>
+          {/* three per row, so six choices stay readable on small screens */}
+          <View style={tw`flex-row flex-wrap`} accessibilityRole='radiogroup'>
+            {BEARD_OPTIONS.map((style) => {
+              const selected = (value.beard ?? 'none') === style
+              return (
+                <View key={style} style={tw`w-1/3 p-1`}>
+                  <Pressable
+                    onPress={() => onChange({ ...value, beard: style })}
+                    accessibilityRole='radio'
+                    accessibilityState={{ selected }}
+                    style={[tw`h-[36px] rounded-[9px] border items-center justify-center`, { borderColor: selected ? c.accent : c.fieldBorder }]}
+                  >
+                    <Text numberOfLines={1} style={[tw`font-nunito-semibold text-[13px]`, { color: selected ? c.accent : c.title }]}>
+                      {t(`avatar.beard.${style}`)}
+                    </Text>
+                  </Pressable>
+                </View>
+              )
+            })}
+          </View>
+        </View>
+      )}
+
+      {/* the niqab covers the undercap, so its switch is hidden then */}
+      {TOGGLES.filter((item) => item.gender === value.gender && !(item.key === 'undercap' && value.niqab)).map(
+        ({ key, label }) => (
           <View key={key} style={tw`flex-row items-center justify-between mt-3`}>
             <Text style={[tw`font-nunito-semibold text-[14px]`, { color: c.title }]}>{t(label)}</Text>
             <ToggleSwitch
@@ -90,7 +120,8 @@ export function AvatarEditor({ value, onChange }: AvatarEditorProps) {
               accessibilityLabel={t(label)}
             />
           </View>
-        ))}
+        ),
+      )}
 
       <View style={tw`mt-4`}>
         <SegmentedControl

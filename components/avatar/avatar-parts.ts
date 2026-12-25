@@ -4,6 +4,8 @@
  * artwork used one base color plus darker / lighter shades of it, so changing the base color
  * keeps the shading. Parts are listed in drawing order.
  */
+import type { BeardStyle } from '@/constants/avatar-config'
+
 export type AvatarRole = 'skin' | 'hair' | 'shirt' | 'cap' | 'hijab'
 
 export interface AvatarPart {
@@ -13,6 +15,10 @@ export interface AvatarPart {
   factor?: number
   /** Fill with the hijab gradient instead of a flat color. */
   gradient?: boolean
+  /** 0 to 1, for stubble. Default 1. */
+  opacity?: number
+  /** Fade the color in from the cheeks down to the chin (stubble and fade). */
+  fade?: boolean
 }
 
 // Head, neck and shoulders: the same on both avatars
@@ -57,7 +63,7 @@ export const HIJAB_PARTS: AvatarPart[] = [
 /** The hijab gradient: top to bottom, each stop is the picked color times this factor. */
 export const HIJAB_GRADIENT_FACTORS = [1, 1.1, 1.18] as const
 
-// Female only, optional: a sliver of under-cap at the tip of the face opening. Drawn after the hijab;
+// Female only, optional: a sliver of undercap at the tip of the face opening. Drawn after the hijab;
 // its sides follow the hijab's inner edge
 export const UNDERCAP_PARTS: AvatarPart[] = [
   { d: 'M33.45 4.95C33.45 4.95 34.45 6.26 35.79 8.30Q33.45 7.70 30.96 8.30C32.37 6.26 33.45 4.95 33.45 4.95Z', role: 'cap' },
@@ -72,4 +78,17 @@ export const NIQAB_PARTS: AvatarPart[] = [
   { d: 'M33.45 15.4L39.87 15.40C41.01 17.76 41.95 20.24 42.33 22.51L33.45 22.51Z', role: 'skin', factor: 0.9 },
   // the lower part
   { d: 'M24.3 20.5Q33.45 23.1 42.4 20.5V42.5C42.4 45.4 40.4 47.4 37.4 47.4H29.3C26.3 47.4 24.3 45.4 24.3 42.5Z', role: 'hijab', factor: 0.86 },
+]
+
+// Male only, optional: beards and a moustache, all in the hair color
+export const BEARD_PARTS: Record<BeardStyle, AvatarPart[]> = {
+  stubble: [{ d: 'M22.05 14C22.05 27 26.8 33.6 33.13 33.6C39.4 33.6 44.2 27 44.2 14L42.4 14.5C42 24 39.6 25.4 37.8 26C36 28.6 30.3 28.6 28.5 26C26.7 25.4 24.3 24 23.9 14.5Z', role: 'hair', opacity: 0.34, fade: true }],
+  fade: [{ d: 'M22.05 14C22.05 27 26.8 34.6 33.13 34.6C39.4 34.6 44.2 27 44.2 14L42.4 14.5C42 24 39.6 25.4 37.8 26C36 28.6 30.3 28.6 28.5 26C26.7 25.4 24.3 24 23.9 14.5Z', role: 'hair', fade: true }],
+  goatee: [{ d: 'M35.50 33.06L33.00 35.56L30.50 33.06L33.00 30.55Z', role: 'hair' }],
+  full: [{ d: 'M22.05 14C22.05 27 26.8 36.6 33.13 36.6C39.4 36.6 44.2 27 44.2 14L42.4 14.5C42 24 39.6 25.4 37.8 26C36 28.6 30.3 28.6 28.5 26C26.7 25.4 24.3 24 23.9 14.5Z', role: 'hair' }],
+  long: [{ d: 'M22.05 14C22.05 22 20.4 30 20.8 37C21.4 45.5 26.6 50.5 33.13 50.5C39.7 50.5 44.9 45.5 45.5 37C45.9 30 44.2 22 44.2 14L42.4 14.5C42 24 39.6 25.4 37.8 26C36 28.6 30.3 28.6 28.5 26C26.7 25.4 24.3 24 23.9 14.5Z', role: 'hair' }],
+}
+
+export const MOUSTACHE_PARTS: AvatarPart[] = [
+  { d: 'M33.15 22.9C35.8 21.6 38.6 23.6 39 26.6C37 25.4 35 25.5 33.15 25C31.3 25.5 29.3 25.4 27.3 26.6C27.7 23.6 30.5 21.6 33.15 22.9Z', role: 'hair' },
 ]
