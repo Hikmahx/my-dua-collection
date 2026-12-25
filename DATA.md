@@ -72,6 +72,7 @@ People who signed in with Google, Facebook or Apple. An array of `User` objects.
 | `firstName` | string | Required | |
 | `lastName` | string | Optional | Missing when the provider gave a single name. |
 | `avatar` | object | Required | The same `AvatarConfig` as the Settings avatar. |
+| `avatar.undercap` | boolean | Optional | Female only: shows an under-cap in the `cap` color. |
 | `avatar.gender` | `"male"` or `"female"` | Required | |
 | `avatar.skin`, `avatar.hair`, `avatar.shirt`, `avatar.cap`, `avatar.hijab` | string (`#RRGGBB`) | Required | `cap` shows on the male avatar and `hijab` on the female one, but both are always stored. |
 | `authProvider` | `"google"`, `"facebook"` or `"apple"` | Required | Apple is only offered on iOS. |

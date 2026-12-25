@@ -289,6 +289,10 @@ Sign-in uses Supabase Auth, and the profile is kept by the [dua-api](https://git
 
 Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Sync, kindred and sharing are still placeholders.
 
+### Avatar
+
+On Profile details, tap the avatar to open the picker (`components/profile/avatar-picker-modal.tsx`). Colors are in `constants/avatar-config.ts`. Under-cap needs a `dua-api` that accepts `avatar.undercap`.
+
 ## Built With
 
 - [React Native](https://reactnative.dev/) - Mobile framework

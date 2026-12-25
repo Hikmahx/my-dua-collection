@@ -1,5 +1,6 @@
 import { useT } from '@/hooks/use-t'
-import { AvatarEditor } from '@/components/profile/avatar-editor'
+import { AvatarButton } from '@/components/profile/avatar-button'
+import { AvatarPickerModal } from '@/components/profile/avatar-picker-modal'
 import { AccountCard } from '@/components/profile/account-card'
 import { ProfileField } from '@/components/profile/profile-field'
 import { SignInOptions } from '@/components/profile/sign-in-options'
@@ -56,6 +57,8 @@ function ProfileEditor({ profile }: { profile: Profile }) {
   const [draft, setDraft] = useState<ProfileDraft>(saved)
   const [confirm, setConfirm] = useState<Confirm>(null)
 
+  const [picking, setPicking] = useState(false)
+
   const emailEditable = isEmailEditable(profile)
   const errors = validateDraft(draft, emailEditable, t)
   const changed = isDraftChanged(draft, saved)
@@ -93,6 +96,13 @@ function ProfileEditor({ profile }: { profile: Profile }) {
     router.back()
   }
 
+  // the avatar saves on its own, so names being typed stay unsaved
+  const saveAvatar = async (avatar: ProfileDraft['avatar']) => {
+    await actions.saveProfile({ firstName: saved.firstName, lastName: saved.lastName || undefined, avatar })
+    change({ avatar })
+    setPicking(false)
+  }
+
   const discard = () => {
     allowLeave.current = true
     setConfirm(null)
@@ -113,9 +123,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
       />
 
       <ScrollView keyboardShouldPersistTaps='handled' contentContainerStyle={tw`pt-4 pb-6`}>
-        <SettingsGroup title={t('profile.avatar')}>
-          <AvatarEditor value={draft.avatar} onChange={(avatar) => change({ avatar })} />
-        </SettingsGroup>
+        <AvatarButton config={draft.avatar} onPress={() => setPicking(true)} />
 
         <SettingsGroup title={t('profile.details')}>
           <View style={tw`pb-4`}>
@@ -191,6 +199,8 @@ function ProfileEditor({ profile }: { profile: Profile }) {
       <View style={[tw`px-6 pt-3`, { backgroundColor: c.header, paddingBottom: insets.bottom + 12 }]}>
         <GoldButton label={t('profile.save')} onPress={save} disabled={!changed || hasErrors(errors)} />
       </View>
+
+      {picking && <AvatarPickerModal initial={draft.avatar} onClose={() => setPicking(false)} onSave={saveAvatar} />}
 
       <ConfirmModal
         visible={confirm === 'discard'}

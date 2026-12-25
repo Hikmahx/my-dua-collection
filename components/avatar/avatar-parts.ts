@@ -56,3 +56,9 @@ export const HIJAB_PARTS: AvatarPart[] = [
 
 /** The hijab gradient: top to bottom, each stop is the picked color times this factor. */
 export const HIJAB_GRADIENT_FACTORS = [1, 1.1, 1.18] as const
+
+// Female only, optional: a sliver of under-cap at the tip of the face opening. Drawn after the hijab;
+// its sides follow the hijab's inner edge
+export const UNDERCAP_PARTS: AvatarPart[] = [
+  { d: 'M33.45 4.95C33.45 4.95 34.45 6.26 35.79 8.30Q33.45 7.70 30.96 8.30C32.37 6.26 33.45 4.95 33.45 4.95Z', role: 'cap' },
+]

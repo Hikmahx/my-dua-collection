@@ -29,8 +29,6 @@ async function signInWithBrowser(provider: 'google' | 'facebook'): Promise<Sessi
   if (typeof code !== 'string') throw new Error('Sign-in returned no code')
   const exchanged = await auth.exchangeCodeForSession(code)
   if (exchanged.error) throw exchanged.error
-
-  console.log('SUPABASE USER', JSON.stringify(exchanged.data.session.user, null, 2))
   return {}
 }
 
@@ -66,8 +64,6 @@ export async function signInWithProvider(provider: AuthProvider): Promise<User> 
   const details = provider === 'apple' ? await signInWithApple() : await signInWithBrowser(provider)
   try {
     const { user } = await apiRequest<{ user: User }>('POST', '/auth/session', details)
-    console.log('API USER', JSON.stringify(user, null, 2))
-    
     return user
   } catch (error) {
     await signOut() // no profile, so do not stay half signed in

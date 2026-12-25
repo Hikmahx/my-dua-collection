@@ -1,14 +1,13 @@
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import tw from '@/lib/tailwind'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 
-/** The most a swatch grows to (ring included), and the space between swatches. */
-const MAX_SWATCH = 34
-const GAP = 6
+const PER_ROW = 5
 /** The color circle's share of the ring's inside, so a gap is left around it. */
 const CIRCLE_SHARE = '86%'
 
 interface ColorSwatchesProps {
+  /** Read by screen readers. */
   label: string
   colors: readonly string[]
   value: string
@@ -16,8 +15,8 @@ interface ColorSwatchesProps {
 }
 
 /**
- * A label and a row of round color choices; the chosen one has a ring. The swatches always stay on one line:
- * they share the width and shrink on narrow screens (up to MAX_SWATCH wide, so on wide screens nothing changes).
+ * A grid of round color choices; the chosen one has a ring. Five to a row, each a fifth of the width,
+ * so ten colors make two rows on any screen.
  */
 export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesProps) {
   const c = useSettingsColors()
@@ -26,31 +25,30 @@ export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesP
 
   return (
     <View style={tw`mt-4`}>
-      <Text style={[tw`font-nunito-semibold text-[13px] mb-2`, { color: c.title }]}>{label}</Text>
-      <View style={tw`flex-row`}>
-        {options.map((color, index) => {
+      <View style={tw`flex-row flex-wrap`} accessibilityRole='radiogroup' accessibilityLabel={label}>
+        {options.map((color) => {
           const selected = color.toUpperCase() === value.toUpperCase()
           return (
             <Pressable
               key={color}
               onPress={() => onChange(color)}
-              hitSlop={4}
               accessibilityRole='radio'
               accessibilityLabel={`${label} ${color}`}
               accessibilityState={{ selected }}
-              style={{
-                flex: 1,
-                maxWidth: MAX_SWATCH,
-                aspectRatio: 1,
-                borderRadius: 99,
-                borderWidth: 2,
-                borderColor: selected ? c.accent : 'transparent',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginRight: index === options.length - 1 ? 0 : GAP,
-              }}
+              style={{ width: `${100 / PER_ROW}%`, alignItems: 'center', paddingVertical: 4 }}
             >
               <View
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: 24,
+                  borderWidth: 2,
+                  borderColor: selected ? c.accent : 'transparent',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <View
                 style={{
                   width: CIRCLE_SHARE,
                   aspectRatio: 1,
@@ -60,6 +58,7 @@ export function ColorSwatches({ label, colors, value, onChange }: ColorSwatchesP
                   borderColor: c.fieldBorder, // so white and cream stay visible
                 }}
               />
+              </View>
             </Pressable>
           )
         })}

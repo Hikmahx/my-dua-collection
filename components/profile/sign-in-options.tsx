@@ -29,7 +29,6 @@ export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
       await onSignIn(provider)
       onSignedIn?.()
     } catch (failure) {
-      console.error(failure)
       if (!(failure instanceof SignInCancelled)) setError(t('signIn.failed'))
     } finally {
       setBusy(null)

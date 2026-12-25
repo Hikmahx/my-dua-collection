@@ -14,6 +14,7 @@ export function sanitizeAvatar(value: unknown): AvatarConfig {
     shirt: color('shirt'),
     cap: color('cap'),
     hijab: color('hijab'),
+    undercap: avatar.undercap === true,
   }
 }
 
@@ -23,4 +24,5 @@ export const avatarsEqual = (a: AvatarConfig, b: AvatarConfig) =>
   a.hair === b.hair &&
   a.shirt === b.shirt &&
   a.cap === b.cap &&
-  a.hijab === b.hijab
+  a.hijab === b.hijab &&
+  !!a.undercap === !!b.undercap
