@@ -287,7 +287,14 @@ The state of all of this (which mode is on, the ticked ids, which dialog is open
 
 **Collection names** follow one rule everywhere: not empty, and not the name of another collection (pre-made or the user's), ignoring capitals and extra spaces. The check is `validateCollectionName` in `lib/collection-utils.ts` (it returns the cleaned-up name, or `empty` / `taken`, and `COLLECTION_NAME_ERROR_KEYS` gives the message), used by `CollectionFormDialog` (new collection and edit name and icon) and the accept-shared-collection dialog. The data layer enforces it too, so it holds whichever screen sends the action: the `updateCollection` reducer ignores a taken name, and the thunks that save a dua or accept a shared collection (`createDuaInCollections`, `saveDuaCollections`, `saveExistingDuasToCollections`, `receiveSharedCollection`) refuse a new collection whose name is empty, taken, or the same as another new one in the same save.
 
-**Clean-up on launch:** duas and collections are saved separately, so an interrupted save can leave a collection listing a dua id that no longer exists. Once both are loaded, `cleanUpCollections` (`redux/thunks.ts`, run from `app/_layout.tsx`) drops such ids, and a collection left with no dua is deleted.
+**Duas this phone doesn't have.** Collections and favorites store only dua ids, and each phone looks the dua up in its own library. Sometimes it can't find one: for example, you favorite a built-in dua added in a newer version of the app, and your other phone hasn't been updated yet.
+
+The app then keeps the id and simply doesn't show it. Deleting it would be a mistake, because once sync is connected that deletion could reach your other phones. The dua appears as soon as the phone has it.
+
+- Reordering a collection or favorites keeps the hidden ids, at the end.
+- Ticking every dua you can see and removing them does not delete a collection that still holds a hidden one.
+- An id is removed when you delete that dua on this phone, and it goes with its collection if you delete the collection.
+- A collection's dua count includes hidden ids, so it can be higher than the number of rows.
 
 #### Save to collection sheet
 

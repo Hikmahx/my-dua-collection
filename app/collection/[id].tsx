@@ -101,7 +101,9 @@ export default function CollectionScreen() {
   const toggleSelected = (duaId: string) => setSelectedIds((current) => toggleInList(current, duaId))
 
   // Every dua ticked: removing them deletes the collection too (a collection cannot exist without a dua)
-  const removesAll = duas.length > 0 && selectedIds.length >= duas.length
+  // (ids this device cannot show are never ticked, so a collection that has some is kept)
+  const storedIds = userCollections.find((collection) => collection.id === id)?.duaIds ?? []
+  const removesAll = storedIds.length > 0 && storedIds.every((duaId) => selectedIds.includes(duaId))
 
   // Only duas the user added can be deleted for good; pre-made ones can only leave this collection
   const deletableIds = selectedIds.filter((duaId) => !isBuiltInDuaId(duaId))

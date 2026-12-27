@@ -41,7 +41,6 @@ import { useUserPersistence } from '@/hooks/use-user-persistence'
 import { useTasbihPersistence } from '@/hooks/use-tasbih-persistence'
 import { setUpTextScaling } from '@/lib/font-scale'
 import store, { type AppDispatch } from '@/redux/store'
-import { cleanUpCollections } from '@/redux/thunks'
 
 // text follows the screen size, and on Android the phone's font size cannot make it too big (see lib/font-scale.ts)
 setUpTextScaling()
@@ -114,11 +113,6 @@ function AppShell() {
 
   // 7b) Restore who is signed in (or the guest profile), and save every later change
   const userReady = useUserPersistence()
-
-  // Duas and collections are saved separately: once both are loaded, collections forget dua ids that no longer exist
-  useEffect(() => {
-    if (duasReady && collectionsReady) dispatch(cleanUpCollections())
-  }, [duasReady, collectionsReady, dispatch])
 
   const ready =
     fontsLoaded &&

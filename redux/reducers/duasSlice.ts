@@ -1,7 +1,7 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
 import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { data } from '@/data'
-import { normalizeFavoriteOrder } from '@/lib/favorites'
+import { getUnknownIds, normalizeFavoriteOrder } from '@/lib/favorites'
 import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
 import { syncSucceeded } from '@/redux/reducers/syncSlice'
 
@@ -100,7 +100,7 @@ const initialState: DuasState = {
 }
 
 /**
- * Keeps `favoriteOrder` matching the favorites: a new favorite goes last, an unfavorited or deleted dua leaves.
+ * Keeps `favoriteOrder` matching the favorites: a new favorite goes last, an unfavorited dua leaves.
  * When that changes the list compared with `previous` (the order before this action, by default the current one),
  * `favoritesUpdatedAt` is set to now.
  */
@@ -135,7 +135,10 @@ const duasSlice = createSlice({
       if (!state.items.some((dua) => dua.id === action.payload)) return
       state.items = state.items.filter((dua) => dua.id !== action.payload)
       state.deleted = addTombstones(state.deleted, [action.payload], nowIso())
-      syncFavoriteOrder(state)
+      // remove it here, or it would be kept (and synced) as an unknown ID
+      const previous = [...state.favoriteOrder]
+      state.favoriteOrder = previous.filter((id) => id !== action.payload)
+      syncFavoriteOrder(state, previous)
     },
     toggleFavorite(state, action: PayloadAction<string>) {
       const dua = state.items.find((d) => d.id === action.payload)
@@ -151,10 +154,11 @@ const duasSlice = createSlice({
       }
       syncFavoriteOrder(state)
     },
-    /** The user arranged their favorites: `ids` is the new order (anything that is not a favorite is ignored). */
+    /** The user arranged their favorites: `ids` is the new order. Ids this device cannot show are kept, at the end. */
     setFavoriteOrder(state, action: PayloadAction<string[]>) {
       const previous = [...state.favoriteOrder]
-      state.favoriteOrder = action.payload
+      const hidden = getUnknownIds(state.items, previous).filter((id) => !action.payload.includes(id))
+      state.favoriteOrder = [...action.payload, ...hidden]
       syncFavoriteOrder(state, previous)
     },
     /** Puts back what was saved on the device at launch: when the favorites last changed, and the deleted duas. */

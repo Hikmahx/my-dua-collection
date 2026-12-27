@@ -8,7 +8,6 @@ import {
 } from '@/lib/collection-utils'
 import {
   collectionReceived,
-  pruneMissingDuas,
   removeCollection,
   removeDuasFromCollection,
   setDuaCollections,
@@ -177,8 +176,3 @@ export const takeDuasOutOfCollection =
     dispatch(removeDuasFromCollection({ id: collectionId, duaIds }))
     return true
   }
-
-/** Run once the duas and the collections are loaded: collections forget dua ids that no dua has any more. */
-export const cleanUpCollections = (): AppThunk<void> => (dispatch, getState) => {
-  dispatch(pruneMissingDuas(getState().duas.items.map((dua) => dua.id)))
-}

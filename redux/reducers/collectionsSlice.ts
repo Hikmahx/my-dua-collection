@@ -119,12 +119,14 @@ const collectionsSlice = createSlice({
     },
     /**
      * A new order for the duas of one of the user's collections (Edit collection > Reorder duas). `duaIds` is
-     * the whole list in its new order; an empty list is ignored (use `removeCollection` to delete).
+     * the duas on screen in their new order; ids this device cannot show are kept, at the end. An empty list is
+     * ignored (use `removeCollection` to delete).
      */
     reorderCollection(state, action: PayloadAction<{ id: string; duaIds: string[] }>) {
       const collection = state.items.find((c) => c.id === action.payload.id)
       if (!collection || action.payload.duaIds.length === 0) return
-      collection.duaIds = action.payload.duaIds
+      const ordered = action.payload.duaIds
+      collection.duaIds = [...ordered, ...collection.duaIds.filter((duaId) => !ordered.includes(duaId))]
       collection.updatedAt = nowIso()
     },
     /**
@@ -137,16 +139,6 @@ const collectionsSlice = createSlice({
       const removed = new Set(action.payload.duaIds)
       const at = nowIso()
       keepDuas(collection, (duaId) => !removed.has(duaId), at)
-      dropEmptyCollections(state, at)
-    },
-    /**
-     * Forgets dua ids that no dua has any more (an interrupted save can leave them behind: duas and collections are
-     * saved separately). The payload is the id of every dua there is. A collection left with no dua is deleted.
-     */
-    pruneMissingDuas(state, action: PayloadAction<string[]>) {
-      const existing = new Set(action.payload)
-      const at = nowIso()
-      for (const collection of state.items) keepDuas(collection, (duaId) => existing.has(duaId), at)
       dropEmptyCollections(state, at)
     },
     /**
@@ -221,7 +213,6 @@ export const {
   updateCollection,
   reorderCollection,
   removeDuasFromCollection,
-  pruneMissingDuas,
   setDuaCollections,
   collectionReceived,
   removeCollection,
