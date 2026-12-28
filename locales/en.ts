@@ -455,7 +455,7 @@ export const en = {
   'addDua.tagsLabel': 'Tags (1 to 5)',
   'addDua.tagsPlaceholder': 'e.g. forgiveness, istighfar',
   'addDua.tagsHint': 'Words you would search for to find this dua. Press return or type a comma after each one.',
-  'addDua.tagTooLong': 'A tag can have up to {max} words.',
+  'addDua.tagTooLong': 'A tag can have up to {words} words and {characters} characters.',
   'addDua.tagsCount': '{count} of {max} tags',
   'addDua.tagRemoveA11y': 'Remove tag {tag}',
   'addDua.tagsMissingTitle': 'Add a tag',

@@ -1,5 +1,5 @@
 import { FormInput } from '@/components/add-dua/form-field'
-import { MAX_DUA_TAG_WORDS, MAX_DUA_TAGS } from '@/constants/dua-config'
+import { MAX_DUA_TAG_LENGTH, MAX_DUA_TAG_WORDS, MAX_DUA_TAGS } from '@/constants/dua-config'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useT } from '@/hooks/use-t'
 import { addTags, isTagTooLong } from '@/lib/dua-utils'
@@ -9,7 +9,7 @@ import { Pressable, Text, View } from 'react-native'
 
 /**
  * The tags of a dua in the add / edit form: the tags so far as chips (tap one to remove it) and a box to type the
- * next. A comma, return, or leaving the box adds what was typed. A tag of more than MAX_DUA_TAG_WORDS words shows
+ * next. A comma, return, or leaving the box adds what was typed. A tag that is too long (words or characters) shows
  * an error and stays in the box until it is shortened. It stops taking tags at MAX_DUA_TAGS.
  */
 export function TagsInput({ tags, onChange }: { tags: string[]; onChange: (tags: string[]) => void }) {
@@ -58,7 +58,7 @@ export function TagsInput({ tags, onChange }: { tags: string[]; onChange: (tags:
           rules={{
             validate: (text) =>
               !text.split(/[,\u060C\n]/).some(isTagTooLong) ||
-              t('addDua.tagTooLong', { max: MAX_DUA_TAG_WORDS }),
+              t('addDua.tagTooLong', { words: MAX_DUA_TAG_WORDS, characters: MAX_DUA_TAG_LENGTH }),
           }}
           render={({ field }) => (
             <FormInput

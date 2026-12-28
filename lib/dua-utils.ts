@@ -136,20 +136,20 @@ export function listSourceNames(duas: Dua[]): { surahs: string[]; hadiths: strin
   return { surahs: namesOf('surah'), hadiths: namesOf('hadith') }
 }
 
-/** A tag as it is saved: no leading '#', one space between words, lowercase, at most MAX_DUA_TAG_LENGTH characters. */
+/** A tag as it is saved: no leading '#', one space between words, lowercase. Nothing is cut off (see isTagTooLong). */
 export function cleanTag(raw: string): string {
-  return raw.replace(/^#+/, '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, MAX_DUA_TAG_LENGTH).trim()
+  return raw.replace(/^#+/, '').replace(/\s+/g, ' ').trim().toLowerCase()
 }
 
-/** True when a tag has more words than allowed. '-' and '_' separate words, the same as a space. */
-export const isTagTooLong = (raw: string) =>
-  cleanTag(raw)
-    .split(/[\s_-]+/)
-    .filter(Boolean).length > MAX_DUA_TAG_WORDS
+/** True when a tag has too many words or characters. '-' and '_' separate words, the same as a space. */
+export const isTagTooLong = (raw: string) => {
+  const tag = cleanTag(raw)
+  return tag.length > MAX_DUA_TAG_LENGTH || tag.split(/[\s_-]+/).filter(Boolean).length > MAX_DUA_TAG_WORDS
+}
 
 /**
  * Adds what was typed to the tags. A comma or a new line splits it into several. Empty tags and tags already
- * there (ignoring capitals, apostrophes and hyphens) are skipped, as are tags with too many words, and nothing is added past MAX_DUA_TAGS.
+ * there (ignoring capitals, apostrophes and hyphens) are skipped, as are tags that are too long, and nothing is added past MAX_DUA_TAGS.
  */
 export function addTags(current: string[], raw: string): string[] {
   const next = [...current]

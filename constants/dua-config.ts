@@ -14,7 +14,7 @@ export const FAVORITES_LIST_ID = 'favorites'
 /** A dua has 1 to 5 tags: the words people search by (e.g. "forgiveness", "istighfar"). Each is at most this long. */
 export const MIN_DUA_TAGS = 1
 export const MAX_DUA_TAGS = 5
-export const MAX_DUA_TAG_LENGTH = 24
+export const MAX_DUA_TAG_LENGTH = 20
 export const MAX_DUA_TAG_WORDS = 2
 
 /** The `list` passed to the Dua screen when it is opened from the search screen (its `ids` are the results). */
