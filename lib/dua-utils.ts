@@ -1,6 +1,6 @@
 import { SURAH_NAMES } from '@/constants/surah-names'
 import type { UserCollection } from '@/constants/collections'
-import { DEFAULT_DUA_REPEAT, FAVORITES_LIST_ID, MAX_DUA_TAG_LENGTH, MAX_DUA_TAGS } from '@/constants/dua-config'
+import { DEFAULT_DUA_REPEAT, FAVORITES_LIST_ID, MAX_DUA_TAG_LENGTH, MAX_DUA_TAG_WORDS, MAX_DUA_TAGS } from '@/constants/dua-config'
 import { normalizeForSearch } from '@/lib/search'
 import { getDuasInCollection } from '@/lib/collection-utils'
 import { getFavoriteDuas, normalizeFavoriteOrder } from '@/lib/favorites'
@@ -141,15 +141,21 @@ export function cleanTag(raw: string): string {
   return raw.replace(/^#+/, '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, MAX_DUA_TAG_LENGTH).trim()
 }
 
+/** True when a tag has more words than allowed. '-' and '_' separate words, the same as a space. */
+export const isTagTooLong = (raw: string) =>
+  cleanTag(raw)
+    .split(/[\s_-]+/)
+    .filter(Boolean).length > MAX_DUA_TAG_WORDS
+
 /**
  * Adds what was typed to the tags. A comma or a new line splits it into several. Empty tags and tags already
- * there (ignoring capitals, apostrophes and hyphens) are skipped, and nothing is added past MAX_DUA_TAGS.
+ * there (ignoring capitals, apostrophes and hyphens) are skipped, as are tags with too many words, and nothing is added past MAX_DUA_TAGS.
  */
 export function addTags(current: string[], raw: string): string[] {
   const next = [...current]
   for (const part of raw.split(/[,\u060C\n]/)) {
     const tag = cleanTag(part)
-    if (!tag || next.length >= MAX_DUA_TAGS) continue
+    if (!tag || isTagTooLong(tag) || next.length >= MAX_DUA_TAGS) continue
     if (next.some((other) => normalizeForSearch(other) === normalizeForSearch(tag))) continue
     next.push(tag)
   }

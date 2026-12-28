@@ -461,6 +461,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'addDua.tagsLabel': 'Tags (1 à 5)',
   'addDua.tagsPlaceholder': 'ex. pardon, istighfar',
   'addDua.tagsHint': 'Des mots que vous chercheriez pour retrouver cette dua. Appuyez sur Entrée ou tapez une virgule après chacun.',
+  'addDua.tagTooLong': 'Un mot-clé peut contenir {max} mots au maximum.',
   'addDua.tagsCount': '{count} tags sur {max}',
   'addDua.tagRemoveA11y': 'Retirer le tag {tag}',
   'addDua.tagsMissingTitle': 'Ajoutez un tag',

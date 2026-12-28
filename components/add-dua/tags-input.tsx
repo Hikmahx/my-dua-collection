@@ -1,26 +1,33 @@
 import { FormInput } from '@/components/add-dua/form-field'
-import { MAX_DUA_TAGS } from '@/constants/dua-config'
+import { MAX_DUA_TAG_WORDS, MAX_DUA_TAGS } from '@/constants/dua-config'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useT } from '@/hooks/use-t'
-import { addTags } from '@/lib/dua-utils'
+import { addTags, isTagTooLong } from '@/lib/dua-utils'
 import tw from '@/lib/tailwind'
-import { useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Pressable, Text, View } from 'react-native'
 
 /**
  * The tags of a dua in the add / edit form: the tags so far as chips (tap one to remove it) and a box to type the
- * next. A comma, return, or leaving the box adds what was typed. It stops taking tags at MAX_DUA_TAGS.
+ * next. A comma, return, or leaving the box adds what was typed. A tag of more than MAX_DUA_TAG_WORDS words shows
+ * an error and stays in the box until it is shortened. It stops taking tags at MAX_DUA_TAGS.
  */
 export function TagsInput({ tags, onChange }: { tags: string[]; onChange: (tags: string[]) => void }) {
   const c = useAddDuaColors()
   const t = useT()
-  const [draft, setDraft] = useState('')
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({ mode: 'onChange', defaultValues: { tag: '' } })
 
-  const commit = (text: string) => {
-    const next = addTags(tags, text)
+  // only runs when what is in the box passes the rule below
+  const commit = handleSubmit(({ tag }) => {
+    const next = addTags(tags, tag)
     if (next.length !== tags.length) onChange(next)
-    setDraft('')
-  }
+    reset()
+  })
 
   return (
     <View>
@@ -45,18 +52,33 @@ export function TagsInput({ tags, onChange }: { tags: string[]; onChange: (tags:
       )}
 
       {tags.length < MAX_DUA_TAGS && (
-        <FormInput
-          placeholder={t('addDua.tagsPlaceholder')}
-          value={draft}
-          onChangeText={(text) => (/[,\u060C]/.test(text) ? commit(text) : setDraft(text))}
-          onSubmitEditing={() => commit(draft)}
-          onBlur={() => commit(draft)}
-          submitBehavior="submit"
-          returnKeyType="done"
-          autoCapitalize="none"
-          autoCorrect={false}
+        <Controller
+          control={control}
+          name="tag"
+          rules={{
+            validate: (text) =>
+              !text.split(/[,\u060C\n]/).some(isTagTooLong) ||
+              t('addDua.tagTooLong', { max: MAX_DUA_TAG_WORDS }),
+          }}
+          render={({ field }) => (
+            <FormInput
+              placeholder={t('addDua.tagsPlaceholder')}
+              value={field.value}
+              onChangeText={(text) => {
+                field.onChange(text)
+                if (/[,\u060C]/.test(text)) commit()
+              }}
+              onSubmitEditing={() => commit()}
+              onBlur={() => commit()}
+              submitBehavior="submit"
+              returnKeyType="done"
+              autoCapitalize="none"
+              autoCorrect={false}
+            />
+          )}
         />
       )}
+      {errors.tag && <Text style={tw`mt-2 text-xs text-red-500`}>{errors.tag.message}</Text>}
 
       <Text style={tw`mt-2 text-xs ${c.muted}`}>
         {t('addDua.tagsCount', { count: tags.length, max: MAX_DUA_TAGS })}. {t('addDua.tagsHint')}
