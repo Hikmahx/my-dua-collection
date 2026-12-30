@@ -166,6 +166,17 @@ const duasSlice = createSlice({
       state.favoriteOrder = [...action.payload, ...hidden]
       syncFavoriteOrder(state, previous)
     },
+    /**
+     * Before the first sync after signing in: the account's favorites and the ones already here become one list, the
+     * account's first. Without this the list changed last would replace the other.
+     */
+    accountFavoritesMerged(state, action: PayloadAction<string[]>) {
+      const favorites = new Set([...action.payload, ...state.favoriteOrder])
+      for (const dua of state.items) dua.isFavorite = favorites.has(dua.id)
+      state.favoriteOrder = [...favorites]
+      // stamped only if this added something to the account's list
+      syncFavoriteOrder(state, action.payload)
+    },
     /** Puts back what was saved on the device at launch: when the favorites last changed, and the deleted duas. */
     setDuasSyncMeta(state, action: PayloadAction<DuasSyncMeta>) {
       state.favoritesUpdatedAt = action.payload.favoritesUpdatedAt
@@ -207,6 +218,14 @@ const duasSlice = createSlice({
   },
 })
 
-export const { setDuas, addDua, removeDua, toggleFavorite, updateDua, setFavoriteOrder, setDuasSyncMeta } =
-  duasSlice.actions
+export const {
+  setDuas,
+  addDua,
+  removeDua,
+  toggleFavorite,
+  updateDua,
+  setFavoriteOrder,
+  setDuasSyncMeta,
+  accountFavoritesMerged,
+} = duasSlice.actions
 export default duasSlice.reducer

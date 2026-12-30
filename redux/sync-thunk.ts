@@ -1,4 +1,4 @@
-import { BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
+import { accountFavoritesMerged, BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
 import { downloadedDuasRemoved, libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { saveCollections, saveCollectionTombstones } from '@/lib/collections-storage'
 import { toStoredDuas } from '@/lib/dua-utils'
@@ -78,15 +78,24 @@ export const runSync =
     const blockedNow = cannotStart(getState())
     if (blockedNow) return blockedNow
 
-    const startedAt = nowIso()
+    const userId = getState().user.currentUser?.id
+    const checkSameAccount = () => {
+      if (getState().user.currentUser?.id !== userId) throw new Error('The account changed during the sync')
+    }
     dispatch(syncStarted())
     try {
-      const userId = getState().user.currentUser?.id
       const { cursor, lastSyncedAt } = getState().sync
+      if (!cursor) {
+        // the first sync: merge the account's favorites into what is here before anything is sent
+        const account = await pullLibrary(null)
+        checkSameAccount()
+        dispatch(accountFavoritesMerged(account.favorites?.duaIds ?? []))
+      }
+      const startedAt = nowIso()
       // with no cursor yet everything is sent, so the full download that follows can safely replace what is here
       await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null)
       const library = await pullLibrary(cursor)
-      if (getState().user.currentUser?.id !== userId) throw new Error('The account changed during the sync')
+      checkSameAccount()
       // a full reply to a cursor means the server no longer knows it (a reset database): merge, never remove
       const duasBefore = getState().duas.items
       dispatch(libraryDownloaded({ library, startedAt, replace: library.full && !cursor }))
