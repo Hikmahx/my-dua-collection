@@ -4,7 +4,7 @@ import { data } from '@/data'
 import { getUnknownIds, normalizeFavoriteOrder } from '@/lib/favorites'
 import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
 import { keepsLocal, mergeDownloaded } from '@/lib/sync-pull'
-import { downloadedDuasRemoved, libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { downloadedDuasRemoved, libraryDownloaded, syncedDataCleared, syncSucceeded } from '@/redux/reducers/syncSlice'
 
 export type DuaSource = 'quran' | 'hadith'
 export type DuaOrigin = 'builtin' | 'manual' | 'ai' | 'image' | 'shared'
@@ -208,6 +208,7 @@ const duasSlice = createSlice({
       state.items = all.map((dua) => ({ ...dua, isFavorite: favorites.has(dua.id) }))
       state.deleted = merged.deleted
     })
+    builder.addCase(syncedDataCleared, () => initialState)
     builder.addCase(downloadedDuasRemoved, (state, action) => {
       dropFavorites(state, action.payload)
     })

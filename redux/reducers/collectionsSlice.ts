@@ -11,7 +11,7 @@ import {
   type NewCollectionDraft,
 } from '@/redux/reducers/duasSlice'
 import { mergeDownloaded } from '@/lib/sync-pull'
-import { downloadedDuasRemoved, libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { downloadedDuasRemoved, libraryDownloaded, syncedDataCleared, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 interface CollectionsState {
@@ -208,6 +208,11 @@ const collectionsSlice = createSlice({
       )
       state.items = merged.items
       state.deleted = merged.deleted
+    })
+    // the order on Home is kept: it is not synced, and ids that match nothing are ignored
+    builder.addCase(syncedDataCleared, (state) => {
+      state.items = []
+      state.deleted = []
     })
     builder.addCase(downloadedDuasRemoved, (state, action) => {
       removeFromAll(state, action.payload)

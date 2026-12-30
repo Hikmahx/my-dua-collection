@@ -1,4 +1,4 @@
-import { deleteAccount, resetAccountCode, signInWithProvider, signOut, updateAccount } from '@/lib/auth'
+import { deleteAccount, resetAccountCode, SignInCancelled, signInWithProvider, signOut, updateAccount } from '@/lib/auth'
 import type { AuthProvider } from '@/data/types'
 import {
   accountUpdated,
@@ -8,6 +8,7 @@ import {
   updateProfile,
   type ProfileChanges,
 } from '@/redux/reducers/userSlice'
+import { accountDeleted, syncedDataCleared } from '@/redux/reducers/syncSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
@@ -30,12 +31,27 @@ export function useUserActions() {
         else dispatch(updateProfile({ ...changes, updatedAt: new Date().toISOString() }))
       },
 
-      signIn: async (provider: AuthProvider) => {
-        dispatch(signedIn(await signInWithProvider(provider)))
+      /**
+       * `confirmReplace` is asked when the duas on this device belong to another account (its session expired), so
+       * they are never uploaded into this one. Saying no cancels the sign-in.
+       */
+      signIn: async (provider: AuthProvider, confirmReplace: () => Promise<boolean>) => {
+        const user = await signInWithProvider(provider)
+        const { ownerId } = store.getState().sync
+        if (ownerId && ownerId !== user.id) {
+          if (!(await confirmReplace())) {
+            await signOut()
+            throw new SignInCancelled()
+          }
+          dispatch(syncedDataCleared())
+        }
+        dispatch(signedIn(user))
       },
 
+      /** Only this clears the synced data: an expired session keeps it, so nothing unsent is lost unasked. */
       signOut: async () => {
         await signOut()
+        dispatch(syncedDataCleared())
         dispatch(signedOut())
       },
 
@@ -44,6 +60,7 @@ export function useUserActions() {
         const user = currentUser()
         if (!user) return
         await deleteAccount(user.id)
+        dispatch(accountDeleted())
         dispatch(signedOut())
       },
 

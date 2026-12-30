@@ -30,6 +30,7 @@ import { useNavigation, useRouter } from 'expo-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useScreenInsets } from '@/hooks/use-screen-insets'
+import { useSyncStatus } from '@/hooks/use-sync-status'
 
 type Confirm = 'discard' | 'signOut' | 'deleteAccount' | 'resetCode' | null
 
@@ -46,6 +47,7 @@ export default function ProfileScreen() {
 
 function ProfileEditor({ profile }: { profile: Profile }) {
   const c = useSettingsColors()
+  const { unsynced } = useSyncStatus()
   const router = useRouter()
   const navigation = useNavigation()
   const insets = useScreenInsets()
@@ -214,7 +216,9 @@ function ProfileEditor({ profile }: { profile: Profile }) {
       <ConfirmModal
         visible={confirm === 'signOut'}
         title={t('profile.signOutTitle')}
-        message={t('profile.signOutMessage')}
+        message={
+          unsynced.count > 0 ? t('profile.signOutUnsent', { count: unsynced.count }) : t('profile.signOutMessage')
+        }
         confirmLabel={t('profile.signOut')}
         onConfirm={() => {
           setConfirm(null)

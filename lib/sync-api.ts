@@ -25,11 +25,16 @@ export interface LibrarySnapshot {
 /**
  * Sends what changed since `since` (null sends everything), one batch after another (see lib/sync-push.ts). Throws
  * when a batch did not work: everything is sent again next time, which is safe because the server keeps the later copy.
+ *
+ * Returns true when the server ignored a change because it had a newer copy (a phone with a slow clock, say).
  */
-export async function pushLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<void> {
+export async function pushLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<boolean> {
+  let superseded = false
   for (const operations of toBatches(toOperations(snapshot, since))) {
-    await apiRequest('POST', '/library/batch', { operations })
+    const { results } = await apiRequest<{ results: { status: string }[] }>('POST', '/library/batch', { operations })
+    superseded ||= results.some((result) => result.status === 'superseded')
   }
+  return superseded
 }
 
 /** What `GET /library` answers (the journal parts are not used yet). */

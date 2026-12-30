@@ -82,7 +82,7 @@ export const runSync =
     const checkSameAccount = () => {
       if (getState().user.currentUser?.id !== userId) throw new Error('The account changed during the sync')
     }
-    dispatch(syncStarted())
+    dispatch(syncStarted(userId!))
     try {
       const { cursor, lastSyncedAt } = getState().sync
       if (!cursor) {
@@ -93,8 +93,9 @@ export const runSync =
       }
       const startedAt = nowIso()
       // with no cursor yet everything is sent, so the full download that follows can safely replace what is here
-      await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null)
-      const library = await pullLibrary(cursor)
+      const superseded = await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null)
+      // the server's newer copy may be older than the cursor, so then everything is downloaded again ('0')
+      const library = await pullLibrary(cursor && superseded ? '0' : cursor)
       checkSameAccount()
       // a full reply to a cursor means the server no longer knows it (a reset database): merge, never remove
       const duasBefore = getState().duas.items

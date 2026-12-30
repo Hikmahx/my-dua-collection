@@ -1,3 +1,4 @@
+import { ConfirmModal } from '@/components/ui/confirm-modal'
 import { useT } from '@/hooks/use-t'
 import { getSignInProviders } from '@/constants/auth-config'
 import type { AuthProvider } from '@/data/types'
@@ -10,7 +11,7 @@ import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native
 
 interface SignInOptionsProps {
   /** Resolves when the user is signed in. */
-  onSignIn: (provider: AuthProvider) => Promise<void>
+  onSignIn: (provider: AuthProvider, confirmReplace: () => Promise<boolean>) => Promise<void>
   /** Called once the user is signed in (e.g. to close a dialog). */
   onSignedIn?: () => void
 }
@@ -21,12 +22,20 @@ export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
   const [busy, setBusy] = useState<AuthProvider | null>(null)
   const [error, setError] = useState<string | null>(null)
   const t = useT()
+  // set while asking whether another account's duas may be removed
+  const [answer, setAnswer] = useState<((replace: boolean) => void) | null>(null)
+
+  const confirmReplace = () => new Promise<boolean>((resolve) => setAnswer(() => resolve))
+  const reply = (replace: boolean) => {
+    answer?.(replace)
+    setAnswer(null)
+  }
 
   const signIn = async (provider: AuthProvider) => {
     setBusy(provider)
     setError(null)
     try {
-      await onSignIn(provider)
+      await onSignIn(provider, confirmReplace)
       onSignedIn?.()
     } catch (failure) {
       if (!(failure instanceof SignInCancelled)) setError(t('signIn.failed'))
@@ -63,6 +72,14 @@ export function SignInOptions({ onSignIn, onSignedIn }: SignInOptionsProps) {
         </Pressable>
       ))}
       {!!error && <Text style={[tw`font-nunito text-[12px] text-center mb-2`, { color: c.danger }]}>{error}</Text>}
+      <ConfirmModal
+        visible={!!answer}
+        title={t('signIn.otherDataTitle')}
+        message={t('signIn.otherDataMessage')}
+        confirmLabel={t('signIn.otherDataConfirm')}
+        onConfirm={() => reply(true)}
+        onCancel={() => reply(false)}
+      />
     </View>
   )
 }

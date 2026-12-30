@@ -17,6 +17,12 @@ export const libraryDownloaded = createAction<{ library: LibraryDownload; starte
 /** Duas a download removed: they leave the favorites (duas slice) and the collections (collections slice). */
 export const downloadedDuasRemoved = createAction<string[]>('sync/downloadedDuasRemoved')
 
+/** The user signed out: what sync keeps in the account leaves this device (duas and collections slices). */
+export const syncedDataCleared = createAction('sync/syncedDataCleared')
+
+/** The account was deleted. The duas stay on this device as a guest's. */
+export const accountDeleted = createAction('sync/accountDeleted')
+
 export interface SyncState {
   /** Sync by itself while signed in: when the app opens, after changes, and when the internet comes back. */
   auto: boolean
@@ -26,6 +32,8 @@ export interface SyncState {
   lastSyncedAt: string | null
   /** Where the last download got to (`since` of the next one), or null before the first. */
   cursor: string | null
+  /** The account the duas on this device belong to, or null when they are a guest's. Outlives an expired session. */
+  ownerId: string | null
   /** When the user last closed the Home banner. */
   bannerDismissedAt: string | null
   // The two below only describe what is happening now, so they are not saved.
@@ -38,13 +46,14 @@ export const initialSyncState: SyncState = {
   wifiOnly: false,
   lastSyncedAt: null,
   cursor: null,
+  ownerId: null,
   bannerDismissedAt: null,
   status: 'idle',
   blockedBy: null,
 }
 
 /** The part of the state that is saved on the device. */
-export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'cursor' | 'bannerDismissedAt'>
+export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'cursor' | 'ownerId' | 'bannerDismissedAt'>
 
 const resetForOtherAccount = (state: SyncState) => {
   state.lastSyncedAt = null
@@ -52,6 +61,10 @@ const resetForOtherAccount = (state: SyncState) => {
   state.bannerDismissedAt = null
   state.status = 'idle'
   state.blockedBy = null
+}
+
+const releaseData = (state: SyncState) => {
+  state.ownerId = null
 }
 
 const syncSlice = createSlice({
@@ -66,7 +79,8 @@ const syncSlice = createSlice({
       state.wifiOnly = action.payload
       state.blockedBy = null
     },
-    syncStarted(state) {
+    syncStarted(state, action: PayloadAction<string>) {
+      state.ownerId = action.payload
       state.status = 'syncing'
       state.blockedBy = null
     },
@@ -94,7 +108,13 @@ const syncSlice = createSlice({
   },
   extraReducers: (builder) => {
     // The sync state belongs to one account: a new sign-in or a sign-out starts again, so the next account's changes are all "waiting"
-    builder.addCase(signedIn, resetForOtherAccount)
+    builder.addCase(signedIn, (state, action) => {
+      resetForOtherAccount(state)
+      state.ownerId = action.payload.id
+    })
+    // signed out on purpose, or the account was deleted: what is left here belongs to no account
+    builder.addCase(syncedDataCleared, releaseData)
+    builder.addCase(accountDeleted, releaseData)
     builder.addCase(signedOut, resetForOtherAccount)
   },
 })
