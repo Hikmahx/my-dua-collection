@@ -7,6 +7,7 @@ import {
   type JournalDua,
   type JournalList,
 } from '@/constants/journal'
+import type { JournalSyncMeta } from '@/lib/journal-storage'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { reorderById } from '@/lib/list'
 import { addTombstones, nowIso, type Tombstone } from '@/lib/sync-meta'
@@ -18,6 +19,8 @@ interface JournalState {
   /** Deleted lists and duas, kept until the server has been told. A deleted list's duas are not listed. */
   deletedLists: Tombstone[]
   deletedDuas: Tombstone[]
+  /** When the user last reordered the lists. */
+  orderUpdatedAt?: string
 }
 
 /** The five pre-made, empty lists. Used on first launch only: after that the saved lists are the truth. */
@@ -37,10 +40,9 @@ const journalSlice = createSlice({
     setJournalLists(state, action: PayloadAction<JournalList[]>) {
       state.lists = action.payload.slice(0, MAX_JOURNAL_LISTS)
     },
-    /** Puts back the deletions that were saved on the device at launch. */
-    setJournalDeleted(state, action: PayloadAction<Pick<JournalState, 'deletedLists' | 'deletedDuas'>>) {
-      state.deletedLists = action.payload.deletedLists
-      state.deletedDuas = action.payload.deletedDuas
+    /** Puts back the deletions and the reorder time that were saved on the device at launch. */
+    setJournalSyncMeta(state, action: PayloadAction<JournalSyncMeta>) {
+      Object.assign(state, action.payload)
     },
     /** New list at the end. Ignored when the journal is full (10 lists) or the name is blank. */
     addJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
@@ -67,7 +69,10 @@ const journalSlice = createSlice({
     },
     /** The lists in a new order (`ids` is the whole order). */
     reorderJournalLists(state, action: PayloadAction<string[]>) {
-      state.lists = reorderById(state.lists, action.payload)
+      const next = reorderById(state.lists, action.payload)
+      if (next.every((list, index) => list.id === state.lists[index].id)) return
+      state.lists = next
+      state.orderUpdatedAt = nowIso()
     },
     /** New duas at the end of the list, in the order given. Blank ones are ignored. */
     addJournalDuas(state, action: PayloadAction<{ listId: string; duas: JournalDua[] }>) {
@@ -117,7 +122,7 @@ const journalSlice = createSlice({
 
 export const {
   setJournalLists,
-  setJournalDeleted,
+  setJournalSyncMeta,
   addJournalList,
   renameJournalList,
   removeJournalLists,

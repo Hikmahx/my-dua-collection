@@ -1,5 +1,5 @@
 import { loadJournalLists, loadJournalSyncMeta, saveJournalLists, saveJournalSyncMeta } from '@/lib/journal-storage'
-import { setJournalDeleted, setJournalLists } from '@/redux/reducers/journalSlice'
+import { setJournalLists, setJournalSyncMeta } from '@/redux/reducers/journalSlice'
 import type { RootState } from '@/redux/store'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -13,6 +13,7 @@ export function useJournalPersistence(): boolean {
   const lists = useSelector((state: RootState) => state.journal.lists)
   const deletedLists = useSelector((state: RootState) => state.journal.deletedLists)
   const deletedDuas = useSelector((state: RootState) => state.journal.deletedDuas)
+  const orderUpdatedAt = useSelector((state: RootState) => state.journal.orderUpdatedAt)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function useJournalPersistence(): boolean {
     Promise.all([loadJournalLists(), loadJournalSyncMeta()]).then(([saved, meta]) => {
       if (!active) return
       if (saved) dispatch(setJournalLists(saved))
-      dispatch(setJournalDeleted(meta))
+      dispatch(setJournalSyncMeta(meta))
       setReady(true)
     })
     return () => {
@@ -34,8 +35,8 @@ export function useJournalPersistence(): boolean {
   }, [lists, ready])
 
   useEffect(() => {
-    if (ready) saveJournalSyncMeta({ deletedLists, deletedDuas })
-  }, [deletedLists, deletedDuas, ready])
+    if (ready) saveJournalSyncMeta({ deletedLists, deletedDuas, orderUpdatedAt })
+  }, [deletedLists, deletedDuas, orderUpdatedAt, ready])
 
   return ready
 }

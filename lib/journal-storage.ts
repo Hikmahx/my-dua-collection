@@ -5,11 +5,12 @@ import type { TranslationKey } from '@/locales'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const JOURNAL_KEY = 'journal:v1'
-const JOURNAL_SYNC_KEY = 'journal-sync:v1' // what sync remembers beside the lists: the deletions
+const JOURNAL_SYNC_KEY = 'journal-sync:v1' // what sync remembers beside the lists: the deletions and the reorder time
 
 export interface JournalSyncMeta {
   deletedLists: Tombstone[]
   deletedDuas: Tombstone[]
+  orderUpdatedAt?: string
 }
 
 /**
@@ -76,7 +77,11 @@ export async function loadJournalSyncMeta(): Promise<JournalSyncMeta> {
   } catch {
     // damaged or unreadable: start with nothing remembered
   }
-  return { deletedLists: parseTombstones(saved.deletedLists), deletedDuas: parseTombstones(saved.deletedDuas) }
+  return {
+    deletedLists: parseTombstones(saved.deletedLists),
+    deletedDuas: parseTombstones(saved.deletedDuas),
+    orderUpdatedAt: parseIso(saved.orderUpdatedAt),
+  }
 }
 
 export async function saveJournalSyncMeta(meta: JournalSyncMeta) {
