@@ -188,7 +188,7 @@ Example of a copy (not in `dua.json`):
 
 ## Sync
 
-What the app keeps for cloud sync. The helpers are in `lib/sync-meta.ts`. Changes are sent to `POST /library/batch` (`lib/sync-push.ts`); downloading is not built yet.
+What the app keeps for cloud sync. The helpers are in `lib/sync-meta.ts`. Changes are sent to `POST /library/batch` (`lib/sync-push.ts`), then downloaded from `GET /library` (`lib/sync-pull.ts`).
 
 - **`updatedAt`** is on every dua and collection the user owns. The data layer (the reducers) sets it to the time now on every change, so a screen never has to. Loading what was saved does not change it. A dua or collection saved before this existed gets the time of the first launch after the update, once. There is no version number: the time is all the rule needs.
 - **Deleted items** are not kept in the lists. Each slice keeps a separate list of tombstones, `{ id, deletedAt }`, so no screen has to filter anything out. Duas: `deleted` in the `duas:v2` save. Collections: the `collection-deleted:v1` key. A collection left with no dua is deleted too, so it gets a tombstone as well. An item that comes back with the same id drops its tombstone. A sync that the server has confirmed can clear the tombstones it covers.

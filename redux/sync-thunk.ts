@@ -1,8 +1,10 @@
 import { BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
-import { syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { saveCollections, saveCollectionTombstones } from '@/lib/collections-storage'
 import { toStoredDuas } from '@/lib/dua-utils'
+import { saveCachedDuas } from '@/lib/duas-storage'
 import { getConnection } from '@/lib/network'
-import { syncLibrary, type LibrarySnapshot } from '@/lib/sync-api'
+import { pullLibrary, pushLibrary, type LibrarySnapshot } from '@/lib/sync-api'
 import { nowIso } from '@/lib/sync-meta'
 import type { AppDispatch, RootState } from '@/redux/store'
 
@@ -30,6 +32,17 @@ export function buildLibrarySnapshot(state: RootState): LibrarySnapshot {
     deletedDuas: stored.deleted ?? [],
     deletedCollections: collections.deleted,
   }
+}
+
+/** Writes the duas and collections to the device now. Throws when it did not work, so the cursor is not moved past them. */
+async function saveLibrary({ duas, collections }: RootState) {
+  const { favoritesUpdatedAt, deleted } = duas
+  const saved = await Promise.all([
+    saveCachedDuas(duas.items, duas.favoriteOrder, { favoritesUpdatedAt, deleted }),
+    saveCollections(collections.items),
+    saveCollectionTombstones(collections.deleted),
+  ])
+  if (saved.includes(false)) throw new Error('Could not save the downloaded library')
 }
 
 /**
@@ -67,8 +80,16 @@ export const runSync =
     const startedAt = nowIso()
     dispatch(syncStarted())
     try {
-      await syncLibrary(buildLibrarySnapshot(getState()), getState().sync.lastSyncedAt)
-      dispatch(syncSucceeded({ at: startedAt }))
+      const userId = getState().user.currentUser?.id
+      const { cursor, lastSyncedAt } = getState().sync
+      // with no cursor yet everything is sent, so the full download that follows can safely replace what is here
+      await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null)
+      const library = await pullLibrary(cursor)
+      if (getState().user.currentUser?.id !== userId) throw new Error('The account changed during the sync')
+      // a full reply to a cursor means the server no longer knows it (a reset database): merge, never remove
+      dispatch(libraryDownloaded({ library, startedAt, replace: library.full && !cursor }))
+      await saveLibrary(getState())
+      dispatch(syncSucceeded({ at: startedAt, cursor: library.cursor }))
       return 'synced'
     } catch {
       dispatch(syncFailed())

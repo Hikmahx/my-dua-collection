@@ -1,9 +1,18 @@
+import type { LibraryDownload } from '@/lib/sync-api'
 import { signedIn, signedOut } from '@/redux/reducers/userSlice'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 export type SyncStatus = 'idle' | 'syncing' | 'failed'
 /** Why an automatic sync did not start: no internet, or "Wi-Fi only" is on and the phone is on mobile data. */
 export type SyncBlock = 'offline' | 'wifi'
+
+/**
+ * The server's changes, handled by the duas and collections slices. `replace` is true for the first download, when
+ * the reply is the whole library and takes the place of what is here.
+ */
+export const libraryDownloaded = createAction<{ library: LibraryDownload; startedAt: string; replace: boolean }>(
+  'sync/libraryDownloaded',
+)
 
 export interface SyncState {
   /** Sync by itself while signed in: when the app opens, after changes, and when the internet comes back. */
@@ -12,6 +21,8 @@ export interface SyncState {
   wifiOnly: boolean
   /** When the last successful sync began (what changed before it is on the server), or null if there never was one. */
   lastSyncedAt: string | null
+  /** Where the last download got to (`since` of the next one), or null before the first. */
+  cursor: string | null
   /** When the user last closed the Home banner. */
   bannerDismissedAt: string | null
   // The two below only describe what is happening now, so they are not saved.
@@ -23,16 +34,18 @@ export const initialSyncState: SyncState = {
   auto: true,
   wifiOnly: false,
   lastSyncedAt: null,
+  cursor: null,
   bannerDismissedAt: null,
   status: 'idle',
   blockedBy: null,
 }
 
 /** The part of the state that is saved on the device. */
-export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'bannerDismissedAt'>
+export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'cursor' | 'bannerDismissedAt'>
 
 const resetForOtherAccount = (state: SyncState) => {
   state.lastSyncedAt = null
+  state.cursor = null
   state.bannerDismissedAt = null
   state.status = 'idle'
   state.blockedBy = null
@@ -55,10 +68,11 @@ const syncSlice = createSlice({
       state.blockedBy = null
     },
     /** `at` is when the sync began: everything stamped before it is now on the server (and the duas and collections slices drop the deletions up to it). */
-    syncSucceeded(state, action: PayloadAction<{ at: string }>) {
+    syncSucceeded(state, action: PayloadAction<{ at: string; cursor: string }>) {
       state.status = 'idle'
       state.blockedBy = null
       state.lastSyncedAt = action.payload.at
+      state.cursor = action.payload.cursor
     },
     syncFailed(state) {
       state.status = 'failed'

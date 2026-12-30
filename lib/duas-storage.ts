@@ -36,11 +36,13 @@ export async function loadCachedDuas(): Promise<CachedDuas | null> {
 }
 
 /** Saves only what the user changed: the favorites (in their order), the duas they added, and the sync bookkeeping. */
-export async function saveCachedDuas(duas: Dua[], favoriteOrder: string[], meta?: Partial<DuasSyncMeta>) {
+export async function saveCachedDuas(duas: Dua[], favoriteOrder: string[], meta?: Partial<DuasSyncMeta>): Promise<boolean> {
   try {
     await AsyncStorage.setItem(DUAS_KEY, JSON.stringify(toStoredDuas(duas, BUILT_IN_DUAS, favoriteOrder, meta)))
+    return true
   } catch {
     // not critical – the data still lives in memory for this session
+    return false
   }
 }
 

@@ -388,7 +388,7 @@ Opened by the **+** in the Dua screen's bottom bar (`components/dua-screen/save-
    - Profile details (name and avatar). Without signing in, the app starts as **Guest**: the name shows as "Guest" with the default avatar until the user changes it, and any change is saved on this device only. Signing out goes back to the guest profile
 
    - **Delete account** (built, signed in only): under Sign out on the profile screen. A confirmation says what is deleted (the account, the user code, and the kindred and shares) and that it cannot be undone. The duas and collections on the phone stay. On confirm, `useUserActions().deleteAccount` calls `deleteAccount()` in `lib/auth.ts`, then signs out and shows "Your account was deleted". If the request throws, it shows "Could not delete your account" and keeps the user signed in. `deleteAccount()` is a **placeholder** until the backend exists (the backend deletes the user, the user code, the kindred links and the shares, and revokes the Google, Facebook or Apple sign-in). Apple requires this inside the app; Google Play also asks for a web page where a user can request deletion, which goes with the privacy policy (see the To Do list)
-   - **Accounts are real:** sign in, sign out, profile edits, user code reset and account deletion use Supabase Auth (`lib/auth.ts`) and the account API (`lib/api.ts`). Sync sends changes but does not download yet; kindred and shares are not on the server yet. See "Sign-in" in [README.md](README.md).
+   - **Accounts are real:** sign in, sign out, profile edits, user code reset and account deletion use Supabase Auth (`lib/auth.ts`) and the account API (`lib/api.ts`). Library sync works both ways (not the journal yet); kindred and shares are not on the server yet. See "Sign-in" in [README.md](README.md).
 
 2. **Islamic Calendar:**
    - Today's date in Islamic calendar
@@ -891,16 +891,19 @@ Short messages that go away by themselves: "Dua added successfully!", "PDF saved
 
 ### Backup and Sync
 
-A signed-in user's changes are sent to the [dua-api](https://github.com/Hikmahx/dua-api) backend (`EXPO_PUBLIC_AUTH_API_URL`). Downloading changes is not built yet. The data side (`updatedAt`, deleted lists, the last-write-wins rule) is in [DATA.md](DATA.md#sync).
+Sync works a bit like Git's push then pull, except conflicts are never merged by hand: the latest change wins, and ties go to the server.
+
+A signed-in user's changes are sent to the [dua-api](https://github.com/Hikmahx/dua-api) backend (`EXPO_PUBLIC_AUTH_API_URL`). Then what changed on the server is downloaded. The data side (`updatedAt`, deleted lists, the last-write-wins rule) is in [DATA.md](DATA.md#sync).
 
 - **Who:** only a signed-in user syncs. A guest sees one row in Settings (Backup & sync) that leads to the profile screen to sign in.
 - **Settings > Backup & sync:** *Sync automatically* (on by default), *Wi-Fi only* (shown while automatic sync is on), and *Sync now*, whose line says when the last sync was and how many changes are still waiting (`Last synced 5 min ago · 2 changes waiting`), or that it is waiting for Wi-Fi or the internet, or that the last sync did not work. *Sync now* works on mobile data even with Wi-Fi only on, and says how it went in a toast. Automatic syncs are silent.
 - **When it syncs by itself** (`hooks/use-auto-sync.ts`): a few seconds after the app opens or the user signs in or turns the switch on; when the app comes back to the front (at most every 5 minutes); 15 seconds after the last change (so several edits become one sync); and when the internet comes back. After a failed or offline attempt it stays quiet for 5 minutes. "Wi-Fi only" and being offline are decided in the sync thunk (`redux/sync-thunk.ts`), which also never runs two syncs at once.
 - **What is waiting:** `getUnsyncedInfo` (`lib/sync-status.ts`) counts what changed since `lastSyncedAt`: duas, collections, the favorites list and deletions. `lastSyncedAt` is the time the last successful sync *began*, so something changed while it ran is still counted as waiting afterwards. A confirmed sync clears the deleted lists up to that time. Signing in or out starts again (`lastSyncedAt` is empty), because the next account has nothing on the server yet.
 - **Home banner** (`components/sync/sync-banner.tsx`, rules in `getSyncBanner`): signed in, with changes waiting for 7 days or more since the last sync: "Your duas are not backed up" with a Sync now button. A guest with at least 3 duas and collections of their own: "Back up your duas" with a Sign in button. Closing it hides it for 3 days (30 for the sign-in one). It never shows when nothing is waiting.
-- **Saved on the device:** `sync:v1` has `auto`, `wifiOnly`, `lastSyncedAt` and `bannerDismissedAt`. What is happening now (syncing, failed, waiting for Wi-Fi) is not saved.
+- **Saved on the device:** `sync:v1` has `auto`, `wifiOnly`, `lastSyncedAt`, `cursor` and `bannerDismissedAt`. What is happening now (syncing, failed, waiting for Wi-Fi) is not saved.
 - **Sending** (`lib/sync-push.ts`): everything stamped after `lastSyncedAt` and every deletion goes to `POST /library/batch`, deletions first, in batches of at most 100 changes and 1 MB. If a batch fails, the whole sync is retried later; the server keeps the later copy, so sending something twice is safe.
-- **Still to do:** downloading changes, and the real internet and Wi-Fi check in `lib/network.ts` (see the instructions inside: `expo-network`). The constants to adjust are at the top of `lib/sync-status.ts` (7 days, 3 items, snooze days) and `hooks/use-auto-sync.ts` (the delays).
+- **Downloading** (`lib/sync-pull.ts`): `GET /library?since=<cursor>` comes after sending. The server's copy wins unless this device changed the item after the sync began. The first download replaces the synced duas and collections (everything here was just sent). The cursor is saved only after the downloaded library is written to the device.
+- **Still to do:** journal sync, and the real internet and Wi-Fi check in `lib/network.ts` (see the instructions inside: `expo-network`). The constants to adjust are at the top of `lib/sync-status.ts` (7 days, 3 items, snooze days) and `hooks/use-auto-sync.ts` (the delays).
 
 ### Share Features
 

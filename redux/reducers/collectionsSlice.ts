@@ -10,7 +10,8 @@ import {
   removeDua,
   type NewCollectionDraft,
 } from '@/redux/reducers/duasSlice'
-import { syncSucceeded } from '@/redux/reducers/syncSlice'
+import { mergeDownloaded } from '@/lib/sync-pull'
+import { libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 interface CollectionsState {
@@ -190,6 +191,16 @@ const collectionsSlice = createSlice({
       duaIds.forEach((duaId, index) =>
         applyDuaMembership(state, duaId, wanted, index === 0 ? newCollections : [], false),
       )
+    })
+    builder.addCase(libraryDownloaded, (state, action) => {
+      const { library, startedAt, replace } = action.payload
+      const merged = mergeDownloaded(
+        { items: state.items, deleted: state.deleted },
+        { changed: library.collections, deleted: library.deleted.collections, replace },
+        startedAt,
+      )
+      state.items = merged.items
+      state.deleted = merged.deleted
     })
     // The server has been told about the deletions made before the sync began: they need no more remembering
     builder.addCase(syncSucceeded, (state, action) => {

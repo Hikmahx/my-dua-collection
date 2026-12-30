@@ -23,12 +23,28 @@ export interface LibrarySnapshot {
 }
 
 /**
- * Sends what changed since `since` to the server, one batch after another (see lib/sync-push.ts). Throws when a batch
- * did not work. The sync then counts as failed and everything is sent again next time, which is safe: the server
- * keeps the later copy. Downloading the server's changes is not built yet.
+ * Sends what changed since `since` (null sends everything), one batch after another (see lib/sync-push.ts). Throws
+ * when a batch did not work: everything is sent again next time, which is safe because the server keeps the later copy.
  */
-export async function syncLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<void> {
+export async function pushLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<void> {
   for (const operations of toBatches(toOperations(snapshot, since))) {
     await apiRequest('POST', '/library/batch', { operations })
   }
 }
+
+/** What `GET /library` answers (the journal parts are not used yet). */
+export interface LibraryDownload {
+  /** Send as `since` next time, once everything here is saved on the device. */
+  cursor: string
+  /** This is the whole library, not only what changed. */
+  full: boolean
+  duas: DuaContent[]
+  collections: UserCollection[]
+  /** Missing when it has not changed. */
+  favorites?: { duaIds: string[]; updatedAt: string }
+  deleted: { duas: Tombstone[]; collections: Tombstone[] }
+}
+
+/** What changed on the server after `cursor`, or everything when there is none. */
+export const pullLibrary = (cursor: string | null) =>
+  apiRequest<LibraryDownload>('GET', cursor ? `/library?since=${cursor}` : '/library')

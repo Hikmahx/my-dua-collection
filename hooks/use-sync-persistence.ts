@@ -13,6 +13,7 @@ export function useSyncPersistence(): boolean {
   const auto = useSelector((state: RootState) => state.sync.auto)
   const wifiOnly = useSelector((state: RootState) => state.sync.wifiOnly)
   const lastSyncedAt = useSelector((state: RootState) => state.sync.lastSyncedAt)
+  const cursor = useSelector((state: RootState) => state.sync.cursor)
   const bannerDismissedAt = useSelector((state: RootState) => state.sync.bannerDismissedAt)
   const [ready, setReady] = useState(false)
 
@@ -29,8 +30,8 @@ export function useSyncPersistence(): boolean {
   }, [dispatch])
 
   useEffect(() => {
-    if (ready) saveSync({ auto, wifiOnly, lastSyncedAt, bannerDismissedAt })
-  }, [auto, wifiOnly, lastSyncedAt, bannerDismissedAt, ready])
+    if (ready) saveSync({ auto, wifiOnly, lastSyncedAt, cursor, bannerDismissedAt })
+  }, [auto, wifiOnly, lastSyncedAt, cursor, bannerDismissedAt, ready])
 
   return ready
 }

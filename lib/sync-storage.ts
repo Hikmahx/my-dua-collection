@@ -2,7 +2,7 @@ import { parseIso } from '@/lib/sync-meta'
 import type { SavedSync } from '@/redux/reducers/syncSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const SYNC_KEY = 'sync:v1' // { auto, wifiOnly, lastSyncedAt, bannerDismissedAt }
+const SYNC_KEY = 'sync:v1' // { auto, wifiOnly, lastSyncedAt, cursor, bannerDismissedAt }
 
 /** Keeps only valid values from what was saved, so a damaged save can never break the sync state. */
 export function sanitizeSync(value: unknown): Partial<SavedSync> {
@@ -12,6 +12,7 @@ export function sanitizeSync(value: unknown): Partial<SavedSync> {
   if (typeof saved.auto === 'boolean') result.auto = saved.auto
   if (typeof saved.wifiOnly === 'boolean') result.wifiOnly = saved.wifiOnly
   result.lastSyncedAt = parseIso(saved.lastSyncedAt) ?? null
+  result.cursor = typeof saved.cursor === 'string' && /^\d+$/.test(saved.cursor) ? saved.cursor : null
   result.bannerDismissedAt = parseIso(saved.bannerDismissedAt) ?? null
   return result
 }

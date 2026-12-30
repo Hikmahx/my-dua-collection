@@ -3,7 +3,8 @@ import { createAction, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { data } from '@/data'
 import { getUnknownIds, normalizeFavoriteOrder } from '@/lib/favorites'
 import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
-import { syncSucceeded } from '@/redux/reducers/syncSlice'
+import { keepsLocal, mergeDownloaded } from '@/lib/sync-pull'
+import { libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
 
 export type DuaSource = 'quran' | 'hadith'
 export type DuaOrigin = 'builtin' | 'manual' | 'ai' | 'image' | 'shared'
@@ -170,6 +171,27 @@ const duasSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(addDuaWithCollections, (state, action) => {
       pushDua(state, action.payload.dua)
+    })
+    builder.addCase(libraryDownloaded, (state, action) => {
+      const { library, startedAt, replace } = action.payload
+      const merged = mergeDownloaded(
+        { items: state.items.filter((dua) => !isBuiltInDuaId(dua.id)), deleted: state.deleted },
+        {
+          changed: library.duas.map((dua) => ({ ...dua, isFavorite: false })),
+          deleted: library.deleted.duas,
+          replace,
+        },
+        startedAt,
+      )
+      const remote = library.favorites
+      if (remote && !keepsLocal(state.favoritesUpdatedAt, remote.updatedAt, startedAt)) {
+        state.favoriteOrder = remote.duaIds
+        state.favoritesUpdatedAt = remote.updatedAt
+      }
+      const favorites = new Set(state.favoriteOrder)
+      const all = [...state.items.filter((dua) => isBuiltInDuaId(dua.id)), ...merged.items]
+      state.items = all.map((dua) => ({ ...dua, isFavorite: favorites.has(dua.id) }))
+      state.deleted = merged.deleted
     })
     // The server has been told about the deletions made before the sync began: they need no more remembering
     builder.addCase(syncSucceeded, (state, action) => {

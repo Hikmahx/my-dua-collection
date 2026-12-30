@@ -52,11 +52,13 @@ export async function loadCollections(): Promise<UserCollection[] | null> {
   }
 }
 
-export async function saveCollections(collections: UserCollection[]) {
+export async function saveCollections(collections: UserCollection[]): Promise<boolean> {
   try {
     await AsyncStorage.setItem(COLLECTIONS_KEY, JSON.stringify(collections))
+    return true
   } catch {
     // not critical – the collections still live in memory for this session
+    return false
   }
 }
 
@@ -89,10 +91,12 @@ export async function loadCollectionTombstones(): Promise<Tombstone[]> {
   }
 }
 
-export async function saveCollectionTombstones(deleted: Tombstone[]) {
+export async function saveCollectionTombstones(deleted: Tombstone[]): Promise<boolean> {
   try {
     await AsyncStorage.setItem(COLLECTION_DELETED_KEY, JSON.stringify(deleted))
+    return true
   } catch {
     // not critical – they still live in memory for this session
+    return false
   }
 }
