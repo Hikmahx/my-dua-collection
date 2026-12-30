@@ -287,7 +287,7 @@ Sign-in uses Supabase Auth, and the profile is kept by the [dua-api](https://git
 3. Run `npm install`, then build a development build (`npx expo run:ios` or `run:android`). Expo Go will not work for sign-in.
 4. Start the backend with `uvicorn app.main:app --reload --host 0.0.0.0`.
 
-Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Sync, kindred and sharing are still placeholders.
+Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Sync sends your changes to the server but does not download yet. Kindred and sharing are still placeholders.
 
 ### Avatar
 

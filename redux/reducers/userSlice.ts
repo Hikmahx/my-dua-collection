@@ -43,6 +43,10 @@ const userSlice = createSlice({
     signedIn(state, action: PayloadAction<User>) {
       state.currentUser = action.payload
     },
+    /** The server's copy of the signed-in user after an edit. Not a new sign-in, so the sync state stays. */
+    accountUpdated(state, action: PayloadAction<User>) {
+      state.currentUser = action.payload
+    },
     signedOut(state) {
       state.currentUser = null
     },
@@ -78,5 +82,5 @@ const userSlice = createSlice({
   },
 })
 
-export const { signedIn, signedOut, updateProfile, setUserCode, hydrateUser } = userSlice.actions
+export const { signedIn, accountUpdated, signedOut, updateProfile, setUserCode, hydrateUser } = userSlice.actions
 export default userSlice.reducer

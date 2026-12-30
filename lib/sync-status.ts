@@ -1,4 +1,4 @@
-import { timeOf, type Tombstone } from '@/lib/sync-meta'
+import { isAfter, timeOf, type Tombstone } from '@/lib/sync-meta'
 
 /** The "your duas are not backed up" banner shows when changes have waited this long without a sync. */
 export const SYNC_STALE_AFTER_DAYS = 7
@@ -31,7 +31,6 @@ export interface UnsyncedInfo {
 
 /** What changed on this device since the last sync (anything stamped later than it, and every deletion not yet sent). */
 export function getUnsyncedInfo(input: UnsyncedInput): UnsyncedInfo {
-  const since = timeOf(input.lastSyncedAt)
   const stamps: (string | undefined)[] = [
     ...input.duas.map((dua) => dua.updatedAt),
     ...input.collections.map((collection) => collection.updatedAt),
@@ -39,7 +38,7 @@ export function getUnsyncedInfo(input: UnsyncedInput): UnsyncedInfo {
     ...input.deletedDuas.map((tombstone) => tombstone.deletedAt),
     ...input.deletedCollections.map((tombstone) => tombstone.deletedAt),
   ]
-  const waiting = stamps.filter((at): at is string => timeOf(at) > since)
+  const waiting = stamps.filter((at): at is string => isAfter(at, input.lastSyncedAt))
   if (waiting.length === 0) return { count: 0, oldestAt: null, newestAt: null }
   const sorted = [...waiting].sort((a, b) => timeOf(a) - timeOf(b))
   return { count: waiting.length, oldestAt: sorted[0], newestAt: sorted[sorted.length - 1] }

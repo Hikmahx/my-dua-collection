@@ -14,6 +14,9 @@ export interface Tombstone {
 /** An ISO date as a number to compare (milliseconds). A missing or unusable date is 0, the oldest. */
 export const timeOf = (at: string | null | undefined): number => Date.parse(at ?? '') || 0
 
+/** True when `at` is later than `since`. With no `since`, any usable date is. */
+export const isAfter = (at: string | undefined, since: string | null): boolean => timeOf(at) > timeOf(since)
+
 /** The time now, as the app writes every date: ISO 8601, UTC. */
 export const nowIso = (): string => new Date().toISOString()
 
@@ -49,7 +52,7 @@ export const dropTombstone = (list: readonly Tombstone[], id: string): Tombstone
 
 /** `list` without the tombstones made at or before `at`: the server has been told about them (a sync that began at `at`). */
 export const clearSyncedTombstones = (list: readonly Tombstone[], at: string): Tombstone[] =>
-  list.filter((tombstone) => timeOf(tombstone.deletedAt) > timeOf(at))
+  list.filter((tombstone) => isAfter(tombstone.deletedAt, at))
 
 /**
  * The conflict rule: LAST WRITE WINS. When this device and the server both changed the same dua or collection, the

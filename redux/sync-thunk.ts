@@ -67,7 +67,7 @@ export const runSync =
     const startedAt = nowIso()
     dispatch(syncStarted())
     try {
-      await syncLibrary(buildLibrarySnapshot(getState()))
+      await syncLibrary(buildLibrarySnapshot(getState()), getState().sync.lastSyncedAt)
       dispatch(syncSucceeded({ at: startedAt }))
       return 'synced'
     } catch {

@@ -1,9 +1,11 @@
 import type { UserCollection } from '@/constants/collections'
+import { apiRequest } from '@/lib/api'
 import type { Tombstone } from '@/lib/sync-meta'
+import { toBatches, toOperations } from '@/lib/sync-push'
 import type { DuaContent } from '@/redux/reducers/duasSlice'
 
 /**
- * Everything on this device that the server should have, in the shape the sync API will take (see "Sync" in DATA.md).
+ * Everything on this device that the server should have, in the shape the sync API takes (see "Sync" in DATA.md).
  * Built-in duas and pre-made collections are not here: the server never stores them.
  */
 export interface LibrarySnapshot {
@@ -20,22 +22,13 @@ export interface LibrarySnapshot {
   deletedCollections: Tombstone[]
 }
 
-/** How long the pretend request takes, so the "Syncing…" state can be seen and tried. */
-const FAKE_DELAY_MS = 900
-/** Set to true to try how the app looks when a sync fails. */
-const FAKE_FAILURE = false
-
 /**
- * Sends the library to the server and brings back what changed there. Throws when it did not work.
- *
- * PLACEHOLDER until the backend exists: it waits a moment and succeeds, so every screen, the automatic sync and the
- * banner can be tried. This file and `lib/network.ts` are the only ones that change when the backend is ready:
- * the real version calls `POST /library/batch` and `GET /library` (see the API contract), keeps the later of two
- * copies with `winner` from `lib/sync-meta.ts`, and returns what the server had that this device did not. Applying
- * that to the Redux state is the one new thing the sync thunk (`redux/sync-thunk.ts`) will need.
+ * Sends what changed since `since` to the server, one batch after another (see lib/sync-push.ts). Throws when a batch
+ * did not work. The sync then counts as failed and everything is sent again next time, which is safe: the server
+ * keeps the later copy. Downloading the server's changes is not built yet.
  */
-export async function syncLibrary(snapshot: LibrarySnapshot): Promise<void> {
-  void snapshot
-  await new Promise((resolve) => setTimeout(resolve, FAKE_DELAY_MS))
-  if (FAKE_FAILURE) throw new Error('Sync failed (pretend)')
+export async function syncLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<void> {
+  for (const operations of toBatches(toOperations(snapshot, since))) {
+    await apiRequest('POST', '/library/batch', { operations })
+  }
 }

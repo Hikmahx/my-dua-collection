@@ -1,6 +1,7 @@
 import { deleteAccount, resetAccountCode, signInWithProvider, signOut, updateAccount } from '@/lib/auth'
 import type { AuthProvider } from '@/data/types'
 import {
+  accountUpdated,
   setUserCode,
   signedIn,
   signedOut,
@@ -25,7 +26,7 @@ export function useUserActions() {
     return {
       saveProfile: async (changes: Omit<ProfileChanges, 'updatedAt'>) => {
         const user = currentUser()
-        if (user) dispatch(signedIn(await updateAccount(user.id, changes)))
+        if (user) dispatch(accountUpdated(await updateAccount(user.id, changes)))
         else dispatch(updateProfile({ ...changes, updatedAt: new Date().toISOString() }))
       },
 
