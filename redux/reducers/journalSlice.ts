@@ -64,17 +64,18 @@ const journalSlice = createSlice({
       const list = state.lists.find((item) => item.id === action.payload.listId)
       const duas = action.payload.duas.map(({ id, text }) => ({ id, text: cleanDua(text) })).filter((dua) => dua.text)
       if (!list || duas.length === 0) return
-      list.duas.push(...duas)
-      list.updatedAt = nowIso()
+      const at = nowIso()
+      list.duas.push(...duas.map((dua) => ({ ...dua, updatedAt: at })))
+      list.updatedAt = at
     },
     /** Changes the words of one dua. A blank text is ignored. */
     editJournalDua(state, action: PayloadAction<{ listId: string; duaId: string; text: string }>) {
       const list = state.lists.find((item) => item.id === action.payload.listId)
       const dua = list?.duas.find((item) => item.id === action.payload.duaId)
       const text = cleanDua(action.payload.text)
-      if (!list || !dua || !text) return
+      if (!dua || !text || dua.text === text) return
       dua.text = text
-      list.updatedAt = nowIso()
+      dua.updatedAt = nowIso()
     },
     removeJournalDuas(state, action: PayloadAction<{ listId: string; duaIds: string[] }>) {
       const list = state.lists.find((item) => item.id === action.payload.listId)
@@ -94,7 +95,9 @@ const journalSlice = createSlice({
     journalListReceived(state, action: PayloadAction<JournalList>) {
       if (state.lists.length >= MAX_JOURNAL_LISTS) return
       if (state.lists.some((list) => list.id === action.payload.id)) return
-      state.lists.push({ ...action.payload, updatedAt: nowIso() })
+      const at = nowIso()
+      const duas = action.payload.duas.map((dua) => ({ ...dua, updatedAt: at }))
+      state.lists.push({ ...action.payload, duas, updatedAt: at })
     },
   },
 })

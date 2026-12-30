@@ -9,6 +9,8 @@ export const MAX_JOURNAL_DUA_LENGTH = 500
 export interface JournalDua {
   id: string
   text: string
+  /** When the user last wrote or changed it (ISO 8601, UTC). Set by the data layer. */
+  updatedAt?: string
 }
 
 /**

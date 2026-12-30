@@ -26,8 +26,10 @@ export function sanitizeJournalLists(value: unknown, now: string = nowIso()): Jo
     const lines = Array.isArray(duas)
       ? duas.flatMap((dua) => {
           if (!dua || typeof dua !== 'object') return []
-          const { id: duaId, text } = dua as Record<string, unknown>
-          return typeof duaId === 'string' && duaId && typeof text === 'string' && text.trim() ? [{ id: duaId, text }] : []
+          const { id: duaId, text, updatedAt: duaAt } = dua as Record<string, unknown>
+          return typeof duaId === 'string' && duaId && typeof text === 'string' && text.trim()
+            ? [{ id: duaId, text, updatedAt: parseIso(duaAt) ?? now }]
+            : []
         })
       : []
     result.push({
