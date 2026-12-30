@@ -1,10 +1,11 @@
 import { BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
-import { libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { downloadedDuasRemoved, libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { saveCollections, saveCollectionTombstones } from '@/lib/collections-storage'
 import { toStoredDuas } from '@/lib/dua-utils'
 import { saveCachedDuas } from '@/lib/duas-storage'
 import { getConnection } from '@/lib/network'
 import { pullLibrary, pushLibrary, type LibrarySnapshot } from '@/lib/sync-api'
+import { getRemovedIds } from '@/lib/sync-pull'
 import { nowIso } from '@/lib/sync-meta'
 import type { AppDispatch, RootState } from '@/redux/store'
 
@@ -87,7 +88,9 @@ export const runSync =
       const library = await pullLibrary(cursor)
       if (getState().user.currentUser?.id !== userId) throw new Error('The account changed during the sync')
       // a full reply to a cursor means the server no longer knows it (a reset database): merge, never remove
+      const duasBefore = getState().duas.items
       dispatch(libraryDownloaded({ library, startedAt, replace: library.full && !cursor }))
+      dispatch(downloadedDuasRemoved(getRemovedIds(duasBefore, library.deleted.duas, getState().duas.items)))
       await saveLibrary(getState())
       dispatch(syncSucceeded({ at: startedAt, cursor: library.cursor }))
       return 'synced'

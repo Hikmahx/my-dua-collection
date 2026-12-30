@@ -4,7 +4,7 @@ import { data } from '@/data'
 import { getUnknownIds, normalizeFavoriteOrder } from '@/lib/favorites'
 import { addTombstones, clearSyncedTombstones, dropTombstone, nowIso, type Tombstone } from '@/lib/sync-meta'
 import { keepsLocal, mergeDownloaded } from '@/lib/sync-pull'
-import { libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { downloadedDuasRemoved, libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
 
 export type DuaSource = 'quran' | 'hadith'
 export type DuaOrigin = 'builtin' | 'manual' | 'ai' | 'image' | 'shared'
@@ -112,6 +112,13 @@ const syncFavoriteOrder = (state: DuasState, previous: string[] = state.favorite
   state.favoriteOrder = next
 }
 
+/** Takes duas that are gone out of the favorites, or they would be kept (and synced) as unknown ids. */
+const dropFavorites = (state: DuasState, ids: readonly string[]) => {
+  const previous = [...state.favoriteOrder]
+  state.favoriteOrder = previous.filter((id) => !ids.includes(id))
+  syncFavoriteOrder(state, previous)
+}
+
 /** Adds a dua to the list (stamped with the time now, unless it is built in) and keeps `favoriteOrder` matching. */
 const pushDua = (state: DuasState, dua: Dua) => {
   state.items.push(isBuiltInDuaId(dua.id) ? dua : { ...dua, updatedAt: nowIso() })
@@ -136,10 +143,7 @@ const duasSlice = createSlice({
       if (!state.items.some((dua) => dua.id === action.payload)) return
       state.items = state.items.filter((dua) => dua.id !== action.payload)
       state.deleted = addTombstones(state.deleted, [action.payload], nowIso())
-      // remove it here, or it would be kept (and synced) as an unknown ID
-      const previous = [...state.favoriteOrder]
-      state.favoriteOrder = previous.filter((id) => id !== action.payload)
-      syncFavoriteOrder(state, previous)
+      dropFavorites(state, [action.payload])
     },
     toggleFavorite(state, action: PayloadAction<string>) {
       const dua = state.items.find((d) => d.id === action.payload)
@@ -192,6 +196,9 @@ const duasSlice = createSlice({
       const all = [...state.items.filter((dua) => isBuiltInDuaId(dua.id)), ...merged.items]
       state.items = all.map((dua) => ({ ...dua, isFavorite: favorites.has(dua.id) }))
       state.deleted = merged.deleted
+    })
+    builder.addCase(downloadedDuasRemoved, (state, action) => {
+      dropFavorites(state, action.payload)
     })
     // The server has been told about the deletions made before the sync began: they need no more remembering
     builder.addCase(syncSucceeded, (state, action) => {

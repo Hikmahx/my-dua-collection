@@ -14,6 +14,9 @@ export const libraryDownloaded = createAction<{ library: LibraryDownload; starte
   'sync/libraryDownloaded',
 )
 
+/** Duas a download removed: they leave the favorites (duas slice) and the collections (collections slice). */
+export const downloadedDuasRemoved = createAction<string[]>('sync/downloadedDuasRemoved')
+
 export interface SyncState {
   /** Sync by itself while signed in: when the app opens, after changes, and when the internet comes back. */
   auto: boolean

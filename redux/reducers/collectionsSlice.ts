@@ -11,7 +11,7 @@ import {
   type NewCollectionDraft,
 } from '@/redux/reducers/duasSlice'
 import { mergeDownloaded } from '@/lib/sync-pull'
-import { libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { downloadedDuasRemoved, libraryDownloaded, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 interface CollectionsState {
@@ -42,6 +42,13 @@ function keepDuas(collection: UserCollection, keep: (duaId: string) => boolean, 
   if (kept.length === collection.duaIds.length) return
   collection.duaIds = kept
   collection.updatedAt = at
+}
+
+/** Takes duas that are gone out of every collection. A collection left with no dua is deleted. */
+function removeFromAll(state: CollectionsState, duaIds: readonly string[]) {
+  const at = nowIso()
+  for (const collection of state.items) keepDuas(collection, (id) => !duaIds.includes(id), at)
+  dropEmptyCollections(state, at)
 }
 
 /**
@@ -202,6 +209,9 @@ const collectionsSlice = createSlice({
       state.items = merged.items
       state.deleted = merged.deleted
     })
+    builder.addCase(downloadedDuasRemoved, (state, action) => {
+      removeFromAll(state, action.payload)
+    })
     // The server has been told about the deletions made before the sync began: they need no more remembering
     builder.addCase(syncSucceeded, (state, action) => {
       state.deleted = clearSyncedTombstones(state.deleted, action.payload.at)
@@ -210,9 +220,7 @@ const collectionsSlice = createSlice({
     // goes with it, because a collection cannot exist without a dua
     builder.addCase(removeDua, (state, action) => {
       if (isBuiltInDuaId(action.payload)) return // pre-made duas are never deleted (see duasSlice)
-      const at = nowIso()
-      for (const collection of state.items) keepDuas(collection, (id) => id !== action.payload, at)
-      dropEmptyCollections(state, at)
+      removeFromAll(state, [action.payload])
     })
   },
 })

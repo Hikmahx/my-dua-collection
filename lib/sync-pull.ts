@@ -36,3 +36,13 @@ export function mergeDownloaded<T extends { id: string; updatedAt?: string }>(
   }
   return { items: [...items.values()], deleted }
 }
+
+/** The ids of duas a download removed: ones that were here before it, or that the server lists as deleted. */
+export function getRemovedIds(
+  before: readonly { id: string }[],
+  deleted: readonly Tombstone[],
+  after: readonly { id: string }[],
+): string[] {
+  const kept = new Set(after.map(({ id }) => id))
+  return [...new Set([...before, ...deleted].map(({ id }) => id))].filter((id) => !kept.has(id))
+}
