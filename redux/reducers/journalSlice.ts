@@ -9,19 +9,22 @@ import {
 } from '@/constants/journal'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { reorderById } from '@/lib/list'
-import { nowIso } from '@/lib/sync-meta'
+import { addTombstones, nowIso, type Tombstone } from '@/lib/sync-meta'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 interface JournalState {
   /** Every list of the Dua journal, in the order the user arranged them. */
   lists: JournalList[]
+  /** Deleted lists and duas, kept until the server has been told. A deleted list's duas are not listed. */
+  deletedLists: Tombstone[]
+  deletedDuas: Tombstone[]
 }
 
 /** The five pre-made, empty lists. Used on first launch only: after that the saved lists are the truth. */
 export const premadeJournalLists = (): JournalList[] =>
   PREMADE_JOURNAL_LISTS.map(({ id, nameKey }) => ({ id, nameKey, duas: [], updatedAt: STARTER_LIST_DATE }))
 
-const initialState: JournalState = { lists: premadeJournalLists() }
+const initialState: JournalState = { lists: premadeJournalLists(), deletedLists: [], deletedDuas: [] }
 
 const cleanName = (name: string) => normalizeJournalText(name).slice(0, MAX_JOURNAL_LIST_NAME_LENGTH).trimEnd()
 const cleanDua = (text: string) => normalizeJournalText(text).slice(0, MAX_JOURNAL_DUA_LENGTH).trimEnd()
@@ -33,6 +36,11 @@ const journalSlice = createSlice({
     /** Puts back the lists that were saved on the device at launch. */
     setJournalLists(state, action: PayloadAction<JournalList[]>) {
       state.lists = action.payload.slice(0, MAX_JOURNAL_LISTS)
+    },
+    /** Puts back the deletions that were saved on the device at launch. */
+    setJournalDeleted(state, action: PayloadAction<Pick<JournalState, 'deletedLists' | 'deletedDuas'>>) {
+      state.deletedLists = action.payload.deletedLists
+      state.deletedDuas = action.payload.deletedDuas
     },
     /** New list at the end. Ignored when the journal is full (10 lists) or the name is blank. */
     addJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
@@ -53,6 +61,8 @@ const journalSlice = createSlice({
     /** Deletes the lists with these ids (with all their duas). */
     removeJournalLists(state, action: PayloadAction<string[]>) {
       const removed = new Set(action.payload)
+      const ids = state.lists.filter((list) => removed.has(list.id)).map((list) => list.id)
+      state.deletedLists = addTombstones(state.deletedLists, ids, nowIso())
       state.lists = state.lists.filter((list) => !removed.has(list.id))
     },
     /** The lists in a new order (`ids` is the whole order). */
@@ -81,8 +91,11 @@ const journalSlice = createSlice({
       const list = state.lists.find((item) => item.id === action.payload.listId)
       if (!list) return
       const removed = new Set(action.payload.duaIds)
+      const at = nowIso()
+      const ids = list.duas.filter((dua) => removed.has(dua.id)).map((dua) => dua.id)
+      state.deletedDuas = addTombstones(state.deletedDuas, ids, at)
       list.duas = list.duas.filter((dua) => !removed.has(dua.id))
-      list.updatedAt = nowIso()
+      list.updatedAt = at
     },
     /** The duas of one list in a new order (`duaIds` is the whole order). */
     reorderJournalDuas(state, action: PayloadAction<{ listId: string; duaIds: string[] }>) {
@@ -104,6 +117,7 @@ const journalSlice = createSlice({
 
 export const {
   setJournalLists,
+  setJournalDeleted,
   addJournalList,
   renameJournalList,
   removeJournalLists,

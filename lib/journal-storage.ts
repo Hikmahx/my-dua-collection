@@ -1,10 +1,16 @@
 import { MAX_JOURNAL_LISTS, STARTER_LIST_DATE, type JournalList } from '@/constants/journal'
 import { normalizeJournalText } from '@/lib/journal-utils'
-import { nowIso, parseIso } from '@/lib/sync-meta'
+import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-meta'
 import type { TranslationKey } from '@/locales'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const JOURNAL_KEY = 'journal:v1'
+const JOURNAL_SYNC_KEY = 'journal-sync:v1' // what sync remembers beside the lists: the deletions
+
+export interface JournalSyncMeta {
+  deletedLists: Tombstone[]
+  deletedDuas: Tombstone[]
+}
 
 /**
  * Turns what was saved into valid lists: no id, a repeated id, a list with neither a name nor a pre-made name, and
@@ -60,5 +66,23 @@ export async function saveJournalLists(lists: JournalList[]) {
     await AsyncStorage.setItem(JOURNAL_KEY, JSON.stringify(lists))
   } catch {
     // not critical – the lists still live in memory for this session
+  }
+}
+
+export async function loadJournalSyncMeta(): Promise<JournalSyncMeta> {
+  let saved: Record<string, unknown> = {}
+  try {
+    saved = JSON.parse((await AsyncStorage.getItem(JOURNAL_SYNC_KEY)) ?? '{}') ?? {}
+  } catch {
+    // damaged or unreadable: start with nothing remembered
+  }
+  return { deletedLists: parseTombstones(saved.deletedLists), deletedDuas: parseTombstones(saved.deletedDuas) }
+}
+
+export async function saveJournalSyncMeta(meta: JournalSyncMeta) {
+  try {
+    await AsyncStorage.setItem(JOURNAL_SYNC_KEY, JSON.stringify(meta))
+  } catch {
+    // not critical – it still lives in memory for this session
   }
 }
