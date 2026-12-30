@@ -3,6 +3,7 @@ import {
   MAX_JOURNAL_LIST_NAME_LENGTH,
   MAX_JOURNAL_LISTS,
   PREMADE_JOURNAL_LISTS,
+  STARTER_LIST_DATE,
   type JournalDua,
   type JournalList,
 } from '@/constants/journal'
@@ -17,8 +18,8 @@ interface JournalState {
 }
 
 /** The five pre-made, empty lists. Used on first launch only: after that the saved lists are the truth. */
-export const premadeJournalLists = (at: string = nowIso()): JournalList[] =>
-  PREMADE_JOURNAL_LISTS.map(({ id, nameKey }) => ({ id, nameKey, duas: [], updatedAt: at }))
+export const premadeJournalLists = (): JournalList[] =>
+  PREMADE_JOURNAL_LISTS.map(({ id, nameKey }) => ({ id, nameKey, duas: [], updatedAt: STARTER_LIST_DATE }))
 
 const initialState: JournalState = { lists: premadeJournalLists() }
 

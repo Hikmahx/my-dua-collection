@@ -28,6 +28,9 @@ export interface JournalList {
 /** A list with the name to show (the pre-made name already in the app language). */
 export type NamedJournalList = Omit<JournalList, 'name' | 'nameKey'> & { name: string }
 
+/** The date of a starter list nobody has touched: the oldest there is, so any real copy of it wins a sync. */
+export const STARTER_LIST_DATE = new Date(0).toISOString()
+
 /** The lists a new journal starts with, in this order. They are empty. */
 export const PREMADE_JOURNAL_LISTS: readonly { id: string; nameKey: TranslationKey }[] = [
   { id: 'general', nameKey: 'journal.list.general' },

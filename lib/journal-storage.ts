@@ -1,4 +1,4 @@
-import { MAX_JOURNAL_LISTS, type JournalList } from '@/constants/journal'
+import { MAX_JOURNAL_LISTS, STARTER_LIST_DATE, type JournalList } from '@/constants/journal'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { nowIso, parseIso } from '@/lib/sync-meta'
 import type { TranslationKey } from '@/locales'
@@ -35,7 +35,8 @@ export function sanitizeJournalLists(value: unknown, now: string = nowIso()): Jo
       ...(ownName ? { name: ownName } : { nameKey: premade }),
       duas: lines,
       ...(typeof sharedBy === 'string' && sharedBy ? { sharedBy } : {}),
-      updatedAt: parseIso(updatedAt) ?? now,
+      // an empty starter list that kept its name is untouched, also one saved before these were dated 1970
+      updatedAt: !ownName && lines.length === 0 ? STARTER_LIST_DATE : (parseIso(updatedAt) ?? now),
     })
     if (result.length === MAX_JOURNAL_LISTS) break
   }
