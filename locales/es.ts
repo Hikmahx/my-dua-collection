@@ -254,7 +254,7 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'profile.emailFrom': 'De tu cuenta de {provider}',
   'profile.account': 'Cuenta',
   'signIn.otherDataTitle': 'Duas de otra cuenta',
-  'signIn.otherDataMessage': 'Este teléfono tiene duas de otra cuenta. Si inicias sesión aquí, se quitarán del teléfono, incluido lo que no esté sincronizado. Para conservarlas, cancela y usa esa cuenta.',
+  'signIn.otherDataMessage': 'Este teléfono tiene duas y un diario de duas de otra cuenta. Si inicias sesión aquí, se quitarán del teléfono, incluido lo que no esté sincronizado. Para conservarlas, cancela y usa esa cuenta.',
   'signIn.otherDataConfirm': 'Quitar e iniciar sesión',
   'profile.signOut': 'Cerrar sesión',
   'profile.notSignedInTitle': 'No has iniciado sesión',
@@ -265,7 +265,7 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'profile.discard': 'Descartar',
   'profile.keepEditing': 'Seguir editando',
   'profile.signOutTitle': '¿Cerrar sesión?',
-  'profile.signOutMessage': 'Tus duas, colecciones y favoritos se quitarán de este teléfono. Se conservan en tu cuenta.',
+  'profile.signOutMessage': 'Tus duas, colecciones, favoritos y diario de duas se quitarán de este teléfono. Se conservan en tu cuenta.',
   'profile.signOutUnsent': ({ count }: { count: number }) =>
     `${count} ${count === 1 ? 'cambio sin sincronizar se perderá' : 'cambios sin sincronizar se perderán'}. Para ${count === 1 ? 'conservarlo' : 'conservarlos'}, cancela y sincroniza primero.`,
   'profile.deleteAccount': 'Eliminar cuenta',

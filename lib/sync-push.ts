@@ -1,35 +1,50 @@
+import { STARTER_LIST_DATE } from '@/constants/journal'
+import { toDuaRecords, toListRecords } from '@/lib/journal-sync'
 import type { LibrarySnapshot } from '@/lib/sync-api'
-import { isAfter } from '@/lib/sync-meta'
+import { isAfter, type Tombstone } from '@/lib/sync-meta'
 
 /** The most one `POST /library/batch` takes. */
 export const MAX_BATCH_OPERATIONS = 100
 export const MAX_BATCH_BYTES = 1_000_000
 
+type ItemType = 'dua' | 'collection' | 'journalList' | 'journalDua'
+
 /** One change, in the shape `POST /library/batch` takes. */
 export type SyncOperation =
-  | { op: 'put'; type: 'dua' | 'collection'; id: string; data: object }
-  | { op: 'put'; type: 'favorites'; data: { duaIds: string[]; updatedAt: string } }
-  | { op: 'delete'; type: 'dua' | 'collection'; id: string; deletedAt: string }
+  | { op: 'put'; type: ItemType; id: string; data: object }
+  | { op: 'put'; type: 'favorites' | 'journalOrder'; data: object }
+  | { op: 'delete'; type: ItemType; id: string; deletedAt: string }
 
 /**
- * What changed after `since` (the start of the last sync; null sends everything), and every deletion not yet sent.
- * Deletions go first, so the name of a deleted collection is free again before a new collection takes it.
+ * What changed after `since` (the start of the last sync; null sends everything, the untouched starter lists too),
+ * and every deletion not yet sent. `wholeJournal` sends the journal in full, except untouched starter lists, for
+ * someone who synced before the journal did.
+ * Deletions go first, so the name of a deleted collection is free again before a new
+ * collection takes it. Journal lists go before their duas.
  */
-export function toOperations(snapshot: LibrarySnapshot, since: string | null): SyncOperation[] {
-  const { duas, collections, favoriteIds, favoritesUpdatedAt, deletedDuas, deletedCollections } = snapshot
-  const deletes = (type: 'dua' | 'collection', tombstones: typeof deletedDuas): SyncOperation[] =>
+export function toOperations(snapshot: LibrarySnapshot, since: string | null, wholeJournal = false): SyncOperation[] {
+  const { duas, collections, favoriteIds, favoritesUpdatedAt, deletedDuas, deletedCollections, journal } = snapshot
+  const changed = (at: string | undefined) => since === null || isAfter(at, since)
+  const deletes = (type: ItemType, tombstones: Tombstone[]): SyncOperation[] =>
     tombstones.map((tombstone) => ({ op: 'delete', type, ...tombstone }))
-  const puts = (type: 'dua' | 'collection', items: { id: string; updatedAt?: string }[]): SyncOperation[] =>
-    items.filter((item) => isAfter(item.updatedAt, since)).map((item) => ({ op: 'put', type, id: item.id, data: item }))
+  const journalChanged = (at: string | undefined) => (wholeJournal ? at !== STARTER_LIST_DATE : changed(at))
+  const puts = (type: ItemType, items: { id: string; updatedAt?: string }[], include = changed): SyncOperation[] =>
+    items.filter((item) => include(item.updatedAt)).map((item) => ({ op: 'put', type, id: item.id, data: item }))
+  /** An order (of the favorites, or of the journal lists) is sent only once the user has made one. */
+  const order = (type: 'favorites' | 'journalOrder', updatedAt: string | undefined, ids: object): SyncOperation[] =>
+    updatedAt && (type === 'journalOrder' ? journalChanged(updatedAt) : changed(updatedAt)) ? [{ op: 'put', type, data: { ...ids, updatedAt } }] : []
 
   return [
     ...deletes('collection', deletedCollections),
     ...deletes('dua', deletedDuas),
+    ...deletes('journalList', journal.deletedLists),
+    ...deletes('journalDua', journal.deletedDuas),
     ...puts('dua', duas),
     ...puts('collection', collections),
-    ...(favoritesUpdatedAt && isAfter(favoritesUpdatedAt, since)
-      ? [{ op: 'put' as const, type: 'favorites' as const, data: { duaIds: favoriteIds, updatedAt: favoritesUpdatedAt } }]
-      : []),
+    ...order('favorites', favoritesUpdatedAt, { duaIds: favoriteIds }),
+    ...puts('journalList', toListRecords(journal.lists), journalChanged),
+    ...puts('journalDua', toDuaRecords(journal.lists), journalChanged),
+    ...order('journalOrder', journal.orderUpdatedAt, { listIds: journal.lists.map((list) => list.id) }),
   ]
 }
 

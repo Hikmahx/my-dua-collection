@@ -1,3 +1,4 @@
+import { journalStamps } from '@/lib/journal-sync'
 import { getUnsyncedInfo } from '@/lib/sync-status'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import type { RootState } from '@/redux/store'
@@ -17,6 +18,8 @@ export function useSyncStatus() {
   const collections = useSelector((state: RootState) => state.collections.items)
   const deletedCollections = useSelector((state: RootState) => state.collections.deleted)
 
+  const journal = useSelector((state: RootState) => state.journal)
+
   const ownDuas = useMemo(() => duas.filter((dua) => !isBuiltInDuaId(dua.id)), [duas])
 
   const unsynced = useMemo(
@@ -27,9 +30,11 @@ export function useSyncStatus() {
         favoritesUpdatedAt,
         deletedDuas,
         deletedCollections,
+        otherStamps: journalStamps(journal),
+        otherSince: sync.journalSynced ? sync.lastSyncedAt : null,
         lastSyncedAt: sync.lastSyncedAt,
       }),
-    [ownDuas, collections, favoritesUpdatedAt, deletedDuas, deletedCollections, sync.lastSyncedAt],
+    [ownDuas, collections, favoritesUpdatedAt, deletedDuas, deletedCollections, journal, sync.journalSynced, sync.lastSyncedAt],
   )
 
   return { signedIn, ...sync, unsynced, ownItemCount: ownDuas.length + collections.length }

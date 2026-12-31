@@ -1,8 +1,10 @@
 import { accountFavoritesMerged, BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
+import { accountJournalMerged } from '@/redux/reducers/journalSlice'
 import { downloadedDuasRemoved, libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { saveCollections, saveCollectionTombstones } from '@/lib/collections-storage'
 import { toStoredDuas } from '@/lib/dua-utils'
 import { saveCachedDuas } from '@/lib/duas-storage'
+import { saveJournalLists, saveJournalSyncMeta } from '@/lib/journal-storage'
 import { getConnection } from '@/lib/network'
 import { pullLibrary, pushLibrary, type LibrarySnapshot } from '@/lib/sync-api'
 import { getRemovedIds } from '@/lib/sync-pull'
@@ -32,16 +34,20 @@ export function buildLibrarySnapshot(state: RootState): LibrarySnapshot {
     favoritesUpdatedAt: stored.favoritesUpdatedAt,
     deletedDuas: stored.deleted ?? [],
     deletedCollections: collections.deleted,
+    journal: state.journal,
   }
 }
 
-/** Writes the duas and collections to the device now. Throws when it did not work, so the cursor is not moved past them. */
-async function saveLibrary({ duas, collections }: RootState) {
+/** Writes the duas, collections and journal to the device now. Throws when it did not work, so the cursor is not moved past them. */
+async function saveLibrary({ duas, collections, journal }: RootState) {
+  const { lists, ...journalMeta } = journal
   const { favoritesUpdatedAt, deleted } = duas
   const saved = await Promise.all([
     saveCachedDuas(duas.items, duas.favoriteOrder, { favoritesUpdatedAt, deleted }),
     saveCollections(collections.items),
     saveCollectionTombstones(collections.deleted),
+    saveJournalLists(lists),
+    saveJournalSyncMeta(journalMeta),
   ])
   if (saved.includes(false)) throw new Error('Could not save the downloaded library')
 }
@@ -84,18 +90,21 @@ export const runSync =
     }
     dispatch(syncStarted(userId!))
     try {
-      const { cursor, lastSyncedAt } = getState().sync
-      if (!cursor) {
-        // the first sync: merge the account's favorites into what is here before anything is sent
+      const { cursor, lastSyncedAt, journalSynced } = getState().sync
+      // synced before the journal did: send all of it and download everything, without redoing the first sync
+      const journalIsNew = !!cursor && !journalSynced
+      if (!cursor || journalIsNew) {
+        // the first sync of the library or of the journal: merge the account's into what is here before sending
         const account = await pullLibrary(null)
         checkSameAccount()
-        dispatch(accountFavoritesMerged(account.favorites?.duaIds ?? []))
+        if (!cursor) dispatch(accountFavoritesMerged(account.favorites?.duaIds ?? []))
+        dispatch(accountJournalMerged(account.journalLists.map((list) => list.id)))
       }
       const startedAt = nowIso()
       // with no cursor yet everything is sent, so the full download that follows can safely replace what is here
-      const superseded = await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null)
+      const superseded = await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null, journalIsNew)
       // the server's newer copy may be older than the cursor, so then everything is downloaded again ('0')
-      const library = await pullLibrary(cursor && superseded ? '0' : cursor)
+      const library = await pullLibrary(cursor && (superseded || journalIsNew) ? '0' : cursor)
       checkSameAccount()
       // a full reply to a cursor means the server no longer knows it (a reset database): merge, never remove
       const duasBefore = getState().duas.items

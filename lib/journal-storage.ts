@@ -1,4 +1,4 @@
-import { MAX_JOURNAL_LISTS, STARTER_LIST_DATE, type JournalList } from '@/constants/journal'
+import { STARTER_LIST_DATE, type JournalList } from '@/constants/journal'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-meta'
 import type { TranslationKey } from '@/locales'
@@ -15,7 +15,7 @@ export interface JournalSyncMeta {
 
 /**
  * Turns what was saved into valid lists: no id, a repeated id, a list with neither a name nor a pre-made name, and
- * dua lines that are not text are dropped, and no more than 10 lists are kept. Returns null when it is not a list at all.
+ * dua lines that are not text are dropped. More than 10 lists are kept (sync can bring them). Returns null when it is not a list at all.
  * An empty list of lists is valid (the user deleted them all).
  */
 export function sanitizeJournalLists(value: unknown, now: string = nowIso()): JournalList[] | null {
@@ -47,7 +47,6 @@ export function sanitizeJournalLists(value: unknown, now: string = nowIso()): Jo
       // an empty starter list that kept its name is untouched, also one saved before these were dated 1970
       updatedAt: !ownName && lines.length === 0 ? STARTER_LIST_DATE : (parseIso(updatedAt) ?? now),
     })
-    if (result.length === MAX_JOURNAL_LISTS) break
   }
   return result
 }
@@ -62,11 +61,13 @@ export async function loadJournalLists(): Promise<JournalList[] | null> {
   }
 }
 
-export async function saveJournalLists(lists: JournalList[]) {
+export async function saveJournalLists(lists: JournalList[]): Promise<boolean> {
   try {
     await AsyncStorage.setItem(JOURNAL_KEY, JSON.stringify(lists))
+    return true
   } catch {
     // not critical – the lists still live in memory for this session
+    return false
   }
 }
 
@@ -84,10 +85,12 @@ export async function loadJournalSyncMeta(): Promise<JournalSyncMeta> {
   }
 }
 
-export async function saveJournalSyncMeta(meta: JournalSyncMeta) {
+export async function saveJournalSyncMeta(meta: JournalSyncMeta): Promise<boolean> {
   try {
     await AsyncStorage.setItem(JOURNAL_SYNC_KEY, JSON.stringify(meta))
+    return true
   } catch {
     // not critical – it still lives in memory for this session
+    return false
   }
 }

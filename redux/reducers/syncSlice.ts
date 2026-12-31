@@ -34,6 +34,8 @@ export interface SyncState {
   cursor: string | null
   /** The account the duas on this device belong to, or null when they are a guest's. Outlives an expired session. */
   ownerId: string | null
+  /** Whether the whole journal has been sent once. People who synced before the journal did have a cursor already. */
+  journalSynced: boolean
   /** When the user last closed the Home banner. */
   bannerDismissedAt: string | null
   // The two below only describe what is happening now, so they are not saved.
@@ -47,17 +49,19 @@ export const initialSyncState: SyncState = {
   lastSyncedAt: null,
   cursor: null,
   ownerId: null,
+  journalSynced: false,
   bannerDismissedAt: null,
   status: 'idle',
   blockedBy: null,
 }
 
 /** The part of the state that is saved on the device. */
-export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'cursor' | 'ownerId' | 'bannerDismissedAt'>
+export type SavedSync = Pick<SyncState, 'auto' | 'wifiOnly' | 'lastSyncedAt' | 'cursor' | 'ownerId' | 'journalSynced' | 'bannerDismissedAt'>
 
 const resetForOtherAccount = (state: SyncState) => {
   state.lastSyncedAt = null
   state.cursor = null
+  state.journalSynced = false
   state.bannerDismissedAt = null
   state.status = 'idle'
   state.blockedBy = null
@@ -90,6 +94,7 @@ const syncSlice = createSlice({
       state.blockedBy = null
       state.lastSyncedAt = action.payload.at
       state.cursor = action.payload.cursor
+      state.journalSynced = true
     },
     syncFailed(state) {
       state.status = 'failed'

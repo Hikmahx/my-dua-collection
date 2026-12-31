@@ -16,6 +16,10 @@ export interface UnsyncedInput {
   favoritesUpdatedAt?: string
   deletedDuas: Tombstone[]
   deletedCollections: Tombstone[]
+  /** Any further change dates (the Dua journal's). */
+  otherStamps?: (string | undefined)[]
+  /** What `otherStamps` are compared with: null while the journal has never been sent. */
+  otherSince?: string | null
   /** When the last sync began, or null if there never was one (then everything is waiting). */
   lastSyncedAt: string | null
 }
@@ -39,6 +43,8 @@ export function getUnsyncedInfo(input: UnsyncedInput): UnsyncedInfo {
     ...input.deletedCollections.map((tombstone) => tombstone.deletedAt),
   ]
   const waiting = stamps.filter((at): at is string => isAfter(at, input.lastSyncedAt))
+  const otherSince = input.otherSince === undefined ? input.lastSyncedAt : input.otherSince
+  waiting.push(...(input.otherStamps ?? []).filter((at): at is string => isAfter(at, otherSince)))
   if (waiting.length === 0) return { count: 0, oldestAt: null, newestAt: null }
   const sorted = [...waiting].sort((a, b) => timeOf(a) - timeOf(b))
   return { count: waiting.length, oldestAt: sorted[0], newestAt: sorted[sorted.length - 1] }

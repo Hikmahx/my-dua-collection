@@ -254,7 +254,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'profile.emailFrom': 'Depuis votre compte {provider}',
   'profile.account': 'Compte',
   'signIn.otherDataTitle': 'Duas d’un autre compte',
-  'signIn.otherDataMessage': 'Ce téléphone contient des duas d’un autre compte. Vous connecter ici les retire du téléphone, y compris ce qui n’est pas synchronisé. Pour les garder, annulez et utilisez ce compte.',
+  'signIn.otherDataMessage': 'Ce téléphone contient des duas et un journal de duas d’un autre compte. Vous connecter ici les retire du téléphone, y compris ce qui n’est pas synchronisé. Pour les garder, annulez et utilisez ce compte.',
   'signIn.otherDataConfirm': 'Retirer et se connecter',
   'profile.signOut': 'Se déconnecter',
   'profile.notSignedInTitle': 'Vous n’êtes pas connecté',
@@ -265,7 +265,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'profile.discard': 'Abandonner',
   'profile.keepEditing': 'Continuer à modifier',
   'profile.signOutTitle': 'Se déconnecter ?',
-  'profile.signOutMessage': 'Vos duas, collections et favoris seront retirés de ce téléphone. Ils restent dans votre compte.',
+  'profile.signOutMessage': 'Vos duas, collections, favoris et journal de duas seront retirés de ce téléphone. Ils restent dans votre compte.',
   'profile.signOutUnsent': ({ count }: { count: number }) =>
     `${count} ${plural(count, 'modification')} non ${count === 1 ? 'synchronisée sera perdue' : 'synchronisées seront perdues'}. Pour ${count === 1 ? 'la' : 'les'} garder, annulez et synchronisez d’abord.`,
   'profile.deleteAccount': 'Supprimer le compte',

@@ -1,5 +1,6 @@
 import type { UserCollection } from '@/constants/collections'
 import { apiRequest } from '@/lib/api'
+import type { JournalData, JournalDuaRecord, JournalListRecord } from '@/lib/journal-sync'
 import type { Tombstone } from '@/lib/sync-meta'
 import { toBatches, toOperations } from '@/lib/sync-push'
 import type { DuaContent } from '@/redux/reducers/duasSlice'
@@ -20,6 +21,7 @@ export interface LibrarySnapshot {
   /** Duas and collections deleted on this device that the server has not been told about yet. */
   deletedDuas: Tombstone[]
   deletedCollections: Tombstone[]
+  journal: JournalData
 }
 
 /**
@@ -28,16 +30,20 @@ export interface LibrarySnapshot {
  *
  * Returns true when the server ignored a change because it had a newer copy (a phone with a slow clock, say).
  */
-export async function pushLibrary(snapshot: LibrarySnapshot, since: string | null): Promise<boolean> {
+export async function pushLibrary(
+  snapshot: LibrarySnapshot,
+  since: string | null,
+  wholeJournal = false,
+): Promise<boolean> {
   let superseded = false
-  for (const operations of toBatches(toOperations(snapshot, since))) {
+  for (const operations of toBatches(toOperations(snapshot, since, wholeJournal))) {
     const { results } = await apiRequest<{ results: { status: string }[] }>('POST', '/library/batch', { operations })
     superseded ||= results.some((result) => result.status === 'superseded')
   }
   return superseded
 }
 
-/** What `GET /library` answers (the journal parts are not used yet). */
+/** What `GET /library` answers. */
 export interface LibraryDownload {
   /** Send as `since` next time, once everything here is saved on the device. */
   cursor: string
@@ -47,7 +53,11 @@ export interface LibraryDownload {
   collections: UserCollection[]
   /** Missing when it has not changed. */
   favorites?: { duaIds: string[]; updatedAt: string }
-  deleted: { duas: Tombstone[]; collections: Tombstone[] }
+  journalLists: JournalListRecord[]
+  journalDuas: JournalDuaRecord[]
+  /** Missing when it has not changed. */
+  journalOrder?: { listIds: string[]; updatedAt: string }
+  deleted: { duas: Tombstone[]; collections: Tombstone[]; journalLists: Tombstone[]; journalDuas: Tombstone[] }
 }
 
 /** What changed on the server after `cursor`, or everything when there is none. */

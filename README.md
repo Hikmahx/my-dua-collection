@@ -222,7 +222,7 @@ Users can currently:
 - **App language** (Language & translation) switches the app's own text and the pre-made content (collections, articles, Names of Allah, special occasions) between English, French and Spanish. The translation language only decides which translation of a dua is shown. Run `npm run check:translations` to see what a language is missing.
 - Dark and light mode can already be switched from the filter icon on the Home, Explore, Tasbih, Collection and Bookmark screens.
 - Without signing in, the user shows as Guest until they change their name or avatar on the profile screen (saved on the device only).
-- Signed in, the profile screen has **Sign out** and **Delete account**. Delete account asks "Delete your account?" (it deletes the account, the user code, and the kindred and shares, and cannot be undone; the duas and collections on the phone stay), then signs out. It tells the user when the deletion fails and keeps them signed in. Sign out removes your added duas, collections and favorites from the phone (they stay in your account) and warns if some changes have not been synced.
+- Signed in, the profile screen has **Sign out** and **Delete account**. Delete account asks "Delete your account?" (it deletes the account, the user code, and the kindred and shares, and cannot be undone; the duas and collections on the phone stay), then signs out. It tells the user when the deletion fails and keeps them signed in. Sign out removes your added duas, collections, favorites and Dua journal from the phone (they stay in your account) and warns if some changes have not been synced.
 
 ---
 
@@ -287,7 +287,7 @@ Sign-in uses Supabase Auth, and the profile is kept by the [dua-api](https://git
 3. Run `npm install`, then build a development build (`npx expo run:ios` or `run:android`). Expo Go will not work for sign-in.
 4. Start the backend with `uvicorn app.main:app --reload --host 0.0.0.0`.
 
-Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Library sync sends and downloads your changes (not the Dua journal yet). Kindred and sharing are still placeholders.
+Google and Facebook open in an in-app browser. Apple uses the native iOS sheet. Library sync sends and downloads your changes, including the Dua journal. Kindred and sharing are still placeholders.
 
 ### Avatar
 

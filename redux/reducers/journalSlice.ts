@@ -8,20 +8,15 @@ import {
   type JournalList,
 } from '@/constants/journal'
 import type { JournalSyncMeta } from '@/lib/journal-storage'
+import { mergeJournal, type JournalData } from '@/lib/journal-sync'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { reorderById } from '@/lib/list'
-import { addTombstones, nowIso, type Tombstone } from '@/lib/sync-meta'
+import { addTombstones, clearSyncedTombstones, nowIso } from '@/lib/sync-meta'
+import { libraryDownloaded, syncedDataCleared, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
-interface JournalState {
-  /** Every list of the Dua journal, in the order the user arranged them. */
-  lists: JournalList[]
-  /** Deleted lists and duas, kept until the server has been told. A deleted list's duas are not listed. */
-  deletedLists: Tombstone[]
-  deletedDuas: Tombstone[]
-  /** When the user last reordered the lists. */
-  orderUpdatedAt?: string
-}
+/** `lists` is in the order the user arranged them; the rest is what sync remembers (see `JournalSyncMeta`). */
+type JournalState = JournalData
 
 /** The five pre-made, empty lists. Used on first launch only: after that the saved lists are the truth. */
 export const premadeJournalLists = (): JournalList[] =>
@@ -38,11 +33,25 @@ const journalSlice = createSlice({
   reducers: {
     /** Puts back the lists that were saved on the device at launch. */
     setJournalLists(state, action: PayloadAction<JournalList[]>) {
-      state.lists = action.payload.slice(0, MAX_JOURNAL_LISTS)
+      // all of them: synced lists from two devices can pass the limit, which only stops new ones
+      state.lists = action.payload
     },
     /** Puts back the deletions and the reorder time that were saved on the device at launch. */
     setJournalSyncMeta(state, action: PayloadAction<JournalSyncMeta>) {
       Object.assign(state, action.payload)
+    },
+    /**
+     * Before the first sync after signing in, so that merging loses nothing: a starter list deleted here does not
+     * delete the account's one, and a list with duas that the account lacks is saved again (even if it was deleted there).
+     */
+    accountJournalMerged(state, action: PayloadAction<string[]>) {
+      const inAccount = new Set(action.payload)
+      const starters = new Set(PREMADE_JOURNAL_LISTS.map((list) => list.id))
+      state.deletedLists = state.deletedLists.filter(({ id }) => !(starters.has(id) && inAccount.has(id)))
+      const at = nowIso()
+      for (const list of state.lists) {
+        if (list.duas.length > 0 && !inAccount.has(list.id)) list.updatedAt = at
+      }
     },
     /** New list at the end. Ignored when the journal is full (10 lists) or the name is blank. */
     addJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
@@ -118,11 +127,35 @@ const journalSlice = createSlice({
       state.lists.push({ ...action.payload, duas, updatedAt: at })
     },
   },
+  extraReducers: (builder) => {
+    builder.addCase(libraryDownloaded, (state, action) => {
+      const { library, startedAt, replace } = action.payload
+      const { journalLists, journalDuas, journalOrder, deleted } = library
+      return mergeJournal(
+        state,
+        {
+          lists: journalLists,
+          duas: journalDuas,
+          order: journalOrder,
+          deletedLists: deleted.journalLists,
+          deletedDuas: deleted.journalDuas,
+        },
+        startedAt,
+        replace,
+      )
+    })
+    builder.addCase(syncSucceeded, (state, action) => {
+      state.deletedLists = clearSyncedTombstones(state.deletedLists, action.payload.at)
+      state.deletedDuas = clearSyncedTombstones(state.deletedDuas, action.payload.at)
+    })
+    builder.addCase(syncedDataCleared, () => initialState)
+  },
 })
 
 export const {
   setJournalLists,
   setJournalSyncMeta,
+  accountJournalMerged,
   addJournalList,
   renameJournalList,
   removeJournalLists,

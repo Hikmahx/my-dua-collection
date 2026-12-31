@@ -248,7 +248,7 @@ export const en = {
   'profile.emailFrom': 'From your {provider} account',
   'profile.account': 'Account',
   'signIn.otherDataTitle': 'Duas from another account',
-  'signIn.otherDataMessage': 'This phone has duas from a different account. Signing in here removes them from the phone, including anything not synced. To keep them, cancel and use that account.',
+  'signIn.otherDataMessage': 'This phone has duas and a Dua journal from a different account. Signing in here removes them from the phone, including anything not synced. To keep them, cancel and use that account.',
   'signIn.otherDataConfirm': 'Remove and sign in',
   'profile.signOut': 'Sign out',
   'profile.notSignedInTitle': 'You are not signed in',
@@ -259,7 +259,7 @@ export const en = {
   'profile.discard': 'Discard',
   'profile.keepEditing': 'Keep editing',
   'profile.signOutTitle': 'Sign out?',
-  'profile.signOutMessage': 'Your duas, collections and favorites will be removed from this phone. They stay in your account.',
+  'profile.signOutMessage': 'Your duas, collections, favorites and Dua journal will be removed from this phone. They stay in your account.',
   'profile.signOutUnsent': ({ count }: { count: number }) =>
     `${count} ${count === 1 ? 'change has' : 'changes have'} not been synced and will be lost. To keep ${count === 1 ? 'it' : 'them'}, cancel and sync first.`,
   'profile.deleteAccount': 'Delete account',
