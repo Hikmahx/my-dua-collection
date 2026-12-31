@@ -2,7 +2,7 @@ import { sanitizeSettings } from '@/lib/settings-utils'
 import type { SettingsState } from '@/redux/reducers/settingsSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const SETTINGS_KEY = 'settings:v1'
+const SETTINGS_KEY = 'settings'
 const LEGACY_THEME_KEY = 'settings:theme' // from before all settings were saved together
 
 /** The saved settings, or null if nothing was saved yet (=> the defaults). */

@@ -236,7 +236,7 @@ Users can currently:
 
 ## Architecture
 
-- **Data** — the duas live in `data/dua.json` (36 duas, including 19 dhikr and 2 for Eid) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas:v2`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
+- **Data** — the duas live in `data/dua.json` (36 duas, including 19 dhikr and 2 for Eid) and always load from there; `data/data.json` is the entry point that lists every data file (see the Data folder section in `README_COMPREHENSIVE.md`). The copy saved on the device (`duas`) keeps only what the user changed: the ids of the favorite duas and the duas they added. `dua.json` holds no user state, so it has no `isFavorite`; favorites will be `user_favorites` rows.
 - **State** — Redux Toolkit slices for duas, settings and the Tasbih, persisted with AsyncStorage (the Tasbih saves are debounced so fast tapping does not hammer storage).
 - **Routing** — Expo Router: the five tabs, plus `collection/[id]` for a collection, `search-collections` for searching the collections, `search` for searching all duas and `modal` for adding a dua.
 - **Shared parts** — one `ScreenHeader`, one `SearchField`, and one list screen (`DuaListScreen`) that both the Collection and Bookmark screens use.

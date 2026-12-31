@@ -3,7 +3,7 @@ import type { GuestProfile, UserState } from '@/redux/reducers/userSlice'
 import { AUTH_PROVIDER_IDS, type User } from '@/data/types'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const USER_KEY = 'user:v1'
+const USER_KEY = 'user'
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
 

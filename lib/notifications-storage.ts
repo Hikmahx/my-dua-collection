@@ -3,7 +3,7 @@ import type { ReminderKind, StoredReminder } from '@/lib/reminders/types'
 import type { NotificationItem, NotificationsState } from '@/redux/reducers/notificationsSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const NOTIFICATIONS_KEY = 'notifications:v1'
+const NOTIFICATIONS_KEY = 'notifications'
 const KINDS: readonly ReminderKind[] = ['daily', 'countdown', 'occasion', 'night']
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0

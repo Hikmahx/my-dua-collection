@@ -2,7 +2,7 @@ import { KINDRED_GROUPS, type KindredGroup, type Share, type UserKindred } from 
 import type { KindredState } from '@/redux/reducers/kindredSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const KINDRED_KEY = 'kindred:v1'
+const KINDRED_KEY = 'kindred'
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
 

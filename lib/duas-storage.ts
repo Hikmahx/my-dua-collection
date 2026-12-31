@@ -3,12 +3,9 @@ import { normalizeFavoriteOrder } from '@/lib/favorites'
 import { BUILT_IN_DUAS, type Dua, type DuasSyncMeta } from '@/redux/reducers/duasSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-// Bump the version only when the saved shape itself changes. Edits to data/dua.json need no bump:
-// the built-in duas are always read from dua.json (see mergeStoredDuas). Fields that are added and optional
-// (`updatedAt` on a dua, `favoritesUpdatedAt`, `deleted`) need no bump either: older saves load without them.
-const DUAS_KEY = 'duas:v2' // { favoriteIds (in the user's order), userDuas, favoritesUpdatedAt?, deleted? }
-// v1 saved the whole duas array (built-in duas included). It is converted once, then removed.
-const LEGACY_DUAS_KEY = 'duas:v1'
+// The built-in duas are always read from dua.json (see mergeStoredDuas), so editing them needs no reset.
+// Fields that are added and optional (`updatedAt`, `favoritesUpdatedAt`, `deleted`) load from older saves too.
+const DUAS_KEY = 'duas' // { favoriteIds (in the user's order), userDuas, favoritesUpdatedAt?, deleted? }
 
 /** The duas, the favorites in the order the user arranged them, and the sync bookkeeping (deleted duas, when the favorites changed). */
 export interface CachedDuas extends DuasSyncMeta {
@@ -25,11 +22,9 @@ const toCached = (stored: StoredDuas): CachedDuas => {
 export async function loadCachedDuas(): Promise<CachedDuas | null> {
   try {
     const value = await AsyncStorage.getItem(DUAS_KEY)
-    if (value) {
-      const parsed: unknown = JSON.parse(value)
-      return isStoredDuas(parsed) ? toCached(parsed) : null
-    }
-    return await migrateLegacyDuas()
+    if (!value) return null
+    const parsed: unknown = JSON.parse(value)
+    return isStoredDuas(parsed) ? toCached(parsed) : null
   } catch {
     return null
   }
@@ -44,25 +39,4 @@ export async function saveCachedDuas(duas: Dua[], favoriteOrder: string[], meta?
     // not critical – the data still lives in memory for this session
     return false
   }
-}
-
-/** One-time upgrade from `duas:v1`. The old copy is removed only after the new one is saved. */
-async function migrateLegacyDuas(): Promise<CachedDuas | null> {
-  const legacy = await AsyncStorage.getItem(LEGACY_DUAS_KEY)
-  if (!legacy) return null
-
-  const parsed: unknown = JSON.parse(legacy)
-  if (!Array.isArray(parsed)) return null
-
-  const stored: StoredDuas = toStoredDuas(
-    parsed.filter((dua): dua is Dua => !!dua && typeof dua === 'object' && typeof dua.id === 'string'),
-    BUILT_IN_DUAS,
-  )
-  try {
-    await AsyncStorage.setItem(DUAS_KEY, JSON.stringify(stored))
-    await AsyncStorage.removeItem(LEGACY_DUAS_KEY)
-  } catch {
-    // the old copy stays, and the upgrade runs again next launch
-  }
-  return toCached(stored)
 }

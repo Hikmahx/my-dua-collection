@@ -2,7 +2,7 @@ import { MAX_TARGET } from '@/constants/tasbih-config'
 import { initialTasbihState, type TasbihState } from '@/redux/reducers/tasbihSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const TASBIH_KEY = 'tasbih:v1'
+const TASBIH_KEY = 'tasbih'
 
 /** Returns the saved counter state, or null if nothing valid was saved yet. */
 export async function loadTasbihState(): Promise<TasbihState | null> {

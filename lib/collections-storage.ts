@@ -3,9 +3,9 @@ import { normalizeCollectionName } from '@/lib/collection-utils'
 import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-meta'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const COLLECTIONS_KEY = 'collections:v1'
-const COLLECTION_ORDER_KEY = 'collection-order:v1' // string[]: the ids of every collection, in the order shown on Home
-const COLLECTION_DELETED_KEY = 'collection-deleted:v1' // { id, deletedAt }[]: collections the user deleted, until sync has told the server
+const COLLECTIONS_KEY = 'collections'
+const COLLECTION_ORDER_KEY = 'collection-order' // string[]: the ids of every collection, in the order shown on Home
+const COLLECTION_DELETED_KEY = 'collection-deleted' // { id, deletedAt }[]: collections the user deleted, until sync has told the server
 
 /**
  * Turns what was saved into valid collections, dropping what is not usable: no id or name, an id

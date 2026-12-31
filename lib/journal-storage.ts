@@ -4,8 +4,8 @@ import { nowIso, parseIso, parseTombstones, type Tombstone } from '@/lib/sync-me
 import type { TranslationKey } from '@/locales'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const JOURNAL_KEY = 'journal:v1'
-const JOURNAL_SYNC_KEY = 'journal-sync:v1' // what sync remembers beside the lists: the deletions and the reorder time
+const JOURNAL_KEY = 'journal'
+const JOURNAL_SYNC_KEY = 'journal-sync' // what sync remembers beside the lists: the deletions and the reorder time
 
 export interface JournalSyncMeta {
   deletedLists: Tombstone[]
