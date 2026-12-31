@@ -28,19 +28,28 @@ export interface LibrarySnapshot {
  * Sends what changed since `since` (null sends everything), one batch after another (see lib/sync-push.ts). Throws
  * when a batch did not work: everything is sent again next time, which is safe because the server keeps the later copy.
  *
- * Returns true when the server ignored a change because it had a newer copy (a phone with a slow clock, say).
+ * `superseded` is true when the server ignored a change because it had a newer copy (a phone with a slow clock, say).
+ * `refusedListIds` are the journal lists the account has no room for.
  */
 export async function pushLibrary(
   snapshot: LibrarySnapshot,
   since: string | null,
   wholeJournal = false,
-): Promise<boolean> {
+): Promise<{ superseded: boolean; refusedListIds: string[] }> {
   let superseded = false
+  const refused = new Set<string>()
   for (const operations of toBatches(toOperations(snapshot, since, wholeJournal))) {
     const { results } = await apiRequest<{ results: { status: string }[] }>('POST', '/library/batch', { operations })
-    superseded ||= results.some((result) => result.status === 'superseded')
+    // results come back in the order of the operations, and lists are sent before their duas
+    results.forEach(({ status }, index) => {
+      const operation = operations[index]
+      if (operation.op === 'put' && operation.type === 'journalList' && status === 'rejected') refused.add(operation.id)
+      const ofRefusedList =
+        operation.op === 'put' && operation.type === 'journalDua' && refused.has((operation.data as JournalDuaRecord).listId)
+      if (status === 'superseded' && !ofRefusedList) superseded = true
+    })
   }
-  return superseded
+  return { superseded, refusedListIds: [...refused] }
 }
 
 /** What `GET /library` answers. */

@@ -1,5 +1,5 @@
 import { accountFavoritesMerged, BUILT_IN_DUAS } from '@/redux/reducers/duasSlice'
-import { accountJournalMerged } from '@/redux/reducers/journalSlice'
+import { accountJournalMerged, journalListsRefused } from '@/redux/reducers/journalSlice'
 import { downloadedDuasRemoved, libraryDownloaded, syncBlocked, syncFailed, syncStarted, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { saveCollections, saveCollectionTombstones } from '@/lib/collections-storage'
 import { toStoredDuas } from '@/lib/dua-utils'
@@ -102,7 +102,10 @@ export const runSync =
       }
       const startedAt = nowIso()
       // with no cursor yet everything is sent, so the full download that follows can safely replace what is here
-      const superseded = await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null, journalIsNew)
+      const { superseded, refusedListIds } = await pushLibrary(buildLibrarySnapshot(getState()), cursor ? lastSyncedAt : null, journalIsNew)
+      checkSameAccount()
+      // before the download, so that it does not remove them
+      dispatch(journalListsRefused(refusedListIds))
       // the server's newer copy may be older than the cursor, so then everything is downloaded again ('0')
       const library = await pullLibrary(cursor && (superseded || journalIsNew) ? '0' : cursor)
       checkSameAccount()

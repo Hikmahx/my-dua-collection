@@ -31,29 +31,39 @@ export interface JournalDownload {
   deletedDuas: Tombstone[]
 }
 
-/** The device's journal with the server's changes applied (same rules as duas and collections, see sync-pull.ts). */
+/**
+ * The device's journal with the server's changes applied (same rules as duas and collections, see sync-pull.ts).
+ * Lists still waiting for room are not on the server, so a download leaves them as they are.
+ */
 export function mergeJournal(local: JournalData, remote: JournalDownload, startedAt: string, replace: boolean): JournalData {
+  const waiting = new Set(local.unsyncedListIds)
+  const kept = local.lists.filter((list) => waiting.has(list.id))
+  const merging = local.lists.filter((list) => !waiting.has(list.id))
   const lists = mergeDownloaded(
-    { items: toListRecords(local.lists), deleted: local.deletedLists },
+    { items: toListRecords(merging), deleted: local.deletedLists },
     { changed: remote.lists, deleted: remote.deletedLists, replace },
     startedAt,
   )
   const duas = mergeDownloaded(
-    { items: toDuaRecords(local.lists), deleted: local.deletedDuas },
+    { items: toDuaRecords(merging), deleted: local.deletedDuas },
     { changed: remote.duas, deleted: remote.deletedDuas, replace },
     startedAt,
   )
   const order = remote.order && !keepsLocal(local.orderUpdatedAt, remote.order.updatedAt, startedAt) ? remote.order : null
 
+  const merged: JournalList[] = lists.items.map(({ duaIds, ...list }) => ({
+    ...list,
+    // two devices adding to one list keep both: a dua the list's order does not name goes at the end
+    duas: reorderById(
+      duas.items.filter((dua) => dua.listId === list.id),
+      duaIds,
+    ).map(({ id, text, updatedAt }) => ({ id, text, updatedAt })),
+  }))
+  const all = [...merged.filter((list) => !waiting.has(list.id)), ...kept]
+
   return {
-    lists: (order ? reorderById(lists.items, order.listIds) : lists.items).map(({ duaIds, ...list }) => ({
-      ...list,
-      // two devices adding to one list keep both: a dua the list's order does not name goes at the end
-      duas: reorderById(
-        duas.items.filter((dua) => dua.listId === list.id),
-        duaIds,
-      ).map(({ id, text, updatedAt }) => ({ id, text, updatedAt })),
-    })),
+    lists: order ? reorderById(all, order.listIds) : all,
+    unsyncedListIds: local.unsyncedListIds,
     deletedLists: lists.deleted,
     deletedDuas: duas.deleted,
     orderUpdatedAt: order ? order.updatedAt : local.orderUpdatedAt,

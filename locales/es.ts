@@ -55,6 +55,12 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'journal.list.gratitude': 'Mi dua de gratitud',
   'journal.list.tahajjud': 'Mi dua de tahajjud',
   'journal.noLists': 'Aún no hay listas. Toca Nueva lista para crear una.',
+  'journal.notSynced': 'Sin sincronizar',
+  'journal.unsyncedCount': ({ count }: { count: number }) => (count === 1 ? '1 lista sin sincronizar' : `${count} listas sin sincronizar`),
+  'journal.unsyncedLists': ({ count, max }: { count: number; max: number }) =>
+    `${count === 1 ? '1 lista está guardada' : `${count} listas están guardadas`} solo en este teléfono. Puedes sincronizar hasta ${max}. Elimina una lista para hacer sitio.`,
+  'profile.signOutUnsyncedLists': ({ count }: { count: number }) =>
+    `${count === 1 ? '1 lista del diario está guardada solo en este teléfono y se perderá.' : `${count} listas del diario están guardadas solo en este teléfono y se perderán.`}`,
   'journal.limitHint': 'Puedes tener hasta {max} listas',
   'journal.newList': 'Nueva lista',
   'journal.newListTitle': 'Nueva lista',

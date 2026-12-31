@@ -47,7 +47,7 @@ export default function ProfileScreen() {
 
 function ProfileEditor({ profile }: { profile: Profile }) {
   const c = useSettingsColors()
-  const { unsynced } = useSyncStatus()
+  const { unsynced, unsyncedListCount } = useSyncStatus()
   const router = useRouter()
   const navigation = useNavigation()
   const insets = useScreenInsets()
@@ -217,7 +217,12 @@ function ProfileEditor({ profile }: { profile: Profile }) {
         visible={confirm === 'signOut'}
         title={t('profile.signOutTitle')}
         message={
-          unsynced.count > 0 ? t('profile.signOutUnsent', { count: unsynced.count }) : t('profile.signOutMessage')
+          [
+            unsyncedListCount > 0 ? t('profile.signOutUnsyncedLists', { count: unsyncedListCount }) : '',
+            unsynced.count > 0 ? t('profile.signOutUnsent', { count: unsynced.count }) : '',
+          ]
+            .filter(Boolean)
+            .join(' ') || t('profile.signOutMessage')
         }
         confirmLabel={t('profile.signOut')}
         onConfirm={() => {

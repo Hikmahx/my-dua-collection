@@ -37,5 +37,8 @@ export function useSyncStatus() {
     [ownDuas, collections, favoritesUpdatedAt, deletedDuas, deletedCollections, journal, sync.journalSynced, sync.lastSyncedAt],
   )
 
-  return { signedIn, ...sync, unsynced, ownItemCount: ownDuas.length + collections.length }
+  /** Journal lists the account has no room for. */
+  const unsyncedListCount = signedIn ? journal.unsyncedListIds.length : 0
+
+  return { signedIn, ...sync, unsynced, unsyncedListCount, ownItemCount: ownDuas.length + collections.length }
 }

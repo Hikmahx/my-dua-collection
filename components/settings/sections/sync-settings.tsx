@@ -50,7 +50,9 @@ export function SyncSettings({ variant }: { variant?: SettingsVariant }) {
   const second =
     status.unsynced.count > 0
       ? t('sync.pending', { count: status.unsynced.count })
-      : status.lastSyncedAt
+      : status.unsyncedListCount > 0
+        ? t('journal.unsyncedCount', { count: status.unsyncedListCount })
+        : status.lastSyncedAt
         ? t('sync.upToDate')
         : t('sync.nothingToBackUp')
 

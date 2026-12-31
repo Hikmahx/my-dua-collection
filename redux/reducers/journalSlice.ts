@@ -12,7 +12,7 @@ import { mergeJournal, type JournalData } from '@/lib/journal-sync'
 import { normalizeJournalText } from '@/lib/journal-utils'
 import { reorderById } from '@/lib/list'
 import { addTombstones, clearSyncedTombstones, nowIso } from '@/lib/sync-meta'
-import { libraryDownloaded, syncedDataCleared, syncSucceeded } from '@/redux/reducers/syncSlice'
+import { accountDeleted, libraryDownloaded, syncedDataCleared, syncSucceeded } from '@/redux/reducers/syncSlice'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 /** `lists` is in the order the user arranged them; the rest is what sync remembers (see `JournalSyncMeta`). */
@@ -22,7 +22,7 @@ type JournalState = JournalData
 export const premadeJournalLists = (): JournalList[] =>
   PREMADE_JOURNAL_LISTS.map(({ id, nameKey }) => ({ id, nameKey, duas: [], updatedAt: STARTER_LIST_DATE }))
 
-const initialState: JournalState = { lists: premadeJournalLists(), deletedLists: [], deletedDuas: [] }
+const initialState: JournalState = { lists: premadeJournalLists(), deletedLists: [], deletedDuas: [], unsyncedListIds: [] }
 
 const cleanName = (name: string) => normalizeJournalText(name).slice(0, MAX_JOURNAL_LIST_NAME_LENGTH).trimEnd()
 const cleanDua = (text: string) => normalizeJournalText(text).slice(0, MAX_JOURNAL_DUA_LENGTH).trimEnd()
@@ -50,8 +50,17 @@ const journalSlice = createSlice({
       state.deletedLists = state.deletedLists.filter(({ id }) => !(starters.has(id) && inAccount.has(id)))
       const at = nowIso()
       for (const list of state.lists) {
-        if (list.duas.length > 0 && !inAccount.has(list.id)) list.updatedAt = at
+        if (list.duas.length === 0 || inAccount.has(list.id)) continue
+        list.updatedAt = at
+        for (const dua of list.duas) dua.updatedAt = at
       }
+    },
+    /** The lists the server had no room for. An untouched starter list holds nothing, so it is not kept waiting. */
+    journalListsRefused(state, action: PayloadAction<string[]>) {
+      const refused = new Set(action.payload)
+      state.unsyncedListIds = state.lists
+        .filter((list) => refused.has(list.id) && !(list.updatedAt === STARTER_LIST_DATE && list.duas.length === 0))
+        .map((list) => list.id)
     },
     /** New list at the end. Ignored when the journal is full (10 lists) or the name is blank. */
     addJournalList(state, action: PayloadAction<{ id: string; name: string }>) {
@@ -75,6 +84,7 @@ const journalSlice = createSlice({
       const ids = state.lists.filter((list) => removed.has(list.id)).map((list) => list.id)
       state.deletedLists = addTombstones(state.deletedLists, ids, nowIso())
       state.lists = state.lists.filter((list) => !removed.has(list.id))
+      state.unsyncedListIds = state.unsyncedListIds.filter((id) => !removed.has(id))
     },
     /** The lists in a new order (`ids` is the whole order). */
     reorderJournalLists(state, action: PayloadAction<string[]>) {
@@ -149,6 +159,9 @@ const journalSlice = createSlice({
       state.deletedDuas = clearSyncedTombstones(state.deletedDuas, action.payload.at)
     })
     builder.addCase(syncedDataCleared, () => initialState)
+    builder.addCase(accountDeleted, (state) => {
+      state.unsyncedListIds = []
+    })
   },
 })
 
@@ -156,6 +169,7 @@ export const {
   setJournalLists,
   setJournalSyncMeta,
   accountJournalMerged,
+  journalListsRefused,
   addJournalList,
   renameJournalList,
   removeJournalLists,

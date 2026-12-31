@@ -18,7 +18,7 @@ export type SyncOperation =
 /**
  * What changed after `since` (the start of the last sync; null sends everything, the untouched starter lists too),
  * and every deletion not yet sent. `wholeJournal` sends the journal in full, except untouched starter lists, for
- * someone who synced before the journal did.
+ * someone who synced before the journal did. Lists still waiting for room are sent every time, with their duas.
  * Deletions go first, so the name of a deleted collection is free again before a new
  * collection takes it. Journal lists go before their duas.
  */
@@ -28,8 +28,11 @@ export function toOperations(snapshot: LibrarySnapshot, since: string | null, wh
   const deletes = (type: ItemType, tombstones: Tombstone[]): SyncOperation[] =>
     tombstones.map((tombstone) => ({ op: 'delete', type, ...tombstone }))
   const journalChanged = (at: string | undefined) => (wholeJournal ? at !== STARTER_LIST_DATE : changed(at))
-  const puts = (type: ItemType, items: { id: string; updatedAt?: string }[], include = changed): SyncOperation[] =>
-    items.filter((item) => include(item.updatedAt)).map((item) => ({ op: 'put', type, id: item.id, data: item }))
+  const waiting = new Set(journal.unsyncedListIds)
+  const toPuts = (type: ItemType, items: { id: string }[]): SyncOperation[] =>
+    items.map((item) => ({ op: 'put', type, id: item.id, data: item }))
+  const puts = (type: ItemType, items: { id: string; updatedAt?: string }[]) =>
+    toPuts(type, items.filter((item) => changed(item.updatedAt)))
   /** An order (of the favorites, or of the journal lists) is sent only once the user has made one. */
   const order = (type: 'favorites' | 'journalOrder', updatedAt: string | undefined, ids: object): SyncOperation[] =>
     updatedAt && (type === 'journalOrder' ? journalChanged(updatedAt) : changed(updatedAt)) ? [{ op: 'put', type, data: { ...ids, updatedAt } }] : []
@@ -42,8 +45,8 @@ export function toOperations(snapshot: LibrarySnapshot, since: string | null, wh
     ...puts('dua', duas),
     ...puts('collection', collections),
     ...order('favorites', favoritesUpdatedAt, { duaIds: favoriteIds }),
-    ...puts('journalList', toListRecords(journal.lists), journalChanged),
-    ...puts('journalDua', toDuaRecords(journal.lists), journalChanged),
+    ...toPuts('journalList', toListRecords(journal.lists).filter((list) => waiting.has(list.id) || journalChanged(list.updatedAt))),
+    ...toPuts('journalDua', toDuaRecords(journal.lists).filter((dua) => waiting.has(dua.listId) || journalChanged(dua.updatedAt))),
     ...order('journalOrder', journal.orderUpdatedAt, { listIds: journal.lists.map((list) => list.id) }),
   ]
 }

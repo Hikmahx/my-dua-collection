@@ -11,6 +11,8 @@ export interface JournalSyncMeta {
   deletedLists: Tombstone[]
   deletedDuas: Tombstone[]
   orderUpdatedAt?: string
+  /** Ids of the lists the account had no room for at the last sync. They are only on this device. */
+  unsyncedListIds: string[]
 }
 
 /**
@@ -82,6 +84,7 @@ export async function loadJournalSyncMeta(): Promise<JournalSyncMeta> {
     deletedLists: parseTombstones(saved.deletedLists),
     deletedDuas: parseTombstones(saved.deletedDuas),
     orderUpdatedAt: parseIso(saved.orderUpdatedAt),
+    unsyncedListIds: Array.isArray(saved.unsyncedListIds) ? saved.unsyncedListIds.filter((id): id is string => typeof id === 'string') : [],
   }
 }
 

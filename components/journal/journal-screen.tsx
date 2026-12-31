@@ -16,15 +16,18 @@ import { useExploreContent } from '@/hooks/use-explore-content'
 import { useJournal } from '@/hooks/use-journal'
 import { useJournalColors } from '@/hooks/use-journal-colors'
 import { useJournalMode } from '@/hooks/use-journal-mode'
+import { useSyncStatus } from '@/hooks/use-sync-status'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import { journalCountLabel } from '@/lib/journal-utils'
 import { isNameTaken } from '@/lib/names'
+import type { RootState } from '@/redux/store'
 import tw from '@/lib/tailwind'
 import type { FilterMenuOption } from '@/lib/types'
 import { Feather } from '@expo/vector-icons'
 import { useRouter, type Href } from 'expo-router'
 import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 
 const ROW_HEIGHT = 51
@@ -41,6 +44,8 @@ export function JournalScreen() {
   const { getTopic } = useExploreContent()
   const toast = useToast()
   const { lists, canAddList, addList, removeLists, reorderLists } = useJournal()
+  const { signedIn, unsyncedListCount } = useSyncStatus()
+  const unsyncedListIds = useSelector((state: RootState) => state.journal.unsyncedListIds)
   const { mode, setMode, done, selectedIds, toggle } = useJournalMode(lists.map((list) => list.id))
   const [creating, setCreating] = useState(false)
   const confirm = useDeleteConfirm<NamedJournalList>()
@@ -77,6 +82,9 @@ export function JournalScreen() {
           <Text numberOfLines={1} style={[tw`flex-1 font-nunito text-[16px]`, { color: c.title }]}>
             {list.name}
           </Text>
+          {signedIn && unsyncedListIds.includes(list.id) && (
+            <Text style={[tw`font-nunito text-[11px] ml-[12px]`, { color: c.muted }]}>{t('journal.notSynced')}</Text>
+          )}
           {selecting ? (
             <SelectCircle selected={checked} />
           ) : (
@@ -120,6 +128,7 @@ export function JournalScreen() {
         ) : (
           <ScrollView contentContainerStyle={tw`px-[8px] pt-[40px] pb-[24px] flex-grow`} showsVerticalScrollIndicator={false}>
             {selecting && <JournalHint text={t('journal.selectListsHint')} />}
+            {unsyncedListCount > 0 && <JournalHint text={t('journal.unsyncedLists', { count: unsyncedListCount, max: MAX_JOURNAL_LISTS })} />}
             {lists.length === 0 ? (
               <Text style={[tw`font-nunito text-[14px] text-center mt-[32px]`, { color: c.muted }]}>{t('journal.noLists')}</Text>
             ) : (

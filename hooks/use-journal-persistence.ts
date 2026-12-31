@@ -14,6 +14,7 @@ export function useJournalPersistence(): boolean {
   const deletedLists = useSelector((state: RootState) => state.journal.deletedLists)
   const deletedDuas = useSelector((state: RootState) => state.journal.deletedDuas)
   const orderUpdatedAt = useSelector((state: RootState) => state.journal.orderUpdatedAt)
+  const unsyncedListIds = useSelector((state: RootState) => state.journal.unsyncedListIds)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -35,8 +36,8 @@ export function useJournalPersistence(): boolean {
   }, [lists, ready])
 
   useEffect(() => {
-    if (ready) saveJournalSyncMeta({ deletedLists, deletedDuas, orderUpdatedAt })
-  }, [deletedLists, deletedDuas, orderUpdatedAt, ready])
+    if (ready) saveJournalSyncMeta({ deletedLists, deletedDuas, orderUpdatedAt, unsyncedListIds })
+  }, [deletedLists, deletedDuas, orderUpdatedAt, unsyncedListIds, ready])
 
   return ready
 }

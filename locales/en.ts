@@ -49,6 +49,12 @@ export const en = {
   'journal.list.gratitude': 'My dua for gratitude',
   'journal.list.tahajjud': 'My tahajjud dua',
   'journal.noLists': 'No lists yet. Tap New list to start one.',
+  'journal.notSynced': 'Not synced',
+  'journal.unsyncedCount': ({ count }: { count: number }) => (count === 1 ? '1 list not synced' : `${count} lists not synced`),
+  'journal.unsyncedLists': ({ count, max }: { count: number; max: number }) =>
+    `${count === 1 ? '1 list is' : `${count} lists are`} saved only on this phone. You can sync up to ${max}. Delete a list to make room.`,
+  'profile.signOutUnsyncedLists': ({ count }: { count: number }) =>
+    `${count === 1 ? '1 journal list is' : `${count} journal lists are`} saved only on this phone and will be lost.`,
   'journal.limitHint': 'You can have up to {max} lists',
   'journal.newList': 'New list',
   'journal.newListTitle': 'New list',
