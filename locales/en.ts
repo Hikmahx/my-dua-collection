@@ -558,6 +558,7 @@ export const en = {
   'share.codeRateLimited': 'Too many lookups. Wait a minute and try again.',
   'share.codeSignedOut': 'Sign in to look up a code.',
   'share.codeFailed': 'Could not look up that code. Check your connection and try again.',
+  'share.knownOnly': 'Share with people you know',
   'share.sending': 'Sending…',
   'share.notSentTo': ({ names }: { names: string }) => `Not sent to ${names}`,
   'share.builtInNotSendable': 'Built-in duas and collections cannot be sent to kindred yet.',

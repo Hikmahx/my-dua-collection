@@ -564,6 +564,7 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'share.codeRateLimited': 'Trop de recherches. Attendez une minute et réessayez.',
   'share.codeSignedOut': 'Connectez-vous pour chercher un code.',
   'share.codeFailed': 'Impossible de chercher ce code. Vérifiez votre connexion et réessayez.',
+  'share.knownOnly': 'Partagez avec des personnes que vous connaissez',
   'share.sending': 'Envoi…',
   'share.notSentTo': ({ names }: { names: string }) => `Non envoyé à ${names}`,
   'share.builtInNotSendable': 'Les douas et collections intégrées ne peuvent pas encore être envoyées à vos proches.',

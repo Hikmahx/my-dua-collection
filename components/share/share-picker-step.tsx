@@ -94,6 +94,10 @@ export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, o
         </Pressable>
       </View>
 
+      {canSendToKindred && (
+        <Text style={[tw`font-nunito text-[12px] text-center px-[28px] pt-[6px]`, { color: c.muted }]}>{t('share.knownOnly')}</Text>
+      )}
+
       {/* the middle scrolls */}
       <View style={tw`flex-1`}>
         {!canSendToKindred ? (

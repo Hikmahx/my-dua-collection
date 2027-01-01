@@ -108,6 +108,7 @@ export function AddKindredSheet({ visible, onClose }: { visible: boolean; onClos
             <View style={tw`self-stretch mt-[16px]`}>
               <GoldButton label={step.loading ? t('share.codeFinding') : t('share.codeFind')} onPress={find} disabled={step.loading || code.trim().length === 0} />
             </View>
+            <Text style={[tw`font-nunito text-[12px] text-center mt-[10px]`, { color: c.muted }]}>{t('share.knownOnly')}</Text>
           </>
         )}
 
