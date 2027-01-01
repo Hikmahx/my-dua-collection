@@ -10,7 +10,7 @@ export class ApiError extends Error {
 }
 
 /** A request to the account API, signed with the Supabase access token. Throws when it did not work. */
-export async function apiRequest<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: object): Promise<T> {
+export async function apiRequest<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: object): Promise<T> {
   if (!API_URL) throw new Error('EXPO_PUBLIC_AUTH_API_URL is not set')
   const { data } = await requireSupabase().auth.getSession()
   if (!data.session) throw new Error('Not signed in')

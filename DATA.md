@@ -97,7 +97,7 @@ One row per favorite dua. An array of `UserFavorite` objects. A row is unique on
 
 People a user has saved as **kindred** (`user_kindred`): the people they share duas with. "Kindred" is both the one and the many ("a kindred", "my kindred"). An array of `UserKindred` objects. A row is unique on `userId` + `kindredId`.
 
-Saving goes one way. If Ali saves Sara, Sara is not Ali's kindred until she saves him. The kindred's avatar, email and name are not stored here: the share sheet reads them from `user.json`.
+Saving goes one way. If Ali saves Sara, Sara is not Ali's kindred until she saves him. The kindred's name and avatar are not stored in the row: they come from the API (`GET /kindred`) and are kept beside the rows, or from `user.json` for the dummy data.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|

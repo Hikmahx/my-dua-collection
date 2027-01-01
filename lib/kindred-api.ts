@@ -1,5 +1,6 @@
 import { ApiError, apiRequest } from '@/lib/api'
-import type { CodeLookup, FoundUser } from '@/lib/kindred'
+import type { KindredGroup } from '@/data/types'
+import type { CodeLookup, FoundUser, KindredEntry } from '@/lib/kindred'
 
 type UserCard = Omit<FoundUser, 'lastName'> & { lastInitial?: string }
 
@@ -16,3 +17,12 @@ export async function fetchUserByCode(code: string): Promise<CodeLookup> {
     return { status: 'failed' }
   }
 }
+
+/** The signed-in user's saved kindred. */
+export const fetchKindred = async () => (await apiRequest<{ items: KindredEntry[] }>('GET', '/kindred')).items
+
+/** Saves the person, or replaces their groups if already saved. */
+export const putKindred = (kindredId: string, groups: KindredGroup[]) =>
+  apiRequest<KindredEntry>('PUT', `/kindred/${kindredId}`, { groups })
+
+export const deleteKindred = (kindredId: string) => apiRequest<void>('DELETE', `/kindred/${kindredId}`)

@@ -752,6 +752,8 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'kindred.addFoundBody': 'Elige sus grupos (opcional) y guárdala como allegado.',
   'kindred.addSave': 'Guardar como allegado',
   'kindred.added': '{name} se añadió a tus allegados',
+  'kindred.loadFailed': 'No se pudieron cargar tus allegados.',
+  'kindred.saveFailed': 'No se pudo guardar el cambio. Revisa tu conexión e inténtalo de nuevo.',
   'kindred.alreadyKindred': '{name} ya está en tus allegados.',
 
   'sent.title': 'Envíos',

@@ -3,15 +3,18 @@ import { KINDRED_GROUPS } from '@/data/types'
 import { fullName } from '@/lib/profile-utils'
 import { matchesSearch } from '@/lib/search'
 
+/** What the app knows about another person. */
+export type PersonCard = Pick<User, 'id' | 'firstName' | 'lastName' | 'avatar'>
+
 /** One person in the share sheet's grid: who they are, and the groups the sender put them in. */
 export interface KindredEntry {
-  user: User
+  user: PersonCard
   groups: KindredGroup[]
   createdAt: string
 }
 
 /** The sender's kindred as people, A to Z by name. A row whose user is not known is skipped. */
-export function getKindredEntries(rows: UserKindred[], users: User[], userId: string): KindredEntry[] {
+export function getKindredEntries(rows: UserKindred[], users: PersonCard[], userId: string): KindredEntry[] {
   const byId = new Map(users.map((user) => [user.id, user]))
   return rows
     .filter((row) => row.userId === userId && row.kindredId !== userId)
@@ -33,9 +36,9 @@ export function shortName(user: Pick<User, 'firstName' | 'lastName'>): string {
 export const isKindred = (rows: UserKindred[], userId: string, otherId: string) =>
   rows.some((row) => row.userId === userId && row.kindredId === otherId)
 
-/** The entries whose name or email contains the text. Empty text keeps everyone. */
+/** The entries whose name contains the text. Empty text keeps everyone. */
 export const searchKindred = (entries: KindredEntry[], query: string) =>
-  entries.filter((entry) => matchesSearch(query, [userName(entry.user), entry.user.email]))
+  entries.filter((entry) => matchesSearch(query, [userName(entry.user)]))
 
 /** How many of the entries are in each group (a person in two groups counts in both). */
 export function countByGroup(entries: KindredEntry[]): Record<KindredGroup, number> {
@@ -102,7 +105,7 @@ export function togglePersonPick(entries: KindredEntry[], picks: Picks, id: stri
 }
 
 /** What a code lookup tells about a person. `lastName` holds only the last initial. */
-export type FoundUser = Pick<User, 'id' | 'firstName' | 'lastName' | 'avatar'>
+export type FoundUser = PersonCard
 
 /** What happened to a typed user code. 'invalid', 'self' and 'signedOut' are decided without a request. */
 export type CodeLookup =

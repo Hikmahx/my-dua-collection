@@ -70,9 +70,9 @@ export function AddKindredSheet({ visible, onClose }: { visible: boolean; onClos
         : { ...current, groups: current.groups.includes(group) ? current.groups.filter((item) => item !== group) : [...current.groups, group] },
     )
 
-  const save = () => {
+  const save = async () => {
     if (step.name !== 'found') return
-    actions.addKindred(step.user.id, step.groups)
+    if (!(await actions.addKindred(step.user.id, step.groups))) return toast.error(t('kindred.saveFailed'))
     toast.success(t('kindred.added', { name: shortName(step.user) }))
     onClose()
   }

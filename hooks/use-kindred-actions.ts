@@ -2,10 +2,10 @@ import { type KindredGroup, type Share, type ShareTarget } from '@/data'
 import { useSenderId } from '@/hooks/use-kindred'
 import { useProfile } from '@/hooks/use-profile'
 import { buildShares, type CodeLookup, type SentShares } from '@/lib/kindred'
-import { fetchUserByCode } from '@/lib/kindred-api'
+import { deleteKindred, fetchKindred, fetchUserByCode, putKindred } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
 import { parseUserCodeInput } from '@/lib/user-code'
-import { kindredAdded, kindredGroupsUpdated, kindredRemoved, shareUpdated, sharesSent } from '@/redux/reducers/kindredSlice'
+import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareUpdated, sharesSent } from '@/redux/reducers/kindredSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
@@ -21,8 +21,38 @@ export function useKindredActions() {
   const senderId = useSenderId()
   const { isSignedIn, userCode } = useProfile()
 
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    // a late answer must not bring back data after sign out
+    const stillSignedIn = () => store.getState().user.currentUser?.id === senderId
+
+    /** Saves on the server, then on this device. Guests only have the device. False when it did not work. */
+    const saveKindred = async (kindredId: string, groups: KindredGroup[]) => {
+      if (!isSignedIn) {
+        dispatch(kindredAdded({ userId: senderId, kindredId, groups, createdAt: new Date().toISOString() }))
+        return true
+      }
+      try {
+        const entry = await putKindred(kindredId, groups)
+        if (stillSignedIn()) dispatch(kindredSaved({ userId: senderId, entry }))
+        return true
+      } catch {
+        return false
+      }
+    }
+
+    return {
+      /** Gets the saved kindred from the server. False when it did not work (the saved copy stays). */
+      refreshKindred: async () => {
+        if (!isSignedIn) return true
+        try {
+          const entries = await fetchKindred()
+          if (stillSignedIn()) dispatch(kindredLoaded({ userId: senderId, entries }))
+          return true
+        } catch {
+          return false
+        }
+      },
+
       /** Looks a user up by the code the other person told them. */
       lookUpUserByCode: async (input: string): Promise<CodeLookup> => {
         const code = parseUserCodeInput(input)
@@ -34,15 +64,21 @@ export function useKindredActions() {
       },
 
       /** "Save as kindred?" answered yes. */
-      addKindred: (kindredId: string, groups: KindredGroup[] = []) =>
-        dispatch(kindredAdded({ userId: senderId, kindredId, groups, createdAt: new Date().toISOString() })),
+      addKindred: (kindredId: string, groups: KindredGroup[] = []) => saveKindred(kindredId, groups),
 
       /** Manage kindred: changes the groups of someone who is already kindred. */
-      updateKindredGroups: (kindredId: string, groups: KindredGroup[]) =>
-        dispatch(kindredGroupsUpdated({ userId: senderId, kindredId, groups })),
+      updateKindredGroups: (kindredId: string, groups: KindredGroup[]) => saveKindred(kindredId, groups),
 
       /** Manage kindred: takes someone out of the kindred. */
-      removeKindred: (kindredId: string) => dispatch(kindredRemoved({ userId: senderId, kindredId })),
+      removeKindred: async (kindredId: string) => {
+        try {
+          if (isSignedIn) await deleteKindred(kindredId)
+          dispatch(kindredRemoved({ userId: senderId, kindredId }))
+          return true
+        } catch {
+          return false
+        }
+      },
 
       /** The recipient answers a share (Shared with you). Once the answer is saved the share is not pending any more. */
       respondToShare: (share: Share, status: 'accepted' | 'declined') =>
@@ -54,7 +90,6 @@ export function useKindredActions() {
         if (result.created.length > 0) dispatch(sharesSent(result.created))
         return result
       },
-    }),
-    [dispatch, store, senderId, isSignedIn, userCode],
-  )
+    }
+  }, [dispatch, store, senderId, isSignedIn, userCode])
 }

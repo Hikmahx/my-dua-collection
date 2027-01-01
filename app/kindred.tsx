@@ -7,14 +7,16 @@ import { GoldButton } from '@/components/ui/gold-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
 import { useKindred } from '@/hooks/use-kindred'
+import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { useProfile } from '@/hooks/use-profile'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
+import { useToast } from '@/hooks/use-toast'
 import type { KindredEntry } from '@/lib/kindred'
 import tw from '@/lib/tailwind'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
-import { useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useFocusEffect, useRouter } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { FlatList, Pressable, Text, View } from 'react-native'
 
 /**
@@ -27,6 +29,17 @@ export default function KindredScreen() {
   const router = useRouter()
   const profile = useProfile()
   const { entries } = useKindred()
+  const { refreshKindred } = useKindredActions()
+  const toast = useToast()
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshKindred().then((ok) => {
+        if (!ok) toast.error(t('kindred.loadFailed'))
+      })
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- once each time the screen is opened
+    }, [refreshKindred]),
+  )
   const [editing, setEditing] = useState<KindredEntry | null>(null)
   const [adding, setAdding] = useState(false)
   const blocked = REQUIRE_SIGN_IN_TO_SHARE && !profile.isSignedIn

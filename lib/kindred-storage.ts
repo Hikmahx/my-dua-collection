@@ -1,4 +1,6 @@
 import { KINDRED_GROUPS, type KindredGroup, type Share, type UserKindred } from '@/data/types'
+import { sanitizeAvatar } from '@/lib/avatar-utils'
+import type { PersonCard } from '@/lib/kindred'
 import type { KindredState } from '@/redux/reducers/kindredSlice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
@@ -23,6 +25,16 @@ function sanitizeKindred(value: unknown): UserKindred[] | null {
     rows.push({ userId, kindredId, groups: validGroups, createdAt })
   }
   return rows
+}
+
+function sanitizePeople(value: unknown): PersonCard[] | null {
+  if (!Array.isArray(value)) return null
+  return value.flatMap((item) => {
+    if (!item || typeof item !== 'object') return []
+    const { id, firstName, lastName, avatar } = item as Record<string, unknown>
+    if (!isText(id) || !isText(firstName)) return []
+    return [{ id, firstName, ...(isText(lastName) ? { lastName } : {}), avatar: sanitizeAvatar(avatar) }]
+  })
 }
 
 function sanitizeShares(value: unknown): Share[] | null {
@@ -57,6 +69,8 @@ export function sanitizeKindredState(value: unknown): Partial<KindredState> {
   const result: Partial<KindredState> = {}
   const kindred = sanitizeKindred(saved.kindred)
   if (kindred) result.kindred = kindred
+  const people = sanitizePeople(saved.people)
+  if (people) result.people = people
   const shares = sanitizeShares(saved.shares)
   if (shares) result.shares = shares
   return result

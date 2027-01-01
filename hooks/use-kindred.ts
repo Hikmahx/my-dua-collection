@@ -20,12 +20,14 @@ export function useKindred() {
   const senderId = useSenderId()
   const rows = useSelector((state: RootState) => state.kindred.kindred)
 
+  const people = useSelector((state: RootState) => state.kindred.people)
+
   return useMemo(
     () => ({
       senderId,
-      entries: getKindredEntries(rows, data.users, senderId),
+      entries: getKindredEntries(rows, [...data.users, ...people], senderId),
       isKindred: (userId: string) => isKindred(rows, senderId, userId),
     }),
-    [rows, senderId],
+    [rows, people, senderId],
   )
 }

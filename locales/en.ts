@@ -746,6 +746,8 @@ export const en = {
   'kindred.addFoundBody': 'Pick their groups (optional), then save them as kindred.',
   'kindred.addSave': 'Save as kindred',
   'kindred.added': '{name} added to your kindred',
+  'kindred.loadFailed': 'Could not load your kindred.',
+  'kindred.saveFailed': 'Could not save the change. Check your connection and try again.',
   'kindred.alreadyKindred': '{name} is already in your kindred.',
 
   'sent.title': 'Sent shares',

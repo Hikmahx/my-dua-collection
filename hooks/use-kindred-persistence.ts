@@ -1,3 +1,4 @@
+import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { loadKindred, saveKindred } from '@/lib/kindred-storage'
 import { hydrateKindred } from '@/redux/reducers/kindredSlice'
 import type { RootState } from '@/redux/store'
@@ -6,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 /**
  * Restores the saved kindred and shares on launch (the dummy data in data/ on the first launch) and
- * saves every later change. Returns true once the saved ones have been loaded.
+ * saves every later change. When signed in, the kindred are then fetched from the server. Returns true once the saved ones have been loaded.
  */
 export function useKindredPersistence(): boolean {
   const dispatch = useDispatch()
@@ -28,6 +29,11 @@ export function useKindredPersistence(): boolean {
   useEffect(() => {
     if (ready) saveKindred(kindred)
   }, [kindred, ready])
+
+  const { refreshKindred } = useKindredActions()
+  useEffect(() => {
+    if (ready) refreshKindred()
+  }, [ready, refreshKindred])
 
   return ready
 }

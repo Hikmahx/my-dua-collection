@@ -1,6 +1,8 @@
 import type { KindredGroup, ShareTarget } from '@/data'
 import { useKindred } from '@/hooks/use-kindred'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
+import { useT } from '@/hooks/use-t'
+import { useToast } from '@/hooks/use-toast'
 import { parseUserCodeInput } from '@/lib/user-code'
 import {
   countPicks,
@@ -47,6 +49,8 @@ export interface SentSummary {
 export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const { entries, senderId, isKindred } = useKindred()
   const actions = useKindredActions()
+  const t = useT()
+  const toast = useToast()
   const [mode, setModeState] = useState<PickerMode>('people')
   const [query, setQuery] = useState('')
   const [picks, setPicks] = useState<Picks>(NO_PICKS)
@@ -100,8 +104,13 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const answerSave = (save: boolean) => {
     if (codeStep.name !== 'save') return
     const { user, groups } = codeStep
-    if (save) actions.addKindred(user.id, groups)
-    else setOneOff((current) => (current.some((item) => item.id === user.id) ? current : [user, ...current]))
+    // kept here too, so they show while saving, and stay picked if saving fails
+    setOneOff((current) => (current.some((item) => item.id === user.id) ? current : [user, ...current]))
+    if (save) {
+      actions.addKindred(user.id, groups).then((ok) => {
+        if (!ok) toast.error(t('kindred.saveFailed'))
+      })
+    }
     pick(user.id)
     leaveCodeMode()
   }
@@ -117,7 +126,9 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   }, [])
 
   const recipientIds = resolveRecipients(entries, picks)
-  const everyone = [...oneOff, ...entries.map((entry) => entry.user)]
+  // someone who has been saved since is in the entries
+  const unsaved = oneOff.filter((user) => !entries.some((entry) => entry.user.id === user.id))
+  const everyone = [...unsaved, ...entries.map((entry) => entry.user)]
 
   /** Sends the item to everyone who is picked, clears the picks, and says who got it. */
   const send = (): SentSummary => {
@@ -138,7 +149,7 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
     setQuery,
     entries,
     visibleEntries: searchKindred(entries, query),
-    oneOff,
+    oneOff: unsaved,
     /** Who gets the share: picked groups' members and people picked one by one. */
     recipientIds,
     isPicked: (id: string) => recipientIds.includes(id),

@@ -752,6 +752,8 @@ export const fr: Record<TranslationKey, string | ((params: any) => string)> = {
   'kindred.addFoundBody': 'Choisissez ses groupes (facultatif), puis enregistrez-le parmi vos proches.',
   'kindred.addSave': 'Enregistrer parmi mes proches',
   'kindred.added': '{name} ajouté à vos proches',
+  'kindred.loadFailed': 'Impossible de charger vos proches.',
+  'kindred.saveFailed': 'Impossible d’enregistrer le changement. Vérifiez votre connexion et réessayez.',
   'kindred.alreadyKindred': '{name} fait déjà partie de vos proches.',
 
   'sent.title': 'Partages envoyés',

@@ -1,3 +1,4 @@
+import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
 import { AFTER_MODAL_CLOSE_MS } from '@/constants/ui'
 import type { ShareTarget } from '@/data'
@@ -15,11 +16,13 @@ export function useShareSheet({ visible, onClose, target }: { visible: boolean; 
   const profile = useProfile()
   const picker = useSharePicker(target)
   const { reset } = picker
+  const { refreshKindred } = useKindredActions()
 
   // opening the sheet again starts with nobody picked
   useEffect(() => {
     if (!visible) reset()
-  }, [visible, reset])
+    else refreshKindred()
+  }, [visible, reset, refreshKindred])
 
   // the sign-in screen opens once the sheet has finished closing (two native modals cannot overlap on iOS)
   const signIn = () => {

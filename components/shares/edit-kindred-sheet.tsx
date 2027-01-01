@@ -42,17 +42,17 @@ export function EditKindredSheet({ entry, onClose }: EditKindredSheetProps) {
   const toggle = (group: KindredGroup) =>
     setGroups((list) => (list.includes(group) ? list.filter((item) => item !== group) : [...list, group]))
 
-  const save = () => {
+  const save = async () => {
     if (!current) return
-    actions.updateKindredGroups(current.user.id, groups)
+    if (!(await actions.updateKindredGroups(current.user.id, groups))) return toast.error(t('kindred.saveFailed'))
     toast.success(t('kindred.updated'))
     onClose()
   }
 
-  const remove = () => {
+  const remove = async () => {
     if (!current) return
-    actions.removeKindred(current.user.id)
     setConfirmingRemove(false)
+    if (!(await actions.removeKindred(current.user.id))) return toast.error(t('kindred.saveFailed'))
     toast.success(t('kindred.removed', { name: shortName(current.user) }))
     onClose()
   }
