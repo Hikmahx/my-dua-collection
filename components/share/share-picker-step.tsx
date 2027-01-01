@@ -6,11 +6,19 @@ import { useShareColors } from '@/hooks/use-share-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
 import type { SharePicker } from '@/hooks/use-share-picker'
+import type { SendProblem } from '@/lib/kindred'
 import tw from '@/lib/tailwind'
 import { USER_CODE_INPUT_MAX_LENGTH, USER_CODE_TEXT_PARAMS } from '@/lib/user-code'
+import type { TranslationKey } from '@/locales'
 import { Ionicons } from '@expo/vector-icons'
 import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
+
+const PROBLEM_TEXT: Record<SendProblem, TranslationKey> = {
+  builtIn: 'share.builtInNotSendable',
+  rateLimited: 'share.sendRateLimited',
+  failed: 'share.sendFailed',
+}
 
 interface SharePickerStepProps {
   picker: SharePicker
@@ -36,8 +44,12 @@ export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, o
   const toast = useToast()
 
   /** Sends, says so with a toast (who got it, and who already had it waiting), and closes the sheet. */
-  const send = () => {
-    const { names, alreadyPending } = picker.send()
+  const send = async () => {
+    const result = await picker.send()
+    if (!result) return
+    if (result.status !== 'sent') return toast.error(t(PROBLEM_TEXT[result.status]), true)
+
+    const { names, alreadyPending, notSent } = result
     const sentText =
       names.length === 0
         ? undefined
@@ -45,9 +57,10 @@ export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, o
           ? t('share.sentOne', { name: names[0] })
           : t('share.sentMany', { name: names[0], count: names.length - 1 })
     const waitingText = alreadyPending.length > 0 ? t('share.alreadyWaiting', { names: alreadyPending.join(', ') }) : undefined
-    const message = [sentText, waitingText].filter(Boolean).join('\n')
+    const missedText = notSent.length > 0 ? t('share.notSentTo', { names: notSent.join(', ') }) : undefined
+    const message = [sentText, waitingText, missedText].filter(Boolean).join('\n')
     if (message) {
-      if (sentText) toast.success(message, !!waitingText)
+      if (sentText) toast.success(message, !!(waitingText || missedText))
       else toast.info(message)
     }
     onSent()
@@ -100,7 +113,11 @@ export function SharePickerStep({ picker, actions, canSendToKindred, onSignIn, o
         <View style={[tw`pt-[10px]`, { borderTopWidth: 1, borderTopColor: c.rowBorder }]}>
           {picker.recipientIds.length > 0 ? (
             <View style={tw`px-[20px] pb-[4px]`}>
-              <GoldButton label={t('share.send', picker.pickCounts)} onPress={send} />
+              <GoldButton
+                label={picker.sending ? t('share.sending') : t('share.send', picker.pickCounts)}
+                onPress={send}
+                disabled={picker.sending}
+              />
             </View>
           ) : (
             actions

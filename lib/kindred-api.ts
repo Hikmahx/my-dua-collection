@@ -1,6 +1,6 @@
 import { ApiError, apiRequest } from '@/lib/api'
 import type { KindredGroup } from '@/data/types'
-import type { CodeLookup, FoundUser, KindredEntry } from '@/lib/kindred'
+import type { CodeLookup, FoundUser, KindredEntry, ShareRequest } from '@/lib/kindred'
 
 type UserCard = Omit<FoundUser, 'lastName'> & { lastInitial?: string }
 
@@ -26,3 +26,26 @@ export const putKindred = (kindredId: string, groups: KindredGroup[]) =>
   apiRequest<KindredEntry>('PUT', `/kindred/${kindredId}`, { groups })
 
 export const deleteKindred = (kindredId: string) => apiRequest<void>('DELETE', `/kindred/${kindredId}`)
+
+/** The most people one `POST /shares` takes. */
+const MAX_RECIPIENTS = 50
+
+interface Skipped {
+  recipientId: string
+  reason: 'self' | 'already_pending' | 'user_not_found'
+}
+
+/** Sends to everyone, 50 at a time, and says who was left out. Duas and collections must be synced first. */
+export async function postShares({ type, id, journal }: ShareRequest, recipientIds: string[]): Promise<Skipped[]> {
+  const skipped: Skipped[] = []
+  for (let start = 0; start < recipientIds.length; start += MAX_RECIPIENTS) {
+    const reply = await apiRequest<{ skipped: Skipped[] }>('POST', '/shares', {
+      type,
+      targetId: id,
+      recipientIds: recipientIds.slice(start, start + MAX_RECIPIENTS),
+      journal,
+    })
+    skipped.push(...reply.skipped)
+  }
+  return skipped
+}

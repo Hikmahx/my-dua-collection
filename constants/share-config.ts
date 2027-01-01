@@ -22,12 +22,8 @@ export const CARD_EXPORT_WIDTH = 1080
 /** The card is never shorter than this (width x ratio: 4:5 is the Instagram portrait shape). A long dua makes it taller. */
 export const CARD_MIN_HEIGHT_RATIO = 1.25
 
-/**
- * Sending a dua to kindred needs a signed-in user once the backend exists. While there is only dummy
- * data, anyone can try it: a guest sends as the sample user in data/data.json (`currentUserId`).
- * Set this to true to ask guests to sign in first.
- */
-export const REQUIRE_SIGN_IN_TO_SHARE = false
+/** Sending to kindred goes through the API, so guests are asked to sign in first. Sharing the card with other apps stays open. */
+export const REQUIRE_SIGN_IN_TO_SHARE = true
 
 /** Sent shares shows at most this many of each answer (Pending, Accepted, Declined), the latest ones, so the list never grows into a year of history. */
 export const SENT_SHARES_PER_STATUS = 10

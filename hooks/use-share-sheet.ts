@@ -1,7 +1,7 @@
 import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { REQUIRE_SIGN_IN_TO_SHARE } from '@/constants/share-config'
 import { AFTER_MODAL_CLOSE_MS } from '@/constants/ui'
-import type { ShareTarget } from '@/data'
+import type { ShareRequest } from '@/lib/kindred'
 import { useProfile } from '@/hooks/use-profile'
 import { useSharePicker } from '@/hooks/use-share-picker'
 import { useRouter } from 'expo-router'
@@ -11,7 +11,7 @@ import { useEffect } from 'react'
  * What the two share sheets (a dua's and a collection's) have in common: who is picked (reset when the sheet closes),
  * whether the user may send to kindred, and the Sign in button's action.
  */
-export function useShareSheet({ visible, onClose, target }: { visible: boolean; onClose: () => void; target: { type: ShareTarget; id: string } }) {
+export function useShareSheet({ visible, onClose, target }: { visible: boolean; onClose: () => void; target: ShareRequest }) {
   const router = useRouter()
   const profile = useProfile()
   const picker = useSharePicker(target)

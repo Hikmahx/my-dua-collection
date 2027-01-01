@@ -1,4 +1,4 @@
-import type { KindredGroup, Share, ShareTarget, User, UserKindred } from '@/data/types'
+import type { KindredGroup, ShareTarget, User, UserKindred } from '@/data/types'
 import { KINDRED_GROUPS } from '@/data/types'
 import { fullName } from '@/lib/profile-utils'
 import { matchesSearch } from '@/lib/search'
@@ -119,55 +119,16 @@ export type CodeLookup =
 
 export type CodeProblem = Exclude<CodeLookup['status'], 'found'>
 
-/** A new id for a share. The backend makes the real one. */
-export const createShareId = () =>
-  'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
-    const random = Math.floor(Math.random() * 16)
-    return (char === 'x' ? random : (random & 0x3) | 0x8).toString(16)
-  })
-
-export interface SentShares {
-  /** One pending share per person. */
-  created: Share[]
-  /** People who already have this same item waiting from this sender, so it is not sent twice. */
-  alreadyPending: string[]
+/** What is being sent. A journal list travels with its lines, because only the app knows a pre-made list's name. */
+export interface ShareRequest {
+  type: ShareTarget
+  id: string
+  journal?: { name: string; duas: { text: string }[] }
 }
 
-/**
- * One pending Share per recipient (never the sender, never the same person twice). A person who
- * already has a pending share of the same item from the sender is left out and reported instead.
- */
-export function buildShares(
-  target: { type: ShareTarget; id: string },
-  senderId: string,
-  recipientIds: readonly string[],
-  existing: readonly Share[],
-  now: string,
-  createId: () => string = createShareId,
-): SentShares {
-  const created: Share[] = []
-  const alreadyPending: string[] = []
-  for (const recipientId of new Set(recipientIds)) {
-    if (recipientId === senderId) continue
-    const waiting = existing.some(
-      (share) =>
-        share.status === 'pending' &&
-        share.senderId === senderId &&
-        share.recipientId === recipientId &&
-        share.type === target.type &&
-        share.targetId === target.id,
-    )
-    if (waiting) alreadyPending.push(recipientId)
-    else
-      created.push({
-        id: createId(),
-        type: target.type,
-        targetId: target.id,
-        senderId,
-        recipientId,
-        status: 'pending',
-        createdAt: now,
-      })
-  }
-  return { created, alreadyPending }
-}
+/** Why nothing was sent. 'builtIn': the API only holds what the user added, so it cannot copy built-in items. */
+export type SendProblem = 'builtIn' | 'rateLimited' | 'failed'
+
+export type SendResult =
+  | { status: 'sent'; sent: string[]; alreadyPending: string[]; notSent: string[] }
+  | { status: SendProblem }

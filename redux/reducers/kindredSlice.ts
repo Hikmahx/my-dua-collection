@@ -56,9 +56,6 @@ const kindredSlice = createSlice({
       const { userId, kindredId } = action.payload
       state.kindred = state.kindred.filter((row) => !(row.userId === userId && row.kindredId === kindredId))
     },
-    sharesSent(state, action: PayloadAction<Share[]>) {
-      state.shares.push(...action.payload)
-    },
     /** The recipient accepted or declined (see lib/share-rules.ts `respondToShare`). */
     shareUpdated(state, action: PayloadAction<Share>) {
       const index = state.shares.findIndex((share) => share.id === action.payload.id)
@@ -83,7 +80,6 @@ export const {
   kindredSaved,
   kindredAdded,
   kindredRemoved,
-  sharesSent,
   shareUpdated,
   hydrateKindred,
 } = kindredSlice.actions

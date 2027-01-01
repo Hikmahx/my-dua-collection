@@ -1,4 +1,4 @@
-import type { KindredGroup, ShareTarget } from '@/data'
+import type { KindredGroup } from '@/data'
 import { useKindred } from '@/hooks/use-kindred'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { useT } from '@/hooks/use-t'
@@ -15,6 +15,8 @@ import {
   type CodeProblem,
   type FoundUser,
   type Picks,
+  type SendProblem,
+  type ShareRequest,
 } from '@/lib/kindred'
 import { useCallback, useRef, useState } from 'react'
 
@@ -34,19 +36,17 @@ export type CodeStep =
 
 const ENTER: CodeStep = { name: 'enter', loading: false }
 
-export interface SentSummary {
-  /** The people a share was made for, e.g. 'Maryam A.' */
-  names: string[]
-  /** People who already had this item waiting, so they were not sent a second one. */
-  alreadyPending: string[]
-}
+/** The outcome of Send, with people as names, e.g. 'Maryam A.' */
+export type SentSummary =
+  | { status: 'sent'; names: string[]; alreadyPending: string[]; notSent: string[] }
+  | { status: SendProblem }
 
 /**
  * The state of the share sheet's kindred picker: who is picked, the search text, the groups view, and
  * the "Add by code" flow. People found by code who are not saved as kindred ("No, just this once")
  * stay in `oneOff` for this sheet only, so they can be picked and unpicked like everyone else.
  */
-export function useSharePicker(target: { type: ShareTarget; id: string }) {
+export function useSharePicker(target: ShareRequest) {
   const { entries, senderId, isKindred } = useKindred()
   const actions = useKindredActions()
   const t = useT()
@@ -58,6 +58,8 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const [codeStep, setCodeStep] = useState<CodeStep>(ENTER)
   // goes up when the code flow is left, so a late answer is ignored
   const lookup = useRef(0)
+  const [sending, setSending] = useState(false)
+  const inFlight = useRef(false)
 
   const setMode = useCallback((next: PickerMode) => {
     lookup.current += 1
@@ -130,16 +132,22 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const unsaved = oneOff.filter((user) => !entries.some((entry) => entry.user.id === user.id))
   const everyone = [...unsaved, ...entries.map((entry) => entry.user)]
 
-  /** Sends the item to everyone who is picked, clears the picks, and says who got it. */
-  const send = (): SentSummary => {
-    const ids = resolveRecipients(entries, picks)
-    const result = actions.sendShares(target, ids)
+  /** Sends the item to everyone who is picked and says who got it. The picks stay if it fails. Null while already sending. */
+  const send = async (): Promise<SentSummary | null> => {
+    if (inFlight.current) return null
+    inFlight.current = true
+    setSending(true)
+    const result = await actions.sendShares(target, resolveRecipients(entries, picks))
+    inFlight.current = false
+    setSending(false)
+    if (result.status !== 'sent') return result
+
     const nameOf = (id: string) => {
       const user = everyone.find((candidate) => candidate.id === id)
       return user ? shortName(user) : id
     }
     setPicks(NO_PICKS)
-    return { names: result.created.map((share) => nameOf(share.recipientId)), alreadyPending: result.alreadyPending.map(nameOf) }
+    return { status: 'sent', names: result.sent.map(nameOf), alreadyPending: result.alreadyPending.map(nameOf), notSent: result.notSent.map(nameOf) }
   }
 
   return {
@@ -166,6 +174,7 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
     answerSave,
     cancelCode: leaveCodeMode,
     send,
+    sending,
     reset,
     senderId,
   }

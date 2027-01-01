@@ -951,7 +951,7 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 
 **Add by code** (the "Flow: user code" below) is built into the sheet: tap the dashed **+ Add by code** cell, type the code in the search field and tap **Find**.
 
-**Trying it with the dummy data.** The app starts as a guest, and the share sheet then sends as the sample user in `data/data.json` (Ibrahim Yusuf, who has five kindred). Codes to type: `SA-4K7M9A` (Sara A.: not kindred, so it asks **Save as kindred?**), `MA-GEXW9A` (Maryam A.: already kindred, so the question is skipped), `IY-6C9A9A` (your own code, ignored), `ZZ-222222` (nobody: "No user with that code..."), `hello` (cannot be a code). More than 10 lookups in a minute are refused, as the backend will do. Set `REQUIRE_SIGN_IN_TO_SHARE` in `constants/share-config.ts` to `true` to ask guests to sign in before sending to kindred (the apps in the bottom row still work).
+**Trying it.** Sign in with two accounts and type one account’s code in the other. Guests are asked to sign in before sending to kindred (the apps in the bottom row still work).
 
 #### Flow: user code (adding kindred)
 
@@ -968,7 +968,7 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
 
 #### Flow: shares
 
-- **Sending.** The sender opens a dua and taps Share. They pick kindred in the grid, a group, or someone by code. Each person gets one share with `status: "pending"` (`buildShares` in `lib/kindred.ts`; someone who already has the same item waiting from the sender is skipped, and the sheet says so).
+- **Sending.** The sender opens a dua and taps Share. They pick kindred in the grid, a group, or someone by code. Each person gets one share with `status: "pending"` (`POST /shares`; someone who already has the same item waiting from the sender is skipped, and the sheet says so). A dua or collection is synced first, and built-in ones cannot be sent yet.
 - **Receiving.** The recipient sees pending shares in **Shared with you** and can accept or decline. A declined share changes nothing. See [Receiving shares and managing kindred](#receiving-shares-and-managing-kindred).
 - **On accept** (the rules are in code in `lib/share-rules.ts`, used by the inbox screen):
   - Collection: its name is compared with the recipient's collections (pre-made and their own), ignoring case and extra spaces (`isCollectionNameTaken`). The `receiveSharedCollection` thunk checks it again and refuses a taken name.

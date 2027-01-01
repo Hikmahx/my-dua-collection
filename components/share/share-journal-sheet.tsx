@@ -21,7 +21,11 @@ interface ShareJournalSheetProps {
 export function ShareJournalSheet({ visible, list, onClose }: ShareJournalSheetProps) {
   const c = useShareColors()
   const { height } = useWindowDimensions()
-  const { picker, signIn, canSendToKindred } = useShareSheet({ visible, onClose, target: { type: 'journal', id: list.id } })
+  const { picker, signIn, canSendToKindred } = useShareSheet({
+    visible,
+    onClose,
+    target: { type: 'journal', id: list.id, journal: { name: list.name, duas: list.duas.map(({ text }) => ({ text })) } },
+  })
 
   return (
     <BottomSheet visible={visible} onClose={onClose} backgroundColor={c.sheetBg} handleColor={c.handle} height={Math.round(height * 0.78)}>

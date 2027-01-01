@@ -1,12 +1,15 @@
-import { type KindredGroup, type Share, type ShareTarget } from '@/data'
+import { type KindredGroup, type Share } from '@/data'
 import { useSenderId } from '@/hooks/use-kindred'
 import { useProfile } from '@/hooks/use-profile'
-import { buildShares, type CodeLookup, type SentShares } from '@/lib/kindred'
-import { deleteKindred, fetchKindred, fetchUserByCode, putKindred } from '@/lib/kindred-api'
+import { ApiError } from '@/lib/api'
+import type { CodeLookup, SendResult, ShareRequest } from '@/lib/kindred'
+import { deleteKindred, fetchKindred, fetchUserByCode, postShares, putKindred } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
 import { parseUserCodeInput } from '@/lib/user-code'
-import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareUpdated, sharesSent } from '@/redux/reducers/kindredSlice'
-import type { RootState } from '@/redux/store'
+import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareUpdated } from '@/redux/reducers/kindredSlice'
+import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
+import type { AppDispatch, RootState } from '@/redux/store'
+import { runSync } from '@/redux/sync-thunk'
 import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
 
@@ -16,7 +19,7 @@ import { useDispatch, useStore } from 'react-redux'
  * screens stay the same.
  */
 export function useKindredActions() {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
   const store = useStore<RootState>()
   const senderId = useSenderId()
   const { isSignedIn, userCode } = useProfile()
@@ -84,11 +87,30 @@ export function useKindredActions() {
       respondToShare: (share: Share, status: 'accepted' | 'declined') =>
         dispatch(shareUpdated(applyResponse(share, status, new Date().toISOString()))),
 
-      /** Sends the dua or collection: one pending share per person. */
-      sendShares: (target: { type: ShareTarget; id: string }, recipientIds: string[]): SentShares => {
-        const result = buildShares(target, senderId, recipientIds, store.getState().kindred.shares, new Date().toISOString())
-        if (result.created.length > 0) dispatch(sharesSent(result.created))
-        return result
+      /** Sends a dua, collection or journal list: one pending share per person. */
+      sendShares: async (target: ShareRequest, recipientIds: string[]): Promise<SendResult> => {
+        if (target.type !== 'journal') {
+          const builtIn =
+            target.type === 'dua' ? isBuiltInDuaId(target.id) : !store.getState().collections.items.some((item) => item.id === target.id)
+          if (builtIn) return { status: 'builtIn' }
+          // the server copies its own version, so it needs the latest one first
+          let synced = await dispatch(runSync({ manual: true }))
+          // another sync is running: wait for it (up to 30 seconds), then run ours
+          for (let tries = 0; synced === 'busy' && tries < 60; tries++) {
+            await new Promise((resolve) => setTimeout(resolve, 500))
+            synced = await dispatch(runSync({ manual: true }))
+          }
+          if (synced !== 'synced') return { status: 'failed' }
+        }
+        try {
+          const skipped = await postShares(target, recipientIds)
+          const alreadyPending = skipped.filter((item) => item.reason === 'already_pending').map((item) => item.recipientId)
+          const notSent = skipped.filter((item) => item.reason !== 'already_pending').map((item) => item.recipientId)
+          const sent = recipientIds.filter((id) => !skipped.some((item) => item.recipientId === id))
+          return { status: 'sent', sent, alreadyPending, notSent }
+        } catch (error) {
+          return { status: error instanceof ApiError && error.status === 429 ? 'rateLimited' : 'failed' }
+        }
       },
     }
   }, [dispatch, store, senderId, isSignedIn, userCode])
