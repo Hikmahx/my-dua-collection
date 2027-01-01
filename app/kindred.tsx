@@ -1,4 +1,5 @@
 import { AddKindredSheet } from '@/components/shares/add-kindred-sheet'
+import { BlockedList } from '@/components/shares/blocked-list'
 import { EditKindredSheet } from '@/components/shares/edit-kindred-sheet'
 import { KindredRow } from '@/components/shares/kindred-row'
 import { SignInNotice } from '@/components/shares/sign-in-notice'
@@ -67,8 +68,9 @@ export default function KindredScreen() {
           data={entries}
           keyExtractor={(entry) => entry.user.id}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={entries.length === 0 ? tw`flex-1` : tw`pt-4 pb-10`}
+          contentContainerStyle={entries.length === 0 ? tw`grow` : tw`pt-4 pb-10`}
           renderItem={({ item }) => <KindredRow entry={item} onPress={() => setEditing(item)} />}
+          ListFooterComponent={profile.isSignedIn ? <BlockedList /> : null}
           ListEmptyComponent={
             <View style={tw`flex-1 items-center justify-center px-[40px]`}>
               <MaterialCommunityIcons name='account-group-outline' size={48} color={c.muted} />

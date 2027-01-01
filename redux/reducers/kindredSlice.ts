@@ -68,6 +68,11 @@ const kindredSlice = createSlice({
     shareRemoved(state, action: PayloadAction<string>) {
       state.shares = state.shares.filter((share) => share.id !== action.payload)
     },
+    /** `userId` blocked `senderId`: what was waiting from them is gone. */
+    senderBlocked(state, action: PayloadAction<{ userId: string; senderId: string }>) {
+      const { userId, senderId } = action.payload
+      state.shares = state.shares.filter((share) => !(share.recipientId === userId && share.senderId === senderId && share.status === 'pending'))
+    },
     /** The recipient accepted or declined (see lib/share-rules.ts `respondToShare`). */
     shareUpdated(state, action: PayloadAction<Share>) {
       const index = state.shares.findIndex((share) => share.id === action.payload.id)
@@ -96,6 +101,7 @@ export const {
   shareUpdated,
   sharesLoaded,
   shareRemoved,
+  senderBlocked,
   hydrateKindred,
 } = kindredSlice.actions
 export default kindredSlice.reducer

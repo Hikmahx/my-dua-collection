@@ -3,12 +3,13 @@ import { useSenderId } from '@/hooks/use-kindred'
 import { useProfile } from '@/hooks/use-profile'
 import { SENT_SHARES_PER_STATUS } from '@/constants/share-config'
 import { ApiError } from '@/lib/api'
+import { deleteBlock, putBlock } from '@/lib/block-api'
 import { fetchShares, postAcceptedCopy, postAnswer, type AnswerResult, type ReceivedItems } from '@/lib/share-api'
 import type { CodeLookup, SendResult, ShareRequest } from '@/lib/kindred'
 import { deleteKindred, fetchKindred, fetchUserByCode, postShares, putKindred } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
 import { parseUserCodeInput } from '@/lib/user-code'
-import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareRemoved, shareUpdated, sharesLoaded } from '@/redux/reducers/kindredSlice'
+import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, senderBlocked, shareRemoved, shareUpdated, sharesLoaded } from '@/redux/reducers/kindredSlice'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 import { runSync } from '@/redux/sync-thunk'
@@ -82,6 +83,27 @@ export function useKindredActions() {
       acceptJournalShare: (share: Share) => answer(share, 'accepted', () => postAnswer(share.id, 'accept')),
       /** Duas and collections: the server saves the copies as it accepts. */
       acceptShare: (share: Share, items: ReceivedItems) => answer(share, 'accepted', () => postAcceptedCopy(share.id, items)),
+
+      /** False when it did not work. */
+      blockSender: async (blockedId: string) => {
+        try {
+          await putBlock(blockedId)
+          if (stillSignedIn()) dispatch(senderBlocked({ userId: senderId, senderId: blockedId }))
+          return true
+        } catch {
+          return false
+        }
+      },
+
+      /** False when it did not work. */
+      unblockUser: async (blockedId: string) => {
+        try {
+          await deleteBlock(blockedId)
+          return true
+        } catch {
+          return false
+        }
+      },
 
       /** Gets the saved kindred from the server. False when it did not work (the saved copy stays). */
       refreshKindred: async () => {

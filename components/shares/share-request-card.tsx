@@ -8,7 +8,7 @@ import { shortName, type PersonCard } from '@/lib/kindred'
 import { timeAgo } from '@/lib/reminders/format'
 import { SHARE_TEXT_KEYS, type SharedItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
-import { Text, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 
 interface ShareRequestCardProps {
   share: Share
@@ -19,10 +19,11 @@ interface ShareRequestCardProps {
   now: Date
   onAccept: () => void
   onDecline: () => void
+  onBlock: () => void
 }
 
 /** One pending share of the inbox: who sent what and when, a preview, and Accept and Decline. */
-export function ShareRequestCard({ share, sender, item, now, onAccept, onDecline }: ShareRequestCardProps) {
+export function ShareRequestCard({ share, sender, item, now, onAccept, onDecline, onBlock }: ShareRequestCardProps) {
   const c = useSettingsColors()
   const t = useT()
   const name = sender ? shortName(sender) : t('inbox.unknownSender')
@@ -57,6 +58,9 @@ export function ShareRequestCard({ share, sender, item, now, onAccept, onDecline
         />
         <PillButton label={t('inbox.accept')} onPress={onAccept} disabled={!item} backgroundColor={c.accent} textColor={c.body} style={tw`flex-1 ml-[8px]`} />
       </View>
+      <Pressable onPress={onBlock} hitSlop={8} accessibilityRole='button' accessibilityLabel={t('block.confirmTitle', { name })} style={tw`self-center mt-3`}>
+        <Text style={[tw`font-nunito-semibold text-[12px]`, { color: c.muted }]}>{t('block.block')}</Text>
+      </Pressable>
     </View>
   )
 }

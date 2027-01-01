@@ -2,6 +2,7 @@ import { AcceptDuaSheet, type AcceptingDua } from '@/components/shares/accept-du
 import { ShareRequestCard } from '@/components/shares/share-request-card'
 import { SignInNotice } from '@/components/shares/sign-in-notice'
 import { BackButton } from '@/components/ui/back-button'
+import { ConfirmModal } from '@/components/ui/confirm-modal'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { useAcceptCollection } from '@/hooks/use-accept-collection'
 import { useAcceptJournalList } from '@/hooks/use-accept-journal-list'
@@ -10,6 +11,7 @@ import { useRefreshShares } from '@/hooks/use-refresh-shares'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useShareInbox, useSharingBlocked } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
+import { shortName } from '@/lib/kindred'
 import { useToast } from '@/hooks/use-toast'
 import type { Share } from '@/data'
 import tw from '@/lib/tailwind'
@@ -36,6 +38,15 @@ export default function SharedWithYouScreen() {
   const journal = useAcceptJournalList()
   const now = new Date()
   const blocked = useSharingBlocked()
+  const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(null)
+
+  const block = async () => {
+    if (!blocking) return
+    const { id, name } = blocking
+    setBlocking(null)
+    if (await actions.blockSender(id)) toast.success(t('block.blocked', { name }))
+    else toast.error(t('kindred.saveFailed'))
+  }
 
   const accept = (share: Share) => {
     const item = resolve(share)
@@ -94,6 +105,10 @@ export default function SharedWithYouScreen() {
               now={now}
               onAccept={() => accept(share)}
               onDecline={() => decline(share)}
+              onBlock={() => {
+                const sender = userOf(share.senderId)
+                setBlocking({ id: share.senderId, name: sender ? shortName(sender) : t('inbox.unknownSender') })
+              }}
             />
           )}
           ListEmptyComponent={
@@ -108,6 +123,15 @@ export default function SharedWithYouScreen() {
 
       <AcceptDuaSheet target={acceptingDua} onClose={() => setAcceptingDua(null)} />
       {collection.modal}
+      <ConfirmModal
+        visible={!!blocking}
+        title={t('block.confirmTitle', { name: blocking?.name ?? '' })}
+        message={t('block.confirmMessage')}
+        confirmLabel={t('block.block')}
+        cancelLabel={t('common.cancel')}
+        onConfirm={block}
+        onCancel={() => setBlocking(null)}
+      />
     </View>
   )
 }
