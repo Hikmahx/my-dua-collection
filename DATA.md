@@ -137,7 +137,7 @@ In the mock data, `targetId` points to built-in duas and collections, because th
 - **Abuse:** about 10 lookups a minute per user, and a user's own code is ignored.
 - **Reset:** a user can get a new code. The old code stops working at once. Kindred and shares use `id`, so they are not affected.
 - **Save as kindred?** After a code lookup is confirmed, the app asks whether to save the person as kindred (with optional groups). Yes adds a `kindred.json` row, No leaves it a one-off share. A person who is already kindred is not asked.
-- The rules are in code in `lib/user-code.ts` (`generateUserCode`, `generateUniqueUserCode`, `normalizeUserCode`, `parseUserCodeInput`, `formatUserCode`); the lookup and its limit of 10 a minute are in `lib/kindred.ts` (`findUserByCode`, `createLookupLimiter`).
+- The rules are in code in `lib/user-code.ts` (`generateUserCode`, `generateUniqueUserCode`, `normalizeUserCode`, `parseUserCodeInput`, `formatUserCode`); the lookup is `fetchUserByCode` in `lib/kindred-api.ts`, and the API limits how often it can be asked.
 
 ### Sharing
 

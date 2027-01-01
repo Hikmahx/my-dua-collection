@@ -2,29 +2,31 @@ import { AvatarCircle } from '@/components/avatar/avatar-circle'
 import { GroupChips } from '@/components/share/group-chips'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { GoldButton } from '@/components/ui/gold-button'
-import type { KindredGroup, User } from '@/data'
+import type { KindredGroup } from '@/data'
 import { useKindred } from '@/hooks/use-kindred'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { useShareColors } from '@/hooks/use-share-colors'
 import { useT } from '@/hooks/use-t'
 import { useToast } from '@/hooks/use-toast'
-import { shortName, type CodeLookup } from '@/lib/kindred'
+import { shortName, type CodeProblem, type FoundUser } from '@/lib/kindred'
 import tw from '@/lib/tailwind'
 import { parseUserCodeInput, USER_CODE_INPUT_MAX_LENGTH, USER_CODE_TEXT_PARAMS } from '@/lib/user-code'
 import type { TranslationKey } from '@/locales'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 
-const PROBLEM_TEXT: Record<Exclude<CodeLookup['status'], 'found'>, TranslationKey> = {
+const PROBLEM_TEXT: Record<CodeProblem, TranslationKey> = {
   invalid: 'share.codeInvalid',
   self: 'share.codeSelf',
   notFound: 'share.codeNotFound',
   rateLimited: 'share.codeRateLimited',
+  signedOut: 'share.codeSignedOut',
+  failed: 'share.codeFailed',
 }
 
 type Step =
-  | { name: 'enter'; loading: boolean; problem?: Exclude<CodeLookup['status'], 'found'> }
-  | { name: 'found'; user: User; groups: KindredGroup[] }
+  | { name: 'enter'; loading: boolean; problem?: CodeProblem }
+  | { name: 'found'; user: FoundUser; groups: KindredGroup[] }
 
 const ENTER: Step = { name: 'enter', loading: false }
 
@@ -41,9 +43,12 @@ export function AddKindredSheet({ visible, onClose }: { visible: boolean; onClos
   const { isKindred } = useKindred()
   const [code, setCode] = useState('')
   const [step, setStep] = useState<Step>(ENTER)
+  // goes up when the sheet closes, so a late answer is ignored
+  const lookup = useRef(0)
 
   useEffect(() => {
     if (!visible) {
+      lookup.current += 1
       setCode('')
       setStep(ENTER)
     }
@@ -52,7 +57,9 @@ export function AddKindredSheet({ visible, onClose }: { visible: boolean; onClos
   const find = async () => {
     if (!parseUserCodeInput(code)) return setStep({ name: 'enter', loading: false, problem: 'invalid' })
     setStep({ name: 'enter', loading: true })
+    const request = ++lookup.current
     const result = await actions.lookUpUserByCode(code)
+    if (request !== lookup.current) return
     setStep(result.status === 'found' ? { name: 'found', user: result.user, groups: [] } : { name: 'enter', loading: false, problem: result.status })
   }
 

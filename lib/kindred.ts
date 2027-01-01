@@ -2,7 +2,6 @@ import type { KindredGroup, Share, ShareTarget, User, UserKindred } from '@/data
 import { KINDRED_GROUPS } from '@/data/types'
 import { fullName } from '@/lib/profile-utils'
 import { matchesSearch } from '@/lib/search'
-import { parseUserCodeInput } from '@/lib/user-code'
 
 /** One person in the share sheet's grid: who they are, and the groups the sender put them in. */
 export interface KindredEntry {
@@ -102,40 +101,20 @@ export function togglePersonPick(entries: KindredEntry[], picks: Picks, id: stri
   return { ...picks, people, excluded }
 }
 
-/** What happened to a typed user code. 'invalid' and 'self' are decided without a request. */
+/** What a code lookup tells about a person. `lastName` holds only the last initial. */
+export type FoundUser = Pick<User, 'id' | 'firstName' | 'lastName' | 'avatar'>
+
+/** What happened to a typed user code. 'invalid', 'self' and 'signedOut' are decided without a request. */
 export type CodeLookup =
-  | { status: 'found'; user: User }
+  | { status: 'found'; user: FoundUser }
   | { status: 'invalid' }
   | { status: 'self' }
   | { status: 'notFound' }
   | { status: 'rateLimited' }
+  | { status: 'signedOut' }
+  | { status: 'failed' }
 
-/**
- * Finds the user a typed code belongs to. Case, spaces and hyphens do not matter ('bg 7k3m' finds
- * BG7K3M9A). Text that cannot be a code, and the user's own code, are answered without looking anything up.
- */
-export function findUserByCode(users: User[], input: string, selfId: string): CodeLookup {
-  const code = parseUserCodeInput(input)
-  if (!code) return { status: 'invalid' }
-  const user = users.find((candidate) => candidate.userCode === code)
-  if (user?.id === selfId) return { status: 'self' }
-  return user ? { status: 'found', user } : { status: 'notFound' }
-}
-
-/** The backend allows about 10 code lookups a minute per user; this is the same rule for the dummy data. */
-export const CODE_LOOKUPS_PER_MINUTE = 10
-
-/** Returns a function that says whether one more lookup is allowed right now (and counts it). */
-export function createLookupLimiter(max = CODE_LOOKUPS_PER_MINUTE, windowMs = 60_000, now: () => number = Date.now) {
-  let times: number[] = []
-  return () => {
-    const current = now()
-    times = times.filter((time) => current - time < windowMs)
-    if (times.length >= max) return false
-    times.push(current)
-    return true
-  }
-}
+export type CodeProblem = Exclude<CodeLookup['status'], 'found'>
 
 /** A new id for a share. The backend makes the real one. */
 export const createShareId = () =>

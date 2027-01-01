@@ -960,7 +960,7 @@ The share icon on the Dua screen opens the **share sheet**, laid out like Instag
   - The receiver tells the sender their code.
   - The sender taps Share, then **Add by code**, and types it. Case, spaces and hyphens don't matter, so `bg 7k3m` works.
   - If the text can't be a code, the app says so without making a request. The sender's own code is ignored.
-  - The backend looks the code up, limited to about 10 lookups a minute per user (`createLookupLimiter` in `lib/kindred.ts` is the same rule for the dummy data).
+  - The backend looks the code up, limited to about 10 lookups a minute per user (it answers `429`, which the app shows as too many lookups).
   - If nobody has it, the app says: "No user with that code. Check it and try again."
   - If someone does, a confirmation shows their avatar and first name plus last initial.
   - After confirming, the app asks **Save as kindred?** (with the groups to put them in, optional). **Yes** adds a kindred row; **No** leaves it as a one-off share. If they're already kindred, the app skips the question.

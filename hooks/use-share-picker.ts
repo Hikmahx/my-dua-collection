@@ -1,4 +1,4 @@
-import type { KindredGroup, ShareTarget, User } from '@/data'
+import type { KindredGroup, ShareTarget } from '@/data'
 import { useKindred } from '@/hooks/use-kindred'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
 import { parseUserCodeInput } from '@/lib/user-code'
@@ -10,10 +10,11 @@ import {
   shortName,
   toggleGroupPick,
   togglePersonPick,
-  type CodeLookup,
+  type CodeProblem,
+  type FoundUser,
   type Picks,
 } from '@/lib/kindred'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 /** What the middle of the share sheet shows: kindred, the groups, or the "Add by code" steps. */
 export type PickerMode = 'people' | 'groups' | 'code'
@@ -25,9 +26,9 @@ export type PickerMode = 'people' | 'groups' | 'code'
  * - `save`: "Save as kindred?" (only asked when the person is not kindred yet).
  */
 export type CodeStep =
-  | { name: 'enter'; loading: boolean; problem?: Exclude<CodeLookup['status'], 'found'> }
-  | { name: 'found'; user: User }
-  | { name: 'save'; user: User; groups: KindredGroup[] }
+  | { name: 'enter'; loading: boolean; problem?: CodeProblem }
+  | { name: 'found'; user: FoundUser }
+  | { name: 'save'; user: FoundUser; groups: KindredGroup[] }
 
 const ENTER: CodeStep = { name: 'enter', loading: false }
 
@@ -49,10 +50,13 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const [mode, setModeState] = useState<PickerMode>('people')
   const [query, setQuery] = useState('')
   const [picks, setPicks] = useState<Picks>(NO_PICKS)
-  const [oneOff, setOneOff] = useState<User[]>([])
+  const [oneOff, setOneOff] = useState<FoundUser[]>([])
   const [codeStep, setCodeStep] = useState<CodeStep>(ENTER)
+  // goes up when the code flow is left, so a late answer is ignored
+  const lookup = useRef(0)
 
   const setMode = useCallback((next: PickerMode) => {
+    lookup.current += 1
     setModeState(next)
     setQuery('')
     setCodeStep(ENTER)
@@ -69,7 +73,9 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
   const findByCode = async () => {
     if (!parseUserCodeInput(query)) return setCodeStep({ name: 'enter', loading: false, problem: 'invalid' })
     setCodeStep({ name: 'enter', loading: true })
+    const request = ++lookup.current
     const result = await actions.lookUpUserByCode(query)
+    if (request !== lookup.current) return
     setCodeStep(result.status === 'found' ? { name: 'found', user: result.user } : { name: 'enter', loading: false, problem: result.status })
   }
 
@@ -102,6 +108,7 @@ export function useSharePicker(target: { type: ShareTarget; id: string }) {
 
   /** Back to how it was when the sheet opened. */
   const reset = useCallback(() => {
+    lookup.current += 1
     setModeState('people')
     setQuery('')
     setCodeStep(ENTER)

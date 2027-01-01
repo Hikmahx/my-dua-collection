@@ -556,6 +556,8 @@ export const en = {
   'share.codeSelf': "That's your own code.",
   'share.codeNotFound': 'No user with that code. Check it and try again.',
   'share.codeRateLimited': 'Too many lookups. Wait a minute and try again.',
+  'share.codeSignedOut': 'Sign in to look up a code.',
+  'share.codeFailed': 'Could not look up that code. Check your connection and try again.',
   'share.codeFoundBody': 'Is this who you want to share with?',
   'share.codeConfirm': 'Confirm',
   'share.saveTitle': 'Save {name} as kindred?',

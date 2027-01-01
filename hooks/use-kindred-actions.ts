@@ -1,14 +1,14 @@
-import { data, type KindredGroup, type Share, type ShareTarget } from '@/data'
+import { type KindredGroup, type Share, type ShareTarget } from '@/data'
 import { useSenderId } from '@/hooks/use-kindred'
-import { buildShares, createLookupLimiter, findUserByCode, type CodeLookup, type SentShares } from '@/lib/kindred'
+import { useProfile } from '@/hooks/use-profile'
+import { buildShares, type CodeLookup, type SentShares } from '@/lib/kindred'
+import { fetchUserByCode } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
+import { parseUserCodeInput } from '@/lib/user-code'
 import { kindredAdded, kindredGroupsUpdated, kindredRemoved, shareUpdated, sharesSent } from '@/redux/reducers/kindredSlice'
 import type { RootState } from '@/redux/store'
 import { useMemo } from 'react'
 import { useDispatch, useStore } from 'react-redux'
-
-// One limiter for the app: the backend counts lookups per user, not per screen.
-const allowLookup = createLookupLimiter()
 
 /**
  * Everything the share sheet does to kindred and shares, in one place (like useUserActions). Today
@@ -19,15 +19,18 @@ export function useKindredActions() {
   const dispatch = useDispatch()
   const store = useStore<RootState>()
   const senderId = useSenderId()
+  const { isSignedIn, userCode } = useProfile()
 
   return useMemo(
     () => ({
       /** Looks a user up by the code the other person told them. */
       lookUpUserByCode: async (input: string): Promise<CodeLookup> => {
-        const result = findUserByCode(data.users, input, senderId)
-        // text that cannot be a code, and the user's own code, never reach the backend, so they do not count
-        if (result.status === 'invalid' || result.status === 'self') return result
-        return allowLookup() ? result : { status: 'rateLimited' }
+        const code = parseUserCodeInput(input)
+        if (!code) return { status: 'invalid' }
+        if (!isSignedIn) return { status: 'signedOut' }
+        // the API answers 'not found' for your own code, so say so here
+        if (code === userCode) return { status: 'self' }
+        return fetchUserByCode(code)
       },
 
       /** "Save as kindred?" answered yes. */
@@ -52,6 +55,6 @@ export function useKindredActions() {
         return result
       },
     }),
-    [dispatch, store, senderId],
+    [dispatch, store, senderId, isSignedIn, userCode],
   )
 }

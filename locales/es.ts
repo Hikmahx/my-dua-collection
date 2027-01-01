@@ -562,6 +562,8 @@ export const es: Record<TranslationKey, string | ((params: any) => string)> = {
   'share.codeSelf': 'Ese es tu propio código.',
   'share.codeNotFound': 'No hay ningún usuario con ese código. Revísalo e inténtalo de nuevo.',
   'share.codeRateLimited': 'Demasiadas búsquedas. Espera un minuto e inténtalo de nuevo.',
+  'share.codeSignedOut': 'Inicia sesión para buscar un código.',
+  'share.codeFailed': 'No se pudo buscar ese código. Revisa tu conexión e inténtalo de nuevo.',
   'share.codeFoundBody': '¿Es esta la persona con la que quieres compartir?',
   'share.codeConfirm': 'Confirmar',
   'share.saveTitle': '¿Guardar a {name} como allegado?',

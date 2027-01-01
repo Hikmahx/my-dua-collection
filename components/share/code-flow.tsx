@@ -16,6 +16,8 @@ const PROBLEM_TEXT: Record<string, TranslationKey> = {
   self: 'share.codeSelf',
   notFound: 'share.codeNotFound',
   rateLimited: 'share.codeRateLimited',
+  signedOut: 'share.codeSignedOut',
+  failed: 'share.codeFailed',
 }
 
 /**

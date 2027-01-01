@@ -2,17 +2,17 @@ import { AvatarCircle } from '@/components/avatar/avatar-circle'
 import { GROUP_ICON_SIZE } from '@/components/share/share-layout'
 import { PickerTile, TILE_CIRCLE } from '@/components/share/picker-tile'
 import { KINDRED_GROUP_INFO } from '@/constants/kindred-groups'
-import { KINDRED_GROUPS, type User } from '@/data/types'
+import { KINDRED_GROUPS } from '@/data/types'
 import { useShareColors } from '@/hooks/use-share-colors'
 import { useT } from '@/hooks/use-t'
 import type { SharePicker } from '@/hooks/use-share-picker'
-import { countByGroup, shortName } from '@/lib/kindred'
+import { countByGroup, shortName, type FoundUser } from '@/lib/kindred'
 import { matchesSearch } from '@/lib/search'
 import tw from '@/lib/tailwind'
 import { Feather } from '@expo/vector-icons'
 import { FlatList, Text, View } from 'react-native'
 
-type Item = { key: string; kind: 'code' } | { key: string; kind: 'person'; user: User; oneOff: boolean }
+type Item = { key: string; kind: 'code' } | { key: string; kind: 'person'; user: FoundUser; oneOff: boolean }
 
 /** The dashed "+" circle that starts the Add by code flow. */
 function AddByCodeCircle() {
