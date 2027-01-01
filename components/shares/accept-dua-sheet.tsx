@@ -22,7 +22,7 @@ import { createDuaInCollections } from '@/redux/thunks'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { useEffect, useRef, useState } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch, useSelector, useStore } from 'react-redux'
 
 export interface AcceptingDua {
   share: Share
@@ -47,6 +47,7 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
   const toast = useToast()
   const dispatch = useDispatch<AppDispatch>()
   const actions = useKindredActions()
+  const store = useStore<RootState>()
   const { userCollections } = useCollections()
   const allDuas = useSelector((state: RootState) => state.duas.items)
 
@@ -84,10 +85,11 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
     if (!current || !selectedId) return
     const isDraft = draft?.id === selectedId
     const copy = buildReceivedDua(current.dua, current.share.senderId)
-    const previous = userCollections.find((collection) => collection.id === selectedId)
-    const into = isDraft && draft ? { ...draft, isUserCreated: true as const, duaIds: [] } : previous
-    if (!into) return
-    const result = await actions.acceptShare(current.share, { duas: [copy], collection: { ...into, duaIds: [...into.duaIds, copy.id] }, previous })
+    const result = await actions.acceptShare(current.share, () => {
+      const previous = store.getState().collections.items.find((collection) => collection.id === selectedId)
+      const into = isDraft && draft ? { ...draft, isUserCreated: true as const, duaIds: [] } : previous
+      return into ? { duas: [copy], collection: { ...into, duaIds: [...into.duaIds, copy.id] }, previous } : null
+    })
     if (!result) return
     if (result === 'failed') return toast.error(t('inbox.answerFailed'))
     if (result === 'rejected') {

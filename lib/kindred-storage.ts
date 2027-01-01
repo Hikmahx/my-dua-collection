@@ -56,6 +56,7 @@ function sanitizeShares(value: unknown): Share[] | null {
       recipientId: share.recipientId,
       status: share.status as Share['status'],
       createdAt: share.createdAt,
+      ...(share.accepting === true ? { accepting: true } : {}),
       ...(isText(share.respondedAt) ? { respondedAt: share.respondedAt } : {}),
       ...((share.snapshot as Share['snapshot'])?.type === share.type ? { snapshot: share.snapshot as Share['snapshot'] } : {}),
     })

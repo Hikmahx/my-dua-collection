@@ -60,9 +60,16 @@ const kindredSlice = createSlice({
     sharesLoaded(state, action: PayloadAction<{ userId: string; shares: Share[]; people: PersonCard[] }>) {
       const { userId, shares, people } = action.payload
       const ids = new Set(shares.map((share) => share.id))
-      const answered = state.shares.filter((share) => share.recipientId === userId && share.status !== 'pending' && !ids.has(share.id))
-      state.shares = [...shares, ...answered]
+      const answered = state.shares.filter((share) => share.recipientId === userId && (share.status !== 'pending' || share.accepting) && !ids.has(share.id))
+      // the server's copy has no `accepting` mark, and an accept may still be on its way
+      const accepting = new Set(state.shares.filter((share) => share.accepting).map((share) => share.id))
+      state.shares = [...shares.map((share) => (accepting.has(share.id) ? { ...share, accepting: true } : share)), ...answered]
       keepPeople(state, people)
+    },
+    /** The accept of a journal list is about to be sent. */
+    shareAccepting(state, action: PayloadAction<string>) {
+      const share = state.shares.find((item) => item.id === action.payload)
+      if (share) share.accepting = true
     },
     /** A share that can no longer be answered. */
     shareRemoved(state, action: PayloadAction<string>) {
@@ -101,6 +108,7 @@ export const {
   shareUpdated,
   sharesLoaded,
   shareRemoved,
+  shareAccepting,
   senderBlocked,
   hydrateKindred,
 } = kindredSlice.actions

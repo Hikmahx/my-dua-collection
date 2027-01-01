@@ -9,7 +9,7 @@ import type { CodeLookup, SendResult, ShareRequest } from '@/lib/kindred'
 import { deleteKindred, fetchKindred, fetchUserByCode, postShares, putKindred } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
 import { parseUserCodeInput } from '@/lib/user-code'
-import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, senderBlocked, shareRemoved, shareUpdated, sharesLoaded } from '@/redux/reducers/kindredSlice'
+import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, senderBlocked, shareAccepting, shareRemoved, shareUpdated, sharesLoaded } from '@/redux/reducers/kindredSlice'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 import { runSync } from '@/redux/sync-thunk'
@@ -33,6 +33,16 @@ export function useKindredActions() {
   return useMemo(() => {
     // a late answer must not bring back data after sign out
     const stillSignedIn = () => store.getState().user.currentUser?.id === senderId
+
+    /** Syncs the library, waiting up to 30 seconds for a sync that is already running. */
+    const syncNow = async () => {
+      let synced = await dispatch(runSync({ manual: true }))
+      for (let tries = 0; synced === 'busy' && tries < 60; tries++) {
+        await new Promise((resolve) => setTimeout(resolve, 500))
+        synced = await dispatch(runSync({ manual: true }))
+      }
+      return synced === 'synced'
+    }
 
     /** Saves on the server, then on this device. Guests only have the device. False when it did not work. */
     const saveKindred = async (kindredId: string, groups: KindredGroup[]) => {
@@ -80,9 +90,18 @@ export function useKindredActions() {
 
       declineShare: (share: Share) => answer(share, 'declined', () => postAnswer(share.id, 'decline')),
       /** Journal lists only: the app saves the list itself afterwards. */
-      acceptJournalShare: (share: Share) => answer(share, 'accepted', () => postAnswer(share.id, 'accept')),
+      acceptJournalShare: (share: Share) => {
+        // marked first, so the share stays if the reply is lost or the app closes
+        dispatch(shareAccepting(share.id))
+        return answer(share, 'accepted', () => postAnswer(share.id, 'accept'))
+      },
       /** Duas and collections: the server saves the copies as it accepts. */
-      acceptShare: (share: Share, items: ReceivedItems) => answer(share, 'accepted', () => postAcceptedCopy(share.id, items)),
+      /** `build` runs after a sync, so a collection it adds to is the latest one. */
+      acceptShare: (share: Share, build: () => ReceivedItems | null) =>
+        answer(share, 'accepted', async () => {
+          const items = (await syncNow()) ? build() : null
+          return items ? postAcceptedCopy(share.id, items) : 'failed'
+        }),
 
       /** False when it did not work. */
       blockSender: async (blockedId: string) => {
@@ -151,13 +170,7 @@ export function useKindredActions() {
             target.type === 'dua' ? isBuiltInDuaId(target.id) : !store.getState().collections.items.some((item) => item.id === target.id)
           if (builtIn) return { status: 'builtIn' }
           // the server copies its own version, so it needs the latest one first
-          let synced = await dispatch(runSync({ manual: true }))
-          // another sync is running: wait for it (up to 30 seconds), then run ours
-          for (let tries = 0; synced === 'busy' && tries < 60; tries++) {
-            await new Promise((resolve) => setTimeout(resolve, 500))
-            synced = await dispatch(runSync({ manual: true }))
-          }
-          if (synced !== 'synced') return { status: 'failed' }
+          if (!(await syncNow())) return { status: 'failed' }
         }
         try {
           const skipped = await postShares(target, recipientIds)

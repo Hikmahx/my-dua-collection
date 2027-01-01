@@ -83,6 +83,8 @@ export interface Share {
   respondedAt?: string
   /** The copy of what was sent. Only shares received from the API have it. */
   snapshot?: ShareSnapshot
+  /** A journal list whose accept was sent but which may not be saved yet. Refreshing keeps it. */
+  accepting?: boolean
 }
 
 /** What the API froze when the share was sent. A collection's built-in duas are only named by id. */

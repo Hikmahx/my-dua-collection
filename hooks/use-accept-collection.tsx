@@ -46,7 +46,7 @@ export function useAcceptCollection(): { accept: (share: Share, item: SharedColl
   /** False when it can be tried again. */
   const add = async (share: Share, item: SharedCollectionItem, name: string) => {
     const { collection, copies } = buildReceivedCollection(item, share.senderId, createCollectionId(), name)
-    const result = await actions.acceptShare(share, { duas: copies, collection })
+    const result = await actions.acceptShare(share, () => ({ duas: copies, collection }))
     if (!result) return false
     if (result === 'failed') {
       toast.error(t('inbox.answerFailed'))

@@ -17,22 +17,23 @@ interface ShareItem {
 
 type Page<T> = { items: T[]; nextCursor?: string }
 
+async function fetchInbox() {
+  const items: (ShareItem & { sender: PersonCard; snapshot: ShareSnapshot })[] = []
+  let cursor: string | undefined
+  do {
+    const page: Page<(typeof items)[number]> = await apiRequest('GET', cursor ? `/shares/inbox?cursor=${encodeURIComponent(cursor)}` : '/shares/inbox')
+    items.push(...page.items)
+    cursor = page.nextCursor
+  } while (cursor)
+  return items
+}
+
 /** The pending inbox, and the latest `perStatus` sent shares of each answer, with the people in them. */
 export async function fetchShares(userId: string, perStatus: number): Promise<{ shares: Share[]; people: PersonCard[] }> {
-  const inbox = async () => {
-    const items: (ShareItem & { sender: PersonCard; snapshot: ShareSnapshot })[] = []
-    let cursor: string | undefined
-    do {
-      const page: Page<(typeof items)[number]> = await apiRequest('GET', cursor ? `/shares/inbox?cursor=${encodeURIComponent(cursor)}` : '/shares/inbox')
-      items.push(...page.items)
-      cursor = page.nextCursor
-    } while (cursor)
-    return items
-  }
   const sent = (status: ShareStatus) =>
     apiRequest<Page<ShareItem & { recipient: PersonCard }>>('GET', `/shares/sent?status=${status}&limit=${perStatus}`)
 
-  const [received, ...pages] = await Promise.all([inbox(), ...SENT_STATUS_ORDER.map(sent)])
+  const [received, ...pages] = await Promise.all([fetchInbox(), ...SENT_STATUS_ORDER.map(sent)])
   const sentItems = pages.flatMap((page) => page.items)
   return {
     shares: [
@@ -78,6 +79,8 @@ export async function postAcceptedCopy(shareId: string, { duas, collection, prev
   const put = (type: 'dua' | 'collection', item: { id: string }): SyncOperation => ({ op: 'put', type, id: item.id, data: { ...item, updatedAt: now() } })
   const puts = duas.map((dua) => put('dua', dua))
   try {
+    // after a lost reply the server may have accepted it already: sending again would save a second copy
+    if (!(await fetchInbox()).some((share) => share.id === shareId)) return 'rejected'
     // the server only accepts in a request that holds something from the sender, so the last dua goes with it
     for (const batch of toBatches(puts.slice(0, -1))) await postBatch(batch)
     const { results } = await postBatch([...puts.slice(-1), put('collection', collection), { op: 'acceptShare', shareId }])
