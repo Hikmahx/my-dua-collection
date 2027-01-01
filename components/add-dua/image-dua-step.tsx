@@ -1,6 +1,6 @@
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useT } from '@/hooks/use-t'
-import { DraftError, scanDuaImage, type DuaDraft } from '@/lib/dua-draft'
+import { draftErrorKey, scanDuaImage, type DuaDraft } from '@/lib/dua-draft'
 import { pickDuaImage } from '@/lib/pick-dua-image'
 import tw from '@/lib/tailwind'
 import { Feather } from '@expo/vector-icons'
@@ -67,7 +67,7 @@ export function ImageDuaStep({ language, onDraft }: ImageDuaStepProps) {
       } catch (error) {
         if (id !== scanId.current) return
         console.warn(error)
-        setMessage(error instanceof DraftError && error.code === 'no-text' ? t('addDua.image.noText') : t('addDua.image.errorBody'))
+        setMessage(t(draftErrorKey(error, 'addDua.image.errorBody')))
         setPhase('error')
       }
     },

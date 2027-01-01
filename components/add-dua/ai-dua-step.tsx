@@ -1,7 +1,7 @@
 import { FormInput } from '@/components/add-dua/form-field'
 import { useAddDuaColors } from '@/hooks/use-add-dua-colors'
 import { useT } from '@/hooks/use-t'
-import { generateDua, type DuaDraft } from '@/lib/dua-draft'
+import { draftErrorKey, generateDua, type DuaDraft } from '@/lib/dua-draft'
 import tw from '@/lib/tailwind'
 import type { TranslationKey } from '@/locales'
 import { Feather } from '@expo/vector-icons'
@@ -33,7 +33,7 @@ export function AiDuaStep({ language, prompt, onPromptChange, onDraft }: AiDuaSt
   const c = useAddDuaColors()
   const t = useT()
   const [generating, setGenerating] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [errorKey, setErrorKey] = useState<TranslationKey | null>(null)
   // A result that comes back after the user left the screen is ignored
   const active = useRef(true)
   useEffect(
@@ -47,13 +47,13 @@ export function AiDuaStep({ language, prompt, onPromptChange, onDraft }: AiDuaSt
     async (text: string) => {
       if (!text.trim() || generating) return
       setGenerating(true)
-      setFailed(false)
+      setErrorKey(null)
       try {
         const draft = await generateDua(text.trim(), language)
         if (active.current) onDraft(draft)
       } catch (error) {
         console.warn(error)
-        if (active.current) setFailed(true)
+        if (active.current) setErrorKey(draftErrorKey(error, 'addDua.ai.errorBody'))
       } finally {
         if (active.current) setGenerating(false)
       }
@@ -100,10 +100,10 @@ export function AiDuaStep({ language, prompt, onPromptChange, onDraft }: AiDuaSt
         <Text style={tw`flex-1 text-xs ${c.muted}`}>{t('addDua.ai.warning')}</Text>
       </View>
 
-      {failed && (
+      {errorKey && (
         <View style={tw`mt-4`}>
           <Text style={tw`font-semibold ${c.text}`}>{t('addDua.ai.errorTitle')}</Text>
-          <Text style={tw`text-sm ${c.muted} mt-0.5`}>{t('addDua.ai.errorBody')}</Text>
+          <Text style={tw`text-sm ${c.muted} mt-0.5`}>{t(errorKey)}</Text>
         </View>
       )}
 

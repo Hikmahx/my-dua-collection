@@ -1,5 +1,6 @@
 import { authHeader } from '@/lib/api'
 import { isValidReference, parseTags } from '@/lib/dua-utils'
+import type { TranslationKey } from '@/locales'
 import type { DuaSource } from '@/redux/reducers/duasSlice'
 import { Platform } from 'react-native'
 
@@ -24,7 +25,25 @@ export interface DuaDraft {
   tags?: string[]
 }
 
-export type DraftErrorCode = 'no-text' | 'failed'
+export type DraftErrorCode = 'no-text' | 'no-verified' | 'rate-limited' | 'unavailable' | 'sign-in' | 'failed'
+
+/** The `error.code` the backend answers with, for the errors that have their own message. */
+const SERVER_ERRORS: Record<string, DraftErrorCode> = {
+  no_text: 'no-text',
+  no_verified_dua: 'no-verified',
+  rate_limited: 'rate-limited',
+  ai_unavailable: 'unavailable',
+  unauthorized: 'sign-in',
+  token_expired: 'sign-in',
+}
+
+const ERROR_MESSAGES: Partial<Record<DraftErrorCode, TranslationKey>> = {
+  'no-text': 'addDua.image.noText',
+  'no-verified': 'addDua.error.noVerified',
+  'rate-limited': 'addDua.error.rateLimited',
+  unavailable: 'addDua.error.unavailable',
+  'sign-in': 'addDua.error.signIn',
+}
 
 export class DraftError extends Error {
   constructor(
@@ -34,6 +53,11 @@ export class DraftError extends Error {
     super(`Dua draft failed: ${code}${cause instanceof Error ? ` (${cause.message})` : ''}`)
     this.name = 'DraftError'
   }
+}
+
+/** The message to show for a failed scan or generate; `fallback` is for errors without their own. */
+export function draftErrorKey(error: unknown, fallback: TranslationKey): TranslationKey {
+  return (error instanceof DraftError && ERROR_MESSAGES[error.code]) || fallback
 }
 
 /**
@@ -77,12 +101,18 @@ export function parseDraft(raw: unknown, language: string): DuaDraft {
 }
 
 async function postToBackend(path: string, body: FormData | string, isJson: boolean): Promise<unknown> {
+  const auth = await authHeader().catch((error) => {
+    throw new DraftError('sign-in', error)
+  })
   const response = await fetch(`${API_URL}${path}`, {
     method: 'POST',
-    headers: { ...(await authHeader()), ...(isJson && { 'Content-Type': 'application/json' }) },
+    headers: { ...auth, ...(isJson && { 'Content-Type': 'application/json' }) },
     body,
   })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  if (!response.ok) {
+    const code = (await response.json().catch(() => null))?.error?.code
+    throw new DraftError(SERVER_ERRORS[code] ?? 'failed', new Error(`HTTP ${response.status}`))
+  }
   return response.json()
 }
 

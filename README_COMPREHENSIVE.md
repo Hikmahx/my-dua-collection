@@ -460,6 +460,7 @@ The check is `useDuplicateDuaGuard` (`hooks/use-duplicate-dua-guard.tsx`), share
 - A note that the AI can make mistakes, then **Generate dua**; "Writing your dua..." shows while it works, and an error message with the option to try again if it fails
 - The result is a **draft** that fills in the manual form (below), where the user reviews and saves it. To ask again, use **Back** (it returns to this screen with the text you asked for still there)
 - The AI call is `generateDua` in `lib/dua-draft.ts`: a **placeholder** without `EXPO_PUBLIC_API_URL`, otherwise `POST /api/duas/generate` with `{ prompt, language }`, answering the same shape as the scan. Like the scan, it carries the access token, so it only works when signed in
+- Scan and generate errors: `draftErrorKey` in `lib/dua-draft.ts` picks the message from the backend's `error.code` (`no_text`, `no_verified_dua`, `rate_limited`, `ai_unavailable`, and a sign-in message for guests or a rejected token). Anything else shows the general message
 
 #### Image and AI fill in the manual form
 Both methods end in the **same form as Manual**, filled in like an autofill (`applyDraft` in `app/modal.tsx`), so the title, Arabic, transliteration, translation, source, reference, notes, tags, collections, validation, duplicate check and save are all the same code:
