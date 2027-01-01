@@ -1,12 +1,14 @@
 import { type KindredGroup, type Share } from '@/data'
 import { useSenderId } from '@/hooks/use-kindred'
 import { useProfile } from '@/hooks/use-profile'
+import { SENT_SHARES_PER_STATUS } from '@/constants/share-config'
 import { ApiError } from '@/lib/api'
+import { fetchShares, postAcceptedCopy, postAnswer, type AnswerResult, type ReceivedItems } from '@/lib/share-api'
 import type { CodeLookup, SendResult, ShareRequest } from '@/lib/kindred'
 import { deleteKindred, fetchKindred, fetchUserByCode, postShares, putKindred } from '@/lib/kindred-api'
 import { respondToShare as applyResponse } from '@/lib/share-rules'
 import { parseUserCodeInput } from '@/lib/user-code'
-import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareUpdated } from '@/redux/reducers/kindredSlice'
+import { kindredAdded, kindredLoaded, kindredRemoved, kindredSaved, shareRemoved, shareUpdated, sharesLoaded } from '@/redux/reducers/kindredSlice'
 import { isBuiltInDuaId } from '@/redux/reducers/duasSlice'
 import type { AppDispatch, RootState } from '@/redux/store'
 import { runSync } from '@/redux/sync-thunk'
@@ -18,6 +20,9 @@ import { useDispatch, useStore } from 'react-redux'
  * each one changes the state on this device; with a backend, each becomes a request here and the
  * screens stay the same.
  */
+// shares being answered right now, so a second tap does nothing
+const answering = new Set<string>()
+
 export function useKindredActions() {
   const dispatch = useDispatch<AppDispatch>()
   const store = useStore<RootState>()
@@ -43,7 +48,41 @@ export function useKindredActions() {
       }
     }
 
+    const refreshShares = async () => {
+      if (!isSignedIn) return true
+      try {
+        const loaded = await fetchShares(senderId, SENT_SHARES_PER_STATUS)
+        if (stillSignedIn()) dispatch(sharesLoaded({ userId: senderId, ...loaded }))
+        return true
+      } catch {
+        return false
+      }
+    }
+
+    /** Sends an answer and updates this device. Null when this share is already being answered. */
+    const answer = async (share: Share, status: 'accepted' | 'declined', send: () => Promise<AnswerResult>) => {
+      if (answering.has(share.id)) return null
+      answering.add(share.id)
+      const result = await send()
+      answering.delete(share.id)
+      if (!stillSignedIn()) return null
+      if (result === 'done') dispatch(shareUpdated(applyResponse(share, status, new Date().toISOString())))
+      else if (result === 'rejected') dispatch(shareRemoved(share.id))
+      // the reply may have been lost after the server saved the answer
+      else refreshShares()
+      return result
+    }
+
     return {
+      /** Gets the inbox and sent shares from the server. False when it did not work (the saved copy stays). */
+      refreshShares,
+
+      declineShare: (share: Share) => answer(share, 'declined', () => postAnswer(share.id, 'decline')),
+      /** Journal lists only: the app saves the list itself afterwards. */
+      acceptJournalShare: (share: Share) => answer(share, 'accepted', () => postAnswer(share.id, 'accept')),
+      /** Duas and collections: the server saves the copies as it accepts. */
+      acceptShare: (share: Share, items: ReceivedItems) => answer(share, 'accepted', () => postAcceptedCopy(share.id, items)),
+
       /** Gets the saved kindred from the server. False when it did not work (the saved copy stays). */
       refreshKindred: async () => {
         if (!isSignedIn) return true
@@ -82,10 +121,6 @@ export function useKindredActions() {
           return false
         }
       },
-
-      /** The recipient answers a share (Shared with you). Once the answer is saved the share is not pending any more. */
-      respondToShare: (share: Share, status: 'accepted' | 'declined') =>
-        dispatch(shareUpdated(applyResponse(share, status, new Date().toISOString()))),
 
       /** Sends a dua, collection or journal list: one pending share per person. */
       sendShares: async (target: ShareRequest, recipientIds: string[]): Promise<SendResult> => {

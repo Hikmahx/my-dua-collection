@@ -6,6 +6,7 @@ import { ScreenHeader } from '@/components/ui/screen-header'
 import { useAcceptCollection } from '@/hooks/use-accept-collection'
 import { useAcceptJournalList } from '@/hooks/use-accept-journal-list'
 import { useKindredActions } from '@/hooks/use-kindred-actions'
+import { useRefreshShares } from '@/hooks/use-refresh-shares'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useShareInbox, useSharingBlocked } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
@@ -28,6 +29,7 @@ export default function SharedWithYouScreen() {
   const router = useRouter()
   const toast = useToast()
   const actions = useKindredActions()
+  useRefreshShares()
   const { inbox, resolve, userOf } = useShareInbox()
   const [acceptingDua, setAcceptingDua] = useState<AcceptingDua | null>(null)
   const collection = useAcceptCollection()
@@ -43,9 +45,11 @@ export default function SharedWithYouScreen() {
     else collection.accept(share, item)
   }
 
-  const decline = (share: Share) => {
-    actions.respondToShare(share, 'declined')
-    toast.info(t('inbox.declined'))
+  const decline = async (share: Share) => {
+    const result = await actions.declineShare(share)
+    if (result === 'done') toast.info(t('inbox.declined'))
+    else if (result === 'rejected') toast.info(t('inbox.shareGone'))
+    else if (result === 'failed') toast.error(t('inbox.answerFailed'))
   }
 
   const headerIcon = (name: 'account-group-outline' | 'send-outline', label: string, path: '/kindred' | '/sent-shares', spaced?: boolean) => (

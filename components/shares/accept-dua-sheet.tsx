@@ -80,13 +80,22 @@ export function AcceptDuaSheet({ target, onClose }: AcceptDuaSheetProps) {
   const nameOf = (id: string) => (draft?.id === id ? draft.name : userCollections.find((collection) => collection.id === id)?.name ?? '')
 
   /** Puts the copy in the chosen collection and marks the share accepted. */
-  const save = () => {
+  const save = async () => {
     if (!current || !selectedId) return
     const isDraft = draft?.id === selectedId
     const copy = buildReceivedDua(current.dua, current.share.senderId)
+    const previous = userCollections.find((collection) => collection.id === selectedId)
+    const into = isDraft && draft ? { ...draft, isUserCreated: true as const, duaIds: [] } : previous
+    if (!into) return
+    const result = await actions.acceptShare(current.share, { duas: [copy], collection: { ...into, duaIds: [...into.duaIds, copy.id] }, previous })
+    if (!result) return
+    if (result === 'failed') return toast.error(t('inbox.answerFailed'))
+    if (result === 'rejected') {
+      toast.info(t('inbox.shareGone'))
+      return close()
+    }
     const saved = dispatch(createDuaInCollections(copy, isDraft ? [] : [selectedId], isDraft && draft ? [draft] : []))
     if (!saved) return
-    actions.respondToShare(current.share, 'accepted')
     toast.success(t('inbox.addedDua', { collection: nameOf(selectedId) }))
     close()
   }

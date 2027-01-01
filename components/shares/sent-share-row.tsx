@@ -1,8 +1,8 @@
 import { AvatarCircle } from '@/components/avatar/avatar-circle'
-import type { Share, ShareStatus, User } from '@/data'
+import type { Share, ShareStatus } from '@/data'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
-import { shortName } from '@/lib/kindred'
+import { shortName, type PersonCard } from '@/lib/kindred'
 import { timeAgo } from '@/lib/reminders/format'
 import { SHARE_TEXT_KEYS } from '@/lib/shares'
 import tw from '@/lib/tailwind'
@@ -19,7 +19,7 @@ export const STATUS_LABELS: Record<ShareStatus, TranslationKey> = {
 interface SentShareRowProps {
   share: Share
   /** Who it was sent to. Missing when that person is not known. */
-  recipient: User | undefined
+  recipient: PersonCard | undefined
   /** The dua's title or the collection's name, or null when it can no longer be found. */
   title: string | null
   now: Date

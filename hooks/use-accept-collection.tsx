@@ -43,13 +43,23 @@ export function useAcceptCollection(): { accept: (share: Share, item: SharedColl
   const { userCollections } = useCollections()
   const [pending, setPending] = useState<Pending | null>(null)
 
-  const add = (share: Share, item: SharedCollectionItem, name: string) => {
+  /** False when it can be tried again. */
+  const add = async (share: Share, item: SharedCollectionItem, name: string) => {
     const { collection, copies } = buildReceivedCollection(item, share.senderId, createCollectionId(), name)
+    const result = await actions.acceptShare(share, { duas: copies, collection })
+    if (!result) return false
+    if (result === 'failed') {
+      toast.error(t('inbox.answerFailed'))
+      return false
+    }
+    if (result === 'rejected') {
+      toast.info(t('inbox.shareGone'))
+      return true
+    }
     if (!dispatch(receiveSharedCollection(collection, copies))) {
       toast.error(t('inbox.collectionUnavailable'))
       return false
     }
-    actions.respondToShare(share, 'accepted')
     toast.success(t('inbox.addedCollection', { name }))
     return true
   }
@@ -59,11 +69,11 @@ export function useAcceptCollection(): { accept: (share: Share, item: SharedColl
     else setPending({ share, item, name: suggestCollectionName(item.name, userCollections, MAX_COLLECTION_NAME_LENGTH), error: null })
   }
 
-  const confirm = () => {
+  const confirm = async () => {
     if (!pending) return
     const result = validateCollectionName(pending.name, userCollections)
     if (result.error) return setPending({ ...pending, error: t(COLLECTION_NAME_ERROR_KEYS[result.error]) })
-    if (add(pending.share, pending.item, result.name)) setPending(null)
+    if (await add(pending.share, pending.item, result.name)) setPending(null)
   }
 
   const modal = (

@@ -4,6 +4,7 @@ import { BackButton } from '@/components/ui/back-button'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { SENT_SHARES_PER_STATUS } from '@/constants/share-config'
 import type { Share } from '@/data'
+import { useRefreshShares } from '@/hooks/use-refresh-shares'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useSharingBlocked, useShareInbox } from '@/hooks/use-share-inbox'
 import { useT } from '@/hooks/use-t'
@@ -20,6 +21,7 @@ export default function SentSharesScreen() {
   const t = useT()
   const router = useRouter()
   const { sent, resolve, userOf } = useShareInbox()
+  useRefreshShares()
   const now = new Date()
   const blocked = useSharingBlocked()
 

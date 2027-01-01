@@ -6,13 +6,13 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 export interface KindredState {
   /** The user_kindred table: everyone's rows (the screens read the signed-in user's). */
   kindred: UserKindred[]
-  /** The names and avatars of kindred fetched from the API. */
+  /** The names and avatars of people fetched from the API. */
   people: PersonCard[]
-  /** The shares table. */
+  /** The shares sent and received, as last fetched from the API. */
   shares: Share[]
 }
 
-// Starts as the dummy data in data/. Kindred come from the API once signed in; shares are still local.
+// Starts as the dummy data in data/. Once signed in, kindred and shares come from the API.
 const toRow = (userId: string, { user, groups, createdAt }: KindredEntry): UserKindred => ({ userId, kindredId: user.id, groups, createdAt })
 
 function keepPeople(state: KindredState, people: PersonCard[]) {
@@ -22,7 +22,7 @@ function keepPeople(state: KindredState, people: PersonCard[]) {
 export const initialKindredState: KindredState = {
   kindred: data.kindred,
   people: [],
-  shares: data.shares,
+  shares: [],
 }
 
 const kindredSlice = createSlice({
@@ -56,6 +56,18 @@ const kindredSlice = createSlice({
       const { userId, kindredId } = action.payload
       state.kindred = state.kindred.filter((row) => !(row.userId === userId && row.kindredId === kindredId))
     },
+    /** The API's lists replace this user's shares. Answered ones received here are kept for the notification centre. */
+    sharesLoaded(state, action: PayloadAction<{ userId: string; shares: Share[]; people: PersonCard[] }>) {
+      const { userId, shares, people } = action.payload
+      const ids = new Set(shares.map((share) => share.id))
+      const answered = state.shares.filter((share) => share.recipientId === userId && share.status !== 'pending' && !ids.has(share.id))
+      state.shares = [...shares, ...answered]
+      keepPeople(state, people)
+    },
+    /** A share that can no longer be answered. */
+    shareRemoved(state, action: PayloadAction<string>) {
+      state.shares = state.shares.filter((share) => share.id !== action.payload)
+    },
     /** The recipient accepted or declined (see lib/share-rules.ts `respondToShare`). */
     shareUpdated(state, action: PayloadAction<Share>) {
       const index = state.shares.findIndex((share) => share.id === action.payload.id)
@@ -71,6 +83,7 @@ const kindredSlice = createSlice({
     builder.addCase(signedOut, (state) => {
       state.kindred = initialKindredState.kindred
       state.people = []
+      state.shares = []
     })
   },
 })
@@ -81,6 +94,8 @@ export const {
   kindredAdded,
   kindredRemoved,
   shareUpdated,
+  sharesLoaded,
+  shareRemoved,
   hydrateKindred,
 } = kindredSlice.actions
 export default kindredSlice.reducer

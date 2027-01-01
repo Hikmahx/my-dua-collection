@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 /**
  * Restores the saved kindred and shares on launch (the dummy data in data/ on the first launch) and
- * saves every later change. When signed in, the kindred are then fetched from the server. Returns true once the saved ones have been loaded.
+ * saves every later change. When signed in, the kindred and shares are then fetched from the server. Returns true once the saved ones have been loaded.
  */
 export function useKindredPersistence(): boolean {
   const dispatch = useDispatch()
@@ -30,10 +30,12 @@ export function useKindredPersistence(): boolean {
     if (ready) saveKindred(kindred)
   }, [kindred, ready])
 
-  const { refreshKindred } = useKindredActions()
+  const { refreshKindred, refreshShares } = useKindredActions()
   useEffect(() => {
-    if (ready) refreshKindred()
-  }, [ready, refreshKindred])
+    if (!ready) return
+    refreshKindred()
+    refreshShares()
+  }, [ready, refreshKindred, refreshShares])
 
   return ready
 }

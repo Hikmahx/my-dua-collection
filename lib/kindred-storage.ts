@@ -43,7 +43,7 @@ function sanitizeShares(value: unknown): Share[] | null {
   for (const item of value) {
     if (!item || typeof item !== 'object') continue
     const share = item as Record<string, unknown>
-    const validType = share.type === 'dua' || share.type === 'collection'
+    const validType = share.type === 'dua' || share.type === 'collection' || share.type === 'journal'
     const validStatus = share.status === 'pending' || share.status === 'accepted' || share.status === 'declined'
     if (!validType || !validStatus) continue
     if (!isText(share.id) || !isText(share.targetId) || !isText(share.senderId) || !isText(share.recipientId)) continue
@@ -57,6 +57,7 @@ function sanitizeShares(value: unknown): Share[] | null {
       status: share.status as Share['status'],
       createdAt: share.createdAt,
       ...(isText(share.respondedAt) ? { respondedAt: share.respondedAt } : {}),
+      ...((share.snapshot as Share['snapshot'])?.type === share.type ? { snapshot: share.snapshot as Share['snapshot'] } : {}),
     })
   }
   return shares

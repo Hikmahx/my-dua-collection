@@ -81,7 +81,17 @@ export interface Share {
   createdAt: string
   /** When the recipient accepted or declined. Missing while `status` is `pending`. */
   respondedAt?: string
+  /** The copy of what was sent. Only shares received from the API have it. */
+  snapshot?: ShareSnapshot
 }
+
+/** What the API froze when the share was sent. A collection's built-in duas are only named by id. */
+export type ShareSnapshot =
+  | { type: 'dua'; dua: SnapshotDua }
+  | { type: 'collection'; collection: { name: string; iconKey: string }; duas: ({ builtinId: string } | { dua: SnapshotDua })[] }
+  | { type: 'journal'; journal: { name: string; duas: { text: string }[] } }
+
+export type SnapshotDua = Record<string, unknown> & { title: string; arabicText: string }
 
 /**
  * A short article in an Explore topic (explore_articles.json), or one of the 99 Names of Allah

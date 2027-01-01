@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux'
 export function useShareInbox() {
   const userId = useSenderId()
   const shares = useSelector((state: RootState) => state.kindred.shares)
+  const people = useSelector((state: RootState) => state.kindred.people)
   const duas = useSelector((state: RootState) => state.duas.items)
   const userCollections = useSelector((state: RootState) => state.collections.items)
   const { lists: journalLists } = useJournal()
@@ -25,9 +26,9 @@ export function useShareInbox() {
       inbox: getInbox(shares, userId),
       sent: getSentShares(shares, userId),
       resolve: (share: Share) => resolveSharedItem(share, duas, userCollections, journalLists),
-      userOf: (id: string) => findUser(data.users, id),
+      userOf: (id: string) => findUser([...people, ...data.users], id),
     }),
-    [shares, duas, userCollections, journalLists, userId],
+    [shares, people, duas, userCollections, journalLists, userId],
   )
 }
 

@@ -22,18 +22,21 @@ export function useAcceptJournalList(): { accept: (share: Share, item: SharedJou
   const actions = useKindredActions()
   const { lists } = useJournal()
 
-  const accept = (share: Share, item: SharedJournalItem) => {
+  const accept = async (share: Share, item: SharedJournalItem) => {
     if (lists.length >= MAX_JOURNAL_LISTS) {
       toast.error(t('inbox.journalFull', { max: MAX_JOURNAL_LISTS }))
       return
     }
+    const result = await actions.acceptJournalShare(share)
+    if (!result) return
+    if (result === 'failed') return toast.error(t('inbox.answerFailed'))
+    if (result === 'rejected') return toast.info(t('inbox.shareGone'))
     const name = suggestJournalListName(
       item.name,
       lists.map((list) => list.name),
       MAX_JOURNAL_LIST_NAME_LENGTH,
     )
     dispatch(journalListReceived(buildReceivedJournalList(item, share.senderId, createId('journal'), name, () => createId('jdua'))))
-    actions.respondToShare(share, 'accepted')
     toast.success(t('inbox.addedJournal', { name }))
   }
 

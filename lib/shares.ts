@@ -1,8 +1,9 @@
 import type { CollectionIconKey } from '@/components/icons/collection-icons'
 import type { UserCollection } from '@/constants/collections'
 import type { JournalDua, JournalList, NamedJournalList } from '@/constants/journal'
-import { data, type Share, type ShareStatus, type ShareTarget, type User } from '@/data'
+import { data, type Share, type ShareSnapshot, type ShareStatus, type ShareTarget, type SnapshotDua } from '@/data'
 import { getAllCollections, getDuasInCollection } from '@/lib/collection-utils'
+import type { PersonCard } from '@/lib/kindred'
 import { suggestFreeName } from '@/lib/names'
 import { createDuaId } from '@/lib/dua-utils'
 import { buildSharedCollectionCopy, buildSharedDuaCopy } from '@/lib/share-rules'
@@ -42,6 +43,26 @@ function duaPool(duas: Dua[]): Dua[] {
   return [...duas, ...data.duas.filter((dua) => !known.has(dua.id)).map((dua) => ({ ...dua, isFavorite: false }))]
 }
 
+/** The sender's copy as the app shows it. Ids of added duas are stand-ins: accepting gives them new ones. */
+function fromSnapshot(share: Share, snapshot: ShareSnapshot, duas: Dua[]): SharedItem | null {
+  const toDua = (dua: SnapshotDua, id: string) =>
+    ({ ...dua, id, translations: dua.translations ?? {}, tags: dua.tags ?? [], collection: [], isFavorite: false }) as unknown as Dua
+
+  if (snapshot.type === 'dua') return { type: 'dua', dua: toDua(snapshot.dua, share.targetId) }
+  if (snapshot.type === 'journal') {
+    const lines = snapshot.journal.duas.map((dua, index) => ({ id: `${share.id}-${index}`, text: dua.text }))
+    return { type: 'journal', id: share.targetId, name: snapshot.journal.name, duas: lines }
+  }
+  const pool = duaPool(duas)
+  const list = snapshot.duas.flatMap((item, index) => {
+    if ('dua' in item) return [toDua(item.dua, `${share.id}-${index}`)]
+    const builtIn = pool.find((dua) => dua.id === item.builtinId)
+    return builtIn ? [builtIn] : []
+  })
+  const { name, iconKey } = snapshot.collection
+  return list.length > 0 ? { type: 'collection', id: share.targetId, name, iconKey: iconKey as CollectionIconKey, duas: list } : null
+}
+
 /** The dua or collection of a share, or null when it cannot be found (or a collection has no duas left). */
 export function resolveSharedItem(
   share: Share,
@@ -49,6 +70,7 @@ export function resolveSharedItem(
   userCollections: UserCollection[],
   journalLists: NamedJournalList[] = [],
 ): SharedItem | null {
+  if (share.snapshot) return fromSnapshot(share, share.snapshot, duas)
   if (share.type === 'journal') {
     const list = journalLists.find((item) => item.id === share.targetId)
     return list && list.duas.length > 0 ? { type: 'journal', id: list.id, name: list.name, duas: list.duas } : null
@@ -104,7 +126,7 @@ export function groupSentShares(sent: readonly Share[], perStatus: number): { st
   })).filter((group) => group.data.length > 0)
 }
 
-export const findUser = (users: readonly User[], id: string): User | undefined => users.find((user) => user.id === id)
+export const findUser = (users: readonly PersonCard[], id: string): PersonCard | undefined => users.find((user) => user.id === id)
 
 /** A name for a shared collection that is free: \"Morning\" becomes \"Morning (2)\", and so on (see `suggestFreeName`). */
 export const suggestCollectionName = (name: string, userCollections: UserCollection[], maxLength: number): string =>

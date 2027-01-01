@@ -1,10 +1,10 @@
 import { AvatarCircle } from '@/components/avatar/avatar-circle'
 import { SharedItemPreview } from '@/components/shares/shared-item-preview'
 import { PillButton } from '@/components/ui/pill-button'
-import type { Share, User } from '@/data'
+import type { Share } from '@/data'
 import { useSettingsColors } from '@/hooks/use-settings-colors'
 import { useT } from '@/hooks/use-t'
-import { shortName } from '@/lib/kindred'
+import { shortName, type PersonCard } from '@/lib/kindred'
 import { timeAgo } from '@/lib/reminders/format'
 import { SHARE_TEXT_KEYS, type SharedItem } from '@/lib/shares'
 import tw from '@/lib/tailwind'
@@ -13,7 +13,7 @@ import { Text, View } from 'react-native'
 interface ShareRequestCardProps {
   share: Share
   /** Who sent it. Missing when that person is not known. */
-  sender: User | undefined
+  sender: PersonCard | undefined
   /** What was sent, or null when it can no longer be found (then it can only be declined). */
   item: SharedItem | null
   now: Date
