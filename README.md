@@ -109,7 +109,7 @@ Users can currently:
   <img src="public/readme/add-dua.png" width="260" alt="Choose how to add a dua: upload an image, AI generated or manual" />
 </p>
 
-- The "+" button offers three ways to add a dua: Upload Image, AI generated Dua and Manual. **Upload Image** (camera or gallery) and **AI generated Dua** have their screens and fill in the Manual form like an autofill, with an "Auto-filled" tag on each field and an "Are you sure?" before the source they filled in is changed. The text reading and the AI itself need the backend, so until `EXPO_PUBLIC_API_URL` is set they return a sample dua. See [Adding Duas](README_COMPREHENSIVE.md#adding-duas).
+- The "+" button offers three ways to add a dua: Upload Image, AI generated Dua and Manual. **Upload Image** (camera or gallery) and **AI generated Dua** have their screens and fill in the Manual form like an autofill, with an "Auto-filled" tag on each field and an "Are you sure?" before the source they filled in is changed. The text reading and the AI itself need the backend, so until `EXPO_PUBLIC_API_URL` is set they return a sample dua. With the backend set, both need you to be signed in. See [Adding Duas](README_COMPREHENSIVE.md#adding-duas).
 - The form takes a title, the Arabic text, a translation, 1 to 5 tags (the words people search by, such as `forgiveness`), the collections it belongs to (yours only, at least one), and an optional source and reference.
 - The reference is checked: Quran references look like `21:87` or `11:39-42` and the surah number must be 114 or less.
 - Saved duas are stored on the device and the collection counts update straight away.

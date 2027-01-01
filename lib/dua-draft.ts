@@ -1,3 +1,4 @@
+import { authHeader } from '@/lib/api'
 import { isValidReference, parseTags } from '@/lib/dua-utils'
 import type { DuaSource } from '@/redux/reducers/duasSlice'
 import { Platform } from 'react-native'
@@ -78,7 +79,7 @@ export function parseDraft(raw: unknown, language: string): DuaDraft {
 async function postToBackend(path: string, body: FormData | string, isJson: boolean): Promise<unknown> {
   const response = await fetch(`${API_URL}${path}`, {
     method: 'POST',
-    ...(isJson && { headers: { 'Content-Type': 'application/json' } }),
+    headers: { ...(await authHeader()), ...(isJson && { 'Content-Type': 'application/json' }) },
     body,
   })
   if (!response.ok) throw new Error(`HTTP ${response.status}`)

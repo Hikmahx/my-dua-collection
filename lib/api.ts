@@ -9,16 +9,20 @@ export class ApiError extends Error {
   }
 }
 
+/** The header that signs a request with the Supabase access token. Throws when nobody is signed in. */
+export async function authHeader() {
+  const { data } = await requireSupabase().auth.getSession()
+  if (!data.session) throw new Error('Not signed in')
+  return { Authorization: `Bearer ${data.session.access_token}` }
+}
+
 /** A request to the account API, signed with the Supabase access token. Throws when it did not work. */
 export async function apiRequest<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: object): Promise<T> {
   if (!API_URL) throw new Error('EXPO_PUBLIC_AUTH_API_URL is not set')
-  const { data } = await requireSupabase().auth.getSession()
-  if (!data.session) throw new Error('Not signed in')
-
   const response = await fetch(`${API_URL}/api${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${data.session.access_token}`,
+      ...(await authHeader()),
       ...(body && { 'Content-Type': 'application/json' }),
     },
     ...(body && { body: JSON.stringify(body) }),

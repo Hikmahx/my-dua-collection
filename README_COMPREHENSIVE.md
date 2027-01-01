@@ -430,7 +430,7 @@ The "+" button on the home screen opens a modal with **three methods**:
 - Choose between the camera (its own viewfinder) and the photo library (`expo-image-picker`; the camera asks for permission the first time, the library needs none). The picture is shrunk to 1600 px wide and saved as a JPEG before it is sent (`lib/pick-dua-image.ts`)
 - A progress overlay on the picture ("Reading the text...") while the text is read, with a **Cancel**. If nothing can be read, the user can **Try again** or pick **Another picture**
 - The result is a **draft** that fills in the manual form (see "Image and AI fill in the manual form" below), where the user reviews it: editable Arabic text, the translation if one was found, collections (multi-select), notes, and the Add Dua button
-- The scan is `scanDuaImage` in `lib/dua-draft.ts`. Without `EXPO_PUBLIC_API_URL` it is a **placeholder** that returns a sample dua; with it, it posts the picture to the backend (OCR runs there, so the Google Vision key never ships in the app). Backend contract: `POST /api/duas/scan` (multipart: `image`, `language`) answering `{ arabicText, title?, transliteration?, translation?, source?, reference?, info?, tags? }` (`tags` is up to 5 short lowercase words)
+- The scan is `scanDuaImage` in `lib/dua-draft.ts`. Without `EXPO_PUBLIC_API_URL` it is a **placeholder** that returns a sample dua; with it, it posts the picture to the backend (OCR runs there, so the Google Vision key never ships in the app). Backend contract: `POST /api/duas/scan` (multipart: `image`, `language`) answering `{ arabicText, title?, transliteration?, translation?, source?, reference?, info?, tags? }` (`tags` is up to 5 short lowercase words). The request carries the Supabase access token, so it only works when signed in
 
 #### 2. Manual Entry
 **Form Fields:**
@@ -459,7 +459,7 @@ The check is `useDuplicateDuaGuard` (`hooks/use-duplicate-dua-guard.tsx`), share
 - A text box ("Describe the dua you are looking for"), with example chips (travelling, anxiety, parents, exams) that fill it in
 - A note that the AI can make mistakes, then **Generate dua**; "Writing your dua..." shows while it works, and an error message with the option to try again if it fails
 - The result is a **draft** that fills in the manual form (below), where the user reviews and saves it. To ask again, use **Back** (it returns to this screen with the text you asked for still there)
-- The AI call is `generateDua` in `lib/dua-draft.ts`: a **placeholder** without `EXPO_PUBLIC_API_URL`, otherwise `POST /api/duas/generate` with `{ prompt, language }`, answering the same shape as the scan
+- The AI call is `generateDua` in `lib/dua-draft.ts`: a **placeholder** without `EXPO_PUBLIC_API_URL`, otherwise `POST /api/duas/generate` with `{ prompt, language }`, answering the same shape as the scan. Like the scan, it carries the access token, so it only works when signed in
 
 #### Image and AI fill in the manual form
 Both methods end in the **same form as Manual**, filled in like an autofill (`applyDraft` in `app/modal.tsx`), so the title, Arabic, transliteration, translation, source, reference, notes, tags, collections, validation, duplicate check and save are all the same code:
